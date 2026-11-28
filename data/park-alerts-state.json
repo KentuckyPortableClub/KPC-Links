@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28 12:40",
+ "updated": "2026-11-28 15:40",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -207,19 +207,6 @@
    "missing": 0,
    "announced": true
   },
-  "nps-B4E1D566-7261-4427-87F1-63AD9492570C": {
-   "who": "CUGA",
-   "title": "Temporary Rolling Roadblocks on Pinnacle Road",
-   "text": "Park staff will conduct rolling roadblocks along Pinnacle Road to remove fallen leaves from the roadway. Visitors may experience temporary traffic delays while crews work. Leaf removal will continue as needed to help keep the road safe while maintaining visitor access. Please use caution and allow extra travel time.",
-   "link": "https://www.nps.gov/",
-   "routine": true,
-   "cat": "information",
-   "first": "2026-11-02",
-   "runs": 2,
-   "missing": 1,
-   "announced": true,
-   "refs": []
-  },
   "nps-B489F041-FD1B-40F2-992D-9D36C841B7E5": {
    "who": "MACA",
    "title": "Green River Ferry Temporarily Out of Service",
@@ -256,19 +243,6 @@
    "first": "2026-11-25",
    "runs": 2,
    "missing": 0,
-   "announced": true,
-   "refs": []
-  },
-  "nps-7955A20E-CDBE-4F60-B0C1-7A5B4C3F61AE": {
-   "who": "CUGA",
-   "title": "Pinnacle Road is closed",
-   "text": "Pinnacle Road is temporarily closed due to winter weather conditions.",
-   "link": "https://www.nps.gov/",
-   "routine": true,
-   "cat": "information",
-   "first": "2026-11-27",
-   "runs": 2,
-   "missing": 1,
    "announced": true,
    "refs": []
   }
