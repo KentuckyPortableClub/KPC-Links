@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T11:11:56Z",
+ "updated": "2026-11-29T13:13:25Z",
  "week": [
   {
    "name": "ARRL EME Contest",
@@ -483,6 +483,92 @@
     [
      "2026-12-04T22:00Z",
      "2026-12-06T16:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Kalbar Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6m7y",
+   "when": "0000Z, Dec 5 to 2359Z, Dec 6",
+   "segs": [
+    [
+     "2026-12-05T00:00Z",
+     "2026-12-06T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Wake-Up! QRP Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3tkt",
+   "when": "0600Z-0629Z, Dec 5 and 0630Z-0659Z, Dec 5 and 0700Z-0729Z, Dec 5 and 0730Z-0800Z, Dec 5",
+   "segs": [
+    [
+     "2026-12-05T06:00Z",
+     "2026-12-05T06:29Z"
+    ],
+    [
+     "2026-12-05T06:30Z",
+     "2026-12-05T06:59Z"
+    ],
+    [
+     "2026-12-05T07:00Z",
+     "2026-12-05T07:29Z"
+    ],
+    [
+     "2026-12-05T07:30Z",
+     "2026-12-05T08:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "PRO CW Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h790a",
+   "when": "1200Z, Dec 5 to 1159Z, Dec 6",
+   "segs": [
+    [
+     "2026-12-05T12:00Z",
+     "2026-12-06T11:59Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "INORC Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h66pr",
+   "when": "1400Z, Dec 5 to 1359Z, Dec 6",
+   "segs": [
+    [
+     "2026-12-05T14:00Z",
+     "2026-12-06T13:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "FT Challenge",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5z3i",
+   "when": "1800Z, Dec 5 to 2359Z, Dec 6",
+   "segs": [
+    [
+     "2026-12-05T18:00Z",
+     "2026-12-06T23:59Z"
     ]
    ],
    "modes": [],
@@ -2048,7 +2134,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
+  "WA7BNM": "ok (37)",
   "CORRAL": "ok (42)"
  }
 }
