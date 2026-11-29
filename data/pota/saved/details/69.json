@@ -1,0 +1,34 @@
+{
+"US-13675":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Brent Wells",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"EM87",
+"grid6":"EM87pv",
+"latitude":37.8946,
+"locationDesc":"US-KY",
+"locationName":"Kentucky",
+"longitude":-82.6933,
+"name":"Muddygut",
+"parkComments":"",
+"parkId":150719,
+"parkURLs":null,
+"parktypeDesc":"Wildlife Management Area",
+"parktypeId":123,
+"reference":"US-13675",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9729"
+},
+"saved":1795991952
+}
+}
