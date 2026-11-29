@@ -37,15 +37,13 @@ for n in TOUCHED:
         check(set(d['jobs']) == set(old['jobs']), f'{n}: the same jobs as main')
         check(d.get('concurrency') == old.get('concurrency'), f'{n}: the concurrency group is unchanged')
 
-# hunters: the weekly post comes before the cache save, post step gets the force flag from the by-hand input only
+# hunters (Nov 29 2026, Brandon): the weekly post is turned off for good; no post step, no Friday cron, cache save still always()
 d, _ = load('kpc-hunters.yml')
 steps = next(iter(d['jobs'].values()))['steps']
-names = [s.get('name', '') for s in steps]
-ip = next(i for i, s in enumerate(steps) if 'weekly post' in s.get('name', '').lower())
 ik = next(i for i, s in enumerate(steps) if 'cache/save' in str(s.get('uses', '')))
-check(ip < ik, 'hunters: the weekly post step runs BEFORE the cache save (the "posted this week" mark is kept)')
+check(not any('post' in s.get('name', '').lower() or 'kpc_hunters.py post' in str(s.get('run', '')) for s in steps), 'hunters: no weekly post step (turned off Nov 29)')
+check('33 13 * * 5' not in open(WF / 'kpc-hunters.yml', encoding='utf-8').read(), 'hunters: no Friday post cron')
 check(steps[ik].get('if') == 'always()', 'hunters: the cache save still runs always()')
-check('KPC_HUNTERS_FORCE' in steps[ip].get('env', {}) and 'workflow_dispatch' in steps[ip]['env']['KPC_HUNTERS_FORCE'], 'hunters: the force flag only comes from a by-hand run')
 check('${{' not in next(s for s in steps if 'WHICH_SCHEDULE' in str(s.get('env', ''))).get('run', ''), 'hunters: no ${{ }} expression pasted into the shell script of the count step')
 
 # pota-discord: uses the shared helper
