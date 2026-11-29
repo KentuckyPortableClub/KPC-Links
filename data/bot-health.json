@@ -3,6 +3,7 @@
   "KPC-Data/kpc-answer-sheet-check.yml",
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-convert-layers.yml",
+  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-detective.yml",
   "KPC-Data/kpc-engine.yml",
   "KPC-Data/kpc-eu-alerts.yml",
@@ -23,6 +24,7 @@
   "kpc-boards.yml",
   "kpc-bot-queue.yml",
   "kpc-discord-watch.yml",
+  "kpc-hunters.json",
   "kpc-pota-discord.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
@@ -233,6 +235,7 @@
   "links:https://services1.arcgis.com/qpxtVXh93G601MmT/arcgis/rest/services/Nova_Scotia_Parks_and_Protected_Areas_System_V1/FeatureServer/0",
   "links:https://services1.arcgis.com/zdPnl7ASQIo6PX54/arcgis/rest/services/VDOF_State_Forests/FeatureServer/0",
   "links:https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/HRM_Parks_2/FeatureServer/0",
+  "links:https://services2.arcgis.com/8krRUWgifzA4cgL3/ArcGIS/rest/services/BluelinePolygon/FeatureServer/0",
   "links:https://services2.arcgis.com/AhxrK3F6WM8ECvDi/ArcGIS/rest/services/ParkEntryPoints/FeatureServer/2",
   "links:https://services2.arcgis.com/AhxrK3F6WM8ECvDi/ArcGIS/rest/services/ParkingPoints/FeatureServer/0",
   "links:https://services2.arcgis.com/AhxrK3F6WM8ECvDi/arcgis/rest/services/ParkEntryPoints/FeatureServer/2",
@@ -369,14 +372,14 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Public_Fishing_Access_Sites/FeatureServer/28",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
-  "pages-deploy.yml",
   "refs:gone:CA-ON:CA-6621",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
+  "refs:gone:US-TN:US-7566",
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-11-29T10:38+00:00",
+ "checked": "2026-11-29T18:31+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -415,6 +418,11 @@
      "msg": "CA-SP: 1 park number(s) POTA no longer lists, still in our data: CA-0122 (answer key)"
     },
     {
+     "key": "refs:gone:US-TN:US-7566",
+     "chat": 2,
+     "msg": "US-TN: 1 park number(s) POTA no longer lists, still in our data: US-7566 (answer key)"
+    },
+    {
      "key": "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
      "chat": 2,
      "msg": "trails: 5 park number(s) POTA no longer lists, still in our data: US-11232 (trail lines), US-11234 (trail lines), US-11954 (trail lines), US-4237 (trail lines), US-8324 (trail lines)"
@@ -427,7 +435,7 @@
     }
    ],
    "ok": [
-    "18961 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
+    "18960 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
    ]
   },
   "links": {
@@ -1902,7 +1910,7 @@
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://services2.arcgis.com/8krRUWgifzA4cgL3/ArcGIS/rest/services/BluelinePolygon/FeatureServer/0 → no answer (<urlopen error services2.arcgis.com: services*.arc)",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://services2.arcgis.com/AhxrK3F6WM8ECvDi/ArcGIS/rest/services/ParkEntryPoints/FeatureServer/2",
@@ -3253,7 +3261,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10221325
+   "b": 10221162
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3283,7 +3291,7 @@
    "b": 334294
   },
   "L:locations.json": {
-   "b": 5427783
+   "b": 5427670
   },
   "L:kpc-events-auto.json": {
    "b": 20991
@@ -3316,7 +3324,7 @@
    "b": 5358732
   },
   "D:data/wwff": {
-   "b": 11785627
+   "b": 11785645
   },
   "D:data/review/scoreboard.json": {
    "b": 137418
@@ -3331,7 +3339,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 172492
+   "b": 172494
   },
   "D:data/intake": {
    "b": 39695215,
