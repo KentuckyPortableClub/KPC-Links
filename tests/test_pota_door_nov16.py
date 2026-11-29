@@ -10,7 +10,7 @@
      ONE setting, kpc-spots.json; POTA only when the relay does not answer or its copy is over 30 minutes old). Nothing saves spots
      anywhere (no live-spots branch, no spot commits); no force-push anywhere.
   4. Every page script that carries the browser door carries the SAME copy; no page reads POTA's spot feed.
-  5. No schedule changed: every 'cron:' line is as on main (git), and no new workflow file."""
+  5. Schedules: KPC world POTA pins runs once a day at 10:00 UTC. Every other cron line is as on main, and no new workflow file."""
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -67,8 +67,8 @@ check('kpc_social.js' in ' '.join(base) and base.get('.github/scripts/kpc_social
 import kpc_pota_door as D  # noqa: E402
 r = subprocess.run([sys.executable, '-B', str(SCR / 'kpc_pota_door.py'), '--selftest'], capture_output=True, text=True)
 check(r.returncode == 0 and 'SELFTEST PASS' in r.stdout, '2. the door selftest passes (stored copy first, ages, budget, report line)')
-check(D.AGES['details'] == 30 * 86400 and D.AGES['activations'] == 30 * 86400 and D.AGES['export'] <= 86400 and 'locations' not in D.AGES and 'spots' not in D.AGES,
-      '2. allowed ages: the all-parks export once a day, details and activation history 30 days (no /locations; spots come from the relay)')
+check(D.AGES['details'] == 30 * 86400 and D.AGES['activations'] == 30 * 86400 and D.AGES['export'] <= 10 * 3600 and 'locations' not in D.AGES and 'spots' not in D.AGES,
+      '2. allowed ages: the all-parks export is re-checked within 10 hours (a daily run is not skipped), details and activation history 30 days (no /locations; spots come from the relay)')
 # v4 answer 2: the park lists come from the one all-parks export, compared with yesterday's copy; /locations is never asked
 py_loc = sorted(str(f.relative_to(ROOT)) for f in SCR.glob('*.py') if "_ask('/locations')" in f.read_text(encoding='utf-8', errors='replace'))
 check(not py_loc, f'2. no script asks POTA for /locations ({py_loc})')
@@ -140,7 +140,13 @@ def crons(ref=None):
 base_ref = next((r for r in ('origin/main', 'main') if subprocess.run(['git', 'rev-parse', '--verify', '-q', r], cwd=ROOT, capture_output=True).returncode == 0), None)
 if base_ref:
     a, b = crons(base_ref), crons()
-    check(a == b, f'5. no schedule changed and no new workflow (against {base_ref})')
+    world = '.github/workflows/kpc-world-pota.yml'
+    def expr(lines):
+        return [re.search(r"cron:\s*'([^']+)'", l).group(1) for l in lines if 'cron:' in l]
+    check(expr(b.get(world, [])) == ['0 10 * * *'], '5. KPC world POTA pins runs once a day at 10:00 UTC (4:00 AM Central standard time)')
+    rest_a = {k: v for k, v in a.items() if k != world}
+    rest_b = {k: v for k, v in b.items() if k != world}
+    check(set(a) == set(b) and rest_a == rest_b, f'5. no other schedule changed and no new workflow (against {base_ref})')
 else: print('SKIP 5: no main to compare with')
 
 print('ALL PASS' if not FAILS else 'SOME FAILED')

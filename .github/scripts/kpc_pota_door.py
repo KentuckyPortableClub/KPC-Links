@@ -5,8 +5,9 @@ direct call). The door reads the STORED COPY first and asks POTA only when the c
 
   spots            relay       the club spot relay (its address in kpc-spots.json, the one setting; it asks POTA at most every
                                2 minutes); POTA directly only when the relay does not answer or its copy is over 30 minutes old
-  all-parks export 1 day       all_parks_ext.csv, read once a day by the park-list job (kpc_pota_parklists.py) and compared with
-                               yesterday's copy: only the changed locations' saved lists are rewritten (from the export)
+  all-parks export 10 hours    all_parks_ext.csv. The park-list job runs once a day (10:00 UTC). The door asks again when the copy it
+                               holds is over 10 hours old. A not-modified answer does not restart that clock. Only changed
+                               locations' saved lists are rewritten (from the export)
   location list    only for a location the export shows CHANGED, and only when a job needs a field the export lacks
                                (/location/parks/<loc>; the park-list job decides; world ones weekly at most)
   park details     30 days     /park/<ref>
@@ -22,8 +23,8 @@ default 300; a run that reaches it gets the stored copy, or a DoorClosed error w
 contact is sent on every request (KPC_POTA_CONTACT replaces the contact). One report line per run (at exit):
   POTA door <script>: N asked POTA (budget B), M from the stored copy, K refused
 
-Stored copies live in data/pota/saved/ of this repo (KPC_POTA_DIR moves them): export-index.json (yesterday's export: per location
-its park count and checksum), locations.json, parks/<loc>.json.gz, <kind>/<shard>.json, receipts/<job>.json (the real numbers). Offline (KPC_POTA_OFFLINE=1): stored copies only.
+Stored copies live in data/pota/saved/ of this repo (KPC_POTA_DIR moves them): export-index.json (the export we hold: per location
+its park count and checksum; saved / modified / checked), locations.json, parks/<loc>.json.gz, <kind>/<shard>.json, receipts/<job>.json (the real numbers). Offline (KPC_POTA_OFFLINE=1): stored copies only.
   python3 kpc_pota_door.py --selftest
 """
 import atexit, gzip, hashlib, json, os, pathlib, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
@@ -35,7 +36,11 @@ HOST = 'api.pota.app'
 CONTACT = os.environ.get('KPC_POTA_CONTACT') or 'https://github.com/KentuckyPortableClub/KPC-Links/issues'
 UA = f'KPC-Links/1.0 (Kentucky Portable Club; +https://kentuckyportableclub.github.io/KPC-Links/; contact: {CONTACT})'
 DAY = 86400
-AGES = {'export': 20 * 3600, 'details': 30 * DAY, 'activations': 30 * DAY, 'leaderboard': 30 * DAY, 'lookup': 30 * DAY}
+# 10 h (KPC owner, 29 Nov 2026): the park-list job runs once a day at 10:00 UTC. On the old 06:17 UTC cron, GitHub started
+# this job 7 to 12 h late (20 scheduled runs, 10-29 Nov 2026; the latest was 18:00Z, 11 h 43 m after 06:17). A day that late
+# and the next day on time is a gap of about 12 h. 23 h minus that 12 h is 11 h, so the gate stays at 10 h and the daily run
+# still asks. A 304 does not move `saved` (sync_export): this age is the copy we hold, not the last answer.
+AGES = {'export': 10 * 3600, 'details': 30 * DAY, 'activations': 30 * DAY, 'leaderboard': 30 * DAY, 'lookup': 30 * DAY}
 BUDGET = int(os.environ.get('KPC_POTA_BUDGET') or 300)
 STAT = {'asked': 0, 'stored': 0, 'refused': 0, 'failed': 0}
 _REPORTED = [False]
@@ -153,8 +158,9 @@ def lookup(q, size=40, ask_pota=True):
 
 # ---------------------------------------------------------------- the all-parks export and the park lists (the park-list job asks; readers read)
 # KPC owner, 2026-11-16 (v4 answer 2): POTA's ONE all-parks export (all_parks_ext.csv: reference, name, active, entityId, locationDesc,
-# latitude, longitude, grid) is read once a day and compared with yesterday's saved copy (export-index.json: per location its park
-# count and a checksum). The difference names the states, provinces and countries that changed; only those saved lists are rewritten,
+# latitude, longitude, grid) is compared with the copy we hold (export-index.json: per location its park count and a checksum).
+# `saved` is when that body was stored, `modified` is its Last-Modified, `checked` is when we last asked. The difference names
+# the states, provinces and countries that changed; only those saved lists are rewritten,
 # from the export itself (no POTA call). /locations is not used. /location/parks/<loc> is asked only for a CHANGED location and only
 # when a job needs a field the export lacks (activations, attempts, qsos, parktypeDesc: kpc_pota_parklists.py decides).
 EXPORT_URL = os.environ.get('KPC_POTA_EXPORT_URL') or 'https://pota.app/all_parks_ext.csv'
@@ -226,16 +232,18 @@ def export_index():
 
 
 def sync_export():
-    """For the park-list job only. Reads the export at most once a day; rewrites the saved list of every location whose rows changed
-    since yesterday's copy (the count fields a location's last /location/parks read had are kept per park). Returns a summary dict:
-    asked (bool), not_modified, parks, locations, changed [locs], removed [locs]."""
+    """For the park-list job only. Asks when the copy we hold is over 10 hours old (the job runs once a day; a late GitHub start
+    must not make the next day skip). A not-modified answer is not a new copy: `saved` and `modified` stay as they are, and
+    `checked` records the look. Rewrites the saved list of every location whose rows changed since the copy we hold (the count
+    fields a location's last /location/parks read had are kept per park). Returns a summary dict: asked (bool), not_modified,
+    parks, locations, changed [locs], removed [locs]."""
     idx = export_index(); now = int(_now())
     if idx and now - idx.get('saved', 0) < AGES['export']:
         STAT['stored'] += 1
         return {'asked': False, 'not_modified': False, 'parks': idx.get('parks', 0), 'locations': len(idx.get('locations') or {}), 'changed': [], 'removed': []}
     status, text, etag, modified = _ask_export(idx.get('etag', ''), idx.get('modified', ''))
     if status == 304:
-        idx['saved'] = now; _write(root() / 'export-index.json', idx)
+        idx['checked'] = now; _write(root() / 'export-index.json', idx)
         return {'asked': True, 'not_modified': True, 'parks': idx.get('parks', 0), 'locations': len(idx.get('locations') or {}), 'changed': [], 'removed': []}
     inactive = set(); by = export_by_location(text, inactive)
     if len(by) < 100: raise ExportGone(f'all_parks_ext.csv holds only {len(by)} locations (too thin)')
@@ -265,7 +273,7 @@ def sync_export():
         {**{k: v for k, v in (names.get(loc) or {}).items() if k not in ('parks',)}, 'locationDesc': loc, 'parks': new[loc][0]} for loc in sorted(new)]})
     parks = len({r['reference'] for rows in by.values() for r in rows})
     first = not old   # the first export copy: nothing to compare with, so no location counts as changed for the list calls
-    _write(root() / 'export-index.json', {'saved': now, 'etag': etag, 'modified': modified, 'parks': parks, 'locations': new,
+    _write(root() / 'export-index.json', {'saved': now, 'checked': now, 'etag': etag, 'modified': modified, 'parks': parks, 'locations': new,
                                           'extra_due': sorted(set(idx.get('extra_due') or []) | (set() if first else set(new_parks)))})
     # the count fields (activations, attempts, qsos) exist only per list call: only a location with NEW parks needs one (a retired,
     # renamed or moved row keeps its counts), so only those are queued
@@ -418,7 +426,7 @@ def selftest():
         rows = [f'XX-{i:04d},Park {i},1,1,XX-{i % 120:03d},1.0,2.0,AA00' for i in range(240)]
         return head + '\n'.join(rows + ['US-9901,Test One,1,291,US-ZZ,37.1,-85.1,EM77', 'US-9902,Test Two,1,291,"US-ZZ,US-YY",37.2,-85.2,EM77',
                                         'US-9903,Gone Park,0,291,US-ZZ,37.3,-85.3,EM77']) + extra + '\n'
-    export = {'text': csv_of(), 'etag': 'e1'}
+    export = {'text': csv_of(), 'etag': 'e1', 'modified': 'Sat, 28 Nov 2026 07:15:18 GMT'}
     answers = {'/location/parks/US-ZZ': [{'reference': 'US-9901', 'name': 'Test One', 'activations': 7, 'attempts': 8, 'locationDesc': 'US-ZZ'},
                                          {'reference': 'US-9902', 'name': 'Test Two', 'activations': 1, 'attempts': 1, 'locationDesc': 'US-ZZ,US-YY'}],
                '/park/US-9901': {'reference': 'US-9901', 'name': 'Test'}, '/park/activations/US-9901?count=all': [{'activeCallsign': 'N0CALL'}],
@@ -430,8 +438,8 @@ def selftest():
         if STAT['asked'] >= BUDGET: STAT['refused'] += 1; raise DoorClosed('budget')
         STAT['asked'] += 1; calls.append('export'); STAT_KIND['export'] = STAT_KIND.get('export', 0) + 1
         if export.get('gone'): raise ExportGone('HTTP 404')
-        if etag and etag == export['etag']: return 304, '', etag, ''
-        return 200, export['text'], export['etag'], ''
+        if etag and etag == export['etag']: return 304, '', etag, modified
+        return 200, export['text'], export['etag'], export.get('modified') or ''
     with tempfile.TemporaryDirectory() as t:
         os.environ['KPC_POTA_DIR'] = t; os.environ['KPC_POTA_SPOT_FILE'] = os.path.join(t, 'spots.json')
         _ask, _ask_export, _now = fake_ask, fake_export, (lambda: clock[0])
@@ -441,10 +449,14 @@ def selftest():
             check('export: active parks only; a park in two locations is in both', ([x['reference'] for x in saved_park_list('US-ZZ')], [x['reference'] for x in saved_park_list('US-YY')]), (['US-9901', 'US-9902'], ['US-9902']))
             check('export: locations list made from the export (no /locations)', {l['locationDesc']: l['parks'] for l in saved_locations()}.get('US-ZZ'), 2)
             check('export: the same day -> the stored copy, no request', (sync_export()['asked'], len(calls)), (False, 1))
-            clock[0] += DAY; r = sync_export()
-            check('export: next day, unchanged (304) -> nothing changed', (r['not_modified'], r['changed']), (True, []))
-            clock[0] += DAY; export.update(text=csv_of('\nUS-9904,New Park,1,291,US-ZZ,37.4,-85.4,EM77'), etag='e2'); r = sync_export()
-            check('export: a new park -> only its location changed, the new park named', (r['changed'], r['new_parks'], export_index()['extra_due']), (['US-ZZ'], {'US-ZZ': ['US-9904']}, ['US-ZZ']))
+            held = export_index()
+            clock[0] += 10 * 3600; r = sync_export()
+            check('export: 10 h after the copy, one conditional request (a daily run is not skipped)', (r['asked'], r['not_modified'], r['changed']), (True, True, []))
+            check('304 leaves saved and modified on the copy we hold', (export_index()['saved'], export_index()['modified'], export_index().get('checked')), (held['saved'], held['modified'], int(clock[0])))
+            clock[0] += 2 * 3600
+            export.update(text=csv_of('\nUS-9904,New Park,1,291,US-ZZ,37.4,-85.4,EM77'), etag='e2', modified='Sun, 29 Nov 2026 07:15:18 GMT'); r = sync_export()
+            check('export: 304 early, new list later the same day -> picked up', (r['asked'], r['not_modified'], r['changed'], r['new_parks'], export_index()['extra_due']), (True, False, ['US-ZZ'], {'US-ZZ': ['US-9904']}, ['US-ZZ']))
+            check('saved and modified match the list just stored', (export_index()['saved'], export_index()['modified']), (int(clock[0]), 'Sun, 29 Nov 2026 07:15:18 GMT'))
             check('export: the changed list has the new park', len(saved_park_list('US-ZZ')), 3)
             answers['/location/parks/US-ZZ'].append({'reference': 'US-9904', 'name': 'New Park', 'activations': 0, 'attempts': 0, 'locationDesc': 'US-ZZ'})
             rows = fetch_park_list('US-ZZ')
