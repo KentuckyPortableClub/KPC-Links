@@ -66,7 +66,54 @@ function whenLabel(e){
  if(en&&+en!==+s) t+='–'+DN[en.getDay()]+' '+MN[en.getMonth()]+' '+en.getDate();
  return t;
 }
-var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey,whenLabel:whenLabel};
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function day0(d){d=d||new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function mondayOf(d){d=day0(d);var off=d.getDay()===0?-6:1-d.getDay();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+off)}
+// Heading for the weekly Facebook / Discord post, from the dates actually being posted.
+function comingUpHeading(list,today){
+ today=day0(today);
+ var mon=mondayOf(today),sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6);
+ var nextMon=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+7);
+ var nextSun=new Date(nextMon.getFullYear(),nextMon.getMonth(),nextMon.getDate()+6);
+ var months=[],allThis=true,allNext=true;
+ (list||[]).forEach(function(e){
+  var s=pd(e.start),en=e.end?pd(e.end):s;
+  if(s<mon||s>sun)allThis=false;
+  if(s<nextMon||s>nextSun)allNext=false;
+  months.push(s.getFullYear()*12+s.getMonth());
+  if(en&&+en!==+s)months.push(en.getFullYear()*12+en.getMonth());
+ });
+ if(!list||!list.length) return 'Coming up in the next two weeks';
+ if(allThis) return 'Coming up this week';
+ if(allNext) return 'Coming up next week';
+ if(months.length&&months.every(function(m){return m===months[0]}))
+  return 'Coming up in '+MONTHS[pd(list[0].start).getMonth()];
+ return 'Coming up in the next two weeks';
+}
+// A real venue or address, for "at …" in the post. Vague lines ("Any Kentucky park", "on the air",
+// "everywhere", "see the announcement") are left off so the post does not read like a park notice.
+function placeAt(e){
+ var raw=String(e&&e.where||'').trim();
+ if(!raw) return '';
+ var place=raw.split(/\s+—\s+/)[0].trim();
+ if(!place) return '';
+ if(/^(any|all)\b/i.test(place)) return '';
+ if(/\beverywhere\b/i.test(place)) return '';
+ if(/^(on the air|portable and home stations|operate from)\b/i.test(place)) return '';
+ if(/^(see |check )/i.test(place)) return '';
+ if(/^kentucky$/i.test(place)) return '';
+ return 'at '+place;
+}
+function postEventLine(e){
+ var line=String(e.name||'')+', '+whenLabel(e);
+ var at=placeAt(e);
+ if(at) line+=', '+at;
+ if(e.tags&&e.tags.indexOf('KPC')>=0&&!/\bKPC\b/i.test(e.name||'')) line+=' — a KPC event';
+ var time=String(e.time||'').trim();
+ if(time) line+='\n'+time;
+ return line;
+}
+var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey,whenLabel:whenLabel,comingUpHeading:comingUpHeading,placeAt:placeAt,postEventLine:postEventLine};
 root.KPCEvents=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
