@@ -612,20 +612,17 @@
   "kpc-reports.yml|2026-11-30T09:29:00+00:00": "2026-11-30T11:16+00:00 started",
   "kpc-ses.yml|2026-11-30T10:41:00+00:00": "2026-11-30T11:16+00:00 started",
   "kpc-world-pota.yml|2026-11-30T10:00:00+00:00": "2026-11-30T11:16+00:00 started",
-  "pages-deploy.yml|2026-11-30T10:41:00+00:00": "2026-11-30T11:16+00:00 started"
+  "pages-deploy.yml|2026-11-30T10:41:00+00:00": "2026-11-30T11:16+00:00 started",
+  "kpc-band-alerts.yml|2026-11-30T11:18:00+00:00": "2026-11-30T12:04+00:00 started",
+  "kpc-boards.yml|2026-11-30T11:14:00+00:00": "2026-11-30T12:04+00:00 started",
+  "kpc-events.yml|2026-11-30T11:17:00+00:00": "2026-11-30T12:04+00:00 started",
+  "kpc-top25.yml|2026-11-30T11:16:00+00:00": "2026-11-30T12:04+00:00 started"
  },
- "last": "2026-11-30T11:16+00:00",
+ "last": "2026-11-30T12:04+00:00",
  "last_restarted": [
-  "kpc-bot-health.yml (missed Nov 30 09:44 UTC)",
-  "kpc-canada.yml (missed Nov 30 08:53 UTC)",
-  "kpc-discord-watch.yml (missed Nov 30 10:47 UTC)",
-  "kpc-fb-comments.yml (missed Nov 30 10:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Nov 30 10:07 UTC)",
-  "kpc-pota-discord.yml (missed Nov 30 10:19 UTC)",
-  "kpc-ref-check.yml (missed Nov 30 10:24 UTC)",
-  "kpc-reports.yml (missed Nov 30 09:29 UTC)",
-  "kpc-ses.yml (missed Nov 30 10:41 UTC)",
-  "kpc-world-pota.yml (missed Nov 30 10:00 UTC)",
-  "pages-deploy.yml (missed Nov 30 10:41 UTC)"
+  "kpc-band-alerts.yml (missed Nov 30 11:18 UTC)",
+  "kpc-boards.yml (missed Nov 30 11:14 UTC)",
+  "kpc-events.yml (missed Nov 30 11:17 UTC)",
+  "kpc-top25.yml (missed Nov 30 11:16 UTC)"
  ]
 }
