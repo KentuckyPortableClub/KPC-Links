@@ -1,5 +1,5 @@
 // Posts to the KPC Facebook Page (not Groups; Facebook doesn't allow automatic posts to Groups).
-//   node kpc_facebook.js events  -> the next five weeks of Kentucky radio events (Mondays)
+//   node kpc_facebook.js events  -> the next two weeks of Kentucky radio events (Mondays)
 //   node kpc_facebook.js videos  -> any new public video on the club YouTube channels
 // Needs two GitHub secrets: FB_PAGE_ID and FB_PAGE_TOKEN (a Page access token with pages_manage_posts).
 // Without them it does nothing.
@@ -36,15 +36,11 @@ async function events() {
   const K = require(path.resolve('kpc-events.js'));
   let auto = null;
   try { auto = JSON.parse(fs.readFileSync('kpc-events-auto.json', 'utf8')); } catch (e) { /* hand-made list only */ }
-  const today = new Date();
-  const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Number(process.env.DAYS_AHEAD || 35));
+  const today = process.env.KPC_TODAY ? K.pd(process.env.KPC_TODAY) : new Date();
+  const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Number(process.env.DAYS_AHEAD || 14));
   const list = K.upcoming(K.merge(K.EVENTS, auto), today).filter(e => !e.tba && K.pd(e.start) <= until && !(e.tags || []).includes('CONTEST'));   // contests get their own Thursday 'busy bands' post (kpc_club_posts.py)
   if (!list.length) { notice('Nothing coming up; no post.'); return; }
-  const lines = list.map(e => {
-    const where = String(e.where || '').trim(), time = String(e.time || '').trim();
-    return `📍 ${K.whenLabel(e)}: ${e.name}${e.tags.includes('KPC') ? ' (KPC event!)' : ''}` + (where ? `\n${where}` : '') + (time ? `\n${time}` : '');
-  });
-  const msg = `📅 Coming up in Kentucky ham radio\n\n${lines.join('\n\n')}\n\nDates come from each organizer, so check their site before you go. Full calendar with "add to calendar" buttons:`;
+  const msg = K.comingUpHeading(list, today) + '\n\n' + list.map(e => K.postEventLine(e)).join('\n\n') + '\n\nCheck the organizer\'s site before you go.';
   const id = await post(msg, SITE + 'events.html');
   notice(`Posted ${list.length} event(s) to the Page (post ${id}).`);
 }

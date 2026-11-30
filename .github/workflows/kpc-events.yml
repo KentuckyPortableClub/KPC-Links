@@ -5,7 +5,7 @@ name: KPC Events Finder
 #  - looks for Kentucky SOTA events (like the yearly SOTA Kentucky Campout) on the SOTA Reflector
 # and saves them to kpc-events-auto.json, which events.html merges with the hand-made list.
 # Run it any time from the Actions tab with "Run workflow".
-#  - then posts the next five weeks of events to the KPC Discord and Facebook Page (Mondays, or when you tick the boxes)
+#  - then posts the next two weeks of events to the KPC Discord and Facebook Page (Mondays, or when you tick the boxes). No post if nothing falls in that window.
 on:
   # Nov 2 review (G11): a watchdog restart passes as_schedule=<the missed cron>, so it runs exactly like that scheduled run.
   schedule:
