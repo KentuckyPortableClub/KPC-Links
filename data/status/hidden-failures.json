@@ -1,6 +1,6 @@
 {
  "about": "Errors and warnings a step caught itself (kept green), from each timed bot's last timed run (G8 'Hidden failures' lines). Written by the check-up (kpc_bot_health.py); next round C4, Nov 5. A job marked safe to fail goes red on a caught error (repo variable KPC_HIDDEN_RED=off turns that off).",
- "checked": "2026-11-29T18:31+00:00",
+ "checked": "2026-11-30T11:16+00:00",
  "runs_checked": 82,
  "runs_unread": 0,
  "with_hidden": [
@@ -40,8 +40,8 @@
    "warnings": 0,
    "kept_green_steps": 0,
    "workflow": "KPC-Data/kpc-waiting-room.yml",
-   "run": "https://github.com/KentuckyPortableClub/KPC-Data/actions/runs/46178646172",
-   "created": "2026-11-28T18:57:54Z",
+   "run": "https://github.com/KentuckyPortableClub/KPC-Data/actions/runs/46299756393",
+   "created": "2026-11-29T19:14:19Z",
    "conclusion": "success"
   },
   {
@@ -63,6 +63,16 @@
    "run": "https://github.com/KentuckyPortableClub/KPC-Data/actions/runs/45864406132",
    "created": "2026-11-26T17:03:41Z",
    "conclusion": "success"
+  },
+  {
+   "job": "helpers",
+   "errors": 0,
+   "warnings": 1,
+   "kept_green_steps": 0,
+   "workflow": "kpc-research-helpers.yml",
+   "run": "https://github.com/KentuckyPortableClub/KPC-Links/actions/runs/46311590299",
+   "created": "2026-11-29T21:20:25Z",
+   "conclusion": "cancelled"
   }
  ]
 }
