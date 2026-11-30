@@ -1,0 +1,38 @@
+{
+"US-13676":{
+"data":{
+"accessMethods":"Other",
+"accessibility":null,
+"activationMethods":"Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Wayne Oliver",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-11-29",
+"firstActivator":"N0QK",
+"firstHuntDate":"2026-11-29",
+"firstHunter":"N5ZHB",
+"grid4":"EN44",
+"grid6":"EN44db",
+"latitude":44.0419,
+"locationDesc":"US-MN",
+"locationName":"Minnesota",
+"longitude":-91.7417,
+"name":"Bronk",
+"parkComments":"",
+"parkId":150720,
+"parkURLs":null,
+"parktypeDesc":"State Trail",
+"parktypeId":109,
+"reference":"US-13676",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":146,
+"website":"https://files.dnr.state.mn.us/maps/state_forests/fmu00002.pdf#:~:text=The%206.5%20mile%20Plowline%20Trail%2C%20the%20units%27%20primary,of%20a%20south%20loop%20and%20a%20north%20loop."
+},
+"saved":1796037441
+}
+}
