@@ -15,22 +15,15 @@ const today = new Date();
 const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + DAYS_AHEAD);
 const list = K.upcoming(K.merge(K.EVENTS, auto), today).filter(e => !e.tba && K.pd(e.start) <= until && !(e.tags || []).includes('CONTEST'));   // contests get their own Thursday 'busy bands' post (kpc_club_posts.py)
 
-const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function when(e) {
-  const s = K.pd(e.start), en = e.end ? K.pd(e.end) : null;
-  let t = `${DN[s.getDay()]} ${MN[s.getMonth()]} ${s.getDate()}`;
-  if (en && +en !== +s) t += en.getMonth() === s.getMonth() ? `–${en.getDate()}` : ` – ${MN[en.getMonth()]} ${en.getDate()}`;
-  return t;
-}
 const { noticeText } = require('./kpc_scrub.js');   // Nov 12: log lines are scrubbed (the webhook links are secrets)
 const notice = m => console.log('::notice title=Discord events post::' + noticeText(m, 20000));
-const clean = s => String(s || '').replace(/[*_`~|>]/g, '').split(' — ')[0].slice(0, 90);
+const clean = s => String(s || '').replace(/[*_`~|>]/g, '').slice(0, 200);
 
 const lines = list.map(e => {
   const kpc = e.tags.includes('KPC') ? ' 🟢 **KPC**' : '';
   const auto = e.auto ? ' _(found automatically, confirm with organizer)_' : '';
-  return `**${when(e)}** · [${clean(e.name)}](${e.local ? PAGE : e.url})${kpc}\n${clean(e.where)}${auto}`;
+  const time = String(e.time || '').trim();
+  return `**${K.whenLabel(e)}** · [${clean(e.name)}](${e.local ? PAGE : e.url})${kpc}\n${clean(e.where)}${time ? '\n' + clean(time) : ''}${auto}`;
 });
 
 console.log(`${list.length} event(s) in the next ${DAYS_AHEAD} days`);

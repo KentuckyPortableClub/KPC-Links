@@ -5,9 +5,10 @@ name: KPC new references
 # Oct 23: it also keeps the Finder's search lists (locations.json / locations-ky.json) current, and a Kentucky park
 # POTA RETIRES is taken off every site list the same morning (kpc_retired_sweep.py) + a Discord note + issue comment.
 on:
-  # Nov 7 (round 4, item 5; Brandon yes): a hand edit of kpc-ky-data.json (a new Kentucky park goes live) starts this run too, so the
-  # waiting 'new park' post goes out the same hour instead of at the next 12:39 UTC run. No cron. It never posts an item twice ('posted' list); a second post the same day
-  # gets its own Club News id (nr-<date>-2). A bot's own save (Actions token) starts nothing.
+  # Nov 7 (round 4, item 5): a hand edit of kpc-ky-data.json still starts this run (search lists, retired check, site data).
+  # Nov 30 2026: the new-park announcement itself goes out when the park is first found, not when the site file is edited.
+  # It never posts an item twice ('posted' list); a second post the same day gets its own Club News id (nr-<date>-2).
+  # A bot's own save (Actions token) starts nothing.
   push:
     branches: [main]
     paths: ['kpc-ky-data.json']

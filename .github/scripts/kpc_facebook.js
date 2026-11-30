@@ -40,9 +40,10 @@ async function events() {
   const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Number(process.env.DAYS_AHEAD || 35));
   const list = K.upcoming(K.merge(K.EVENTS, auto), today).filter(e => !e.tba && K.pd(e.start) <= until && !(e.tags || []).includes('CONTEST'));   // contests get their own Thursday 'busy bands' post (kpc_club_posts.py)
   if (!list.length) { notice('Nothing coming up; no post.'); return; }
-  const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const when = e => { const s = K.pd(e.start), en = e.end ? K.pd(e.end) : null; let t = `${DN[s.getDay()]} ${MN[s.getMonth()]} ${s.getDate()}`; if (en && +en !== +s) t += en.getMonth() === s.getMonth() ? `–${en.getDate()}` : ` – ${MN[en.getMonth()]} ${en.getDate()}`; return t; };
-  const lines = list.map(e => `📍 ${when(e)}: ${e.name}${e.tags.includes('KPC') ? ' (KPC event!)' : ''}\n${String(e.where || '').split(' — ')[0]}`);
+  const lines = list.map(e => {
+    const where = String(e.where || '').trim(), time = String(e.time || '').trim();
+    return `📍 ${K.whenLabel(e)}: ${e.name}${e.tags.includes('KPC') ? ' (KPC event!)' : ''}` + (where ? `\n${where}` : '') + (time ? `\n${time}` : '');
+  });
   const msg = `📅 Coming up in Kentucky ham radio\n\n${lines.join('\n\n')}\n\nDates come from each organizer, so check their site before you go. Full calendar with "add to calendar" buttons:`;
   const id = await post(msg, SITE + 'events.html');
   notice(`Posted ${list.length} event(s) to the Page (post ${id}).`);
