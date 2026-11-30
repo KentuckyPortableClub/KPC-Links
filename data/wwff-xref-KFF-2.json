@@ -1,4 +1,4 @@
-{"about":"WWFF -> POTA cross reference (KFF, part 2 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-11-23","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"proposed":123,"confirmed":3094,"conflict":42,"none":281},"rows":[
+{"about":"WWFF -> POTA cross reference (KFF, part 2 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-11-30","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"proposed":123,"confirmed":3095,"conflict":42,"none":280},"rows":[
 ["KFF-4000","Saxis","VA","US-4000","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
 ["KFF-4001","Stewarts Creek","VA","US-4001","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
 ["KFF-4002","Turkeycock","VA","US-4002","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
@@ -3376,7 +3376,7 @@
 ["KFF-7424","Keyes Harrison","TN","US-7599","rule-name-distance","proposed",2.63,"2026-11-14","one source only"],
 ["KFF-7425","Kyles Ford","TN","US-7600","rule-name-distance","proposed",2.42,"2026-11-14","one source only"],
 ["KFF-7426","Laurel Snow","TN","US-6252","rule-name-distance","proposed",1.42,"2026-11-14","one source only"],
-["KFF-7427","Lost Creek","TN","","","none","","2026-11-14",""],
+["KFF-7427","Lost Creek","TN","US-6253","rule-same-name-close-pin","confirmed",0.06,"2026-11-30",""],
 ["KFF-7428","Luper Mountain","TN","US-7880","rule-name-distance","proposed",3.2,"2026-11-14","one source only"],
 ["KFF-7429","May Prairie","TN","US-6255","rule-same-name-close-pin","confirmed",0.29,"2026-11-14",""],
 ["KFF-7430","Normandy","TN","US-7608","rule-same-name-close-pin","confirmed",0.2,"2026-11-14",""],
