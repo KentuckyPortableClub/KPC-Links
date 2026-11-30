@@ -1,52 +1,6 @@
 {
- "updated": "2026-11-29T13:13:25Z",
+ "updated": "2026-11-30T11:17:41Z",
  "week": [
-  {
-   "name": "ARRL EME Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003drsoh",
-   "when": "0000Z, Nov 28 to 2359Z, Nov 29",
-   "segs": [
-    [
-     "2026-11-28T00:00Z",
-     "2026-11-29T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CQ Worldwide DX Contest, CW",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gc64g",
-   "when": "0000Z, Nov 28 to 2400Z, Nov 29",
-   "segs": [
-    [
-     "2026-11-28T00:00Z",
-     "2026-11-30T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gkbpl",
-   "when": "0000Z-0100Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T00:00Z",
-     "2026-11-30T01:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "QCX Challenge",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003g7904",
@@ -1335,69 +1289,9 @@
    "src": "CORRAL",
    "bands": "3.5-28",
    "exch": "RS(T), age (avg age for multiops)"
-  },
-  {
-   "name": "ARRL EME Contest",
-   "url": "https://www.arrl.org/eme-contest",
-   "when": "",
-   "segs": [
-    [
-     "2026-11-28T00:00Z",
-     "2026-11-30T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE",
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "CORRAL",
-   "bands": "50-1296",
-   "exch": "4-char grid"
-  },
-  {
-   "name": "CQ Worldwide DX Contest, CW",
-   "url": "https://www.cqww.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-11-28T00:00Z",
-     "2026-11-30T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RST, CQ zone"
   }
  ],
  "big": [
-  {
-   "name": "CQ World Wide DX Contest (CW)",
-   "url": "https://cqww.com/rules.htm",
-   "when": "Usual dates (CQ); check the rules",
-   "segs": [
-    [
-     "2026-11-28T00:00Z",
-     "2026-11-30T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "BIG"
-   ],
-   "src": "RULE",
-   "by": "CQ",
-   "exch": "RS(T) + CQ zone 4"
-  },
   {
    "name": "ARRL 160-Meter Contest",
    "url": "https://www.arrl.org/160-meter",
@@ -2134,7 +2028,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (37)",
-  "CORRAL": "ok (42)"
+  "WA7BNM": "ok (34)",
+  "CORRAL": "ok (40)"
  }
 }
