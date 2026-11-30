@@ -1,76 +1,6 @@
 {
- "updated": "2026-11-30T11:17:41Z",
+ "updated": "2026-11-30T23:42:34Z",
  "week": [
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003g7904",
-   "when": "1300Z-1400Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T13:00Z",
-     "2026-11-30T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gm96o",
-   "when": "1300Z-1400Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T13:00Z",
-     "2026-11-30T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "OK1WC Memorial (MWC)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gp96j",
-   "when": "1630Z-1729Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T16:30Z",
-     "2026-11-30T17:29Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003g7gpw",
-   "when": "1900Z-2000Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T19:00Z",
-     "2026-11-30T20:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gnbrk",
-   "when": "1900Z-2000Z, Nov 30",
-   "segs": [
-    [
-     "2026-11-30T19:00Z",
-     "2026-11-30T20:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Worldwide Sideband Activity Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hi6u8",
@@ -2028,7 +1958,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (34)",
+  "WA7BNM": "ok (29)",
   "CORRAL": "ok (40)"
  }
 }
