@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23T13:26:52Z",
+ "updated": "2026-11-30T12:05:00Z",
  "recurring": [
   {
    "name": "POTA Support Your Parks Weekend",
@@ -113,18 +113,16 @@
    "rule": "January 1-7"
   },
   {
-   "name": "CQ World Wide DX Contest (CW)",
+   "name": "Winter Field Day",
    "tags": [
-    "ONAIR",
-    "CONTEST"
+    "ONAIR"
    ],
-   "start": "2026-11-28",
-   "end": "2026-11-29",
-   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
-   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + CQ zone 4. The WARC bands (30, 17, 12 m) never have contests.",
-   "by": "CQ",
-   "url": "https://cqww.com/rules.htm",
-   "rule": "Usual dates (CQ); check the rules"
+   "start": "2028-01-29",
+   "end": "2028-01-30",
+   "where": "Portable and home stations. Cold-weather field operating.",
+   "by": "Winter Field Day Association",
+   "url": "https://winterfieldday.org/",
+   "rule": "Last full weekend of January"
   },
   {
    "name": "ARRL 160-Meter Contest",
