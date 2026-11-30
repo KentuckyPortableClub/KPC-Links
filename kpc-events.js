@@ -58,7 +58,15 @@ function merge(base,auto){
 function sortKey(e,today){if(e.tba){var mm=M.findIndex(function(m){return String(e.when||'').toUpperCase().indexOf(m)>=0});var y=today.getFullYear()+(mm>=0&&mm<today.getMonth()?1:0);return new Date(y,Math.max(0,mm),15)}return pd(e.start)}
 function upcoming(all,today){today=today||new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
  return all.filter(function(e){return e.tba||pd(e.end||e.start)>=today}).sort(function(a,b){return sortKey(a,today)-sortKey(b,today)})}
-var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey};
+// Shared date line for the weekly Facebook and Discord posts (a range names both weekdays).
+function whenLabel(e){
+ var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var s=pd(e.start),en=e.end?pd(e.end):null;
+ var t=DN[s.getDay()]+' '+MN[s.getMonth()]+' '+s.getDate();
+ if(en&&+en!==+s) t+='–'+DN[en.getDay()]+' '+MN[en.getMonth()]+' '+en.getDate();
+ return t;
+}
+var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey,whenLabel:whenLabel};
 root.KPCEvents=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

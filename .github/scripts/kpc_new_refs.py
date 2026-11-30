@@ -6,7 +6,9 @@ Every day: compare today's lists with what we saw before (data/new-refs/seen.jso
   SOTA  the SOTA summits list (storage.sota.org.uk/summitslist.csv), US associations only, valid today
 New ones go in kpc-new-refs.json for 7 days:
   Kentucky   -> 'NEW THIS WEEK' box on Park Notes (kpc-park-notes.html) + ONE post a day to Discord, Facebook and Club News
-                (kpc-announcements.json), plus a comment on the ky-new-lands issue so we remember to add the park to our files.
+                (kpc-announcements.json) as soon as a park is found (not held for kpc-ky-data.json), plus a comment on the
+                ky-new-lands issue so we remember to add the park to our files. seen['posted'] stops a later kpc-ky-data.json
+                push from announcing the same park again.
   Other states -> 'NEW THIS WEEK' box on Park Notes: Other States only (no Facebook, Brandon).
 Posting starts 2026-10-21 5 PM Central (START). The first run only remembers the lists.
 A list that comes back much shorter than last time is skipped that day (a broken download must not look like 'everything is new').
@@ -408,26 +410,16 @@ if RETIRED_NOW or BACK_NOW:
 items.sort(key=lambda i: (i['found'], i['prog'], i['ref']), reverse=True)
 feed = {'updated': NOW.isoformat(timespec='seconds'), 'start': START.isoformat(), 'days': KEEP_DAYS, 'items': items}
 
-# Kentucky posts: once a day, only after START, only items not posted yet
+# Kentucky posts: once a day, only after START, only items not posted yet.
+# Nov 30 2026: post as soon as a new Kentucky park is found. Do not wait for kpc-ky-data.json.
+# seen['posted'] is the dedupe key, so a later push of kpc-ky-data.json cannot announce the same park again.
+# to_post holds items until the post is marked done. One post a day, all the day's ready items together.
 posted = set(seen.get('posted', []))
-# Nov 2 (chat 5's notes 3 + 4, HQ GO Oct 30): a Kentucky post waits until the park is on the LIVE site (kpc-ky-data.json on
-# main = released), and a 'to_post' list keeps it until it is posted, so a release slower than the 7-day window is never lost
-# (dropped after 60 days with a notice). One post a day, all the day's ready items together.
 TP = seen.setdefault('to_post', {})
 for i in items:
     k = f"{i['prog']}|{i['ref']}"
     if 'KY' in i.get('st', []) and k not in posted and k not in TP: TP[k] = {**i}
-def _live():
-    try:
-        d = json.loads(pathlib.Path('kpc-ky-data.json').read_text(encoding='utf-8'))
-        return {x.get('c') for key in ('parks', 'summits', 'kff') for x in d.get(key) or [] if isinstance(x, dict)}
-    except Exception: return set()  # noqa: BLE001
-LIVE = _live()
-for k in [k for k, i in TP.items() if i.get('found', TODAY) < (NOW.date() - datetime.timedelta(days=60)).isoformat()]:
-    notice('New references', f'{k} waited 60 days for the site and was never posted: dropped from the to-post list (staff: add it by hand if wanted)'); TP.pop(k)
-ky = [i for k, i in sorted(TP.items()) if k not in posted and i['ref'] in LIVE]
-wait = [k for k, i in TP.items() if k not in posted and i['ref'] not in LIVE]
-if wait: notice('New references', f'{len(wait)} Kentucky item(s) waiting for the site (not in kpc-ky-data.json yet): ' + ', '.join(sorted(wait)[:12]))
+ky = [i for k, i in sorted(TP.items()) if k not in posted]
 if ky and NOW >= START:
     title, text = ky_post(ky)
     link = SITE + 'kpc-park-notes.html#new'
