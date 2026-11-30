@@ -604,18 +604,27 @@
   "kpc-pota-discord.yml|2026-11-30T05:19:00+00:00": "2026-11-30T06:16+00:00 started",
   "kpc-reports.yml|2026-11-30T03:29:00+00:00": "2026-11-30T06:16+00:00 started",
   "kpc-research-helpers.yml|2026-11-30T05:23:00+00:00": "2026-11-30T06:16+00:00 skipped (not restarted)",
-  "pages-deploy.yml|2026-11-30T04:41:00+00:00": "2026-11-30T06:16+00:00 started"
+  "pages-deploy.yml|2026-11-30T04:41:00+00:00": "2026-11-30T06:16+00:00 started",
+  "kpc-band-alerts.yml|2026-11-30T08:18:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-boards.yml|2026-11-30T08:14:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-campground-notes.yml|2026-11-30T07:53:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-community.yml|2026-11-30T08:17:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-discord-watch.yml|2026-11-30T07:47:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-fb-comments.yml|2026-11-30T06:32:00+00:00": "2026-11-30T08:46+00:00 skipped (not restarted)",
+  "kpc-park-notes.yml|2026-11-30T06:41:00+00:00": "2026-11-30T08:46+00:00 started",
+  "kpc-pota-discord.yml|2026-11-30T08:19:00+00:00": "2026-11-30T08:46+00:00 started",
+  "pages-deploy.yml|2026-11-30T06:41:00+00:00": "2026-11-30T08:46+00:00 started"
  },
- "last": "2026-11-30T06:16+00:00",
+ "last": "2026-11-30T08:46+00:00",
  "last_restarted": [
-  "kpc-band-alerts.yml (missed Nov 30 05:48 UTC)",
-  "kpc-boards.yml (missed Nov 30 05:44 UTC)",
-  "kpc-discord-watch.yml (missed Nov 30 05:47 UTC)",
-  "kpc-fb-comments.yml (missed Nov 30 04:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Nov 30 05:07 UTC)",
-  "kpc-pota-discord.yml (missed Nov 30 05:19 UTC)",
-  "kpc-reports.yml (missed Nov 30 03:29 UTC)",
-  "kpc-research-helpers.yml (missed Nov 30 05:23 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Nov 30 04:41 UTC)"
+  "kpc-band-alerts.yml (missed Nov 30 08:18 UTC)",
+  "kpc-boards.yml (missed Nov 30 08:14 UTC)",
+  "kpc-campground-notes.yml (missed Nov 30 07:53 UTC)",
+  "kpc-community.yml (missed Nov 30 08:17 UTC)",
+  "kpc-discord-watch.yml (missed Nov 30 07:47 UTC)",
+  "kpc-fb-comments.yml (missed Nov 30 06:32 UTC, NOT restarted: its next scheduled run catches up)",
+  "kpc-park-notes.yml (missed Nov 30 06:41 UTC)",
+  "kpc-pota-discord.yml (missed Nov 30 08:19 UTC)",
+  "pages-deploy.yml (missed Nov 30 06:41 UTC)"
  ]
 }
