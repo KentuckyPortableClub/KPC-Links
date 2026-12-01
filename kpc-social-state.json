@@ -161,19 +161,19 @@
    "acts": 935
   },
   "N4BDW": {
-   "parks": 122,
-   "counties": 63,
-   "acts": 483
+   "parks": 133,
+   "counties": 67,
+   "acts": 495
   },
   "KQ4HZK": {
-   "parks": 89,
+   "parks": 90,
    "counties": 55,
-   "acts": 147
+   "acts": 149
   },
   "K4ZSR": {
-   "parks": 81,
-   "counties": 47,
-   "acts": 313
+   "parks": 83,
+   "counties": 48,
+   "acts": 316
   },
   "N4KPC": {
    "parks": 3,
@@ -1135,7 +1135,12 @@
   "K4ZSR|20261114",
   "KQ4HZK|20261113",
   "KQ4HZK|20261114",
-  "N4KPC|20261113"
+  "N4KPC|20261113",
+  "K4ZSR|20261120",
+  "K4ZSR|20261121",
+  "KQ4HZK|20261121",
+  "KQ4HZK|20261126",
+  "N4BDW|20261127"
  ],
  "pages": [
   "about.html",
