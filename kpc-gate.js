@@ -33,7 +33,7 @@
        and fix() below). Bringing one back = take its name out of this list. */
     'kpc-access-finder.html', 'kpc-access-finder-classic.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-info.html', 'kpc-park-sheet.html',
     'kpc-overlap-finder.html', 'kpc-overlap-preview.html', 'kpc-multi-park-spots.html', 'kpc-maprep.html',
-    'kpc-rare.html', 'kpc-sota.html', 'kpc-lookup.html', 'kpc-map-coverage.html'];
+    'kpc-checker.html', 'kpc-rare.html', 'kpc-sota.html', 'kpc-lookup.html', 'kpc-map-coverage.html'];
   /* Two members' map tools that no site file may name (they are shared by hand; their own tests check it) are matched by pattern. */
   var MAINT_RX = /^kpc-map(rep-reps|-placer)\.html$/;
   function isDown(f) { return MAINT.indexOf(f) >= 0 || MAINT_RX.test(f); }
