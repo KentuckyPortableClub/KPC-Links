@@ -26,7 +26,6 @@
   "kpc-discord-relay.yml",
   "kpc-discord-watch.yml",
   "kpc-fb-comments.yml",
-  "kpc-hunters.json",
   "kpc-park-alerts.yml",
   "kpc-pota-discord.yml",
   "kpc-watchdog.yml",
@@ -376,7 +375,6 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Public_Fishing_Access_Sites/FeatureServer/28",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
-  "pages-deploy.yml",
   "refs:gone:CA-ON:CA-6621",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
@@ -384,7 +382,7 @@
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-11-30T22:54+00:00",
+ "checked": "2026-12-01T11:51+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3251,7 +3249,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2915
+   "b": 2914
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -3266,7 +3264,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10261101
+   "b": 10246897
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3302,7 +3300,7 @@
    "b": 20792
   },
   "L:kpc-special-events.json": {
-   "b": 16317
+   "b": 15814
   },
   "L:kpc-youtube.json": {
    "b": 2948
@@ -3320,7 +3318,7 @@
    "b": 1697496
   },
   "D:data/parkinfo": {
-   "b": 15419021
+   "b": 15430531
   },
   "D:data/trails": {
    "b": 32086761
@@ -3344,7 +3342,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 170649
+   "b": 167539
   },
   "D:data/intake": {
    "b": 39695215,
