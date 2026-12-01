@@ -5,8 +5,40 @@
      10+ contacts on one UTC day = one activation). Kept on this device only (localStorage kpcTrackActs).
    - KENTUCKY, no file needed: type a call sign and POTA's public records for every KY park are read (KPC.history in kpc-tools.js).
    The park lists: data/parkinfo/index.json (every US park outside KY: [ref, name, state, lat, lon, typeIx, activations]),
-   kpc-ky-data.json (KY), data/parkinfo/CA.json (Canada, province in field 10), data/parkinfo/<PFX>.json (64 countries),
+   kpc-ky-data.json plus POTA's live KY list (names and types from the guide; activation counts and any new parks
+   from api.pota.app/location/parks/US-KY — never the guide's acc field, which is access points),
+   data/parkinfo/CA.json (Canada, province in field 10), data/parkinfo/<PFX>.json (64 countries),
    data/pota/index.json (park counts for every POTA program, for the EVERYWHERE totals). All kept fresh by the nightly bots. */
+
+/* KY rows: [ref, name, 'KY', lat, lon, type, activations-by-anyone].
+   Counts come from POTA's live park list. The guide's acc field is access points, not activations.
+   Parks POTA has added since the guide was saved are included. A missing count stays empty, not zero. */
+function kpcTrackKyRows(guide, live) {
+  const acts = {};
+  const extra = [];
+  for (const x of (Array.isArray(live) ? live : [])) {
+    const c = String(x.reference || '').toUpperCase();
+    if (!/^US-\d+$/.test(c)) continue;
+    const la = +x.latitude, lo = +x.longitude, n = String(x.name || '').trim();
+    if (!n || !isFinite(la) || !isFinite(lo) || la === 0) continue;
+    const raw = x.activations;
+    const a = raw == null || raw === '' ? null : +raw;
+    acts[c] = a == null || !isFinite(a) ? null : a;
+    extra.push({ c, n, la, lo, a: acts[c] });
+  }
+  const have = new Set();
+  const rows = [];
+  for (const p of (guide && guide.parks) || []) {
+    have.add(p.c);
+    rows.push([p.c, p.n, 'KY', p.la, p.lo, p.t, Object.prototype.hasOwnProperty.call(acts, p.c) ? acts[p.c] : null]);
+  }
+  for (const p of extra) {
+    if (have.has(p.c)) continue;
+    have.add(p.c);
+    rows.push([p.c, p.n, 'KY', p.la, p.lo, '', p.a]);
+  }
+  return rows;
+}
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -88,7 +120,22 @@
   /* ---------------- park lists ---------------- */
   const LISTS = {};
   async function usIndex() { return LISTS.us || (LISTS.us = j('data/parkinfo/index.json').then(d => d.rows)); }
-  async function ky() { return LISTS.ky || (LISTS.ky = j('kpc-ky-data.json').then(d => d.parks.map(p => [p.c, p.n, 'KY', p.la, p.lo, p.t, p.acc]))); }
+  async function ky() { return LISTS.ky || (LISTS.ky = (async () => {
+    const guide = await j('kpc-ky-data.json');
+    let live = null;
+    try {
+      const KEY = 'kpcTrackKYLive', HRS = 12;
+      let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (c && Date.now() - c.t < HRS * 36e5 && Array.isArray(c.rows) && c.rows.length > 50) live = c.rows;
+      else {
+        const r = await fetch('https://api.pota.app/location/parks/US-KY');
+        if (!r.ok) throw new Error('POTA ' + r.status);
+        live = await r.json();
+        if (Array.isArray(live) && live.length > 50) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), rows: live })); } catch (e) {} }
+      }
+    } catch (e) { live = null; }
+    return kpcTrackKyRows(guide, live);
+  })()); }
   async function canada() { return LISTS.ca || (LISTS.ca = j('data/parkinfo/CA.json').then(d => Object.entries(d.parks).map(([r, v]) => [r, v[0], v[10] || '', v[5], v[6], v[2], v[7]]))); }
   async function countryList(p) { return LISTS[p] || (LISTS[p] = j('data/parkinfo/' + p + '.json').then(d => Object.entries(d.parks).map(([r, v]) => [r, v[0], v[10] || '', v[5], v[6], v[2], v[7]]))); }
   /* one place's parks: [ref, name, sub, lat, lon, type, activations by anyone] */
@@ -128,7 +175,7 @@
     $('trStats').innerHTML = '<div class="stat"><b>…</b><span>LOADING</span></div>';
     let L = null; try { L = await parksOf(PLACE); } catch (e) {}
     if (!L) { $('trStats').innerHTML = ''; $('trList').innerHTML = '<p class="muted">We don\'t have the park list for ' + esc(placeName(PLACE)) + ' yet.</p>'; return; }
-    const done = L.filter(r => ACTS[r[0]]), need = L.filter(r => !ACTS[r[0]]), atno = need.filter(r => !r[6]).length;
+    const done = L.filter(r => ACTS[r[0]]), need = L.filter(r => !ACTS[r[0]]), atno = need.filter(r => r[6] === 0).length;
     $('trStats').innerHTML = `<div class="stat"><b>${done.length}</b><span>OF ${L.length.toLocaleString()} PARKS</span></div><div class="stat"><b>${need.length.toLocaleString()}</b><span>STILL TO GO</span></div><div class="stat"><b>${L.length ? Math.round(100 * done.length / L.length) : 0}%</b><span>${esc(placeName(PLACE).toUpperCase())}</span></div><div class="stat"><b>${atno.toLocaleString()}</b><span>NEVER ACTIVATED BY ANYONE</span></div>`;
     $('trBar').style.width = (L.length ? 100 * done.length / L.length : 0) + '%';
     drawMap(L); drawList(L);
@@ -139,8 +186,8 @@
     if (layer) layer.remove(); layer = window.L.layerGroup().addTo(map);
     const pts = [];
     L.forEach(r => { if (r[3] == null) return; const d = ACTS[r[0]]; pts.push([r[3], r[4]]);
-      window.L.circleMarker([r[3], r[4]], { radius: d ? 6 : 4, weight: 1, color: '#173a28', fillColor: d ? '#1d5a3a' : r[6] ? '#ffffff' : '#d5a63a', fillOpacity: .95 })
-        .bindPopup(`<b>${esc(r[1])}</b><br><a href="${potaUrl(r[0])}" target="_blank" rel="noopener">${esc(r[0])}</a><br>${d ? '✅ Activated' + (d.n > 1 ? ' ' + d.n + '×' : '') + (d.first ? ' · first ' + fmt(d.first) : '') : r[6] ? 'Not yet by you · ' + r[6] + ' activations by others' : '⭐ Never activated by anyone'}<br><a href="kpc-kit.html?ref=${encodeURIComponent(r[0])}">Activation Kit ›</a>`).addTo(layer); });
+      window.L.circleMarker([r[3], r[4]], { radius: d ? 6 : 4, weight: 1, color: '#173a28', fillColor: d ? '#1d5a3a' : r[6] > 0 ? '#ffffff' : r[6] === 0 ? '#d5a63a' : '#c8c4ba', fillOpacity: .95 })
+        .bindPopup(`<b>${esc(r[1])}</b><br><a href="${potaUrl(r[0])}" target="_blank" rel="noopener">${esc(r[0])}</a><br>${d ? '✅ Activated' + (d.n > 1 ? ' ' + d.n + '×' : '') + (d.first ? ' · first ' + fmt(d.first) : '') : r[6] > 0 ? 'Not yet by you · ' + r[6] + ' activations by others' : r[6] === 0 ? '⭐ Never activated by anyone' : 'Activation count not loaded yet'}<br><a href="kpc-kit.html?ref=${encodeURIComponent(r[0])}">Activation Kit ›</a>`).addTo(layer); });
     if (pts.length && map._k !== PLACE) { map.fitBounds(pts, { padding: [16, 16], maxZoom: 9 }); map._k = PLACE; }
     setTimeout(() => map.invalidateSize(), 50);
   }
@@ -149,7 +196,7 @@
     let rows = tab === 'done' ? L.filter(r => ACTS[r[0]]).sort((a, b) => String(ACTS[a[0]].first || '9').localeCompare(String(ACTS[b[0]].first || '9')) || a[0].localeCompare(b[0], undefined, { numeric: true }))
       : L.filter(r => !ACTS[r[0]]).sort((a, b) => ((a[6] || 0) - (b[6] || 0)) || a[0].localeCompare(b[0], undefined, { numeric: true }));
     const shown = rows.slice(0, page * 100);
-    $('trList').innerHTML = shown.length ? '<div class="tablewrap"><table class="list"><thead><tr><th>PARK</th><th>' + (tab === 'done' ? 'FIRST' : 'ACTIVATIONS BY ANYONE') + '</th></tr></thead><tbody>' + shown.map(r => `<tr><td><a class="ref" href="${potaUrl(r[0])}" target="_blank" rel="noopener">${esc(r[0])}</a><br>${esc(r[1])}</td><td>${tab === 'done' ? (ACTS[r[0]].first ? fmt(ACTS[r[0]].first) : '✅') : (r[6] ? r[6] : '⭐ none yet')}</td></tr>`).join('') + '</tbody></table></div>' + (rows.length > shown.length ? `<button type="button" class="btn sm alt" id="trMore" style="margin-top:10px">SHOW ${Math.min(100, rows.length - shown.length)} MORE (${(rows.length - shown.length).toLocaleString()} left)</button>` : '')
+    $('trList').innerHTML = shown.length ? '<div class="tablewrap"><table class="list"><thead><tr><th>PARK</th><th>' + (tab === 'done' ? 'FIRST' : 'ACTIVATIONS BY ANYONE') + '</th></tr></thead><tbody>' + shown.map(r => `<tr><td><a class="ref" href="${potaUrl(r[0])}" target="_blank" rel="noopener">${esc(r[0])}</a><br>${esc(r[1])}</td><td>${tab === 'done' ? (ACTS[r[0]].first ? fmt(ACTS[r[0]].first) : '✅') : (r[6] > 0 ? r[6] : r[6] === 0 ? '⭐ none yet' : '—')}</td></tr>`).join('') + '</tbody></table></div>' + (rows.length > shown.length ? `<button type="button" class="btn sm alt" id="trMore" style="margin-top:10px">SHOW ${Math.min(100, rows.length - shown.length)} MORE (${(rows.length - shown.length).toLocaleString()} left)</button>` : '')
       : `<p class="muted">${tab === 'done' ? (Object.keys(ACTS).length ? 'None activated here yet.' : 'Load your POTA file above to see the parks you have activated.') : 'Every park here activated. Well done!'}</p>`;
     const m = $('trMore'); if (m) m.onclick = () => { page++; drawList(L); };
     drawList.L = L;
@@ -186,5 +233,5 @@
     const c = new URLSearchParams(location.search).get('call'); if (c && PLACE === 'US-KY') kyLookup(c);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.KPCTracker = { parse, ACTS: () => ACTS };
+  window.KPCTracker = { parse, ACTS: () => ACTS, kyRows: kpcTrackKyRows };
 })();
