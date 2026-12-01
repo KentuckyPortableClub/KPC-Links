@@ -8430,9 +8430,44 @@
    "d": "2026-11-11",
    "src": "world"
   },
+  "RU-0347": {
+   "n": "Kuril State Natural Reserve",
+   "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-0348": {
+   "n": "Malyye Kurily State Natural Reserve",
+   "d": "2026-12-01",
+   "src": "world"
+  },
   "RU-0562": {
    "n": "Nizhny Novgorod Volga Region named after V. A. Lebedev National Park",
    "d": "2026-11-29",
+   "src": "world"
+  },
+  "RU-10358": {
+   "n": "Вулкан Менделеева Natural Monument",
+   "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-10391": {
+   "n": "Южно-Курильский реликтовый лес Natural Monument",
+   "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-10392": {
+   "n": "Кунаширский кустарниковый реликтовый лес Natural Monument",
+   "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-10393": {
+   "n": "Лагуноозерный реликтовый лес (Лагунноозерский (реликтовый) лес) Natural Monument",
+   "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-10394": {
+   "n": "Феллодендроновая роща на острове Шикотан ( роща на острове Шикотан) Natural Monument",
+   "d": "2026-12-01",
    "src": "world"
   },
   "RU-3426": {
@@ -10352,5 +10387,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-11-29"
+ "updated": "2026-12-01"
 }
