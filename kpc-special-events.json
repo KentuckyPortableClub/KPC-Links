@@ -1,23 +1,6 @@
 {
- "updated": "2026-11-24T12:57:14Z",
+ "updated": "2026-12-01T11:52:04Z",
  "stations": [
-  {
-   "title": "SVARA 50th Birthday",
-   "start": "2026-11-01",
-   "end": "2026-11-30",
-   "times": "0000Z-2359Z",
-   "call": "K5GVL",
-   "calls": [
-    "K5GVL"
-   ],
-   "where": "Greenville, TX",
-   "st": "TX",
-   "by": "Sabine Valley Amateur Radio Association",
-   "freqs": "7.250 14.250 21.350 28.350",
-   "qsl": "QSL",
-   "url": "",
-   "note": ", Greenville, TX. Sabine Valley Amateur Radio Association. 7.250 14.250 21.350 28.350. QSL. SVARA 50th Birthday, PO BOX 843, Greenville, TX 75403."
-  },
   {
    "title": "Amateur Radio Software Award",
    "start": "2026-11-27",
@@ -450,6 +433,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (23)"
+  "ARRL": "ok (22)"
  }
 }

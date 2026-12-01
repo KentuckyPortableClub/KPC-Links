@@ -1,48 +1,6 @@
 {
- "updated": "2026-11-30T23:42:34Z",
+ "updated": "2026-12-01T11:52:13Z",
  "week": [
-  {
-   "name": "Worldwide Sideband Activity Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hi6u8",
-   "when": "0100Z-0159Z, Dec 1",
-   "segs": [
-    [
-     "2026-12-01T01:00Z",
-     "2026-12-01T01:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003g7ofo",
-   "when": "0300Z-0400Z, Dec 1",
-   "segs": [
-    [
-     "2026-12-01T03:00Z",
-     "2026-12-01T04:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hg9fk",
-   "when": "0300Z-0400Z, Dec 1",
-   "segs": [
-    [
-     "2026-12-01T03:00Z",
-     "2026-12-01T04:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Tuesday's Telegraphy Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hq4f8",
@@ -453,6 +411,62 @@
     [
      "2026-12-05T18:00Z",
      "2026-12-06T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcty1",
+   "when": "0000Z-0100Z, Dec 7",
+   "segs": [
+    [
+     "2026-12-07T00:00Z",
+     "2026-12-07T01:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hejpc",
+   "when": "1300Z-1400Z, Dec 7",
+   "segs": [
+    [
+     "2026-12-07T13:00Z",
+     "2026-12-07T14:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "OK1WC Memorial (MWC)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hhbzf",
+   "when": "1630Z-1729Z, Dec 7",
+   "segs": [
+    [
+     "2026-12-07T16:30Z",
+     "2026-12-07T17:29Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hfekg",
+   "when": "1900Z-2000Z, Dec 7",
+   "segs": [
+    [
+     "2026-12-07T19:00Z",
+     "2026-12-07T20:00Z"
     ]
    ],
    "modes": [],
@@ -1958,7 +1972,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (29)",
+  "WA7BNM": "ok (30)",
   "CORRAL": "ok (40)"
  }
 }
