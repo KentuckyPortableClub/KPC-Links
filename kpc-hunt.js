@@ -114,12 +114,14 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   /* park facts: coords + activation counts (US parks from our weekly index; Canada from data/canada.json) */
   const PK = {};
   let pkLoad = null;
-  function loadParks() {
+  function loadParks(fresh) {
+    if (fresh) pkLoad = null;
     if (pkLoad) return pkLoad;
+    const opt = { cache: 'no-store' };
     pkLoad = Promise.all([
-      dfetch('data/parkinfo/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('kpc-ky-data.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      dfetch('data/canada.json').then(r => r.ok ? r.json() : null).catch(() => null)
+      dfetch('data/parkinfo/index.json', opt).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('kpc-ky-data.json', opt).then(r => r.ok ? r.json() : null).catch(() => null),
+      dfetch('data/canada.json', opt).then(r => r.ok ? r.json() : null).catch(() => null)
     ]).then(([ix, ky, ca]) => {
       ((ix && ix.rows) || []).forEach(r => { PK[r[0]] = { n: r[1], st: r[2], la: r[3], lo: r[4], a: r[6] }; });
       ((ky && ky.parks) || []).forEach(p => { const c = String(p.c).toUpperCase(); PK[c] = Object.assign(PK[c] || {}, { n: p.n, st: 'KY', la: p.la, lo: p.lo }); });
@@ -987,11 +989,36 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   let NP = [], nShown = 120, nSrc = '';
   const stOpts = sel => Object.keys(ST).map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${ST[a]}</option>`).join('');
   let NV = get('kpcHuntNV', 'list'), BORDERS = null;
+  /* Merge a live POTA location list with the local park-info / Kentucky copy.
+     Either source can fail: POTA alone used to skip the copy whenever it returned any rows,
+     so missing lat/lon meant a map with no pins, and a failed parkinfo fetch left only Kentucky
+     (from kpc-ky-data.json) in the fallback and in the all-states view. */
+  function needParks(live, copy) {
+    const rows = [], by = Object.create(null);
+    (copy || []).forEach(p => { if (p && p.r) by[p.r] = p; });
+    (live || []).forEach(p => {
+      if (!p || !p.r) return;
+      const c = by[p.r];
+      const la = isFinite(+p.la) ? +p.la : (c && isFinite(+c.la) ? +c.la : +p.la);
+      const lo = isFinite(+p.lo) ? +p.lo : (c && isFinite(+c.lo) ? +c.lo : +p.lo);
+      rows.push({ r: p.r, n: p.n || (c && c.n) || p.r, a: +p.a || (c && +c.a) || 0, la, lo });
+      delete by[p.r];
+    });
+    Object.keys(by).forEach(r => rows.push(by[r]));
+    return rows;
+  }
+  function needCopy(a) {
+    return Object.entries(PK).filter(([r, k]) => k.st === a && /^US-/.test(r)).map(([r, k]) => ({ r, n: k.n || r, a: +k.a || 0, la: k.la, lo: k.lo }));
+  }
   async function needLoad() {
     const a = $('nSt').value; $('nList').innerHTML = '<div class="hl-empty">Loading ' + esc(ST[a]) + '’s parks…</div>'; $('nBar').innerHTML = ''; NP = []; nShown = 120;
-    try { const L = await KPCPota.parkList('US-' + a, 45000); NP = (L || []).filter(p => p && p.reference).map(p => ({ r: nref(p.reference), n: p.name || p.reference, a: +p.activations || 0, la: +p.latitude, lo: +p.longitude })); nSrc = 'POTA'; } catch (e) { NP = []; }
-    if (!NP.length) { await loadParks(); NP = Object.entries(PK).filter(([r, k]) => k.st === a && /^US-/.test(r)).map(([r, k]) => ({ r, n: k.n || r, a: +k.a || 0, la: k.la, lo: k.lo })); nSrc = 'KPC copy'; }
-    if (!NP.length) { $('nList').innerHTML = `<div class="hl-empty">Couldn’t load ${esc(ST[a])}’s parks just now. <button type="button" class="hl-btn line sm" id="nRetry">TRY AGAIN</button></div>`; $('nRetry').onclick = needLoad; return; }
+    await loadParks();
+    const copy = needCopy(a);
+    let live = [];
+    try { const L = await KPCPota.parkList('US-' + a, 45000); live = (L || []).filter(p => p && p.reference).map(p => ({ r: nref(p.reference), n: p.name || p.reference, a: +p.activations || 0, la: +p.latitude, lo: +p.longitude })); } catch (e) { live = []; }
+    NP = needParks(live, copy);
+    nSrc = live.length ? 'POTA' : (copy.length ? 'KPC copy' : '');
+    if (!NP.length) { $('nList').innerHTML = `<div class="hl-empty">Couldn’t load ${esc(ST[a])}’s parks just now. <button type="button" class="hl-btn line sm" id="nRetry">TRY AGAIN</button></div>`; $('nRetry').onclick = () => { loadParks(true).then(needLoad); }; return; }
     needDraw();
   }
   function nvChips() { document.querySelectorAll('[data-nv]').forEach(b => b.setAttribute('aria-pressed', NV === b.dataset.nv)); }
@@ -1020,7 +1047,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       L.sort(s === 'name' ? (x, y) => String(x.n).localeCompare(String(y.n)) : s === 'ref' ? (x, y) => x.r.localeCompare(y.r, undefined, { numeric: true }) : s === 'busy' ? (x, y) => y.a - x.a : (x, y) => (x.a - y.a) || String(x.n).localeCompare(String(y.n)));
       L.sort((x, y) => air.has(y.r) - air.has(x.r));
       NEEDL = L.map(p => p.r); hamDraw(a);
-      if (NV === 'map') stateMap(a, air);
+      if (NV === 'map') stateMap(a, air).catch(() => {});
       $('nList').innerHTML = L.length ? L.slice(0, nShown).map(p => { const o = air.get(p.r); return `<div class="hn${o ? ' air' : ''}"><a class="r" href="https://pota.app/#/park/${encodeURIComponent(p.r)}" target="_blank" rel="noopener">${esc(p.r)}</a>${esc(p.n)}<div class="m">${p.a ? p.a + ' activation' + (p.a === 1 ? '' : 's') : 'never activated'}${p.a > 0 && p.a <= 5 ? ' · RARE' : ''} · <a href="kpc-planner-us.html?q=${encodeURIComponent(p.r)}">map</a></div>${o ? `<div class="air">📡 ON THE AIR: ${esc(o.call)} ${(o.khz / 1000).toFixed(3)} ${esc(o.mode)}</div>` : ''}</div>`; }).join('')
         + (L.length > nShown ? `<div class="hl-row" style="grid-column:1/-1"><button type="button" class="hl-btn line sm" id="nMore">SHOW MORE (${(L.length - nShown).toLocaleString()} left)</button></div>` : '')
         : `<div class="hl-empty">${q || $('nAir').checked ? 'None match.' : hasLog() ? '🎉 You’ve worked every park in ' + esc(ST[a]) + '!' : 'Load your parks first.'}</div>`;
@@ -1028,30 +1055,67 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     } catch (e) { $('nList').innerHTML = '<div class="hl-empty">Something went wrong drawing this list: ' + esc(e.message) + '</div>'; }
   }
   /* state view: the state's outline with every park as a dot (gold = still needed, green = worked, pulsing = on the air now) */
-  let NM = null, NMG = null;
+  let NM = null, NMG = null, NMseq = 0;
+  async function ensureLeaflet() {
+    if (window.L && L.map) return true;
+    const srcs = [
+      ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'],
+      ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css']
+    ];
+    for (const [js, css] of srcs) {
+      if (window.L && L.map) return true;
+      try {
+        await new Promise((res, rej) => {
+          const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = css; document.head.appendChild(c);
+          const s = document.createElement('script'); s.src = js; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+        });
+      } catch (e) {}
+    }
+    return !!(window.L && L.map);
+  }
   async function stateMap(a, air) {
     const box = $('nMap');
-    try { BORDERS = BORDERS || await fetch('kpc-us-states.json').then(r => r.json()); } catch (e) { box.innerHTML = '<div class="hl-empty">Couldn’t load the state map.</div>'; return; }
-    const b = BORDERS.find(x => x.a === a); if (!b || !window.L) { box.innerHTML = '<div class="hl-empty">The map couldn’t load here.</div>'; return; }
-    if (!NM) {
+    const seq = ++NMseq;
+    try { BORDERS = BORDERS || await fetch('kpc-us-states.json').then(r => r.json()); } catch (e) { if (seq === NMseq) box.innerHTML = '<div class="hl-empty">Couldn’t load the state map.</div>'; return; }
+    if (seq !== NMseq) return;
+    if (!(await ensureLeaflet())) { if (seq === NMseq) box.innerHTML = '<div class="hl-empty">The map couldn’t load here.</div>'; return; }
+    if (seq !== NMseq) return;
+    const b = BORDERS.find(x => x.a === a); if (!b) { box.innerHTML = '<div class="hl-empty">The map couldn’t load here.</div>'; return; }
+    if (!NM || !NM.getContainer || !box.contains(NM.getContainer())) {
+      if (NM) { try { NM.remove(); } catch (e) {} NM = null; NMG = null; }
       box.innerHTML = '<div id="nLmap"></div><p class="hl-src">🟡 gold = still needed · 🟢 green = hunted · 🔴 pulsing red = on the air now. Tap a dot for the park.</p><p class="hl-msg" id="nPick"></p>';
       NM = L.map('nLmap', { zoomSnap: .25 });
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' }).addTo(NM);
+      const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' });
+      esri.on('tileerror', function onErr() {
+        esri.off('tileerror', onErr);
+        if (NM) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(NM);
+      });
+      esri.addTo(NM);
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, opacity: .9 }).addTo(NM);
       NMG = L.layerGroup().addTo(NM);
     }
-    setTimeout(() => NM.invalidateSize(), 30);
+    const pins = NP.filter(p => isFinite(p.la) && isFinite(p.lo));
+    let bb = null;
+    if (a === 'AK') bb = L.latLngBounds([51, -179], [71.5, -129]);
+    else {
+      const ll = [];
+      (b.p || []).forEach(pl => (pl || []).forEach(ring => (ring || []).forEach(([x, y]) => { if (isFinite(y) && isFinite(x)) ll.push([y, x]); })));
+      if (ll.length) bb = L.latLngBounds(ll);
+      else if (pins.length) bb = L.latLngBounds(pins.map(p => [p.la, p.lo]));
+    }
+    const size = () => { if (seq !== NMseq || !NM) return; NM.invalidateSize(); if (bb) NM.fitBounds(bb, { padding: [12, 12] }); };
+    size();
+    requestAnimationFrame(() => requestAnimationFrame(size));
+    setTimeout(size, 120);
     NMG.clearLayers();
-    const gj = { type: 'MultiPolygon', coordinates: b.p.map(pl => pl.map(r => r.map(([x, y]) => [x, y]))) };
-    const out = L.geoJSON(gj);   /* not drawn (Brandon Oct 16: the satellite map already shows state lines); only used to fit the view */
-    let bb = out.getBounds(); if (a === 'AK') bb = L.latLngBounds([51, -179], [71.5, -129]);
-    NM.fitBounds(bb, { padding: [12, 12] });
-    NP.filter(p => isFinite(p.la) && isFinite(p.lo)).forEach(p => {
+    pins.forEach(p => {
       const w = WK.has(p.r), o = air.get(p.r);
       const m = o ? L.marker([p.la, p.lo], { icon: L.divIcon({ className: 'hl-pin red', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 1000 })
         : L.circleMarker([p.la, p.lo], { radius: w ? 4.5 : 6, color: '#1a1208', weight: 1.2, fillColor: w ? '#3ddc84' : '#ffcf7a', fillOpacity: w ? .75 : .95 });
       m.bindPopup(`<div class="hl-pop"><span class="r">${esc(p.r)}</span> ${esc(p.n)}<br>${p.a ? p.a + ' activations' : 'never activated'}${p.a > 0 && p.a <= 5 ? ' · RARE' : ''} · ${w ? '<span class="pw">✓ hunted</span>' : '<b>still needed</b>'}${o ? `<br><span class="pn">📡 ON THE AIR: ${esc(o.call)} ${(o.khz / 1000).toFixed(3)} ${esc(o.mode)}</span>` : ''}<div class="hl-popb"><a href="https://pota.app/#/park/${encodeURIComponent(p.r)}" target="_blank" rel="noopener">POTA PAGE</a><a href="kpc-planner-us.html?q=${encodeURIComponent(p.r)}">TRIP PLANNER</a></div></div>`, { maxWidth: 260 }).addTo(NMG);
     });
+    const msg = $('nPick');
+    if (msg) msg.textContent = (!pins.length && NP.length) ? 'These parks loaded, but this map didn’t get their locations.' : '';
   }
   document.addEventListener('click', e => { const c = e.target.closest('[data-pr]'); if (!c) return; const p = NP.find(x => x.r === c.dataset.pr); if (p) $('nPick').innerHTML = `<a href="https://pota.app/#/park/${encodeURIComponent(p.r)}" target="_blank" rel="noopener"><b>${esc(p.r)}</b></a> ${esc(p.n)} · ${p.a ? p.a + ' activations' : 'never activated'} · ${WK.has(p.r) ? '✓ worked' : 'still needed'} · <a href="kpc-planner-us.html?q=${encodeURIComponent(p.r)}">trip planner</a>`; });
   /* all states at a glance: worked / total in every state (our weekly park list + Kentucky's own file) */
@@ -1059,6 +1123,13 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     await loadParks();
     const tot = {}, wk = {};
     Object.entries(PK).forEach(([r, k]) => { if (!/^US-/.test(r) || !k.st) return; tot[k.st] = (tot[k.st] || 0) + 1; if (WK.has(r)) wk[k.st] = (wk[k.st] || 0) + 1; });
+    /* A thin copy (often Kentucky only) means the nationwide index did not load — do not show that as the full US list. */
+    if (Object.keys(tot).length < 40) {
+      $('nBar').innerHTML = '';
+      $('nList').innerHTML = `<div class="hl-empty">Couldn’t load the nationwide park list just now. <button type="button" class="hl-btn line sm" id="nRetryAll">TRY AGAIN</button></div>`;
+      const b = $('nRetryAll'); if (b) b.onclick = () => { loadParks(true).then(allStates); };
+      return;
+    }
     const L = Object.keys(ST).filter(x => tot[x]).map(x => [x, wk[x] || 0, tot[x]]).sort((p, q) => (q[1] / q[2]) - (p[1] / p[2]) || p[0].localeCompare(q[0]));
     const all = L.reduce((n, r) => n + r[1], 0), T = L.reduce((n, r) => n + r[2], 0);
     $('nBar').innerHTML = `<p><b>${all.toLocaleString()}</b> of <b>${T.toLocaleString()}</b> US parks worked (${Math.round(all / T * 100)}%). Tap a state for its list.</p>`;
@@ -1965,5 +2036,5 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     station: () => openModal('lgModal'), tab: () => {}
   };
   (window.KPCVIP ? window.KPCVIP.ready : Promise.resolve()).then(startApp);
-  window.KPCHunt = { scan, nref, adif, parseAdif, splitCalls, splitRec, rstFor, sameSpot, groupCalls, fill: s => dkFill(s), draw: () => draw(), qzOne, keyOf };
+  window.KPCHunt = { scan, nref, adif, parseAdif, splitCalls, splitRec, rstFor, sameSpot, groupCalls, fill: s => dkFill(s), draw: () => draw(), qzOne, keyOf, needParks, needCopy };
 })();
