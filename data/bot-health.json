@@ -17,6 +17,7 @@
   "KPC-Data/kpc-scoreboard.yml",
   "KPC-Data/kpc-storage.yml",
   "KPC-Data/kpc-watch.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-youtube-comments.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
@@ -26,9 +27,9 @@
   "kpc-discord-relay.yml",
   "kpc-discord-watch.yml",
   "kpc-fb-comments.yml",
+  "kpc-hunters.yml",
   "kpc-park-alerts.yml",
   "kpc-pota-discord.yml",
-  "kpc-watchdog.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
@@ -382,7 +383,7 @@
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-01T11:51+00:00",
+ "checked": "2026-12-02T07:17+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3249,7 +3250,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2914
+   "b": 2913
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -3294,7 +3295,7 @@
    "b": 334294
   },
   "L:locations.json": {
-   "b": 5428339
+   "b": 5427976
   },
   "L:kpc-events-auto.json": {
    "b": 20792
@@ -3318,7 +3319,7 @@
    "b": 1697496
   },
   "D:data/parkinfo": {
-   "b": 15430531
+   "b": 15429633
   },
   "D:data/trails": {
    "b": 32086761
@@ -3342,7 +3343,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 167539
+   "b": 168810
   },
   "D:data/intake": {
    "b": 39695215,
