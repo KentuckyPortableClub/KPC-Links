@@ -1,52 +1,6 @@
 {
- "updated": "2026-12-01T11:52:13Z",
+ "updated": "2026-12-02T08:16:09Z",
  "week": [
-  {
-   "name": "Tuesday's Telegraphy Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hq4f8",
-   "when": "1930Z-2030Z, Dec 1",
-   "segs": [
-    [
-     "2026-12-01T19:30Z",
-     "2026-12-01T20:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gy1eu",
-   "when": "0200Z-0330Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T02:00Z",
-     "2026-12-02T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Phone Weekly Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hj9cx",
-   "when": "0230Z-0300Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T02:30Z",
-     "2026-12-02T03:00Z"
-    ]
-   ],
-   "modes": [
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "A1Club AWT",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkc17",
@@ -467,6 +421,78 @@
     [
      "2026-12-07T19:00Z",
      "2026-12-07T20:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARS Spartan Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h06e3",
+   "when": "0100Z-0300Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T01:00Z",
+     "2026-12-08T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Worldwide Sideband Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hiek0",
+   "when": "0100Z-0159Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T01:00Z",
+     "2026-12-08T01:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hgh5c",
+   "when": "0300Z-0400Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T03:00Z",
+     "2026-12-08T04:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "DARC CW-Training Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0ehk",
+   "when": "1800Z-1859Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T18:00Z",
+     "2026-12-08T18:59Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Tuesday's Telegraphy Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqc50",
+   "when": "1930Z-2030Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T19:30Z",
+     "2026-12-08T20:30Z"
     ]
    ],
    "modes": [],
@@ -1972,7 +1998,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (30)",
+  "WA7BNM": "ok (32)",
   "CORRAL": "ok (40)"
  }
 }
