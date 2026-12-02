@@ -1,4 +1,5 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-3494,Albert & Bessie Kronkosky State Natural Area,29.74,-98.8371,POTA,new,2026-12-02,46900669465,kpc_new_refs
 US-4072,Fort Polk North Wildlife Management Area,31.3764,-93.2514,POTA,renamed,2026-12-01,46670335230,kpc_new_refs
 US-10563,Fort Polk-Vernon Wildlife Management Area,31.0426,-92.9831,POTA,renamed,2026-12-01,46670335230,kpc_new_refs
 US-10456,Camp Beauregard Wildlife Management Area,31.437,-92.2936,POTA,renamed,2026-12-01,46670335230,kpc_new_refs
