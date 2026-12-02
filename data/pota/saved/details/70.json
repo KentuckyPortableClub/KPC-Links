@@ -1,0 +1,38 @@
+{
+"US-3494":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Cabin,Campground,Other,Pedestrian,Shelter",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":null,
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2019-09-13",
+"firstActivator":"N4CD",
+"firstHuntDate":"2019-09-13",
+"firstHunter":"K4YT",
+"grid4":"EL09",
+"grid6":"EL09nr",
+"latitude":29.74,
+"locationDesc":"US-TX",
+"locationName":"Texas",
+"longitude":-98.8371,
+"name":"Albert & Bessie Kronkosky",
+"parkComments":"To guarantee entry, reserve passes online or by calling the customer service center before you visit.",
+"parkId":3494,
+"parkURLs":null,
+"parktypeDesc":"State Natural Area",
+"parktypeId":97,
+"reference":"US-3494",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":259,
+"website":"https://tpwd.texas.gov/state-parks/albert-bessie-kronkosky"
+},
+"saved":1796210293
+}
+}

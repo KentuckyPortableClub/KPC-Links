@@ -8395,6 +8395,11 @@
    "d": "2026-11-22",
    "src": "world"
   },
+  "IT-0091": {
+   "n": "Riserva Regionale Corna Piana di Brentonico Provincial Park",
+   "d": "2026-12-02",
+   "src": "world"
+  },
   "LU-0002": {
    "n": "Öewersauer Nature Park",
    "d": "2026-11-11",
@@ -10402,5 +10407,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }
