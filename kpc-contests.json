@@ -1,132 +1,6 @@
 {
- "updated": "2026-12-02T08:16:09Z",
+ "updated": "2026-12-03T12:22:15Z",
  "week": [
-  {
-   "name": "A1Club AWT",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkc17",
-   "when": "1145Z-1300Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T11:45Z",
-     "2026-12-02T13:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8jhe",
-   "when": "1300Z-1400Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T13:00Z",
-     "2026-12-02T14:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "VHF-UHF FT8 Activity Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2jki",
-   "when": "1700Z-2100Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T17:00Z",
-     "2026-12-02T21:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 40",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlelz",
-   "when": "1700Z-1759Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T17:00Z",
-     "2026-12-02T17:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 80",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmh6w",
-   "when": "1800Z-1859Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T18:00Z",
-     "2026-12-02T18:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9m2a",
-   "when": "1900Z-2000Z, Dec 2",
-   "segs": [
-    [
-     "2026-12-02T19:00Z",
-     "2026-12-02T20:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP ARCI Topband Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h83td",
-   "when": "0000Z-0300Z, Dec 3",
-   "segs": [
-    [
-     "2026-12-03T00:00Z",
-     "2026-12-03T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "VHF-UHF FT8 Activity Contest-NA",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h36sw",
-   "when": "0000Z-0500Z, Dec 3",
-   "segs": [
-    [
-     "2026-12-03T00:00Z",
-     "2026-12-03T05:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "WA7BNM"
-  },
   {
    "name": "Walk for the Bacon QRP Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h41ln",
@@ -145,38 +19,6 @@
    "kinds": [
     "QRP"
    ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003haon6",
-   "when": "0300Z-0400Z, Dec 3",
-   "segs": [
-    [
-     "2026-12-03T03:00Z",
-     "2026-12-03T04:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbr82",
-   "when": "0700Z-0800Z, Dec 3",
-   "segs": [
-    [
-     "2026-12-03T07:00Z",
-     "2026-12-03T08:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
    "src": "WA7BNM"
   },
   {
@@ -498,38 +340,93 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
-  }
- ],
- "month": [
+  },
   {
-   "name": "QRP ARCI Topband Sprint",
-   "url": "https://qrparci.org",
-   "when": "",
+   "name": "NAQCC CW Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0tli",
+   "when": "0130Z-0330Z, Dec 9",
    "segs": [
     [
-     "2026-12-03T00:00Z",
-     "2026-12-03T03:01Z"
+     "2026-12-09T01:30Z",
+     "2026-12-09T03:30Z"
     ]
    ],
    "modes": [
-    "CW",
-    "PHONE"
+    "CW"
    ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gy94m",
+   "when": "0200Z-0330Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T02:00Z",
+     "2026-12-09T03:30Z"
+    ]
+   ],
+   "modes": [],
    "kinds": [
     "QRP"
    ],
-   "src": "CORRAL",
-   "bands": "1.8",
-   "exch": "RST, SPC, mbr or pwr"
+   "src": "WA7BNM"
   },
   {
-   "name": "VHF-UHF FT8 Activity Contest-NA",
-   "url": "https://ft8activity-na.net",
-   "when": "",
+   "name": "Phone Weekly Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hjh2p",
+   "when": "0230Z-0300Z, Dec 9",
    "segs": [
     [
-     "2026-12-03T00:00Z",
-     "2026-12-03T05:01Z"
+     "2026-12-09T02:30Z",
+     "2026-12-09T03:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "A1Club AWT",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkjqz",
+   "when": "1145Z-1300Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T11:45Z",
+     "2026-12-09T13:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8r76",
+   "when": "1300Z-1400Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T13:00Z",
+     "2026-12-09T14:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2raa",
+   "when": "1700Z-2100Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T17:00Z",
+     "2026-12-09T21:00Z"
     ]
    ],
    "modes": [
@@ -538,10 +435,54 @@
    "kinds": [
     "VHF"
    ],
-   "src": "CORRAL",
-   "bands": "144",
-   "exch": "4-char grid"
+   "src": "WA7BNM"
   },
+  {
+   "name": "Mini-Test 40",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlmbr",
+   "when": "1700Z-1759Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T17:00Z",
+     "2026-12-09T17:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 80",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmowo",
+   "when": "1800Z-1859Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T18:00Z",
+     "2026-12-09T18:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9ts2",
+   "when": "1900Z-2000Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T19:00Z",
+     "2026-12-09T20:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  }
+ ],
+ "month": [
   {
    "name": "Walk for the Bacon QRP Contest",
    "url": "https://qrpcontest.com/pigwalk40",
@@ -1998,7 +1939,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
-  "CORRAL": "ok (40)"
+  "WA7BNM": "ok (31)",
+  "CORRAL": "ok (38)"
  }
 }

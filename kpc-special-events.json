@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T11:52:04Z",
+ "updated": "2026-12-03T12:22:00Z",
  "stations": [
   {
    "title": "Amateur Radio Software Award",
@@ -374,6 +374,23 @@
    "qsl": "QSL",
    "url": "http://edcarc.net",
    "note": ", Placerville, CA. CERA. 7.248 14.248 21.248. QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667."
+  },
+  {
+   "title": "2027 AM Rally Operating Event",
+   "start": "2027-02-06",
+   "end": "2027-02-08",
+   "times": "0000Z-0700Z",
+   "call": "WA1QIX",
+   "calls": [
+    "WA1QIX"
+   ],
+   "where": "Global, OT",
+   "st": "",
+   "by": "AM Rally",
+   "freqs": "1880 3880 7290 14286",
+   "qsl": "Certificate",
+   "url": "https://amrally.com",
+   "note": ", Global, OT. AM Rally. 1880 3880 7290 14286. Certificate. N/A, N/A, N/A, OT."
   }
  ],
  "yearly": [
@@ -433,6 +450,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (22)"
+  "ARRL": "ok (23)"
  }
 }
