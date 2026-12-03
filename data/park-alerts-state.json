@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 13:51",
+ "updated": "2026-12-02 18:51",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -25,19 +25,6 @@
    "announced": true,
    "refs": [],
    "routine": false
-  },
-  "nps-92DFEDDC-9091-44BA-9C49-4240D319B8C4": {
-   "who": "FODO",
-   "title": "Fort Donelson NB Park Fall Hours",
-   "text": "Visitor Access to Fort Donelson NB Park Lands: Pedestrian Access is from sunrise to sunset. Automobile Access to Fort Donelson NB Park Roads 8:00 am – 6:00 p.m. daily.",
-   "link": "https://www.nps.gov/",
-   "cat": "Information",
-   "first": "2026-10-21",
-   "runs": 2,
-   "missing": 1,
-   "announced": true,
-   "refs": [],
-   "routine": true
   },
   "nps-F322E0B6-54E5-4887-A604-7F59C4F08765": {
    "who": "MACA",
@@ -233,19 +220,6 @@
    "announced": true,
    "refs": []
   },
-  "nps-7D7904D7-8EA3-4604-AD54-8880062E8FF1": {
-   "who": "FODO",
-   "title": "Facilities will close for Thanksgiving Day. Park will be accessible for visitors.",
-   "text": "The park Visitor Center, historic Dover Hotel, Carriage House, and park Comfort Station will be closed for Thanksgiving Day holiday on November 26, 2026. The National Park grounds, trails, and roads will be open, 8:00 am - 4:30 pm.",
-   "link": "https://www.nps.gov/",
-   "routine": true,
-   "cat": "information",
-   "first": "2026-11-25",
-   "runs": 2,
-   "missing": 1,
-   "announced": true,
-   "refs": []
-  },
   "nps-202234CC-FE07-4769-97FA-B1CE9D0AA902": {
    "who": "FODO",
    "title": "Winter Hours",
@@ -254,9 +228,9 @@
    "routine": true,
    "cat": "information",
    "first": "2026-12-02",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": []
   }
  },
