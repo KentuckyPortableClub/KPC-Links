@@ -740,6 +740,11 @@
    "d": "2026-11-24",
    "src": "world"
   },
+  "FR-16597": {
+   "n": "lac de mouriscot 2 Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-16712": {
    "n": "prairie du marais Biological Reserve",
    "d": "2026-10-29",
@@ -8305,9 +8310,884 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "FR-8014": {
+   "n": "Landes de Rouffiat et des Egrises Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8015": {
+   "n": "Tunnels entre Bourg-Argental et le col du Tracol Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-8018": {
    "n": "ruisseau le tarze Biological Reserve",
    "d": "2026-11-24",
+   "src": "world"
+  },
+  "FR-8020": {
+   "n": "LE FONDREAU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8021": {
+   "n": "ZONE AU SUD-EST DE BOURGNEUF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8022": {
+   "n": "MARAIS DE BOUIN NORD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8023": {
+   "n": "PRAIRIES ET MARAIS ENTRE LA FRETTE ET BOIS-DE CENE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8024": {
+   "n": "PRAIRIES INONDABLES AU SUD-OUEST DE MACHECOUL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8025": {
+   "n": "PRAIRIES ET MARAIS AU NORD DE LA RIVE-LA HAIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8026": {
+   "n": "MARAIS A L'OUEST DE L'ILE CHAUVET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8027": {
+   "n": "LAGUNE ET PRAIRIE DU POLDER DU DAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8033": {
+   "n": "PRAIRIES INONDABLES AU SUD DU PERRIER (LA MULLIERE, L'OUGERE) Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8034": {
+   "n": "MARAIS DE SALLERTAINE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8035": {
+   "n": "PRAIRIES HUMIDES DE LA CROIX BUSSARD ET DU PRE SAUVEUR Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8037": {
+   "n": "ZONE DE BOIS ET DE BOCAGE AU NORD-OUEST DE LA GARNACHE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8038": {
+   "n": "FORET DE PUITS NEUF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8039": {
+   "n": "LENTILLE CALCAIRE DU MOLLIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8041": {
+   "n": "SECTEUR DE SOULLANS-CHALLANS-COMMEQUIERS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8042": {
+   "n": "TOURBIERE DU MARESCHAU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8043": {
+   "n": "MARAIS DES ROUCHES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8049": {
+   "n": "Vallee de la Cruliere Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8050": {
+   "n": "VALLEE ET COTEAUX DE L'AUZANCE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8054": {
+   "n": "Mont de Couples et le Blanc Pays Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8056": {
+   "n": "Cap Gris-Nez et falaise au Nord d'Audresselles Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8057": {
+   "n": "Bocage au Nord de Ferques Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8058": {
+   "n": "Prairies et bois de Lostebarne-Woohay Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8059": {
+   "n": "Bois et friches calcaires entre Audresselles, Bazinghen et Wissant Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8061": {
+   "n": "Bois de Fiennes, bois de Beaulieu et carriere de la Parisienne Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8063": {
+   "n": "Bois et affleurements du Haut Banc et de la Vallee Heureuse Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8064": {
+   "n": "Basse vallee de la Slack Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8073": {
+   "n": "Vallee de la Slack entre Rinxent et Rety Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8080": {
+   "n": "Marnieres de Houlle et de Moulle Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8084": {
+   "n": "Garenne de Wimille Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8092": {
+   "n": "Reservoir biologique du Wimereux Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8102": {
+   "n": "Mont de Brunembert et Coteau de Quesques Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8130": {
+   "n": "LES CAVITES DU BOIS DE LA MARE À JONC Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8131": {
+   "n": "LA CAVITE DES GRANDES DALLES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8132": {
+   "n": "LA FALAISE DU FOND DE VILLON AU VAL-SAINT-MARTIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8137": {
+   "n": "LES ETANGS DE L'EPINAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8138": {
+   "n": "LA CAVITE DU BOIS D'ORIVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8139": {
+   "n": "LA CAVITE DU BOIS DE THEROULDEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8141": {
+   "n": "LE BOIS DE THEUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8143": {
+   "n": "LE BOIS PERRIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8144": {
+   "n": "LE BOIS DE LA BROCHE A ROTIR Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8145": {
+   "n": "BEC-DE-MORTAGNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8147": {
+   "n": "LA CAVITE DU BOIS DU CARREAU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8148": {
+   "n": "LE BOIS DE LA VIEILLE TOUR Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8149": {
+   "n": "LE BOIS D'ETENNEMARE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8150": {
+   "n": "LE COTEAU DU MOULIN A VENT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8151": {
+   "n": "LA COTE DU VILBAILLY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8152": {
+   "n": "LE BOIS DE FIQUAINVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8153": {
+   "n": "LE C.N.P.E. DE PALUEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8157": {
+   "n": "LE GRAND VAL, LE VICLY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8161": {
+   "n": "Le Mont Noir Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8163": {
+   "n": "Les prairies bocageres de Bailleul Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8165": {
+   "n": "LE BOIS DE JANVILLE ET LA COTE SAINT-THOMAS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8166": {
+   "n": "LE SITE A CHIROPTERES DES GRANDS PRES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8167": {
+   "n": "LES CAVITES DE LA COTE DE LA ROUTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8168": {
+   "n": "LES CAVITES DES CHAUMES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8169": {
+   "n": "LES BALLASTIERES DE CANY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8170": {
+   "n": "LA RIPISYLVE DE LA DURDENT A CANY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8171": {
+   "n": "LE BOIS DE LA ROQUETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8172": {
+   "n": "LA ZONE HUMIDE DES DEUX MOULINS A GRAINVILLE-LA-TEINTURIERE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8173": {
+   "n": "LE BOIS DE DEVANT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8175": {
+   "n": "LA PRAIRIE HUMIDE DU FAUCARD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8176": {
+   "n": "LES ETANGS DE OHERVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8177": {
+   "n": "LE BOIS DE LA VALLEE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8178": {
+   "n": "LES PRAIRIES HUMIDES DES MOULINS DE ROBERTOT ET DU TROU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8179": {
+   "n": "LES PRAIRIES HUMIDES DE GREAUME Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8180": {
+   "n": "LA SOURCE DE LA DURDENT ET LA CRESSONIERE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8181": {
+   "n": "LA SOURCE DE LA VALETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8182": {
+   "n": "LA VALLEE DU VERT BUISSON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8183": {
+   "n": "LES BOIS D'ETALLEVILLE ET DE BERVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8192": {
+   "n": "ETANGS MICHELOT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8193": {
+   "n": "PRAIRIE ET ETANGS A L'EST DU CIMETIERE DE SERMAMAGNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8194": {
+   "n": "RUISSEAUX DU VERBOTE ET D'EVETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8287": {
+   "n": "RUISSEAU DU BOIS COLLIN A EINVAUX Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8291": {
+   "n": "RUISSEAUX DES GRANDS BOIS DE GLONVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8292": {
+   "n": "RUISSEAUX ET PRAIRIES DU SOLVIMPRE ET DE L'HERMITAGE A GLONVILLE ET FONTENOY-LA-JOUTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8293": {
+   "n": "BOCAGE DU XARUPT A GLONVILLE ET FONTENOY-LA-JOUTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8294": {
+   "n": "FORET DOMANIALE DE MONDON ET BOIS ATTENANT A MONCEL-LES-LUNEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8295": {
+   "n": "BOIS DU FEING A MAGNIERES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8296": {
+   "n": "ETANG DE FALENZE ET FORET ATTENANTE A FRAIMBOIS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8297": {
+   "n": "RUISSEAU DU CHAMP DU LOUP A REMENOVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8298": {
+   "n": "VALLEE DE LA MORTAGNE DE MONT-SUR-MEURTHE A XAFFEVILLERS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8300": {
+   "n": "GITE A CHIROPTERES A MANONVILLER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8301": {
+   "n": "VALLEE DE LA VEZOUZE DE MARAINVILLER A JOLIVET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8302": {
+   "n": "FORET DE VITRIMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8303": {
+   "n": "SABLIERES DU BOIS DES HIERES A ROSIERES-AUX-SALINES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8304": {
+   "n": "ZONE ALLUVIALE DE LA MEURTHE A MONT-SUR-MEURTHE ET BLAINVILLE-SUR-L'EAU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8306": {
+   "n": "COTEAUX DE LA ROANNE A LENONCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8308": {
+   "n": "PRES SALES DE HARAUCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8310": {
+   "n": "LE PLAIN A DAMELEVIERES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8312": {
+   "n": "PRAIRIES HUMIDES DE PRECHAMPS A VARANGEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8313": {
+   "n": "ZONE PIONNIERE D'ART-SUR-MEURTHE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8314": {
+   "n": "ZONES HUMIDES ALLUVIALES DE BOSSERVILLE A ART-SUR-MEURTHE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8315": {
+   "n": "ILES DU FOULON ET DE L'ENCENSOIR A TOMBLAINE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8316": {
+   "n": "LA RENAUDINE ET LA CROIX GAGNEE A NANCY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8318": {
+   "n": "LE PAIN DE SUCRE A DOMMARTIN-SOUS-AMANCE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8320": {
+   "n": "FORET DE PARROY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8321": {
+   "n": "FORET DE PARROY 2 Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8322": {
+   "n": "ETANG DE PARROY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8324": {
+   "n": "FORET DE BEZANGE-LA-GRANDE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8326": {
+   "n": "VALLEE DE LA SEILLE DE LINDRE A MARLY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8327": {
+   "n": "GITE A CHIROPTERES A MONCEL-SUR-SEILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8328": {
+   "n": "PRAIRIES DE LA SEILLE DE BIONCOURT A ABONCOURT-SUR-SEILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8329": {
+   "n": "ETANG DE BRIN A BRIN-SUR-SEILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8330": {
+   "n": "BOUCLE DE LA SEILLE A HAN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8331": {
+   "n": "PRAIRIES DE LA SEILLE ENTRE ABAUCOURT ET CRAINCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8332": {
+   "n": "VALLEE DE LA SEILLE DE NOMENY A LOUVIGNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8333": {
+   "n": "GITE A CHIROPTERES DE POMMERIEUX Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8334": {
+   "n": "FORET DOMANIALE DE GREMECEY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8335": {
+   "n": "MARAIS SALE DE LA GRANGE FOUQUET ET PRES SALES DE SALONNES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8336": {
+   "n": "MARAIS DE CHATEAU-SALINS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8337": {
+   "n": "PRAIRIES SALEES DE LA VALLEE DE LA PETITE SEILLE ENTRE CHATEAU-SALINS ET PUTTIGNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8338": {
+   "n": "GITE A CHIROPTERES A GERBECOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8339": {
+   "n": "MARAIS LE PATURAL DU MILIEU A CHATEAU-BREHAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8340": {
+   "n": "GITES A CHIROPTERES A TINCRY, BACOURT, XOCOURT ET PREVOCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8343": {
+   "n": "ZONE HUMIDE DE LUCY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8344": {
+   "n": "GRAND ETANG A LUPPY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8345": {
+   "n": "GRAND ETANG ET PETIT ETANG A FLOCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8346": {
+   "n": "BOIS CAMA A MECLEUVES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8347": {
+   "n": "MILIEUX OUVERTS AU LIEU-DIT LE FEUILLET A MECLEUVES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8348": {
+   "n": "FORTS MESSINS : ST-JULIEN, BELLE CROIX, QUEULEU, GROUPEMENT FORTIFIE DE LA MARNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8349": {
+   "n": "BOIS DE CHAMPION, BOIS DE BOUCHET ET BOIS SAINT-JEAN A ENNERY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8350": {
+   "n": "BOIS DE TREMERY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8351": {
+   "n": "FORET DE BLETTANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8352": {
+   "n": "MOLINION DE BETTELAINVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8353": {
+   "n": "BOIS LE STOLBUESCH A METZERVISSE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8354": {
+   "n": "FORET DE THIONVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8355": {
+   "n": "ZONES HUMIDES DE CATTENOM ET PRAIRIES A GRAND PIGAMON DE LA VALLEE DE LA MOSELLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8356": {
+   "n": "FORET DOMANIALE DE GARCHE A CATTENOM Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8361": {
+   "n": "PRES-VERGERS VERS EISENFELD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8362": {
+   "n": "MILIEUX OUVERTS DE MONNEREN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8363": {
+   "n": "RIED DE BOUZONVILLE A CONDE-NORTHEN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8365": {
+   "n": "MARAIS DE TETERCHEN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8367": {
+   "n": "MARAIS DE LA BISTEN A CREUTZWALD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8369": {
+   "n": "PELOUSES A BOTRYCHE A HAM-SOUS-VARSBERG ET PORCELETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8370": {
+   "n": "MARAIS DE LA FERME DE HEIDE A PORCELETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8371": {
+   "n": "SITES A AMPHIBIENS DE SAINT-AVOLD NORD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8372": {
+   "n": "SITES A AMPHIBIENS ET CHIROPTERES DE LONGEVILLE-LES-SAINT-AVOLD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8373": {
+   "n": "MARE DES 4 TRITONS A LAUDREFANG Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8374": {
+   "n": "ETANG DU BERFANG A FOLSCHVILLER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8375": {
+   "n": "MARAIS DE VALMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8376": {
+   "n": "MARAIS DE ALTVILLER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8377": {
+   "n": "VALLEE DE LA NIED ALLEMANDE EN AMONT DE FOLSCHVILLER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8378": {
+   "n": "FRICHES DE HAUTE-VIGNEULLES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8379": {
+   "n": "FORET DE HEMILLY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8381": {
+   "n": "ETANGS DE HOLACOURT, DE BOULIGNY, DE FRAU WEISE, DE PIC-VIC A HOLACOURT ET MANY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8382": {
+   "n": "MARAIS DE VAHL-LES-FAULQUEMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8383": {
+   "n": "PLAINE ET ETANG DU BISCHWALD AUTOUR DE BISTROFF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8384": {
+   "n": "ETANG DE MUTCHE ET ZONES HUMIDES DE MORHANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8385": {
+   "n": "ETANG DE VALLERANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8386": {
+   "n": "ETANG DU MOULIN NEUF A MORHANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8387": {
+   "n": "GITE A CHIROPTERES DE BENESTROFF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8388": {
+   "n": "LES GLISSIERES ANCIENNES CARRIERES DE GYPSE A GUEBLING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8389": {
+   "n": "MARAIS PFAFFENMATT A FRANCALTROFF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8390": {
+   "n": "MARAIS ET PRAIRIES HUMIDES A LENING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8391": {
+   "n": "Etang forestier vers le Neuweihershof a Harskirche Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8392": {
+   "n": "Prairies a Altwiller Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8393": {
+   "n": "Prairie du Beerenfeld a Harskirchen Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8394": {
+   "n": "MARAIS DE HONSKIRCH Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8395": {
+   "n": "PRAIRIES DE L'ALBE ET DE LA ZELLE ENTRE VAL-DE-GUEBLANGE, HELLIMER ET INSMING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8396": {
+   "n": "MARAIS ET PRAIRIES DU VAL-DE-GUEBLANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8397": {
+   "n": "ETANG DE HIRBACH ET MILIEUX ANNEXES A HOLVING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8398": {
+   "n": "PRAIRIES ET FRICHES DE SARRALBE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8399": {
+   "n": "ILE DE SEIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8400": {
+   "n": "PRAIRIES DE DIFFENBACH-LES-HELLIMER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8401": {
+   "n": "PRAIRIES ET MARAIS DE LEYVILLER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8419": {
+   "n": "ILE MOLENE ET SES LEDENEZ VRAZ ET VIHAN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8431": {
+   "n": "MARAIS DE TRESTEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8432": {
+   "n": "MARAIS TOURBEUX DE LANDOUREG Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8434": {
+   "n": "MARAIS DE GOUERMEL Conservation Park",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8437": {
+   "n": "MARAIS DE RALEVY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8451": {
+   "n": "TOURBIERE DE COAT LESCOAT - KERAVEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8508": {
+   "n": "TOURBIERE DE KERSQUIVIT BODONNOU - SOURCES DE L'ABER ILDUT Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "FR-8516": {
@@ -8315,14 +9195,309 @@
    "d": "2026-11-24",
    "src": "world"
   },
+  "FR-8528": {
+   "n": "ILE GOULMEDEC Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8533": {
+   "n": "ILE LOSQUET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8542": {
+   "n": "ILE SAINT GILDAS ET ILE DES LEVRETTES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8543": {
+   "n": "ILE DU MILIEU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8544": {
+   "n": "ILE AUX MOUTONS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8545": {
+   "n": "ILE D'ER : LA GRANDE ILE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-8553": {
    "n": "Marais des Oches Biological Reserve",
    "d": "2026-11-24",
    "src": "world"
   },
+  "FR-8591": {
+   "n": "BOIS DE MIXE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8592": {
+   "n": "LANDES, BOIS ET PRAIRIES DU PAYS DE MIXE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8593": {
+   "n": "PELOUSES CALCICOLES DE GARRIS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8595": {
+   "n": "RESEAU HYDROGRAPHIQUE DE LA BIDOUZE ET ANNEXES HYDRAULIQUES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8633": {
+   "n": "STATION BOTANIQUE DE LA LAGUNE DE MAILLOQUES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8636": {
+   "n": "dortoir de milan royal de loubajac Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8638": {
+   "n": "Haute vallee d´Aure en rive droite, de Barroude au Col d´Azet Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8641": {
+   "n": "La Neste, amont Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8642": {
+   "n": "pic du jer Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8644": {
+   "n": "Vallee d'Aulon et soulane de Vielle-Aure Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8646": {
+   "n": "La Neste du Louron et ses affluents Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8650": {
+   "n": "Cap d'Estivere, Bayelle de Gazave et Pic de Picharot Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8652": {
+   "n": "Dortoir de Milan royal d'Esparros Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8654": {
+   "n": "Rochers de Lortet, Le Mont Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8657": {
+   "n": "Reseau hydrographique des Baronnies Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8659": {
+   "n": "Bois de chenes-lièges des environs de Montreal Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8661": {
+   "n": "Neste moyenne et aval Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8662": {
+   "n": "L'Ourse de Sost et ses affluents Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8664": {
+   "n": "Bois de La Cabane Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8665": {
+   "n": "L'Adour, amont Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8667": {
+   "n": "Cours moyen du Gave de Pau (Gave de Luz) et ruisseau de Bastan Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8680": {
+   "n": "retenue collinaire et mosaique de milieux du domaine de la castagnere Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8681": {
+   "n": "Heronniere de Le Baron Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8682": {
+   "n": "Cours de l'Arrats Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8683": {
+   "n": "Prairies humides de l'Arrats a Mauvezin Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8684": {
+   "n": "Coteaux de l'Arrats en amont et aval de Homps Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8685": {
+   "n": "Tulipes des vallons de Touron et d'En Caulet Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8686": {
+   "n": "Bois et bosquets de Bives Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8688": {
+   "n": "Retenue de Lavit-Gensac et zones humides artificielles annexes Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8689": {
+   "n": "Collines de Saint-Leonard à Bives Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8690": {
+   "n": "Vallon de Lavassere et plateau de Mauroux Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8691": {
+   "n": "Bois de Jamounets et de la Coume Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8692": {
+   "n": "Plan d'eau de Pauilhac et foret de Brechan Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8693": {
+   "n": "Friche et lande de Ragegat-Les-Galis Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8694": {
+   "n": "Rebords sud des plateaux de Baque et de Mourenayre Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8695": {
+   "n": "Plateau de Marsolan Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8696": {
+   "n": "Ensemble de tulipes et messicoles de Marsolan a La Romieu Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8697": {
+   "n": "Bois de Broustes et grottes proches Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8698": {
+   "n": "Aven d'Averon et vallee de l'Auloue avoisinante Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8699": {
+   "n": "Bois de Las Gouleres Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8700": {
+   "n": "vallee de l'auloue et ses coteaux a ordan-larroque Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8701": {
+   "n": "Etang, perte et resurgence de l'Oeil et du Trou du diable Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8702": {
+   "n": "Foret de Gondrin Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8703": {
+   "n": "Lande du Broc Blanc Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8704": {
+   "n": "Vieux Rhone a Bourg-les-Valence Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8705": {
+   "n": "Tunnel de la Tenareze ou de Pomiro Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8706": {
+   "n": "Mare de Bazeilles Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8707": {
+   "n": "Mares temporaires de l´ancienne carriere de Cachiquet Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8711": {
+   "n": "Basse-vallee du Doux Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8712": {
+   "n": "GORGES DU DOUX, DU DUZON ET DE LA DARONNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-8713": {
    "n": "Coteau de la chapelle a Tournon-sur-Rhone Biological Reserve",
    "d": "2026-11-24",
+   "src": "world"
+  },
+  "FR-8720": {
+   "n": "Montagne de Crussol Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8721": {
+   "n": "Vallons de Jergne et de Trevalon Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8722": {
+   "n": "Vallons du Mialan et du Gibarlet Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "FR-8724": {
@@ -8338,6 +9513,11 @@
   "FR-8727": {
    "n": "Mares de Bas-Chassiers Biological Reserve",
    "d": "2026-11-24",
+   "src": "world"
+  },
+  "FR-8728": {
+   "n": "Pas du Pont et vallons alentours Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "FR-8729": {
@@ -8360,9 +9540,404 @@
    "d": "2026-11-24",
    "src": "world"
   },
+  "FR-8733": {
+   "n": "Ruisseau du Merdaret Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-8734": {
    "n": "Pelouse seche du Chatelar Biological Reserve",
    "d": "2026-11-24",
+   "src": "world"
+  },
+  "FR-8735": {
+   "n": "Prairie et coteau sec du ruisseau du Vaillet Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8736": {
+   "n": "Ruisseau le Trery Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8737": {
+   "n": "Etangs et prairies humides de Notre-Dame de l’Osier Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8738": {
+   "n": "Etang de Chantesse Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8739": {
+   "n": "Marais et riviere de la Leze Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8740": {
+   "n": "Marais de Cras (ou de Colombier) Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8741": {
+   "n": "Vallon de Biol et de Montfert Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8742": {
+   "n": "Foret de la Croix de Toutes Aures Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8743": {
+   "n": "Ruisseaux du Moulin, de la Combe noire et de Rival Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8744": {
+   "n": "Bois Bouchet Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8745": {
+   "n": "Tourbiere des Rivoires Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8748": {
+   "n": "Marais de Saint Hilaire Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8749": {
+   "n": "Etang du Plantier Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8751": {
+   "n": "Ruisseau des Eydoches Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8752": {
+   "n": "Etang du Marais Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8753": {
+   "n": "Etang du Fay Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8754": {
+   "n": "Etang Barbarin Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8755": {
+   "n": "Carriere de Coquaz Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8756": {
+   "n": "Boisements du Chateau de Luzy Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8758": {
+   "n": "Vallee de la Sanne Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8759": {
+   "n": "Le lac des Brosses Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8760": {
+   "n": "Prairies humides des Sables Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8762": {
+   "n": "Foret des Blaches Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8771": {
+   "n": "CARRIERE DE LA HOUVE 2 A CREUTZWALD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8773": {
+   "n": "FORET DOMANIALE DE BOUZONVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8774": {
+   "n": "foret domaniale de sierck au sud de sierck-les-bains Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8775": {
+   "n": "LES PELOUSES DES COLLINES DE MONTENACH Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8778": {
+   "n": "gite a chiropteres de landrecourt-lempire Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8779": {
+   "n": "VALLEE DE L'OUDRENNE ET AFFLUENTS A OUDRENNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8780": {
+   "n": "BOIS DE KOENIGSMACKER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8781": {
+   "n": "BOIS LE HELLOLZ A OUDRENNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8782": {
+   "n": "VALLEE DE LA CANNER ET AFFLUENTS D'ABONCOURT A KOENISMACKER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8783": {
+   "n": "FORET DE VALMESTROFF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8785": {
+   "n": "ANCIENNES CARRIERES DE GYPSE A VECKRING ET KLANG Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8786": {
+   "n": "ANCIENNES CASERNES DE VECKRING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8787": {
+   "n": "FORET DU HACKENBERG A VECKRING Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8788": {
+   "n": "BOIS DE KLANG Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8790": {
+   "n": "BOIS DE LUTTANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8791": {
+   "n": "BOIS DE VIGY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8792": {
+   "n": "FORET DE VILLERS-BEFEY A SAINT-HUBERT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8793": {
+   "n": "TUNNEL FERROVIAIRE DESAFFECTE DE SAINT-HUBERT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8794": {
+   "n": "FORET DU COMTE A HOMBOURG-BUDANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8808": {
+   "n": "LA CRUSNES EN AVAL DE BOISMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8809": {
+   "n": "PELOUSES A FONTOY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8812": {
+   "n": "VALLONS DU CONROY ET DU CHEVILLON DE SANCY A AVRIL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8813": {
+   "n": "PELOUSES CALCAIRES A ROSSELANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8814": {
+   "n": "FRICHE INDUSTRIELLE DE ROMBAS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8815": {
+   "n": "CARRIERE DES ANGES A MONTOIS-LA-MONTAGNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8816": {
+   "n": "LA GRANDE CARRIERE DE MALANCOURT-LA-MONTANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8818": {
+   "n": "VERGERS ET COTEAUX A PIERREVILLERS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8819": {
+   "n": "VERGERS DE MALBUTTE A MARANGE-SILVANGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8820": {
+   "n": "CARRIERES DE JAUMONT A RONCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8821": {
+   "n": "COTEAUX CALCAIRES DU RUPT DE MAD AU PAYS MESSIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8822": {
+   "n": "PELOUSES CALCAIRES SUR LA COTE A SAULNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8824": {
+   "n": "RUISSEAU LE SAULNY A SAULNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8833": {
+   "n": "CARRIERES D'ORIVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8840": {
+   "n": "PLATIER ROCHEUX DE GRANDCAMP Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8846": {
+   "n": "BAIE DES VEYS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8848": {
+   "n": "BOIS DU MOLAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8849": {
+   "n": "BOIS DU TRONQUAY ET DU QUESNAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8850": {
+   "n": "BOIS DE BAUGY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8851": {
+   "n": "FORET DE CERISY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8852": {
+   "n": "LE TROU DU DIABLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8853": {
+   "n": "CAVITE DE BEL-AIR Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8854": {
+   "n": "SITES A CHIROPTERES DE CERISY-LA-FORET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8855": {
+   "n": "COMBLES DE L'EGLISE DE VAUBADON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8856": {
+   "n": "ANCIENNES CARRIERES DE CAVIGNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8857": {
+   "n": "BASSE-VALLEE DE LA VIRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8858": {
+   "n": "MARAIS DU CANAL VIRE-TAUTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8859": {
+   "n": "MARAIS DE LA TAUTE ET DU LOZON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8860": {
+   "n": "LANDE BOISEE DE SAINT-PATRICE-DE-CLAIDS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8861": {
+   "n": "MARAIS DE LA SEVES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8862": {
+   "n": "MARAIS DES BASSES-VALLEES DE LA DOUVE ET DE LA SEVES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8863": {
+   "n": "MARAIS DU MERDERET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8864": {
+   "n": "MARAIS DE LA MOYENNE-VALLEE DE LA DOUVE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8865": {
+   "n": "MARAIS DE LA VALLEE DU GORGET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8866": {
+   "n": "CARRIERE DE FRESVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8867": {
+   "n": "BOISEMENTS TOURBEUX, PRAIRIES TOURBEUSES ET BAS-MARAIS D'EROUDEVILLE Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "FR-8887": {
@@ -8375,9 +9950,854 @@
    "d": "2026-11-27",
    "src": "world"
   },
+  "FR-8908": {
+   "n": "MARAIS DE LA MARE DU DAIM Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8909": {
+   "n": "PRAIRIES HUMIDES DES CRIQUES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8911": {
+   "n": "PRAIRIES HUMIDES DE LA SELLERAIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8916": {
+   "n": "LES ILES SAINT-MARCOUF Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8920": {
+   "n": "LANDE DU POTEAU DE QUINEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8925": {
+   "n": "ESTRAN DE TATIHOU / LA HOUGUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8927": {
+   "n": "lande de surville Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8928": {
+   "n": "mouliere infralittorale de barfleur Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8947": {
+   "n": "LANDES DE L'ANSE DU BRICK Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8949": {
+   "n": "LANDES DU FORT DE BRETTEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8953": {
+   "n": "DUNES ET MARAIS DE COLLIGNON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8954": {
+   "n": "LANDES AUTOUR DE TOURLAVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8955": {
+   "n": "LANDES DE LA MONTAGNE DU ROULE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8960": {
+   "n": "LA POUDRIERE DE LA VALETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8971": {
+   "n": "ILOTS ET ESTRAN ROCHEUX DE LA HAGUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8973": {
+   "n": "FALAISES D'AUDERVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8974": {
+   "n": "ANSE D'ECALGRAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8978": {
+   "n": "LANDES FALAISES ET PLATIER ROCHEUX D'HERQUEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8980": {
+   "n": "LANDES DE VAUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8982": {
+   "n": "MARES ET DUNES DE VAUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8983": {
+   "n": "MASSIF DUNAIRE DE BIVILLE VASTEVILLE ET HEAUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8985": {
+   "n": "LANDES DE SAINT-NAZAIRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8986": {
+   "n": "HETRAIE DU CHATEAU DE BEAUMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8987": {
+   "n": "VALLON DU RUISSEAU DE BIVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8989": {
+   "n": "LANDES DE SAINTE-CROIX-HAGUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8990": {
+   "n": "CAP DE FLAMANVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8995": {
+   "n": "ANCIENNES FALAISES D'AMFREVILLE ET RANVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-8997": {
+   "n": "CANAL DU PONT DE COLOMBELLES A LA MER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9013": {
+   "n": "MARAIS DE LA ROSIERE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9015": {
+   "n": "VALLEE DU DAN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9021": {
+   "n": "FALAISES DU PAYS D'AUGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9027": {
+   "n": "LES ALLUVIONS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9030": {
+   "n": "LE BOIS DE LA CHARRIERE SAINT-GERMAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9031": {
+   "n": "LE BOIS DE LA PLANTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9032": {
+   "n": "LE BOIS DE GRESTAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9033": {
+   "n": "L'ANCIENNE CARRIERE DU MONT COUREL A BERVILLE-SUR-MER ET FATOUVILLE-GRESTAIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9035": {
+   "n": "LES PRAIRIES DE SAINT-PIERRE-DU-VAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9036": {
+   "n": "LES LANDES DE CONTEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9037": {
+   "n": "LES PRAIRIES ET LES LANDES DE LA COTE AU SANG A FOULBEC Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9038": {
+   "n": "LE BOIS DE LA SEBIRERIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9039": {
+   "n": "LE BOIS DU VAL DE LA CORBIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9040": {
+   "n": "LE BOIS DU VAL JOUEN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9042": {
+   "n": "LES PRAIRIES ALLUVIALES DE LA BASSE VALLEE DE LA RISLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9043": {
+   "n": "LE COTEAU DES GRANDES BRUYERES À SAINT-SAMSON-DE-LA-ROQUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9044": {
+   "n": "LE VALLON FORESTIER DE LA BOISSAYE A BOUQUELON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9045": {
+   "n": "LA FALAISE DES GRANDES ROQUES A SAINT-SAMSON-DE-LA-ROQUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9046": {
+   "n": "LE BLANC BANC A SAINT-SAMSON-DE-LA-ROQUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9047": {
+   "n": "LE MARAIS ALLUVIAL DE QUILLEBEUF-SUR-SEINE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9048": {
+   "n": "LE MARAIS VERNIER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9049": {
+   "n": "LE MARAIS VERNIER ALLUVIAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9050": {
+   "n": "LES MARES PRAIRIALES A SAINTE-OPPORTUNE-LA-MARE ET SAINT-THURIEN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9051": {
+   "n": "LE BOIS DE POURTOUR DE MARAIS-VERNIER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9052": {
+   "n": "LES MARAIS D'AIZIER ET DE VIEUX-PORT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9053": {
+   "n": "LE MARAIS DE LA VAQUERIE A VATTEVILLE-LA-RUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9054": {
+   "n": "LES MARAIS DE LA BOUCLE DE BROTONNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9055": {
+   "n": "LA CAVITE DE LA BERANGUERIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9056": {
+   "n": "LA CAVITE DU BOIS DE SAINT-LAURENT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9057": {
+   "n": "LES PRAIRIES A L'EST DE PONT-AUDEMER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9058": {
+   "n": "LES PRAIRIES DU RICQUE DES CAILLOUX ET DE LA RIVIERE DES ECHAUDES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9059": {
+   "n": "LES PRAIRIES ET LES ETANGS DE LA MULOTIERE ET DE LA THILLAIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9060": {
+   "n": "LE BOIS DU VAL ACCARD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9061": {
+   "n": "LE CHENE À LA VIERGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9062": {
+   "n": "LE ROND DE BEUVRON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9063": {
+   "n": "LE BOIS D'AVRANCHES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9064": {
+   "n": "LES PRES DE MORIGNY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9065": {
+   "n": "LA PETITE VALLEE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9067": {
+   "n": "LES PRAIRIES DE LA VERONNE AMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9068": {
+   "n": "LES PRAIRIES DU BOURGOIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9069": {
+   "n": "LES PRAIRIES ET LES BOIS DU CALVAIRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9070": {
+   "n": "LE BOURG DE SELLES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9071": {
+   "n": "LE BOIS DE LA VALLEE DES QUATRE CHENES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9072": {
+   "n": "LA VALLEE DU LEME Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9073": {
+   "n": "LA FORET DE BRETEUIL ET LA FORET DE CONCHES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9074": {
+   "n": "L'ETANG DE LA PIERRE BLANCHE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9075": {
+   "n": "LE TALUS ET LE CHEMIN DE LA BRIQUETTERIE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9076": {
+   "n": "LA MARE AU NORD DU ROND DE PIERRE ARIEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9077": {
+   "n": "LA MARE DU BOIS HAUBEY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9078": {
+   "n": "LA MARE DE LA LIGNE DE LA BERGERE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9079": {
+   "n": "LA MARE A L'OUEST DU ROND DE NEMOURS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9080": {
+   "n": "LA MARE DU ROND DE NEMOURS Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9081": {
+   "n": "LA MARE DU CHEMIN VICINAL DE COUPE-GORGE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9082": {
+   "n": "LE VALLON DES MARES GERMELLES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9083": {
+   "n": "carrieres de bissey Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9084": {
+   "n": "LA LANDE BOISEE À LA HAIE-DE-LYRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9085": {
+   "n": "LA FIEFFE GERARD Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9087": {
+   "n": "LA RISLE DE SAINT-PIERRE À TRISAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9088": {
+   "n": "LA VALLEE DE LA RISLE DU BOIS DU GOUFFRE AUX PRAIRIES DU ROUGE MOULIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9089": {
+   "n": "LA MARE DE LA LIGNE DU COURANT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9090": {
+   "n": "LE CARREFOUR D830 ET D174 Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9091": {
+   "n": "LA MARE DES DOUVES DE LIERRU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9092": {
+   "n": "LA MARE DE LA NOETTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9093": {
+   "n": "LA MARE DE LA NOATTE DE LIERRU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9094": {
+   "n": "LA MARE DES VALLEES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9095": {
+   "n": "LA MAISON LESAIRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9096": {
+   "n": "LES BORDS DE LA RN 830 Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9097": {
+   "n": "LA MARE DU CHEMIN DU MARTEAU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9098": {
+   "n": "LA MARE DU FAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9099": {
+   "n": "LA MARE DES CHENES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9100": {
+   "n": "LA MARE DE LA LIGNE DU CHESNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9101": {
+   "n": "LES MARES DU ROND DES 10 MARES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9102": {
+   "n": "L'ETANG DE BRETEUIL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9103": {
+   "n": "LA LANDE HUMIDE BOISEE DU LESMEVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9104": {
+   "n": "L'ETANG ET LE BOIS HUMIDE DES HAUTES CRIERES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9105": {
+   "n": "LA LISIERE ENTRE BEAUFOUR ET LES HAUTES LANDES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9106": {
+   "n": "LE MOULIN DE CHETIVET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9107": {
+   "n": "LES PRES BEAUDOIN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9108": {
+   "n": "LA HAUTE VALLEE DE L'ITON, LA FORET DE BOURTH Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9109": {
+   "n": "LA PIERRE DE LA GOUE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9110": {
+   "n": "LES PRAIRIES DE L'ITON A GOUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9114": {
+   "n": "LANDES DE SCIOTOT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9116": {
+   "n": "CAP DU ROZEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9124": {
+   "n": "PLATIERS ROCHEUX DE CARTERET A ST-GERMAIN-S/-AY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9135": {
+   "n": "ESTUAIRE DE L'AY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9137": {
+   "n": "DUNES DE PIROU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9138": {
+   "n": "MARAIS DE PIROU Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9139": {
+   "n": "HAVRE DE GEFFOSSES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9140": {
+   "n": "DUNES DE GOUVILLE-SUR-MER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9141": {
+   "n": "MARAIS DE GOUVILLE-SUR-MER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9143": {
+   "n": "HAVRE DE BLAINVILLE-SUR-MER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9145": {
+   "n": "ESTUAIRE DE LA SIENNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9146": {
+   "n": "HAVRE DE REGNEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9148": {
+   "n": "DUNES ET MARAIS D'ANNOVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9149": {
+   "n": "ESTUAIRE DE LA VANLEE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9150": {
+   "n": "HAVRE DE LA VANLEE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9154": {
+   "n": "ESTRAN ROCHEUX DE GRANVILLE A JULLOUVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9156": {
+   "n": "HAVRE DU THAR Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9158": {
+   "n": "FALAISES DE CAROLLES ET CHAMPEAUX ET ESTRAN ROCHEUX Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
   "FR-9162": {
    "n": "MARAIS DE LA BRETECHE Biological Reserve",
    "d": "2026-11-24",
+   "src": "world"
+  },
+  "FR-9167": {
+   "n": "ILOT DU GRAND CHEVRET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9169": {
+   "n": "ILE DE CEZEMBRE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9171": {
+   "n": "LES FALAISES ET LES VALLEUSES DE L'ESTUAIRE DE LA SEINE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9174": {
+   "n": "LE VALLON DE ROGERVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9179": {
+   "n": "LE FOND DE NERVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9188": {
+   "n": "LA VALLEUSE DU FOURQUET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9191": {
+   "n": "LA VALLEUSE D'ANTIFER - LA FALAISE D'AVAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9192": {
+   "n": "LA VALLEUSE D'ETRETAT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9193": {
+   "n": "LA CAVITE ET LE PARC DU CHATEAU DE FREFOSSE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9194": {
+   "n": "LA CAVITE DU PARLEMENT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9195": {
+   "n": "LA CAVITE DES SERVAINS, LES PRAIRIES ET BOIS DE PENTE DE LA CALLOUTERIE ET DES MOINES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9196": {
+   "n": "LE BOIS DU PETIT ROUGEMARE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9197": {
+   "n": "LA CAVITE DE LA MAISON DU GARDE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9198": {
+   "n": "LE BOIS DES LOGES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9199": {
+   "n": "LA CAVITE DE LA RONCIERE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9200": {
+   "n": "LE COTEAU CALCICOLE DU FOND DE BENOUVILLE ET DU PETIT VAL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9203": {
+   "n": "LA VALLEUSE DE VAUCOTTES Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9209": {
+   "n": "LE BOIS DU MONT CRIQUET Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9211": {
+   "n": "LA CAVITE DU BOIS DE LA FRESNAY Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9212": {
+   "n": "LE BOISEMENT DE LA VALLEE DU COMMERCE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9213": {
+   "n": "LES FALAISES DE TANCARVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9214": {
+   "n": "LE MARAIS DE RADICATEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9215": {
+   "n": "L'ESTUAIRE DU COMMERCE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9216": {
+   "n": "LE BOIS D'HARCOURT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9217": {
+   "n": "LE BOIS ENTRE LA COTE DES FORGES ET LA RUE DE CORNEVILLE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9218": {
+   "n": "LA CAVITE DE LA FORET DU PLATON Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9219": {
+   "n": "LA CAVITE DU BOIS DU CHENE À LA BANEL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9220": {
+   "n": "LE BOIS DU VALLON DE LA COURTE COTE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9221": {
+   "n": "LA CAVITE DU BOIS DE BREHOUL Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9222": {
+   "n": "foret des loges Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9223": {
+   "n": "LA VASIERE DE LA SEINE A PETIVILLE, SAINT-MAURICE-D'ETELAN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9224": {
+   "n": "LE MARAIS DE PETIVILLE, SAINT-MAURICE-D'ETELAN Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9225": {
+   "n": "LES CAVITES DU BOIS DE CAUMONT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9227": {
+   "n": "LE BOIS DE VILLEQUIER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9228": {
+   "n": "LA FORET DE BROTONNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9229": {
+   "n": "LE VALLON DE COURT VAL A TROUVILLE-LA-HAULE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9230": {
+   "n": "LES CAVITES DE SAINTE-CROIX-SUR-AIZIER Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9231": {
+   "n": "LA MARE TONNE EN FORÊT DE BROTONNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9232": {
+   "n": "LA MARE DE BOURNEVILLE EN FORET DE BROTONNE Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9233": {
+   "n": "LES MARAIS DE VATTEVILLE-LA-RUE, SAINT-NICOLAS-DE-BLIQUETUIT ET NOTRE-DAME-DE-BLIQUETUIT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9234": {
+   "n": "LA PRAIRIE SILICEUSE DE NOTRE-DAME DE BLIQUETUIT Biological Reserve",
+   "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9235": {
+   "n": "LES PRAIRIES HUMIDES DU PETIT WUY À LA MAILLERAYE-SUR-SEINE Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "GB-0761": {
@@ -8433,6 +10853,11 @@
   "LU-0053": {
    "n": "Ourdall Promenade Natura 2000",
    "d": "2026-11-11",
+   "src": "world"
+  },
+  "MF-0006": {
+   "n": "Babit Point Biological Reserve",
+   "d": "2026-12-03",
    "src": "world"
   },
   "RU-0347": {
@@ -10407,5 +12832,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

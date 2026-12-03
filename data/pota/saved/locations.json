@@ -2838,7 +2838,7 @@
 },
 {
 "locationDesc":"FR-ARA",
-"parks":2331
+"parks":2298
 },
 {
 "locationDesc":"FR-BFC",
@@ -2846,7 +2846,7 @@
 },
 {
 "locationDesc":"FR-BRE",
-"parks":975
+"parks":959
 },
 {
 "locationDesc":"FR-COR",
@@ -2862,11 +2862,11 @@
 },
 {
 "locationDesc":"FR-GES",
-"parks":1267
+"parks":1140
 },
 {
 "locationDesc":"FR-HDF",
-"parks":678
+"parks":663
 },
 {
 "locationDesc":"FR-IDF",
@@ -2874,15 +2874,15 @@
 },
 {
 "locationDesc":"FR-NAQ",
-"parks":993
+"parks":987
 },
 {
 "locationDesc":"FR-NOR",
-"parks":1014
+"parks":788
 },
 {
 "locationDesc":"FR-OCC",
-"parks":1626
+"parks":1584
 },
 {
 "locationDesc":"FR-PAC",
@@ -2890,7 +2890,7 @@
 },
 {
 "locationDesc":"FR-PDL",
-"parks":621
+"parks":602
 },
 {
 "locationDesc":"GA-ES",
@@ -3058,7 +3058,7 @@
 },
 {
 "locationDesc":"GB-DGY",
-"parks":139
+"parks":140
 },
 {
 "locationDesc":"GB-DND",
@@ -5934,7 +5934,7 @@
 },
 {
 "locationDesc":"MF-MF",
-"parks":23
+"parks":22
 },
 {
 "locationDesc":"MG-AS",
@@ -7606,7 +7606,7 @@
 },
 {
 "locationDesc":"PL-SK",
-"parks":146
+"parks":147
 },
 {
 "locationDesc":"PL-SL",
@@ -11065,6 +11065,6 @@
 "parks":8
 }
 ],
-"saved":1796210284,
+"saved":1796300507,
 "source":"all_parks_ext.csv"
 }
