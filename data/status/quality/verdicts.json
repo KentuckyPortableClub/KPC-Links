@@ -1,0 +1,16 @@
+{
+ "about": "For the KY-FINISH key (4 Dec 2026). The website Release promotes Kentucky only when sha is the full commit that holds the new data/ky-answer-key.json AND areas.KY RELEASE-READY is YES. The owner said yes in chat on 4 Dec 2026 at 12:19 PM; merging this pull request is his acceptance.",
+ "sha": "94a0c3a0ecb479ac8978be392cc13d23d231f3cf",
+ "areas": {
+  "KY": {
+   "RELEASE-READY": "YES",
+   "no_worse_than_live": true,
+   "parks": 193,
+   "parks_with_outline": 193,
+   "from": "PC v2 key build 2026-12-03-194456, made by 6-TOOLS\\KY-RELEASE-FILES with KY-KEEP-LIVE.csv, then KY-FINISH-DEC4 (Kentucky Ridge State Forest gains the Kentucky Ridge Forest WMA tract)",
+   "checked": "KY-CHECK-ALL-193-DEC4.csv (193 parks one by one) and KY-FINISH-DEC4.csv (the 12 not-clean parks plus 3 the audit doubted, all settled: 14 keep their outline, 1 changes; none is the wrong land that we know of; 3 are the right land but only part of the park). Checked again by KY-FINISH-CHECK-DEC4.md.",
+   "changes_on_the_website": "4 parks change outline: US-4689 Kentucky Ridge State Forest (adds the Kentucky Ridge Forest WMA tract, also park US-10141; about 15,300 ac vs 15,251), US-1277 Cumberland Falls (park outline alone, 1,899 ac vs 1,895; owner 11:15), US-10104 Red River (adds the Forest Service lower-gorge outline; about 3,360 ac), US-10102 Pine Mountain State Trail (adds 4 state land fund trail tracts; about 2,300 ac vs 2,606.5). The added outlines ride in ky-padus-parks.geojson (5 new features). 189 keep their outlines. See KY-FINISH-SIDE-BY-SIDE-DEC4.csv.",
+   "checked_by": "KPC owner (yes in chat 4 Dec 2026 12:19 PM); checked twice by a second reader (KY-FINISH-CHECK and CHECK2)"
+  }
+ }
+}
