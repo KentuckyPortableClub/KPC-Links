@@ -3,6 +3,7 @@
   "KPC-Data/kpc-answer-sheet-check.yml",
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-convert-layers.yml",
+  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-detective.yml",
   "KPC-Data/kpc-engine.yml",
   "KPC-Data/kpc-eu-alerts.yml",
@@ -11,17 +12,21 @@
   "KPC-Data/kpc-hardlook.yml",
   "KPC-Data/kpc-helpers.yml",
   "KPC-Data/kpc-map-pictures.yml",
+  "KPC-Data/kpc-pages-sync.yml",
   "KPC-Data/kpc-park-pages.yml",
   "KPC-Data/kpc-picture-trace.yml",
   "KPC-Data/kpc-quality-sample.yml",
   "KPC-Data/kpc-scoreboard.yml",
   "KPC-Data/kpc-storage.yml",
   "KPC-Data/kpc-watch.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-youtube-comments.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "kpc-bot-queue.yml",
   "kpc-discord-watch.yml",
+  "kpc-fb-comments.yml",
+  "kpc-hunters.json",
   "kpc-pota-discord.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
@@ -376,7 +381,7 @@
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-04T11:11+00:00",
+ "checked": "2026-12-04T18:23+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3288,7 +3293,7 @@
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5428094
+   "b": 5428208
   },
   "L:kpc-events-auto.json": {
    "b": 20792
