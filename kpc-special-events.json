@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T12:22:00Z",
+ "updated": "2026-12-04T11:11:51Z",
  "stations": [
   {
    "title": "Amateur Radio Software Award",
@@ -36,23 +36,6 @@
    "note": ", SANDPOINT, ID. Quarter Century Wireless Association, Inc.. 3.540/7.035/14.040/21.050/28.050 CW 3.810/7.244/14.262/21.365/SSB 28.325 SSB Standard FT8/FT4 frequencies. Certificate & QSL. John R Kludt, Activity Manager, 1613 POPLAR ST, SANDPOINT, ID 83864-2081."
   },
   {
-   "title": "DECEMBER 3 INTERNATIONAL DAY OF PERSONS WITH DISABILITIES",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "times": "0800Z-1300Z",
-   "call": "TC3DIS",
-   "calls": [
-    "TC3DIS"
-   ],
-   "where": "Kınık, IZMIR, TURKEY",
-   "st": "",
-   "by": "TRAC",
-   "freqs": "7 MHZ 10 MHZ 14 MHZ 21 MHZ",
-   "qsl": "Certificate",
-   "url": "",
-   "note": ", Kınık, IZMIR, TURKEY. TRAC. 7 MHZ 10 MHZ 14 MHZ 21 MHZ . Certificate. TRAC QSL BUREU Güllük / ANTALYA / TURKIYE, P.K.73, Güllük, Passaic 07055, TURKEY."
-  },
-  {
    "title": "W2W Pearl Harbor Day Commemoration",
    "start": "2026-12-04",
    "end": "2026-12-14",
@@ -86,6 +69,23 @@
    "qsl": "QSL",
    "url": "https://www.clarkcountyarc.org",
    "note": ", Bethlehem, IN. Clark County Amateur radio club of Indiana . 7.180. QSL. Clark County Amateur Radio Club , c/o N9DPR ( secretary ) , P.O.Box 201, Sellersburg, IN 47172."
+  },
+  {
+   "title": "Pearl Harbor Remembrance - Road To Victory Military Museum",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "times": "1300Z-2000Z",
+   "call": "K4V",
+   "calls": [
+    "K4V"
+   ],
+   "where": "Stuart, FL",
+   "st": "FL",
+   "by": "Martin County Amateur Radio Assoc.",
+   "freqs": "14.280",
+   "qsl": "Certificate",
+   "url": "https://mcaraweb.com/event-6851842",
+   "note": ", Stuart, FL. Martin County Amateur Radio Assoc.. 14.280. Certificate. Martin County Amateur Radio Assoc., P.O. Box 1901, Stuart, FL 34995."
   },
   {
    "title": "Punta Gorda Military Heritage Museum 25th Anniversary",
@@ -359,6 +359,23 @@
    "note": ", Milwaukee, WI. Milwaukee Radio Amateurs' Club. 7.250 14.250 28.490. Certificate. Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. The Milwaukee Radio Amateur's Club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area. Join our celebration and contact W9RH/110. All QSOs will be sent a commemorative certificate if requested by email. Vis"
   },
   {
+   "title": "336th ANNIVERSARY OF TUMACACORI MISSION",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "times": "1700Z-2100Z",
+   "call": "WE7GV",
+   "calls": [
+    "WE7GV"
+   ],
+   "where": "Sahuarita, AZ",
+   "st": "AZ",
+   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
+   "freqs": "14.242 14.245 14.247",
+   "qsl": "Certificate & QSL",
+   "url": "",
+   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
+  },
+  {
    "title": "Discovery of Gold in California 179th Anniversary Special Event Station",
    "start": "2027-01-23",
    "end": "2027-01-25",
@@ -391,6 +408,23 @@
    "qsl": "Certificate",
    "url": "https://amrally.com",
    "note": ", Global, OT. AM Rally. 1880 3880 7290 14286. Certificate. N/A, N/A, N/A, OT."
+  },
+  {
+   "title": "GVARC LADIES VALENTINE'S DAY EVENT",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "times": "1700Z-2100Z",
+   "call": "WE7GV",
+   "calls": [
+    "WE7GV"
+   ],
+   "where": "Sahuarita, AZ",
+   "st": "AZ",
+   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
+   "freqs": "14.242 14.245 14.247",
+   "qsl": "Certificate & QSL",
+   "url": "",
+   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
   }
  ],
  "yearly": [
@@ -450,6 +484,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (23)"
+  "ARRL": "ok (25)"
  }
 }

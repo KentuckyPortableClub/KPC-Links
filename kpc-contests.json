@@ -1,104 +1,6 @@
 {
- "updated": "2026-12-03T12:22:15Z",
+ "updated": "2026-12-04T11:12:05Z",
  "week": [
-  {
-   "name": "Walk for the Bacon QRP Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h41ln",
-   "when": "0000Z-0100Z, Dec 3 and 0200Z-0300Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-03T00:00Z",
-     "2026-12-03T01:00Z"
-    ],
-    [
-     "2026-12-04T02:00Z",
-     "2026-12-04T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "SKCC Sprint Europe",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h243p",
-   "when": "2000Z-2200Z, Dec 3",
-   "segs": [
-    [
-     "2026-12-03T20:00Z",
-     "2026-12-03T22:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC FT4 Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hoenp",
-   "when": "0100Z-0130Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-04T01:00Z",
-     "2026-12-04T01:30Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Weekly RTTY Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hp9j5",
-   "when": "0145Z-0215Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-04T01:45Z",
-     "2026-12-04T02:15Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzbpi",
-   "when": "0200Z-0330Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-04T02:00Z",
-     "2026-12-04T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnj98",
-   "when": "0230Z-0300Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-04T02:30Z",
-     "2026-12-04T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "K1USN Slow Speed Test",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdot5",
@@ -480,67 +382,59 @@
    ],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3eio",
+   "when": "0000Z-0500Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T00:00Z",
+     "2026-12-10T05:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hawcy",
+   "when": "0300Z-0400Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T03:00Z",
+     "2026-12-10T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbyxu",
+   "when": "0700Z-0800Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T07:00Z",
+     "2026-12-10T08:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "Walk for the Bacon QRP Contest",
-   "url": "https://qrpcontest.com/pigwalk40",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-03T00:00Z",
-     "2026-12-04T03:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "7",
-   "exch": "Max 13 WPM; RST, SPC, name, mbr or pwr"
-  },
-  {
-   "name": "NRAU 10m Activity Contest",
-   "url": "https://nrau.net",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-03T18:00Z",
-     "2026-12-03T22:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE",
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "28",
-   "exch": "RS(T), 6-char grid"
-  },
-  {
-   "name": "SKCC Sprint Europe",
-   "url": "https://www.skccgroup.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-03T20:00Z",
-     "2026-12-03T22:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28,50",
-   "exch": "RST, SPC, name, mbr or \"none\""
-  },
   {
    "name": "ARRL 160-Meter Contest",
    "url": "https://www.arrl.org/160-meter",
@@ -1939,7 +1833,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (31)",
-  "CORRAL": "ok (38)"
+  "WA7BNM": "ok (28)",
+  "CORRAL": "ok (35)"
  }
 }
