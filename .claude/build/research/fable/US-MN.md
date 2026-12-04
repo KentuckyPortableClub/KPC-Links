@@ -39,3 +39,4 @@ Chat 8 (Oct 30): look-up 8-mn-dnrunits queried MN DNR Management Units (layer 3,
 | US-13678 | Lost Lake Peatland Natural Area | new park (POTA, found 2026-11-30); pin 47.8166, -92.4036 | R-G7 step 1 | why-not: new park, no outline yet (GIS hunter areas-run + look-up read started) | 10 (bot) | 2026-11-30 |
 | US-13677 | Owens Wildlife Management Area | new park (POTA, found 2026-11-30); pin 47.8455, -92.6892 | R-G7 step 1 | why-not: new park, no outline yet (GIS hunter areas-run + look-up read started) | 10 (bot) | 2026-11-30 |
 | US-13676 | Bronk State Trail | new park (POTA, found 2026-11-30); pin 44.0419, -91.7417 | R-G7 step 1 | why-not: new park, no outline yet (GIS hunter areas-run + look-up read started) | 10 (bot) | 2026-11-30 |
+| US-13680 | Moon Valley Wildlife Management Area | new park (POTA, found 2026-12-04); pin 44.1117, -92.6156 | R-G7 step 1 | why-not: new park, no outline yet (GIS hunter areas-run + look-up read started) | 10 (bot) | 2026-12-04 |

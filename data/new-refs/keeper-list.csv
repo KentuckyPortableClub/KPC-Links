@@ -1,4 +1,5 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13680,Moon Valley Wildlife Management Area,44.1117,-92.6156,POTA,new,2026-12-04,47350436810,kpc_new_refs
 US-3494,Albert & Bessie Kronkosky State Natural Area,29.74,-98.8371,POTA,new,2026-12-02,46900669465,kpc_new_refs
 US-4072,Fort Polk North Wildlife Management Area,31.3764,-93.2514,POTA,renamed,2026-12-01,46670335230,kpc_new_refs
 US-10563,Fort Polk-Vernon Wildlife Management Area,31.0426,-92.9831,POTA,renamed,2026-12-01,46670335230,kpc_new_refs
@@ -11,4 +12,3 @@ US-13676,Bronk Management Area,44.0419,-91.7417,POTA,new,2026-11-30,46442658613,
 US-13675,Muddygut Wildlife Management Area,37.8946,-82.6933,POTA,new,2026-11-30,46442658613,kpc_new_refs
 US-13674,Crow Creek Wildlife Management Area,36.8451,-85.2013,POTA,new,2026-11-30,46442658613,kpc_new_refs
 US-12925,Thibodeau State Fish and Wildlife Area,46.9525,-113.612,POTA,renamed,2026-11-30,46442658613,kpc_new_refs
-US-13673,Chimney Point State Historic Site,44.036,-73.4197,POTA,new,2026-11-27,46071470416,kpc_new_refs
