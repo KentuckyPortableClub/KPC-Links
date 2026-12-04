@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 13:26",
+ "updated": "2026-12-04 13:35",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -240,9 +240,9 @@
    "link": "https://fw.ky.gov/Alerts/Pages/Rolling-Fork-WMA-Changes.aspx",
    "routine": false,
    "first": "2026-12-04",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": []
   }
  },
