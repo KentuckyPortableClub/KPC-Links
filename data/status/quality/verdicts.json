@@ -1,6 +1,6 @@
 {
  "about": "For the KY-FINISH key (4 Dec 2026). The website Release promotes Kentucky only when sha is the full commit that holds the new data/ky-answer-key.json AND areas.KY RELEASE-READY is YES. The owner said yes in chat on 4 Dec 2026 at 12:19 PM; merging this pull request is his acceptance.",
- "sha": "94a0c3a0ecb479ac8978be392cc13d23d231f3cf",
+ "sha": "4ac317cb09c44ae9f5e130265e7a26d7255e3276",
  "areas": {
   "KY": {
    "RELEASE-READY": "YES",
