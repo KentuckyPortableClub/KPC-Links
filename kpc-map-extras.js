@@ -12,7 +12,10 @@
 if (!window.L) return;
 /* PR1 Nov 2 (Brandon): guests do not see unreviewed 2-fer / 3-fer information (the Oct 10 ky-overlaps.geojson and the
    park file's tf lists); members still see it. Same rule as kpc-park-control.js (Oct 17). Undo: set GUEST to false. */
-const GUEST = !!(window.KPCGate && !window.KPCGate.member()), SOON = '2-fer and 3-fer information coming soon!';
+const GUEST = !!(window.KPCGate && !window.KPCGate.member()),
+  /* Dec 4 2026 (KPC owner): while kpc-gate.js hides the 2-fers from real visitors (html.kpc-nomap), the Park Overlaps
+     switch, its legend and its 'coming soon' line are left out for everyone, and the overlap file is not read. */
+  NOMAP = document.documentElement.classList.contains('kpc-nomap'), SOON = '2-fer and 3-fer information coming soon!';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KY = 'https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/';
 const OFFICIAL = [
@@ -223,7 +226,7 @@ let OVL = null;
 /* Nov 11 (job 3): Kentucky (and Canada) map files come from data/released through KPCREL (the block in kpc-gps.js / kpc-padus-layer.js /
    kpc-bounds.js / kpc-us-planner.js on this page; waited for when it loads later). Not there or not loaded = null: never the working copy. */
 const kpcRel=(p,old)=>(window.KPCREL?Promise.resolve(window.KPCREL):new Promise(r=>{const d=()=>r(window.KPCREL||null);if(document.readyState==='complete')return d();addEventListener('kpcrel',d,{once:true});addEventListener('load',d,{once:true})})).then(K=>K?K.get(p,old):null).catch(()=>null);
-function overlapData(){if (GUEST) return Promise.resolve({type:'FeatureCollection', features:[]}); return OVL || (OVL = kpcRel('ky-overlaps.geojson', p => fetch(p + '?v=20261013g', {cache:'force-cache'})).then(j => {if(!j)throw Error('the saved copy did not load');return j}))}   /* Nov 11 (job 3): released ky/ky-overlaps.geojson */
+function overlapData(){if (GUEST || NOMAP) return Promise.resolve({type:'FeatureCollection', features:[]}); return OVL || (OVL = kpcRel('ky-overlaps.geojson', p => fetch(p + '?v=20261013g', {cache:'force-cache'})).then(j => {if(!j)throw Error('the saved copy did not load');return j}))}   /* Nov 11 (job 3): released ky/ky-overlaps.geojson */
 /* POTA refs → [{kind, other refs, areas}] for cards */
 function overlapIndex(){return overlapData().then(gj => {const idx = new Map();
  for (const f of gj.features) {const p = f.properties, refs = p.pota.map(r => r[0]);
@@ -312,7 +315,7 @@ function attach(map, opt){
  opt = opt || {};
  const KEY = 'kpcx_' + (opt.key || 'map');
  const st = Object.assign({P:false, E:false, O:false}, store.get(KEY, {}));
- if (GUEST) st.O = false;
+ if (GUEST || NOMAP) st.O = false;
  map.createPane('kxov').style.zIndex = 450;
  map.createPane('kxovl').style.zIndex = 455;
  map.createPane('kxpin').style.zIndex = 590;
@@ -455,7 +458,7 @@ function attach(map, opt){
    ${opt.addStop ? '<div class="kx-lg"><span class="kx-key mine"></span>Gold numbered pin = your stop or your spot</div>' : ''}
    <div class="kx-lg">🅿️ parking · 🚗 pull-off · 🚪 entrance · 🚧 gate · 🥾 trailhead · ⛵ boat access</div>
    <div class="kx-stat" data-kxstat></div>
-   <div class="kx-h">Park Overlaps</div>
+   ${NOMAP ? '' : `<div class="kx-h">Park Overlaps</div>
    ${GUEST ? `<div class="kx-stat">${SOON}</div>` : `<label><input type="checkbox" data-kx="O">Show Park Overlaps</label>
    <div data-kxlegend hidden>
     <div class="kx-lg"><span class="kx-sw" style="background:#f2c230;border:2px solid #a67c00"></span>Possible POTA 2-Fer (2+ POTA refs)</div>
@@ -464,7 +467,7 @@ function attach(map, opt){
     <div class="kx-lg"><span class="kx-sw" style="background:#a66bd3;border:2px solid #5e2d82"></span>POTA + WWFF or other combo</div>
     <div class="kx-lg"><span class="kx-sota" style="width:16px;height:16px;font-size:9px">▲</span>SOTA summit inside a POTA park</div>
     <div class="kx-stat">Tap a highlight for details. Do your own research before activating.</div>
-   </div>`}`;
+   </div>`}`}`;
  if (opt.panel) {
   /* the options live in the "Map layers" dropdown above the map (KPCX.layerBar section) */
   const d = opt.panel; d.classList.add('kx-box-in'); d.innerHTML = BOXHTML;
@@ -504,7 +507,7 @@ function attach(map, opt){
  else fetch('kpc-ky-data.json', {cache:'force-cache'}).then(r => r.json()).then(j => addStatic(j.parks)).catch(() => {});
  apply();
  return {
-  setOverlaps(v){st.O = !!v && !GUEST; apply()},
+  setOverlaps(v){st.O = !!v && !GUEST && !NOMAP; apply()},
   overlapsOn(){return !!st.O},
   set(k, v){st[k] = !!v; apply()},
   state(){return Object.assign({}, st)},
