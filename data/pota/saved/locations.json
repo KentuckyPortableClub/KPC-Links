@@ -8606,7 +8606,7 @@
 },
 {
 "locationDesc":"SE-AC",
-"parks":119
+"parks":120
 },
 {
 "locationDesc":"SE-BD",
@@ -8650,11 +8650,11 @@
 },
 {
 "locationDesc":"SE-N",
-"parks":91
+"parks":97
 },
 {
 "locationDesc":"SE-O",
-"parks":279
+"parks":287
 },
 {
 "locationDesc":"SE-S",
@@ -10302,7 +10302,7 @@
 },
 {
 "locationDesc":"US-AR",
-"parks":306
+"parks":307
 },
 {
 "locationDesc":"US-AZ",
@@ -10426,7 +10426,7 @@
 },
 {
 "locationDesc":"US-NM",
-"parks":130
+"parks":131
 },
 {
 "locationDesc":"US-NV",
@@ -11065,6 +11065,6 @@
 "parks":8
 }
 ],
-"saved":1796382719,
+"saved":1796466702,
 "source":"all_parks_ext.csv"
 }
