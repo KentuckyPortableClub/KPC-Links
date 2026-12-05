@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:11:51Z",
+ "updated": "2026-12-05T13:26:55Z",
  "stations": [
   {
    "title": "Amateur Radio Software Award",
@@ -222,6 +222,23 @@
    "qsl": "Certificate",
    "url": "http://w9vt.org",
    "note": ", Homewood, IL. Tri-Town Radio Amateur Club. 7.240 14.240. Certificate. Tricia Jaggard N9WDG, 17609 Golfview Ave, Homewood, IL 60430. Look for us on Facebook, QRZ, LoTW- W9VT- may be on other frequencies- please look us up for more information"
+  },
+  {
+   "title": "Annual 160m AM Night on 1936kHz",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "times": "0000Z-0400Z",
+   "call": "W8GNM",
+   "calls": [
+    "W8GNM"
+   ],
+   "where": "Cincinnati, OH",
+   "st": "OH",
+   "by": "Greater Cincinnati Amateur Radio Assoc.",
+   "freqs": "1.936",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", Cincinnati, OH. Greater Cincinnati Amateur Radio Assoc.. 1.936. QSL. Bill Donermeyer -NM4A, LoTW only, LoTW only."
   },
   {
    "title": "Edwin Howard Armstrong Memorial SE",
@@ -484,6 +501,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (25)"
+  "ARRL": "ok (26)"
  }
 }

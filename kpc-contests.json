@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-04T11:12:05Z",
+ "updated": "2026-12-05T13:27:02Z",
  "week": [
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdot5",
-   "when": "2000Z-2100Z, Dec 4",
-   "segs": [
-    [
-     "2026-12-04T20:00Z",
-     "2026-12-04T21:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "ARRL 160-Meter Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h53si",
@@ -41,34 +27,6 @@
    ],
    "modes": [],
    "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Wake-Up! QRP Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3tkt",
-   "when": "0600Z-0629Z, Dec 5 and 0630Z-0659Z, Dec 5 and 0700Z-0729Z, Dec 5 and 0730Z-0800Z, Dec 5",
-   "segs": [
-    [
-     "2026-12-05T06:00Z",
-     "2026-12-05T06:29Z"
-    ],
-    [
-     "2026-12-05T06:30Z",
-     "2026-12-05T06:59Z"
-    ],
-    [
-     "2026-12-05T07:00Z",
-     "2026-12-05T07:29Z"
-    ],
-    [
-     "2026-12-05T07:30Z",
-     "2026-12-05T08:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
    "src": "WA7BNM"
   },
   {
@@ -432,6 +390,82 @@
    ],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC FT4 Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003homdh",
+   "when": "0100Z-0130Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T01:00Z",
+     "2026-12-11T01:30Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Weekly RTTY Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hph8x",
+   "when": "0145Z-0215Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T01:45Z",
+     "2026-12-11T02:15Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzjfa",
+   "when": "0200Z-0330Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T02:00Z",
+     "2026-12-11T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnqz0",
+   "when": "0230Z-0300Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T02:30Z",
+     "2026-12-11T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdwix",
+   "when": "2000Z-2100Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T20:00Z",
+     "2026-12-11T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
@@ -470,26 +504,6 @@
    "src": "CORRAL",
    "bands": "3.5-28",
    "exch": "RS, serial"
-  },
-  {
-   "name": "Wake-Up! QRP Sprint",
-   "url": "https://qrp.ru/contest/wakeup",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-05T06:00Z",
-     "2026-12-05T08:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "7,14",
-   "exch": "RST, serial, suffix of previous QSO"
   },
   {
    "name": "PRO CW Contest",
@@ -1833,7 +1847,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (28)",
-  "CORRAL": "ok (35)"
+  "WA7BNM": "ok (31)",
+  "CORRAL": "ok (34)"
  }
 }
