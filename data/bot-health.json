@@ -3,7 +3,6 @@
   "KPC-Data/kpc-answer-sheet-check.yml",
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-convert-layers.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-detective.yml",
   "KPC-Data/kpc-engine.yml",
   "KPC-Data/kpc-eu-alerts.yml",
@@ -26,7 +25,6 @@
   "kpc-bot-queue.yml",
   "kpc-discord-watch.yml",
   "kpc-fb-comments.yml",
-  "kpc-hunters.json",
   "kpc-pota-discord.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
@@ -374,6 +372,7 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Public_Fishing_Access_Sites/FeatureServer/28",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
+  "pages-deploy.yml",
   "refs:gone:CA-ON:CA-6621",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
@@ -381,7 +380,7 @@
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-04T18:23+00:00",
+ "checked": "2026-12-05T10:31+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3263,7 +3262,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10194542
+   "b": 10198033
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3341,7 +3340,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 168380
+   "b": 168280
   },
   "D:data/intake": {
    "b": 39695215,
