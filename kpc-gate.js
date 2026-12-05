@@ -27,7 +27,8 @@
   /* DOWN FOR MAINTENANCE (Brandon Nov 19 2026: 'make ky park commander and us trip planner go to down for maintenance page'): every page
      in MAINT sends guests AND members to kpc-maintenance.html; the tool's own files are untouched. To bring a tool back, take its
      name out of MAINT (empty list = all back). Test browsers and the bots (navigator.webdriver) still open the real tool. */
-  var MAINT = ['finder.html', 'kpc-park-control.html', 'kpc-planner-us.html', 'kpc-planner.html',
+  /* Dec 4 2026 (KPC owner): Park Commander (finder.html) is back: Kentucky's map files were checked park by park and released. */
+  var MAINT = ['kpc-park-control.html', 'kpc-planner-us.html', 'kpc-planner.html',
     /* Brandon Nov 20 2026 7:56 AM: 'hide every card or tool that uses the maps'. Every tool that draws the park maps (the released
        outlines, the land layer, the key or 2-fers) is down for guests AND members, and every link or card to it is hidden (locked()
        and fix() below). Bringing one back = take its name out of this list. */
