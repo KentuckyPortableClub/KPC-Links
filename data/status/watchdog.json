@@ -622,19 +622,13 @@
   "kpc-pota-discord.yml|2026-12-04T23:19:00+00:00": "2026-12-04T23:56+00:00 started",
   "kpc-reports.yml|2026-12-04T21:29:00+00:00": "2026-12-04T23:56+00:00 started",
   "kpc-youtube.yml|2026-12-04T23:23:00+00:00": "2026-12-04T23:56+00:00 started",
-  "pages-deploy.yml|2026-12-04T22:41:00+00:00": "2026-12-04T23:56+00:00 started"
+  "pages-deploy.yml|2026-12-04T22:41:00+00:00": "2026-12-04T23:56+00:00 started",
+  "kpc-hunters.yml|2026-12-05T00:07:00+00:00": "2026-12-05T00:51+00:00 started",
+  "kpc-pota-discord.yml|2026-12-05T00:19:00+00:00": "2026-12-05T00:51+00:00 started"
  },
- "last": "2026-12-04T23:56+00:00",
+ "last": "2026-12-05T00:51+00:00",
  "last_restarted": [
-  "kpc-approvals.yml (missed Dec 04 22:02 UTC)",
-  "kpc-band-alerts.yml (missed Dec 04 23:18 UTC)",
-  "kpc-boards.yml (missed Dec 04 23:14 UTC)",
-  "kpc-discord-watch.yml (missed Dec 04 22:47 UTC)",
-  "kpc-fb-comments.yml (missed Dec 04 22:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-park-alerts.yml (missed Dec 04 23:03 UTC)",
-  "kpc-pota-discord.yml (missed Dec 04 23:19 UTC)",
-  "kpc-reports.yml (missed Dec 04 21:29 UTC)",
-  "kpc-youtube.yml (missed Dec 04 23:23 UTC)",
-  "pages-deploy.yml (missed Dec 04 22:41 UTC)"
+  "kpc-hunters.yml (missed Dec 05 00:07 UTC)",
+  "kpc-pota-discord.yml (missed Dec 05 00:19 UTC)"
  ]
 }
