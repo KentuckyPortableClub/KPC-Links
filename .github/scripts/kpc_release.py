@@ -655,7 +655,9 @@ def parks_to_ca_unit(repo, sha):
 def rel_unit(area, rel, pmap=None):
     """Which area a released name belongs to, or None for a shared file (layers.json, refs.json)."""
     if SHARED_REL.search(rel): return None
-    if area == 'KY' or rel.startswith('ky/'): return 'KY'
+    if rel.startswith('ky/'): return 'KY'
+    # Dec 4 2026 (KPC owner): was "area == 'KY' or ...": a KY-only release then called every US and Canada row 'KY'
+    # and dropped all 115 of them from RELEASED.json (commit 3099f7e9). A row keeps its own area whatever is being released.
     base = pathlib.PurePosixPath(rel).name
     m = re.match(r'((?:US|CA)-[A-Z]{2})(?:\.p\d+)?\.(?:json|geojson)', base)
     if m: return m.group(1)
