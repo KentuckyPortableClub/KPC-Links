@@ -1,8 +1,30 @@
 {
- "updated": "2026-12-04T14:06:49+00:00",
+ "updated": "2026-12-05T13:26:47+00:00",
  "start": "2026-10-21T22:00:00+00:00",
  "days": 7,
  "items": [
+  {
+   "ref": "US-13682",
+   "prog": "pota",
+   "name": "Pat Fitts Oakwood WMA Wildlife Management Area",
+   "st": [
+    "AR"
+   ],
+   "la": 33.8693,
+   "lo": -91.3824,
+   "found": "2026-12-05"
+  },
+  {
+   "ref": "US-13681",
+   "prog": "pota",
+   "name": "Sitting Bull Falls National Recreation Area",
+   "st": [
+    "NM"
+   ],
+   "la": 32.2458,
+   "lo": -104.697,
+   "found": "2026-12-05"
+  },
   {
    "ref": "US-13680",
    "prog": "pota",
