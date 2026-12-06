@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 13:35",
+ "updated": "2026-12-06 10:26",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -244,6 +244,21 @@
    "missing": 0,
    "announced": true,
    "refs": []
+  },
+  "nps-A15FC29E-6529-488E-9301-03DE7CF496CC": {
+   "who": "CUGA",
+   "title": "Pinnacle Road closed",
+   "text": "Due to the incoming storm and anticipated weather conditions, Pinnacle Road at Cumberland Gap National Historical Park will close at 12:00 PM (noon) on Sunday December 6.",
+   "link": "https://www.nps.gov/",
+   "routine": false,
+   "cat": "park closure",
+   "first": "2026-12-06",
+   "runs": 1,
+   "missing": 0,
+   "announced": false,
+   "refs": [
+    "US-0019"
+   ]
   }
  },
  "burn_queue": [],
