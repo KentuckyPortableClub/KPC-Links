@@ -10424,6 +10424,102 @@
    ],
    "mapRegion": "Northern Kentucky",
    "short": "Boltz"
+  },
+  "US-13674": {
+   "pdfName": "Crow Creek Wildlife Management Area",
+   "counties": "Clinton / Cumberland",
+   "type": "WMA",
+   "nameUrl": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9731",
+   "btns": [
+    [
+     "OFFICIAL MAP",
+     "https://fw.ky.gov/More/Documents/CrowCreekWMAAll.pdf"
+    ],
+    [
+     "GPS",
+     null
+    ],
+    [
+     "OSM BOUNDARY",
+     null
+    ],
+    [
+     "WEBSITE",
+     "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9731"
+    ],
+    [
+     "ENTRANCE",
+     "https://www.google.com/maps/search/?api=1&query=36.8460,-85.2030"
+    ],
+    [
+     "WEATHER",
+     null
+    ],
+    [
+     "NEARBY ›",
+     null
+    ]
+   ],
+   "gps": [
+    36.8451,
+    -85.2013
+   ],
+   "notes": [
+    {
+     "k": "NOTES",
+     "t": "872 acres. From Russell Springs take US-127 south 16.9 miles, then right on HWY 3063 (Wells Bottom Rd) for 0.7 miles. The entrance is on the left. Elevation 665 to 908 feet."
+    }
+   ],
+   "mapRegion": "South Central Pennyroyal",
+   "short": "Crow Creek WMA"
+  },
+  "US-13675": {
+   "pdfName": "Muddygut Wildlife Management Area",
+   "counties": "Johnson / Lawrence",
+   "type": "WMA",
+   "nameUrl": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9729",
+   "btns": [
+    [
+     "OFFICIAL MAP",
+     "https://fw.ky.gov/More/Documents/Muddygut_WMA_ALL.pdf"
+    ],
+    [
+     "GPS",
+     null
+    ],
+    [
+     "OSM BOUNDARY",
+     null
+    ],
+    [
+     "WEBSITE",
+     "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9729"
+    ],
+    [
+     "ENTRANCE",
+     "https://www.google.com/maps/search/?api=1&query=37.8945,-82.6936"
+    ],
+    [
+     "WEATHER",
+     null
+    ],
+    [
+     "NEARBY ›",
+     null
+    ]
+   ],
+   "gps": [
+    37.8946,
+    -82.6933
+   ],
+   "notes": [
+    {
+     "k": "NOTES",
+     "t": "465 acres. From US 23 take HWY 645 (Inez Rd) to 581, then about 5.5 miles. The parking area is on the right. Elevation 600 to 1,170 feet."
+    }
+   ],
+   "mapRegion": "Eastern Kentucky",
+   "short": "Muddygut WMA"
   }
  },
  "wildIntro": {
