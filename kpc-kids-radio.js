@@ -57,7 +57,7 @@ function person(o) {
 }
 const KY = ['Kentucky', 4];
 /* who you hear depends on the band (the listener is in Kentucky): 40 m = Kentucky and nearby states,
-   20 m skips over the neighbours and brings in stations 500+ miles away */
+   20 m skips over the neighbors and brings in stations 500+ miles away */
 const SN = { AL: 'Alabama', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MA: 'Massachusetts', MD: 'Maryland', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota', NE: 'Nebraska', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NV: 'Nevada', NY: 'New York', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', VT: 'Vermont', WA: 'Washington', WI: 'Wisconsin', WV: 'West Virginia', WY: 'Wyoming' };
 Object.keys(SN).forEach(k => { STAB[SN[k]] = k; });
 const REGION = {}; ['1 CT ME MA NH RI VT', '2 NJ NY', '3 DE MD PA', '4 AL FL GA KY NC SC TN VA', '5 AR LA MS NM OK TX', '6 CA', '7 AZ ID MT NV OR UT WA WY', '8 MI OH WV', '9 IL IN WI', '0 CO IA KS MN MO NE ND SD'].forEach(r => { const p = r.split(' '); p.slice(1).forEach(k => { REGION[k] = +p[0]; }); });

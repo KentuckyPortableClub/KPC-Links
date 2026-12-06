@@ -1,7 +1,7 @@
 /* PARK OVERLAP FINDER: PREVIEW (chat 3, Oct 27; HQ/Brandon: 'build a PREVIEW … so Brandon can see how it will work').
    MADE-UP DATA ONLY (rule sheet C in .claude/notes/logger-lounge-digi.md): fake parks XX-0001…, fake names '(example)', on a
-   made-up map in metres (no real places or coordinates). Shows the design in new-chat-starters.md ('PARK OVERLAP FINDER
-   DESIGN' + 'N-FERS UP TO 9'): outlines draw in one park at a time and the lit patch narrows, 9 colours + 9 line patterns +
+   made-up map in meters (no real places or coordinates). Shows the design in new-chat-starters.md ('PARK OVERLAP FINDER
+   DESIGN' + 'N-FERS UP TO 9'): outlines draw in one park at a time and the lit patch narrows, 9 colors + 9 line patterns +
    number badges, on/off per park, rings where fewer parks overlap, line trails as the 100-ft band, sizes / acres / tiers worked
    out from the shapes, a GPS walk-in card (accuracy circle, 'too close to the edge to tell'), drop a pin, measure, the list
    with filters, confidence + proof badges, access + walking time, offline save that expires, report a mistake (dummy).
@@ -12,7 +12,7 @@
   var NS = 'http://www.w3.org/2000/svg', YD = 1.09361, FT = 3.28084, BAND = 30.48;   // POTA's 100 ft from a line = 30.48 m
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var SHORT = '⚠️ Parks\' boundaries may overlap here, but we can\'t confirm it. Check both official boundary maps and make your own call before you count it.';
-  var COL = ['#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#9A9A9A', '#8E6CEF'];   // colour-blind safe set
+  var COL = ['#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#9A9A9A', '#8E6CEF'];   // color-blind safe set
   var DASH = ['', '16 7', '4 6', '16 6 3 6', '2 8', '22 6 4 6 4 6', '10 4', '1 5 9 5', '26 9'];
   var CONF = { off: ['bg-off', 'OFFICIAL MAPS BOTH'], nat: ['bg-nat', 'ONE FROM A NATIONAL DATABASE'], wld: ['bg-wld', 'UNOFFICIAL OR WORLD DATA (trusted less)'] };
   var SRCW = { off: 'the agency\'s official boundary (example)', nat: 'a national protected-area database (example)', wld: 'world / unofficial data (example)' };
@@ -111,7 +111,7 @@
     if (s.lake) svg.appendChild(tag('path', { d: path(s.lake, true), fill: style === 'sat' ? '#1d3a52' : '#a9cfe8' }));
     s.roads.forEach(function (rd) { if (style !== 'sat') svg.appendChild(tag('path', { d: path(rd), fill: 'none', stroke: style === 'topo' ? '#d0663a' : '#c9c2b0', 'stroke-width': style === 'topo' ? 3 : 14, 'stroke-linecap': 'round' }));
       svg.appendChild(tag('path', { d: path(rd), fill: 'none', stroke: style === 'sat' ? '#bcb6a8' : style === 'topo' ? '#d0663a' : '#ffffff', 'stroke-width': style === 'topo' ? 2 : 10, 'stroke-linecap': 'round' })); });
-    var u = vb.w / Math.max(200, svg.clientWidth || 600);   // metres per screen pixel: markers keep their screen size
+    var u = vb.w / Math.max(200, svg.clientWidth || 600);   // meters per screen pixel: markers keep their screen size
     var on = s.parks.filter(function (k, i) { return k.on && i < step; });
     /* paler rings: each park's own fill adds up where more of them overlap */
     on.forEach(function (k) { svg.appendChild(tag('path', { d: path(k.pts, true), fill: '#f0c96b', 'fill-opacity': 0.09 })); });

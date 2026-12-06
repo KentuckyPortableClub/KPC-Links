@@ -276,13 +276,12 @@ function calc(){
  var LC=limC(f),LU=limU(f);
  var rC=Math.sqrt(eirp_mW/(4*Math.PI*LC)),rU=Math.sqrt(eirp_mW/(4*Math.PI*LU)); // cm
  $('rfDc').textContent=ft(rC);$('rfDu').textContent=ft(rU);
- $('rfDc').title=mm(rC);$('rfDu').title=mm(rU);
- var dcm=dft*30.48,S=dcm>0?eirp_mW/(4*Math.PI*dcm*dcm):Infinity;
+  var dcm=dft*30.48,S=dcm>0?eirp_mW/(4*Math.PI*dcm*dcm):Infinity;
  var okU=S<=LU,okC=S<=LC,v=$('rfVerdict');
  if(okU){v.className='rf-verdict ok';v.innerHTML='<b>✓ OK for everyone</b> at '+dft+' ft — about '+Math.round(S/LU*100)+'% of the public limit.'}
  else if(okC){v.className='rf-verdict no';v.innerHTML='<b>⚠ OK for you, not the public</b> at '+dft+' ft. Keep bystanders at least '+ft(rU)+' away, or cut power / transmit time.'}
  else{v.className='rf-verdict no';v.innerHTML='<b>✗ Too close</b> at '+dft+' ft — over the limit even for you. Move the antenna to at least '+ft(rC)+' (you) / '+ft(rU)+' (public), or lower power.'}
- $('rfMath').innerHTML='Power at antenna <b>'+Pant.toFixed(1)+' W</b> × mode '+Math.round(duty*100)+'% × time '+Math.round(tf*100)+'% = average <b>'+Pavg.toFixed(1)+' W</b>; gain '+g+' dBi'+(refl>1?'; ground reflection ×2.56':'')+'.<br>Limits at '+f+' MHz: controlled <b>'+LC.toFixed(3)+'</b>, public <b>'+LU.toFixed(3)+'</b> mW/cm². At '+dft+' ft: <b>'+(isFinite(S)?S.toFixed(3):'—')+'</b> mW/cm². ('+mm(rC)+' / '+mm(rU)+')';
+ $('rfMath').innerHTML='Power at antenna <b>'+Pant.toFixed(1)+' W</b> × mode '+Math.round(duty*100)+'% × time '+Math.round(tf*100)+'% = average <b>'+Pavg.toFixed(1)+' W</b>; gain '+g+' dBi'+(refl>1?'; ground reflection ×2.56':'')+'.<br>Limits at '+f+' MHz: controlled <b>'+LC.toFixed(3)+'</b>, public <b>'+LU.toFixed(3)+'</b> mW/cm². At '+dft+' ft: <b>'+(isFinite(S)?S.toFixed(3):'—')+'</b> mW/cm²';
 }
 $('rfAnt').addEventListener('change',function(){$('rfGain').hidden=$('rfAnt').value!=='custom';calc()});
 ['rfP','rfBand','rfMode','rfGain','rfOn','rfOff','rfLoss','rfDist','rfGnd'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
@@ -290,7 +289,7 @@ calc();
 window.KPCRF={limC:limC,limU:limU,calc:calc};
 })();
 </script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261130c" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}

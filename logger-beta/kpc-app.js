@@ -92,15 +92,14 @@
     return '📶 ' + (nm || 'COM port ' + (i + 1) + ' (Bluetooth or a built-in port)');
   }
 
-  /* distances (Oct 23, Brandon: 'km use standard units'): miles + feet unless STATION → My station says kilometres */
+  /* distances: miles and feet */
   function dist(km, o) {
     if (km == null || !isFinite(km)) return '';
-    if (S.units === 'km') return km < 1 ? Math.round(km * 1000) + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km).toLocaleString()) + ' km';
     const mi = km / 1.609344;
     if (mi < 0.2 && !(o && o.noFt)) return Math.round(mi * 5280).toLocaleString() + ' ft';
     return (mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString()) + ' mi';
   }
-  const distUnit = () => S.units === 'km' ? 'km' : 'mi', toUnit = km => S.units === 'km' ? km : km / 1.609344;
+  const distUnit = () => 'mi', toUnit = km => km / 1.609344;
 
   /* ---------------- little event bus ---------------- */
   const SUB = {};
@@ -468,7 +467,7 @@
     $('stCall').value = S.call || ''; $('stGrid').value = S.grid || ''; $('stRef').value = S.ref || '';
     $('stRole').value = S.role || 'act'; $('stGoalN').value = String(S.goal || 0);
     $('stPtt').value = pttKind(); $('stFollow').value = S.follow ? '1' : '0';
-    asOpts(); lvShow(); $('stCls').value = S.cls || ''; $('stUnits').value = S.units || 'mi'; $('stPwr').value = S.pwr || ''; $('stMyRig').value = S.rig || ''; $('stAnt').value = S.ant || '';
+    asOpts(); lvShow(); $('stCls').value = S.cls || ''; if (S.units === 'km') S.units = 'mi'; $('stUnits').value = S.units || 'mi'; $('stPwr').value = S.pwr || ''; $('stMyRig').value = S.rig || ''; $('stAnt').value = S.ant || '';
     if ($('stCnty')) $('stCnty').value = S.cnty || ''; cntyShow();
   }
   const bind = (id, k, up) => { const e = $(id); e.onchange = () => { let v = e.value.trim(); if (up) v = v.toUpperCase(); S[k] = v; e.value = v; save(); fire('me'); keyCheck(); }; };
@@ -593,7 +592,7 @@
       return v || null;
     } catch (e) { return null; }
   }
-  /* MY county: typed in MY STATION wins; else from the last GPS fix in this grid; else the grid square's centre */
+  /* MY county: typed in MY STATION wins; else from the last GPS fix in this grid; else the grid square's center */
   async function myCountyLook() {
     const g = myGrid(); if (!g) { S.mcn = null; save(); cntyShow(); return null; }
     if (S.mcn && S.mcn.g === g && S.mcn.c) { cntyShow(); return S.mcn; }
@@ -714,7 +713,7 @@
   };
 
   /* ---------------- helpers every feature shares (Fable, Oct 22: cheaper rounds later) ----------------
-     bandPlan: the US plan by licence class (spots 'outside my class', the guest pass, APRS/beacon checks all read it).
+     bandPlan: the US plan by license class (spots 'outside my class', the guest pass, APRS/beacon checks all read it).
      net: online? + a fetch with a timeout + a POST queue that waits for signal (iGate, QRZ, POTA uploads).
      report: one text block for Brandon to copy when something is wrong (version, device, settings, radio, the last console lines). */
   /* [lo kHz, hi kHz, classes, modes]  T = Technician, G = General, A = Advanced, E = Extra; modes: cw (CW + data), cwo (CW only: Technician HF), ph (phone/image), all */

@@ -131,7 +131,7 @@
     if (TALK) return; const cls = AP.S.cls || 'E';
     if (!AP.canKey()) { AP.toast('Nothing can key the radio yet: connect it (CAT) or pick VOX.', 4000, 'bad'); return; }
     if (AP.txing()) { AP.toast('Already transmitting.', 2500, 'bad'); return; }
-    if (RIG.khz && /^(LSB|USB|AM|FM|DATA|DATAL)$/.test(RIG.mode || '') && !AP.bandPlan.allowed(RIG.khz, cls, 'SSB')) { AP.toast('🎙 Voice is not allowed on ' + (RIG.khz / 1000).toFixed(3) + (AP.S.cls ? ' for your licence' : '') + ': move to the phone part of the band.', 5000, 'bad'); return; }
+    if (RIG.khz && /^(LSB|USB|AM|FM|DATA|DATAL)$/.test(RIG.mode || '') && !AP.bandPlan.allowed(RIG.khz, cls, 'SSB')) { AP.toast('🎙 Voice is not allowed on ' + (RIG.khz / 1000).toFixed(3) + (AP.S.cls ? ' for your license' : '') + ': move to the phone part of the band.', 5000, 'bad'); return; }
     if (/CW/.test(RIG.mode || '')) { AP.toast('The radio is in CW: pick LSB / USB first.', 3000, 'bad'); return; }
     if (AP.native) { AP.toast('🎙 On a phone at the radio, talk into the radio\'s own microphone.', 4000); return; }
     if (!AP.running()) { if (!(await AP.start())) return; if (!HELD || TALK) return; }

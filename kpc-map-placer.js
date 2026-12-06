@@ -150,17 +150,17 @@
     var t = $('mpPairs'), f = S.fit;
     if (t) t.innerHTML = S.pairs.length ? '<table><tr><th>#</th><th>picture x, y</th><th>map lat, lon</th><th>map</th><th>error</th><th>left out</th><th></th></tr>' + S.pairs.map(function (q, i) {
       return '<tr><td>' + (i + 1) + '</td><td>' + q.px[0].toFixed(1) + ', ' + q.px[1].toFixed(1) + '</td><td>' + q.ll[0].toFixed(6) + ', ' + q.ll[1].toFixed(6) + '</td><td>' + esc(M.BASEMAPS[q.layer] ? 'USGS' : q.layer) +
-        '</td><td>' + (f ? f.residuals[i].toFixed(1) + ' m' : '') + '</td><td>' + (f && f.loo ? f.loo[i].toFixed(1) + ' m' : '') + '</td><td><button type="button" data-del="' + i + '" aria-label="Delete pair ' + (i + 1) + '">✕</button></td></tr>';
+        '</td><td>' + (f ? (f.residuals[i] * 3.280839895).toFixed(0) + ' ft' : '') + '</td><td>' + (f && f.loo ? (f.loo[i] * 3.280839895).toFixed(0) + ' ft' : '') + '</td><td><button type="button" data-del="' + i + '" aria-label="Delete pair ' + (i + 1) + '">✕</button></td></tr>';
     }).join('') + '</table>' : '<p class="mp-note">No pairs yet.</p>';
     if (t) Array.prototype.forEach.call(t.querySelectorAll('[data-del]'), function (b) { b.onclick = function () { delPair(+b.getAttribute('data-del')); }; });
     var s = $('mpFit');
-    if (s) s.innerHTML = f ? 'Fit error <b>' + f.rms.toFixed(1) + ' m</b> · leave-one-out <b>' + (f.loo_rms === null ? 'n/a' : f.loo_rms.toFixed(1) + ' m') + '</b> (worst ' + (f.loo_max === null ? 'n/a' : f.loo_max.toFixed(1) + ' m') +
-      ') · ' + f.scale_m_per_px.toFixed(3) + ' m per picture pixel · picture turned ' + f.rotation_deg.toFixed(1) + '°' : 'The fit starts after 3 pairs.';
+    if (s) s.innerHTML = f ? 'Fit error <b>' + Math.round(f.rms * 3.280839895) + ' ft</b> · leave-one-out <b>' + (f.loo_rms === null ? 'n/a' : Math.round(f.loo_rms * 3.280839895) + ' ft') + '</b> (worst ' + (f.loo_max === null ? 'n/a' : Math.round(f.loo_max * 3.280839895) + ' ft') +
+      ') · ' + (f.scale_m_per_px * 3.280839895).toFixed(2) + ' ft per picture pixel · picture turned ' + f.rotation_deg.toFixed(1) + '°' : 'The fit starts after 3 pairs.';
     var g = $('mpGates');
     if (g) g.innerHTML = S.gates.map(function (x) { return '<li class="' + (x.pass ? 'ok' : 'no') + '">' + (x.pass ? '✓ PASS ' : '✗ FAIL ') + esc(x.why) + '</li>'; }).join('') +
       (S.gates.length ? '<li class="later">… CHECKED LATER by the KPC-Data checker: the index row (agency, source, banned map sites), the picture file’s fingerprint, the size for the park type, a clipped map edge, and the line agreement when the tracer’s saved basemap is there.</li>' : '');
     var a = $('mpAcres');
-    if (a) { var pl = f && S.shape.px.length > (S.shape.kind === 'area' ? 2 : 1) ? M.placeShape(f.T, S.park.pin, S.shape.px, S.shape.kind) : null; a.textContent = pl ? (pl.area_acres !== null ? 'Traced area about ' + pl.area_acres.toFixed(1) + ' acres' : 'Traced line about ' + pl.length_km.toFixed(2) + ' km') + ' (the checker judges the size for a ' + (S.park.type || 'park') + ').' : ''; }
+    if (a) { var pl = f && S.shape.px.length > (S.shape.kind === 'area' ? 2 : 1) ? M.placeShape(f.T, S.park.pin, S.shape.px, S.shape.kind) : null; a.textContent = pl ? (pl.area_acres !== null ? 'Traced area about ' + pl.area_acres.toFixed(1) + ' acres' : 'Traced line about ' + (pl.length_km / 1.609344 < 0.1 ? Math.round(pl.length_km * 3280.839895) + ' ft' : (pl.length_km / 1.609344).toFixed(2) + ' mi')) + ' (the checker judges the size for a ' + (S.park.type || 'park') + ').' : ''; }
     var sv = $('mpSave'); if (sv) sv.disabled = !(f && S.shape.px.length);
   }
 

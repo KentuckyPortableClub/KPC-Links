@@ -285,7 +285,7 @@ function gpx(){const x=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;
   `\n<rte><name>KPC trip</name>\n`+pts.map(p=>`<rtept lat="${p.la}" lon="${p.lo}"><name>${x(p.n)}</name></rtept>`).join('\n')+`\n</rte>\n</gpx>\n`}
 function flash(msg){const n=$('tripMsg');n.textContent=msg;n.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>n.hidden=true,4000)}
 
-/* ---------------- search results (unchanged behaviour) ---------------- */
+/* ---------------- search results (unchanged behavior) ---------------- */
 /* overlap lookups (ky-overlaps.geojson). Until that file loads, only the park file's 2-fer list (tf) is used. */
 function ovAnySet(){const s=new Set();if(OVX)OVX.forEach((l,r)=>{s.add(r);l.forEach(o=>{o.sota.forEach(x=>s.add(x[0]));if(o.kind!=='2fer')o.kff.forEach(x=>s.add(x[0]))})});return s}
 /* PR1 Nov 2: guests do not get unreviewed 2-fer partners (same rule as kpc-park-control.js); the OVERLAPS chip is hidden for them */
@@ -479,7 +479,7 @@ function suggest(inp,box,onPick){let hits=[];
  inp.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;if(e.key==='Enter'){box.hidden=true}});
  if(!box._wired){box._wired=1;box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=box._hits[+b.dataset.i],i=box._for;box.hidden=true;i.value=h.v;if(h.far){farPick(i,h);return}i._pick(h)})}
  inp._pick=onPick}
-/* a town or POTA park outside Kentucky was picked: centre there; this planner only lists Kentucky places, so offer the US planner */
+/* a town or POTA park outside Kentucky was picked: center there; this planner only lists Kentucky places, so offer the US planner */
 async function farPick(inp,h){let la=h.la,lo=h.lo,name=h.v;inp._seq=(inp._seq||0)+1;
  if(h.ref){$('where').textContent='Looking up '+h.ref+'…';const p=await KPCPlace.park(h.ref);if(!p){$('where').textContent='Could not reach POTA for '+h.ref+'. Try again.';return}la=p.la;lo=p.lo;name=p.n+' ('+h.ref+')'}
  if(inp.id!=='town'){inp.value=la.toFixed(5)+', '+lo.toFixed(5);if(inp.id==='rtFrom'&&!$('rtTo').value.trim())$('rtTo').focus();else if($('rtFrom').value.trim()&&$('rtTo').value.trim())findRoute();return}

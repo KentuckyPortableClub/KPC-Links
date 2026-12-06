@@ -8,7 +8,7 @@
            reads through KPCScope.tap() FIRST, which lifts the 27 00 frames out, so the dial / meter / keyer reads never see them.
            Radio menu: SET > Connectors > CI-V > CI-V USB Port = 'Unlink from [REMOTE]', CI-V USB Baud Rate = 115200.
      AF  · every other radio (IC-7100, FT-710, FTDX10, FT-891, FTX-1, …): the radio's USB SOUND, the same blocks the FT8 decoder
-           gets (AP 'rx', 12 kHz). Labelled AUDIO (Hz): it only shows what is inside the radio's receive filter, never the band.
+           gets (AP 'rx', 12 kHz). Labeled AUDIO (Hz): it only shows what is inside the radio's receive filter, never the band.
            (The FT-710's real scope needs its separate FT4222 USB port + FTDI driver: a later step.)
      SIM · the pretend radio (?fake=1): a made-up RF scope with a carrier at each spot, so the screens and the tests work with no rig.
    Two stores: ROWS (every frame, ~30 s) for the RADIO screen; SLOW (one row per 2 s, 10 minutes) for the contest band map, so the
@@ -22,7 +22,7 @@
   const S = Object.assign({ on: true, civSpan: 25000, civMode: 0, contrast: 1, afHi: 3000, pitch: 600 }, LS('kpcAppScope', {}));
   /* Nov 19 2026 (Brandon: 'great looking scope with who is where and park number, all turn on or off'): what the picture shows, each a
      switch on the scope's SHOW row. spots = name tags at all; calls / park = what a tag says; sota = SOTA summits; rbn = skimmer-only
-     calls (no human spot); plan = my licence class's band plan behind the trace; grid = lines; peak = a slow-falling peak line;
+     calls (no human spot); plan = my license class's band plan behind the trace; grid = lines; peak = a slow-falling peak line;
      pass = my receive filter shaded on the picture. */
   S.show = Object.assign({ spots: 1, calls: 1, park: 1, sota: 1, rbn: 0, plan: 1, grid: 1, peak: 1, pass: 1 }, S.show || {});
   const save = () => SV('kpcAppScope', S);
@@ -145,7 +145,7 @@
   /* ======================================================================== RF: the FT-710's own scope (Nov 18)
      Its separate FT4222 USB port (radio menu SCU-LAN10 = ON), read by the Windows app's Python helper (electron/ft710.js +
      ft710_bridge.py; clean-room, from the tests on Brandon's FT-710, Nov 17). 851 points a line, ~28 lines a second; value =
-     127 − (byte & 0x7F) (bigger = stronger). The picture is centred on the dial (the radio's scope in CENTER) and is about
+     127 − (byte & 0x7F) (bigger = stronger). The picture is centered on the dial (the radio's scope in CENTER) and is about
      1.065 × the radio's SPAN wide (measured: 79 points per 10 kHz at SPAN 100 kHz, 40 at 200). The radio does not tell the
      app its SPAN, so the SPAN chips here must match the radio's. Windows app only: no FT4222 driver on Android or in a browser. */
   const F7 = { on: false, last: 0, err: '', floor: 18, n: 0 };
@@ -248,7 +248,7 @@
     const span = r.hi - r.lo, X = k => (k - r.lo) / span * CW, rf = r.src !== 'af', SW = S.show, TAGH = rf && SW.spots ? Math.round(32 * dpr) : 0;
     const dk = (G.KPCLog && KPCLog.dock) || {}, ld = G.KPCCat && KPCCat.lastDial && KPCCat.lastDial(), rk = simOn() ? +KPCCat.fake().khz : (ld && +ld.khz) || +dk.khz;
     const md = String((ld && ld.mode) || dk.mode || '').toUpperCase();
-    if (rf && SW.plan && AP.bandPlan && AP.bandPlan.segments) {   /* my licence class: CW/data blue, phone amber, data purple; not mine = nothing */
+    if (rf && SW.plan && AP.bandPlan && AP.bandPlan.segments) {   /* my license class: CW/data blue, phone amber, data purple; not mine = nothing */
       for (const sg of AP.bandPlan.segments(AP.S.cls || 'E')) { if (sg[1] <= r.lo || sg[0] >= r.hi) continue; const k2 = sg[3];
         g.fillStyle = /ph/.test(k2) ? 'rgba(232,184,74,.07)' : /dig|data/.test(k2) ? 'rgba(190,120,255,.08)' : /cw/.test(k2) ? 'rgba(109,180,245,.07)' : 'rgba(95,211,155,.06)';
         const x0 = Math.max(0, X(sg[0])), x1 = Math.min(CW, X(sg[1])); g.fillRect(x0, TAGH, x1 - x0, SPH - TAGH); } }
@@ -270,7 +270,7 @@
       if (SW.grid) { g.save(); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(x, TAGH); g.lineTo(x, SPH); g.stroke(); g.restore(); } }
     /* the dial */
     if (rf && rk >= r.lo && rk <= r.hi) { const x = X(rk); g.strokeStyle = '#ff4d5e'; g.lineWidth = 1.5 * dpr; g.shadowColor = '#ff4d5e'; g.shadowBlur = 8 * dpr; g.beginPath(); g.moveTo(x, TAGH); g.lineTo(x, CH); g.stroke(); g.shadowBlur = 0; }
-    /* name tags (RF only, from the internet: a spot, never 'heard'): call + park number, coloured by kind; two lanes, then they wait */
+    /* name tags (RF only, from the internet: a spot, never 'heard'): call + park number, colored by kind; two lanes, then they wait */
     w.hits = []; w.tags = 0;
     if (rf && SW.spots) {
       const band = G.KPCLog && KPCLog.band ? KPCLog.band(rk || (r.lo + r.hi) / 2) : '', list = G.KPCSkim && band ? KPCSkim.mapSpots(band) : [];

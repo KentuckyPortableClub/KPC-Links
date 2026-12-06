@@ -2,7 +2,7 @@
      KPCSpots.source({ id:'pota', label:'POTA', every: 60, poll: async () => [spots] })   a source (Opus plugs POTA/SOTA/WWFF/cluster/RBN in here, step 4)
      KPCSpots.feed(sourceId, [ {call, khz, mode, refs:[], t, comment, grid, spotter} ])      new spots from anywhere (our own FT8 decodes and APRS already do)
    The frame de-duplicates (same station, same spot ±2 kHz, within 15 min = one line, newest time, all its sources),
-   filters (band · mode · age · still-need · hide worked · hide outside my licence class · per source), alerts when a call on
+   filters (band · mode · age · still-need · hide worked · hide outside my license class · per source), alerts when a call on
    the watchlist shows up, and a tap = tune the radio (CAT) + fill the log line (call, park number, mode, frequency). */
 (function (G) {
   'use strict';
@@ -23,7 +23,7 @@
   const mhz = k => { const t = Math.round(k * 10) / 10; return (t / 1000).toFixed(t % 1 ? 4 : 3); };
 
   function source(o) { if (!o || !o.id) return null; SRC[o.id] = Object.assign({ label: o.id, every: 0, poll: null, n: 0, last: 0, err: '' }, o); tick(); draw(); return SRC[o.id]; }
-  /* a spot's position (for the continent filter): the source's own, else the centre of its grid square */
+  /* a spot's position (for the continent filter): the source's own, else the center of its grid square */
   function posOf(x) { if (isFinite(+x.la) && isFinite(+x.lo) && (x.la || x.lo)) return { la: +x.la, lo: +x.lo }; const g = AP.gridLL && x.grid ? AP.gridLL(x.grid) : null; return g ? { la: g.la, lo: g.lo } : {}; }
   function feed(src, list) {
     let n = 0;
@@ -91,7 +91,7 @@
   function open(s) {
     const wk = G.KPCLog && KPCLog.worked(s.call), cls = AP.S.cls, inCls = !cls || AP.bandPlan.allowed(s.khz, cls, s.mode);
     AP.sheet(s.call + ' · ' + mhz(s.khz) + ' ' + (s.mode || ''), `<p>${s.refs.length ? '🌲 ' + esc(s.refs.join(' + ')) + (s.st ? ' · ' + esc(s.st) : '') + '<br>' : s.st ? esc(s.st) + '<br>' : ''}${esc(s.comment || '')}${s.grid ? ' · ' + esc(s.grid) : ''}</p>
-      <p class="hint mono">${esc(s.band)} · spotted ${age(s.t)} ago by ${esc(s.spotter || s.src.join('+'))}${wk ? ' · you have worked ' + esc(s.call) + ' before' : ''}${!inCls ? ' · ⚠ outside your licence class (' + esc(cls) + ')' : ''}</p>
+      <p class="hint mono">${esc(s.band)} · spotted ${age(s.t)} ago by ${esc(s.spotter || s.src.join('+'))}${wk ? ' · you have worked ' + esc(s.call) + ' before' : ''}${!inCls ? ' · ⚠ outside your license class (' + esc(cls) + ')' : ''}</p>
       <div class="row"><button type="button" class="b gold" id="spTune">📻 TUNE + LOG LINE</button><button type="button" class="b" id="spWatch">${S.watch.includes(s.call) ? '👀 STOP WATCHING' : '👀 WATCH ' + esc(s.call)}</button>${s.refs.some(r => !/FF-|\//.test(r)) && G.KPCSpotMe ? '<button type="button" class="b" id="spRe">📣 RE-SPOT</button>' : ''}</div>`);
     if ($('spRe')) $('spRe').onclick = () => { AP.shut(); setTimeout(() => KPCSpotMe.respot(s), 40); };
     $('spTune').onclick = () => { AP.shut(); tune(s); };
@@ -122,11 +122,11 @@
   async function splitFor(s) {
     if (s.split) {
       const t = mhz(s.split.khz), msg = '↗ Split on: listening ' + t + ' (' + s.split.why + ') — you transmit there';
-      /* Nov 10 review: never put my transmitter outside the band or my licence class (the class is in STATION → 👤 ME) */
+      /* Nov 10 review: never put my transmitter outside the band or my license class (the class is in STATION → 👤 ME) */
       const cls = AP.S.cls || '';
       if (!AP.bandPlan.allowed(s.split.khz, cls || 'E', s.mode)) {
         if (splitByUs && AP.catConnected() && G.KPCCat && KPCCat.splitOff) { splitByUs = false; await KPCCat.splitOff(); }
-        AP.toast('⚠ ' + esc(s.call) + ' listens on ' + t + ' (' + esc(s.split.why) + '), which is outside ' + (cls ? 'your licence class' : 'the band') + ' for ' + esc(s.mode || 'this mode') + '. Split NOT turned on: don\'t transmit there.', 8000, 'bad'); return;
+        AP.toast('⚠ ' + esc(s.call) + ' listens on ' + t + ' (' + esc(s.split.why) + '), which is outside ' + (cls ? 'your license class' : 'the band') + ' for ' + esc(s.mode || 'this mode') + '. Split NOT turned on: don\'t transmit there.', 8000, 'bad'); return;
       }
       if (AP.catConnected() && G.KPCCat && KPCCat.splitTx) {
         const ok = await KPCCat.splitTx(s.split.khz);
@@ -179,12 +179,12 @@
       + row('MODE', [['PHONE', 'PHONE'], ['CW', 'CW'], ['DATA', 'DIGITAL']].map(([k, l]) => c('mode', k, S.modes.includes(k), l)).join(''))
       + row('DIGITAL', [['FT8', 'FT8'], ['FT4', 'FT4'], ['OTHER', 'OTHER']].map(([k, l]) => c('digi', k, S.digi.includes(k), l)).join(''))
       + row('CONTINENT', (G.KPCCont ? KPCCont.list : []).map(([k, l]) => c('ct', k, (S.ct || []).includes(k), l)).join(''))
-      + row('ONLY', c('need', 'park', S.need === 'park', '✨ PARKS NEW TO ME') + c('need', 'new', S.need === 'new', '🆕 CALLS NOT WORKED') + c('cls', '1', S.inClass, '📜 IN MY LICENCE CLASS' + (AP.S.cls ? ' (' + esc(AP.S.cls) + ')' : '')))
+      + row('ONLY', c('need', 'park', S.need === 'park', '✨ PARKS NEW TO ME') + c('need', 'new', S.need === 'new', '🆕 CALLS NOT WORKED') + c('cls', '1', S.inClass, '📜 IN MY LICENSE CLASS' + (AP.S.cls ? ' (' + esc(AP.S.cls) + ')' : '')))
       + row('NO OLDER', [5, 10, 15, 30, 60, 120, 360].map(a => c('age', a, S.ageMin === a, a < 60 ? a + ' MIN' : a / 60 + ' H')).join(''))
       + row('SORT', c('sort', 'new', S.sort === 'new' || !SORTS[S.sort], 'NEWEST') + c('sort', 'freq', S.sort === 'freq', 'FREQUENCY') + c('sort', 'mode', S.sort === 'mode', 'MODE') + c('sort', 'park', S.sort === 'park', 'PARK') + c('sort', 'st', S.sort === 'st', 'STATE') + c('sort', 'call', S.sort === 'call', 'CALL'))
       + `<div class="frow"><span>kHz</span><div><input id="spFmin" inputmode="decimal" value="${S.fmin || ''}" placeholder="from 14000" class="fin"> <input id="spFmax" inputmode="decimal" value="${S.fmax || ''}" placeholder="to 14350" class="fin"></div></div>`
       + `<div class="frow"><span>WATCH FOR</span><div><input id="spWatchL" autocapitalize="characters" spellcheck="false" value="${esc(S.watch.join(' '))}" placeholder="calls, space between (a note when they show up)" class="fin wide"></div></div>`
-      + `<p class="hint">${shown().length} of ${SP.length} spots shown. None picked in a row = all of them.${!AP.S.cls ? ' Set MY LICENCE CLASS in STATION → My station for the licence filter.' : ''}${!(G.KPCLog && KPCLog.potaFiles && KPCLog.potaFiles().h) ? ' Load your hunter file (STATION → Log files → MY POTA FILES) so NEW TO ME knows every park you have hunted.' : ''}</p>`
+      + `<p class="hint">${shown().length} of ${SP.length} spots shown. None picked in a row = all of them.${!AP.S.cls ? ' Set MY LICENSE CLASS in STATION → My station for the license filter.' : ''}${!(G.KPCLog && KPCLog.potaFiles && KPCLog.potaFiles().h) ? ' Load your hunter file (STATION → Log files → MY POTA FILES) so NEW TO ME knows every park you have hunted.' : ''}</p>`
       + `<div class="row fend"><button type="button" class="b" data-fk="usual">↺ USUAL</button><button type="button" class="b" data-fk="all">✕ SHOW EVERYTHING</button><button type="button" class="b gold" data-fk="done">✓ DONE</button></div>`;
   }
   function filtDraw() { const el = $('spF'); if (el) el.innerHTML = filtHtml(); $('spFilt').innerHTML = '⚙ FILTERS' + (fOn() ? ' <i class="fnum">' + fOn() + ' ON</i>' : ''); }
@@ -239,7 +239,7 @@
       } catch (e) { AP.toast('PSKReporter did not answer: ' + esc(e.message), 5000, 'bad'); return; }
     }
     const my = AP.gridLL ? AP.gridLL(AP.myGrid ? AP.myGrid() : '') : null;
-    const dist = x => { const g = AP.gridLL ? AP.gridLL(x.loc) : null; if (!g || !my) return ''; const km = G.KPCAX25 ? KPCAX25.geo(my.la, my.lo, g.la, g.lo).km : 111 * Math.hypot(g.la - my.la, (g.lo - my.lo) * Math.cos(my.la * Math.PI / 180)); return AP.dist ? AP.dist(km) : Math.round(km) + ' km'; };
+    const dist = x => { const g = AP.gridLL ? AP.gridLL(x.loc) : null; if (!g || !my) return ''; const km = G.KPCAX25 ? KPCAX25.geo(my.la, my.lo, g.la, g.lo).km : 111 * Math.hypot(g.la - my.la, (g.lo - my.lo) * Math.cos(my.la * Math.PI / 180)); return AP.dist ? AP.dist(km) : (km / 1.609344 < 0.2 ? Math.round(km * 3280.84) + ' ft' : ((km / 1.609344) < 10 ? (km / 1.609344).toFixed(1) : Math.round(km / 1.609344)) + ' mi'); };
     const far = heardL.slice().sort((a, b) => (parseFloat(dist(b)) || 0) - (parseFloat(dist(a)) || 0))[0];
     AP.sheet('📡 Who heard ' + esc(me), heardL.length ? `<p class="hint">${heardL.length} reports in the last 30 minutes${far ? ' · farthest: <b>' + esc(far.call) + '</b> ' + esc(dist(far)) : ''}. From PSKReporter (stations running WSJT-X, skimmers and the like).</p><div class="oplist">${heardL.slice(0, 80).map(x => `<div class="op"><b>${esc(x.call)}</b> <span>${esc(x.loc)} · ${esc(dist(x))}</span><i>${(x.khz / 1000).toFixed(3)} ${esc(x.mode)}${x.snr ? ' · ' + esc(x.snr) + ' dB' : ''} · ${age(x.t)}</i></div>`).join('')}</div>`
       : '<p>Nobody reported hearing you in the last 30 minutes. Call CQ on FT8 or CW for a few minutes, then look again (PSKReporter is asked at most every 5 minutes).</p>');

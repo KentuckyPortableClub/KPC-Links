@@ -1,7 +1,7 @@
 /* KPC app: THE QSO MAP tab (Opus, Oct 26; Brandon: 'MAP we forgot a tab for the qso map and qso information').
    Every contact of the open log (or today / all) as a line from where I was (the contact's own MY grid, so a rove draws from each park)
    to where they were: their grid (FT8, the call book), else their park's pin (a downloaded park pack, or a recent spot), else the
-   middle of their state. Colour = band. Beside it (below on a phone) the contact list with distance + bearing + how the spot was found;
+   middle of their state. Color = band. Beside it (below on a phone) the contact list with distance + bearing + how the spot was found;
    tap a line or a dot = the contact's card (✏️ FIX IT opens the edit sheet). Plain map with no signal, satellite + streets with signal (KPCMap). */
 (function (G) {
   'use strict';
@@ -13,7 +13,7 @@
   /* Nov 1 (Brandon: 'map use a sat map'): start on SATELLITE + STREETS (once for everyone; KPCMap shows the plain map when there is no signal) */
   if (S.satv !== 1) { S.sat = true; S.satv = 1; try { localStorage.setItem('kpcAppQmap', JSON.stringify(S)); } catch (e) {} }
   const save = () => SV('kpcAppQmap', S);
-  /* state centres (rough, for a contact we only know the state of) */
+  /* state centers (rough, for a contact we only know the state of) */
   const ST = { AL: [32.8, -86.8], AK: [61.4, -152.3], AZ: [34.2, -111.7], AR: [34.9, -92.4], CA: [37.2, -119.5], CO: [39.0, -105.5], CT: [41.6, -72.7], DE: [39.0, -75.5], DC: [38.9, -77.0], FL: [28.6, -82.4],
     GA: [32.7, -83.4], HI: [20.8, -156.3], ID: [44.4, -114.6], IL: [40.0, -89.2], IN: [39.9, -86.3], IA: [42.1, -93.5], KS: [38.5, -98.4], KY: [37.5, -85.3], LA: [31.1, -92.0], ME: [45.4, -69.2],
     MD: [39.0, -76.8], MA: [42.3, -71.8], MI: [44.3, -85.4], MN: [46.3, -94.3], MS: [32.7, -89.7], MO: [38.4, -92.5], MT: [47.0, -109.6], NE: [41.5, -99.8], NV: [39.3, -116.6], NH: [43.7, -71.6],

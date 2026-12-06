@@ -248,7 +248,7 @@
       return (l || []).filter(function (p) { return p && num(p[0]) != null && num(p[1]) != null; }).map(function (p) { return [num(p[0]), num(p[1])]; });
     }).filter(function (l) { return l.length >= 2; });
   }
-  function proj(pts) {          // local metres (equirectangular around the mean latitude)
+  function proj(pts) {          // local meters (equirectangular around the mean latitude)
     var lat0 = 0; pts.forEach(function (p) { lat0 += p[1]; }); lat0 = lat0 / pts.length * Math.PI / 180;
     var kx = 111320 * Math.cos(lat0), ky = 110540;
     return pts.map(function (p) { return [p[0] * kx, p[1] * ky]; });
@@ -429,7 +429,7 @@
     return ref ? out.filter(function (f) { return f.refs.indexOf(ref) >= 0; }) : out;
   }
 
-  // ---------------- the model: one park -> labelled items ----------------
+  // ---------------- the model: one park -> labeled items ----------------
   // agency named once for a whole access file (ASSUMED keys: agency, meta.agency, source.agency)
   function fileAgency(j) { return j ? agencyText(j.agency) || agencyText(j.meta && j.meta.agency) || agencyText(j.source && j.source.agency) : null; }
   function agencyText(a) { return (a && String(a).trim()) || null; }
@@ -453,7 +453,7 @@
     var m = { ref: ref, name: name, lat: num(park.lat), lon: num(park.lon), status: st, agency: o.agency || null, why: o.why || null, area: park.area || null };
     m.outlineLabel = outlineLabel(st, m.agency, m.why);
     m.polys = polys;
-    m.polyTracts = st === "pin" || o.polys ? null : polyTracts(o.geojson || o.geometry || o, polys.length);   // Nov 7: null unless tract-labelled
+    m.polyTracts = st === "pin" || o.polys ? null : polyTracts(o.geojson || o.geometry || o, polys.length);   // Nov 7: null unless tract-labeled
     m.outlineMissing = st !== "pin" && !polys.length;
     m.access = []; var counts = {};
     (park.access || []).forEach(function (a) {
@@ -561,7 +561,7 @@
     return L.join("\n") + "\n";
   }
 
-  // KML colours are aabbggrr
+  // KML colors are aabbggrr
   var KSTYLE = {
     pin: '<Style id="pin"><IconStyle><color>ff00c000</color><scale>1.3</scale></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>',
     parking: '<Style id="parking"><IconStyle><color>ffff6600</color><scale>1.0</scale></IconStyle></Style>',
@@ -610,7 +610,7 @@
         "<LineString><tessellate>1</tessellate><coordinates>" + route.map(function (s) { return f7(s.lon) + "," + f7(s.lat); }).join(" ") + "</coordinates></LineString>");
     }
     if (!single) L.push("</Folder>");
-    L.push("<Folder><name>Parking</name><description>Official parking and access points from the club's access files. Grey points: " + xesc(NEARBY_LABEL) + ".</description>");
+    L.push("<Folder><name>Parking</name><description>Official parking and access points from the club's access files. Gray points: " + xesc(NEARBY_LABEL) + ".</description>");
     ms.forEach(function (m) { m.access.forEach(function (a) {
       pm(a.outside ? NEARBY_LABEL : a.label, (a.outside ? NEARBY_LABEL + ": " + a.label : a.label) + ". " + m.ref + " " + m.name + ".", a.outside ? "nearby" : a.kind, pt(a.lat, a.lon));
     }); });
@@ -801,7 +801,7 @@
     if (iOS && typeof File === "function" && nav.canShare) {
       try {
         var file = new File([blob], filename, { type: mime });
-        if (nav.canShare({ files: [file] })) return nav.share({ files: [file], title: filename }).then(function () { return "shared"; }, function (e) { return e && e.name === "AbortError" ? "cancelled" : anchor(); });
+        if (nav.canShare({ files: [file] })) return nav.share({ files: [file], title: filename }).then(function () { return "shared"; }, function (e) { return e && e.name === "AbortError" ? "canceled" : anchor(); });
       } catch (e) { /* fall through to a normal download */ }
     }
     function anchor() {
@@ -847,7 +847,7 @@
         if (isTrip) o.outlines = box.querySelector(".kpcgps-outl").checked;
         msg.textContent = "Making the file\u2026";
         var job = isTrip ? trip(typeof opts.stops === "function" ? opts.stops() : opts.stops, o) : park(typeof opts.ref === "function" ? opts.ref() : opts.ref, o);
-        job.then(function (r) { return download(r[f], r.files[f], MIME[f]).then(function (how) { msg.textContent = how === "cancelled" ? "" : "Saved " + r.files[f]; }); })
+        job.then(function (r) { return download(r[f], r.files[f], MIME[f]).then(function (how) { msg.textContent = how === "canceled" ? "" : "Saved " + r.files[f]; }); })
           .catch(function (e) { msg.textContent = "Sorry, the file could not be made (" + (e && e.message || e) + ")."; });
       });
     });

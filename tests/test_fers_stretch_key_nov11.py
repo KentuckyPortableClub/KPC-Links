@@ -31,7 +31,7 @@ check('AT LEAST 25 METRES LONG' in head and 'meet along 25 metres' in head and '
 check('at least STRETCH (25 metres) long' in K.line_spots.__doc__ and '100 yards' not in K.line_spots.__doc__, 'line_spots docstring says 25 metres')
 check("along at least 25 metres of the line" in K.ABOUT, 'the data files\' about text says 25 metres')
 for f in ('kpc-overlap-finder.html', '.claude/build/overlap-finder/main.html'):
-    check('at least 25 metres of the line run inside the other park' in (HERE / f).read_text(encoding='utf-8'), f'{f}: HOW WE CHECK says 25 metres')
+    check('at least 82 feet of the line run inside the other park' in (HERE / f).read_text(encoding='utf-8'), f'{f}: HOW WE CHECK says 82 feet')
 
 # ---- line_spots on a synthetic park: a 1 km square; the line's far piece lies outside every park (so the line is long)
 lat0, lon0 = 45.0, -90.0

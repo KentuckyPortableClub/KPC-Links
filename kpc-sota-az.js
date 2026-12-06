@@ -7,7 +7,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const R = 6371000, rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
-const AZ = 25;               // metres
+const AZ = 25;               // meters
 const STEP = 60, N = 4;      // grid: 9 x 9 points, 60 m apart (±240 m) + the summit point = 82 lookups in one request
 const ELEV = 'https://api.open-meteo.com/v1/elevation';
 const ft = m => Math.round(m * 3.28084);
@@ -19,7 +19,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const msg = t => { $('azMsg').textContent = t || ''; };
 
 /* ---------------- summits ---------------- */
-let SUM = [], allLoaded = false;            // {c, n, m (metres), la, lo}
+let SUM = [], allLoaded = false;            // {c, n, m (meters), la, lo}
 const ky = fetch('kpc-ky-data.json').then(r => r.json()).then(d => {
   SUM = (d.summits || []).filter(s => s.c && s.la).map(s => ({ c: s.c, n: s.n, m: s.ft ? s.ft / 3.28084 : null, la: s.la, lo: s.lo, pts: s.pts }));
 }).catch(() => { msg('Could not load the Kentucky summit list.'); });
@@ -106,7 +106,7 @@ function drawZone() {
 /* ---------------- choosing a summit ---------------- */
 function showSummit(s) {
   cur = s; zone = savedZone(s.c);
-  const h = s.m ? `${Math.round(s.m)} m / ${ft(s.m).toLocaleString()} ft` : 'height unknown';
+  const h = s.m ? `${ft(s.m).toLocaleString()} ft` : 'height unknown';
   $('azSum').hidden = false;
   $('azSum').innerHTML = `<b>${esc(s.n)}</b><span>${esc(s.c)} · ${h}${s.pts ? ' · ' + s.pts + ' pts' : ''}</span><br><span style="color:${zone ? '#7fd39a' : '#cfc6b2'}">${zone ? '✓ Zone saved on this phone' : 'Zone not saved yet'}</span>` +
     ` · <a href="https://sotl.as/summits/${encodeURI(s.c)}" target="_blank" rel="noopener" style="color:var(--gold-light)">summit info ↗</a>`;

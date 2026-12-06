@@ -144,7 +144,7 @@ def main():
         nums = page.evaluate("__L.maps.map(m => m.layers.filter(l => l.kind === 'group')[0].items.filter(l => l.kind === 'marker' && l.o.icon && /<span>\\d+<\\/span>/.test(l.o.icon.html)).length)")
         check(nums == [5, 5], f'each pair is numbered on both sides (numbered markers: picture {nums[0]}, map {nums[1]})')
         fit_txt = page.inner_text('#mpFit')
-        check('leave-one-out' in fit_txt and 'm per picture pixel' in fit_txt, f'fit error, leave-one-out, scale and turn shown: {fit_txt}')
+        check('leave-one-out' in fit_txt and 'ft per picture pixel' in fit_txt, f'fit error, leave-one-out, scale and turn shown: {fit_txt}')
         rows = page.eval_on_selector_all('#mpPairs tr', 'r => r.length')
         check(rows == 6, f'the pairs table lists 5 pairs with their error in metres ({rows - 1} rows)')
         gates = page.eval_on_selector_all('#mpGates li', 'l => l.map(x => x.className + ":" + x.textContent)')

@@ -3,7 +3,7 @@
 
    Frames (the same as the picture tracer, kpc_trace_picture.py):
    - picture pixels: x right, y DOWN, in the saved picture's own pixel size;
-   - ground metres: a transverse Mercator centred on the POTA pin (GRS80, scale 1), east / north, the tracer's LocalProj frame.
+   - ground meters: a transverse Mercator centered on the POTA pin (GRS80, scale 1), east / north, the tracer's LocalProj frame.
      Here it is the Krueger series to n^6 (Karney 2011); PROJ's tmerc gives the same numbers to well under a millimetre at park sizes.
    - the fit: a SIMILARITY (scale, turn, shift; never mirrored), in the tracer's complex form m = z * p + t with p = x - i*y
      (picture y turned up), exactly like its fit_similarity_c. A full affine is fitted only as a check (mirror and stretch).
@@ -27,7 +27,7 @@
   };
   var ACRE_M2 = 4046.86;   // the tracer's acres divisor
 
-  /* ---------------------------------------------------------------- transverse Mercator (GRS80, k0 = 1, centred on the pin) */
+  /* ---------------------------------------------------------------- transverse Mercator (GRS80, k0 = 1, centered on the pin) */
   var A_ = 6378137.0, F_ = 1 / 298.257222101, N_ = F_ / (2 - F_), E_ = Math.sqrt(F_ * (2 - F_));
   var n = N_, n2 = n * n, n3 = n2 * n, n4 = n3 * n, n5 = n4 * n, n6 = n5 * n;
   var AA = A_ / (1 + n) * (1 + n2 / 4 + n4 / 64 + n6 / 256);
@@ -55,12 +55,12 @@
     for (var j = 1; j <= 6; j++) { xi += ALPHA[j] * Math.sin(2 * j * xi1) * Math.cosh(2 * j * eta1); eta += ALPHA[j] * Math.cos(2 * j * xi1) * Math.sinh(2 * j * eta1); }
     return [xi, eta];
   }
-  /** lat, lon (degrees) -> [east, north] metres in the frame centred on (lat0, lon0). */
+  /** lat, lon (degrees) -> [east, north] meters in the frame centered on (lat0, lon0). */
   function tmFwd(lat0, lon0, lat, lon) {
     var o = xiEta(lat0, 0), p = xiEta(lat, lon - lon0);
     return [AA * p[1], AA * (p[0] - o[0])];
   }
-  /** [east, north] metres -> [lat, lon] degrees. */
+  /** [east, north] meters -> [lat, lon] degrees. */
   function tmInv(lat0, lon0, x, y) {
     var o = xiEta(lat0, 0), xi = y / AA + o[0], eta = x / AA, xi1 = xi, eta1 = eta;
     for (var j = 1; j <= 6; j++) { xi1 -= BETA[j] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta); eta1 -= BETA[j] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta); }
@@ -118,7 +118,7 @@
     return { A: [[a11, a12], [a21, a22]], det: dA, s1: s1, s2: s2, stretch: s1 > 0 ? (s1 - s2) / s1 : 1 };
   }
 
-  /** Smallest / largest singular value of the centred picture points (the tracer's choose_model flags < 0.08 as 'nearly collinear'). */
+  /** Smallest / largest singular value of the centered picture points (the tracer's choose_model flags < 0.08 as 'nearly collinear'). */
   function spreadRatio(P) {
     var k = P.length; if (k < 2) return 0;
     var mx = 0, my = 0, i; for (i = 0; i < k; i++) { mx += P[i][0]; my += P[i][1]; } mx /= k; my /= k;
@@ -162,7 +162,7 @@
   function selfCrosses(pts, closed) {
     var k = pts.length, m = closed ? k : k - 1;
     for (var i = 0; i < m; i++) for (var j = i + 1; j < m; j++) {
-      if (j === i + 1 || (closed && i === 0 && j === m - 1)) continue;   // neighbours share a vertex
+      if (j === i + 1 || (closed && i === 0 && j === m - 1)) continue;   // neighbors share a vertex
       if (segX(pts[i], pts[(i + 1) % k], pts[j], pts[(j + 1) % k])) return true;
     }
     return false;
@@ -202,7 +202,7 @@
   }
   function round7(v) { return Math.round(v * 1e7) / 1e7; }
 
-  /** Picture shape -> ground: {metres (simplified), lonlat ring / line, area_acres, length_km, pin_dist_m, crosses}. kind 'area' | 'line'. */
+  /** Picture shape -> ground: {meters (simplified), lonlat ring / line, area_acres, length_km, pin_dist_m, crosses}. kind 'area' | 'line'. */
   function placeShape(T, pin, shapePx, kind) {
     var closed = kind === 'area';
     var M0 = shapePx.map(function (p) { return applySim(T, +p[0], +p[1]); });
@@ -210,25 +210,29 @@
     var ll = M.map(function (m) { var g = tmInv(pin[0], pin[1], m[0], m[1]); return [round7(g[1]), round7(g[0])]; });
     if (closed) ll.push(ll[0].slice());
     var len = 0; for (var i = 0; i < M.length - (closed ? 0 : 1); i++) len += Math.hypot(M[(i + 1) % M.length][0] - M[i][0], M[(i + 1) % M.length][1] - M[i][1]);
-    return { metres: M, lonlat: ll, area_acres: closed ? shoelace(M) / ACRE_M2 : null, length_km: closed ? null : len / 1000,
+    return { meters: M, lonlat: ll, area_acres: closed ? shoelace(M) / ACRE_M2 : null, length_km: closed ? null : len / 1000,
       pin_dist_m: pinDistance(M, closed), crosses: selfCrosses(M, closed), n_in: M0.length, n_out: M.length };
   }
 
   /** Every hand gate the page can judge, in plain words. fit = fitPairs(...); shape = {px: [[x, y]...], kind} or null; layers = the
       base-layer id each real-map point was clicked on. The checker (KPC-Data) repeats these and adds the row, size and edge gates. */
+  function showFt(m, d) {
+    var ft = m * 3.280839895, n = d == null ? (Math.abs(ft) < 10 ? ft.toFixed(1) : String(Math.round(ft))) : ft.toFixed(d);
+    return n + ' ft';
+  }
   function gates(fit, shape, layers, pin) {
     var L = LIMITS, out = [], g = function (id, pass, why) { out.push({ id: id, pass: !!pass, why: why }); };
     var nPts = fit ? fit.P.length : 0;
     g('points', nPts >= L.HAND_MIN_POINTS && nPts >= L.MIN_POINTS, nPts + ' point pair(s); hand placements need at least ' + L.HAND_MIN_POINTS);
     if (!fit) return out;
-    g('fit', fit.rms < L.MAX_FIT_M, 'fit error (RMS) ' + fit.rms.toFixed(1) + ' m; must be under ' + L.MAX_FIT_M + ' m');
-    g('leave_one_out', fit.loo_rms !== null && fit.loo_rms < L.MAX_FIT_M, 'leave-one-out error (RMS) ' + (fit.loo_rms === null ? 'n/a' : fit.loo_rms.toFixed(1) + ' m') + '; must be under ' + L.MAX_FIT_M + ' m');
-    g('leave_one_out_worst', fit.loo_max !== null && fit.loo_max < L.MAX_FIT_M, 'worst single point left out misses by ' + (fit.loo_max === null ? 'n/a' : fit.loo_max.toFixed(1) + ' m') + '; must be under ' + L.MAX_FIT_M + ' m');
+    g('fit', fit.rms < L.MAX_FIT_M, 'fit error (RMS) ' + showFt(fit.rms, 0) + '; must be under ' + showFt(L.MAX_FIT_M, 0));
+    g('leave_one_out', fit.loo_rms !== null && fit.loo_rms < L.MAX_FIT_M, 'leave-one-out error (RMS) ' + (fit.loo_rms === null ? 'n/a' : showFt(fit.loo_rms, 0)) + '; must be under ' + showFt(L.MAX_FIT_M, 0));
+    g('leave_one_out_worst', fit.loo_max !== null && fit.loo_max < L.MAX_FIT_M, 'worst single point left out misses by ' + (fit.loo_max === null ? 'n/a' : showFt(fit.loo_max, 0)) + '; must be under ' + showFt(L.MAX_FIT_M, 0));
     g('not_on_a_line', fit.spread >= L.HAND_COLLINEAR_MIN, 'the points spread ' + fit.spread.toFixed(2) + ' across their line (need ' + L.HAND_COLLINEAR_MIN + '): points nearly on one line cannot fix the turn');
     var af = fit.affine;
     g('not_mirrored', !!af && af.det > 0, af ? (af.det > 0 ? 'the points keep the picture the right way round' : 'the points only fit a MIRRORED picture: a pair is swapped or wrong') : 'cannot check: points on a line');
     g('not_stretched', !!af && af.stretch <= L.SKEW_MAX, af ? 'the points stretch the picture ' + (100 * af.stretch).toFixed(1) + '% one way more than the other (limit ' + (100 * L.SKEW_MAX) + '%)' : 'cannot check: points on a line');
-    g('scale', fit.scale_m_per_px >= L.SCALE_RANGE[0] && fit.scale_m_per_px <= L.SCALE_RANGE[1], 'scale ' + fit.scale_m_per_px.toFixed(3) + ' m per picture pixel (plausible ' + L.SCALE_RANGE[0] + ' to ' + L.SCALE_RANGE[1] + ')');
+    g('scale', fit.scale_m_per_px >= L.SCALE_RANGE[0] && fit.scale_m_per_px <= L.SCALE_RANGE[1], 'scale ' + showFt(fit.scale_m_per_px, 2) + ' per picture pixel (plausible ' + showFt(L.SCALE_RANGE[0], 2) + ' to ' + showFt(L.SCALE_RANGE[1], 0) + ')');
     var bad = (layers || []).filter(function (id) { return !BASEMAPS[id]; });
     g('government_basemap', (layers || []).length === nPts && !bad.length, bad.length ? bad.length + ' point(s) were clicked on a map that is not a government basemap' : 'every point was clicked on a USGS map');
     if (shape && shape.px && shape.px.length) {
@@ -238,7 +242,7 @@
       g('no_far_extrapolation', pd > 0 && worst <= L.HAND_EXTRAP_MAX * pd, 'the shape reaches ' + (pd > 0 ? (100 * worst / pd).toFixed(0) : '∞') + '% of the points’ spread beyond them (limit ' + (100 * L.HAND_EXTRAP_MAX) + '%)');
       var need = shape.kind === 'area' ? 3 : 2, pl = placeShape(fit.T, pin, shape.px, shape.kind);
       g('shape', shape.px.length >= need && !pl.crosses, shape.px.length < need ? 'trace at least ' + need + ' corners' : (pl.crosses ? 'the traced ' + (shape.kind === 'area' ? 'outline' : 'line') + ' crosses itself' : 'traced shape is clean'));
-      g('pin', pl.pin_dist_m <= L.PIN_MAX_OUTSIDE_M, pl.pin_dist_m === 0 ? 'the POTA pin is inside the outline' : 'the POTA pin is ' + pl.pin_dist_m.toFixed(0) + ' m from the traced shape (limit ' + L.PIN_MAX_OUTSIDE_M + ' m)');
+      g('pin', pl.pin_dist_m <= L.PIN_MAX_OUTSIDE_M, pl.pin_dist_m === 0 ? 'the POTA pin is inside the outline' : 'the POTA pin is ' + showFt(pl.pin_dist_m, 0) + ' from the traced shape (limit ' + showFt(L.PIN_MAX_OUTSIDE_M, 0) + ')');
     }
     return out;
   }

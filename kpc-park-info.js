@@ -178,7 +178,7 @@
           const p = fc.features[0].properties, names = [...new Set(fc.features.map(f => f.properties.Unit_Nm))];
           show(fc, '#ffb000', null, .12); dl();
           B.className = 'pi-bnd ok';
-          B.innerHTML = o.prog === 'SOTA' ? `<b>Public land at this summit:</b> ${names.map(esc).join('; ')}. Official boundary from USGS PAD-US. The SOTA activation zone is the area within 25 m (82 ft) of the summit's height.`
+          B.innerHTML = o.prog === 'SOTA' ? `<b>Public land at this summit:</b> ${names.map(esc).join('; ')}. Official boundary from USGS PAD-US. The SOTA activation zone is the area within 82 ft (25 m) of the summit's height.`
             : `<b>${esc(p.Unit_Nm)}</b> · managed by ${esc(p.Loc_Mang || MANG[p.Mang_Name] || p.Mang_Name || 'unknown')}${p.GIS_Acres ? ' · about ' + Number(p.GIS_Acres).toLocaleString() + ' acres' : ''}. Official boundary from the USGS Protected Areas Database (PAD-US). Check the park's own map for closed areas.`;
           return;
         }
@@ -191,7 +191,7 @@
           if (f._approx && o.prog !== 'SOTA') { show({ type: 'FeatureCollection', features: fs }, '#ffb000', '10 6', .06); dl(); B.className = 'pi-bnd osm';
             B.innerHTML = `<b>Approximate outline, not official:</b> ${esc(f._nm)} (${esc(f._src)}). We are not sure this is the park: ${esc(f._why)}. Check the park's own map.`; return; }
           show({ type: 'FeatureCollection', features: fs }, '#ffb000', null, .12); dl(); B.className = 'pi-bnd ok';
-          B.innerHTML = o.prog === 'SOTA' ? `<b>Protected land at this summit:</b> ${esc(f._nm)}${f._info ? ' · ' + esc(f._info) : ''}. Official outline from ${esc(f._src)}. The SOTA activation zone is the area within 25 m (82 ft) of the summit's height.`
+          B.innerHTML = o.prog === 'SOTA' ? `<b>Protected land at this summit:</b> ${esc(f._nm)}${f._info ? ' · ' + esc(f._info) : ''}. Official outline from ${esc(f._src)}. The SOTA activation zone is the area within 82 ft (25 m) of the summit's height.`
             : `<b>${esc(f._nm)}</b>${f._info ? ' · ' + esc(f._info) : ''}${f._ha ? ' · about ' + Math.round(f._ha * 2.471).toLocaleString() + ' acres' : ''}. Official outline from ${esc(f._src)}${/^EEA/.test(f._src) ? ' (matched by name at the POTA pin; the program may count a slightly different area)' : ''}. Check the park's own map for closed areas.`;
           return;
         }

@@ -222,7 +222,7 @@ body.field .page-jump-nav{display:none!important}
 <main>
 <section class="hero"><div class="hero-inner"><p class="eyebrow">KENTUCKY PORTABLE CLUB</p><h1>KPC <span>VIDEOS</span></h1><p class="hero-copy">Field activations, gear, tips and campout coverage — straight from the club's YouTube channels. New uploads show up here on their own.</p>
 <div class="yt-subs">
-<a class="yt-sub" href="https://www.youtube.com/@KPC-KR4PIY?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="3.5" fill="#0b0b0b"/><path d="M8 4l5 3-5 3z" fill="#d5a63a"/></svg>SUBSCRIBE — KPC</a>
+<a class="yt-sub" href="https://www.youtube.com/@KPC-N4KPC?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="3.5" fill="#0b0b0b"/><path d="M8 4l5 3-5 3z" fill="#d5a63a"/></svg>SUBSCRIBE — KPC</a>
 <a class="yt-sub alt" href="https://www.youtube.com/@KY.POTA.Campout?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="3.5" fill="#fff"/><path d="M8 4l5 3-5 3z" fill="#0b0b0b"/></svg>SUBSCRIBE — CAMPOUT</a>
 </div></div></section>
 
@@ -261,7 +261,7 @@ body.field .page-jump-nav{display:none!important}
    (.github/workflows/kpc-youtube.yml) refreshes from YouTube every two hours. If that file
    is missing or stale, the channel playlists below still play the newest uploads. */
 var CH={
-  kpc:{name:'Kentucky Portable Club',short:'KPC',handle:'@KPC-KR4PIY',id:'UCsslHOb5hapSGIopm1qVb1Q',blurb:'Club videos — field activations, gear, tips and club news.'},
+  kpc:{name:'Kentucky Portable Club',short:'KPC',handle:'@KPC-N4KPC',id:'UCsslHOb5hapSGIopm1qVb1Q',blurb:'Club videos — field activations, gear, tips and club news.'},
   campout:{name:'KY POTA Campout',short:'CAMPOUT',handle:'@KY.POTA.Campout',id:'UCPaMbm_P0d_819-i5CXo29g',blurb:'Campout recaps, activations and event coverage.'}
 };
 var NC='https://www.youtube-nocookie.com/embed/';
@@ -324,7 +324,7 @@ function drawChannels(){
 function fallbackMain(){
   /* No list yet: the main player plays the KPC channel's uploads, newest first */
   lite(document.getElementById('ytMain'),NC+'videoseries?list='+uploads(CH.kpc.id)+'&rel=0','','Play the latest KPC uploads');
-  document.getElementById('ytNow').innerHTML='<p class="kicker" style="color:var(--gold-light)">LATEST UPLOADS</p><span class="yt-badge">KPC</span><h2>Newest videos from the Kentucky Portable Club</h2><div class="meta">Press play — the player starts with the most recent upload.</div><div class="acts"><a class="yt-btn gold" href="https://www.youtube.com/@KPC-KR4PIY/videos" target="_blank" rel="noopener">'+ytIcon+'OPEN CHANNEL ↗</a></div>';
+  document.getElementById('ytNow').innerHTML='<p class="kicker" style="color:var(--gold-light)">LATEST UPLOADS</p><span class="yt-badge">KPC</span><h2>Newest videos from the Kentucky Portable Club</h2><div class="meta">Press play — the player starts with the most recent upload.</div><div class="acts"><a class="yt-btn gold" href="https://www.youtube.com/@KPC-N4KPC/videos" target="_blank" rel="noopener">'+ytIcon+'OPEN CHANNEL ↗</a></div>';
 }
 
 function start(data){
@@ -348,7 +348,7 @@ document.getElementById('ytGrid').addEventListener('click',function(e){var b=e.t
 fetch('kpc-youtube.json?t='+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){start(null)});
 })();
 </script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261130c" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}

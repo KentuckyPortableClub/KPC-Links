@@ -1,6 +1,6 @@
 /* KPC Hunters Lounge + VIP Lounge: logger extras (Nov 10 2026, Opus; decided_by: KPC owner, 2026-11-10).
    Only ADDS to the lounges (nothing moved or taken away). Loaded after kpc-hunt.js on kpc-hunters.html, kpc-hunt.html and the beta rooms.
-   - 📜 MY LICENCE CLASS + IN MY CLASS ONLY in ⚙ FILTERS (the US band plan by class, the KPC app's AP.bandPlan). Remembered (kpcHuntCls).
+   - 📜 MY LICENSE CLASS + IN MY CLASS ONLY in ⚙ FILTERS (the US band plan by class, the KPC app's AP.bandPlan). Remembered (kpcHuntCls).
    - ▶ SCAN in the spots bar: steps through the spots shown (voice + CW; FT8 / FT4 skipped) every few seconds. With a CAT radio it tunes each
      one (the dock fills in); with none it highlights + scrolls to each. A second press, typing a call, or Esc stops it. (kpcHuntScan)
    - ⚙ on the logging dock: ONE small floating radio window (drag it by its top bar) with tabs 📻 Radio · 📊 Meters · 📍 Bands / Tune / SWR ·
@@ -9,7 +9,7 @@
    - 🎧 AUDIO / MIC: hear the radio here (with kpc-nr.js's clean-up), and 🎙 HOLD TO TALK from this computer's mic through NATURAL /
      PUNCH / CONTEST (the KPC app's voice shaper), MIC LEVEL, the radio's MIC GAIN and RF POWER over CAT where the radio takes them.
    - 📟 CW: a memory keyer (6 memories you can edit, {CALL} = the call in the dock, {MY} = your call) + free text; the radio's own keyer
-     sends it over CAT (Icom, Kenwood / Elecraft / QRP Labs, the newer Yaesu: kpc-cat.js cw()). Hidden without a CAT radio; greyed on radios
+     sends it over CAT (Icom, Kenwood / Elecraft / QRP Labs, the newer Yaesu: kpc-cat.js cw()). Hidden without a CAT radio; grayed on radios
      that can't take typed CW. The dock gets a 📟 button while a radio that can is connected. */
 (function (G) {
   'use strict';
@@ -24,7 +24,7 @@
   let msgT = 0;
   function note(t, bad) { let m = $('hxMsg'); if (!m) { m = document.createElement('div'); m.id = 'hxMsg'; document.body.appendChild(m); } m.textContent = t; m.className = bad ? 'bad' : ''; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, bad ? 5000 : 2600); }
 
-  /* ================================================================ 📜 LICENCE CLASS (the US plan, from the KPC app's kpc-app.js bandPlan) */
+  /* ================================================================ 📜 LICENSE CLASS (the US plan, from the KPC app's kpc-app.js bandPlan) */
   const PLAN = [
     [1800, 2000, 'GAE', 'all'],
     [3500, 3525, 'E', 'cw'], [3525, 3600, 'GAE', 'cw'], [3525, 3600, 'T', 'cwo'], [3600, 3700, 'AE', 'ph'], [3700, 3800, 'AE', 'ph'], [3800, 4000, 'GAE', 'ph'],
@@ -54,14 +54,14 @@
   }
   function clsMount() {
     const only = document.querySelector('#hlFilters [aria-label="Only"]'); if (!only || $('hxCls')) return;
-    only.insertAdjacentHTML('afterend', '<div class="hw-g" id="hxCls" role="group" aria-label="My licence class"></div>');
+    only.insertAdjacentHTML('afterend', '<div class="hw-g" id="hxCls" role="group" aria-label="My license class"></div>');
     clsChips();
     $('hxCls').addEventListener('click', e => {
       const c = e.target.closest('[data-hxcls]');
       if (c) { const v = c.dataset.hxcls; CL.cls = CL.cls === v ? '' : v; if (CL.cls && !CL.on) CL.on = true; if (!CL.cls) CL.on = false; }
       else if (e.target.closest('#hxClsOn')) { if (!CL.cls) return; CL.on = !CL.on; } else return;
       SV('kpcHuntCls', CL); clsChips(); redraw();
-      note(CL.on ? '📜 Only spots your ' + CLN[CL.cls] + ' licence can work.' : '📜 Showing every spot (class filter off).');
+      note(CL.on ? '📜 Only spots your ' + CLN[CL.cls] + ' license can work.' : '📜 Showing every spot (class filter off).');
     });
   }
   const redraw = () => { try { G.KPCHunt && KPCHunt.draw && KPCHunt.draw(); } catch (e) {} };

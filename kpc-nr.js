@@ -14,7 +14,7 @@
               so the predictable part is taken away. OFF for CW (it would notch the CW you want).
      NR       short-time spectrum (512-point FFT, half overlap, √Hann), the noise floor tracked per bin (follows it down at once,
               up slowly), Wiener gain with decision-directed SNR, a floor so it never goes silent (light −9 dB, medium −14,
-              strong −20), gains smoothed across neighbouring bins against 'musical' warble. ≈ 10.7 ms delay at 48 kHz (511 samples).
+              strong −20), gains smoothed across neighboring bins against 'musical' warble. ≈ 10.7 ms delay at 48 kHz (511 samples).
    The DSP core (NRCore) is plain JS: the worklet runs it on the audio thread, the tests run it on recorded-style test sound.
    Settings: localStorage kpcAppNr. */
 (function (G) {

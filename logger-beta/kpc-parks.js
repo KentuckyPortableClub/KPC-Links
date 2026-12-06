@@ -1,5 +1,5 @@
 /* KPC app: OFFLINE PARK PACKS (Fable, Oct 22; Brandon: 'our biggest edge'). STATION → Parks: download a state once
-   (Kentucky comes with every park's outline, labelled official or approximate; other states come with pins) and the app
+   (Kentucky comes with every park's outline, labeled official or approximate; other states come with pins) and the app
    keeps it on the phone. AM I IN THE PARK then works from GPS with no signal; NEXT PARK lists what is close, with
    directions handed to the phone's maps app. The packs are built on the website side (.github/scripts/build_app_pack.js). */
 (function (G) {
@@ -99,7 +99,7 @@
     const sel = $('pkState'); if (sel && !sel.options.length) sel.innerHTML = STATES.map(s => `<option value="${s}"${s === 'KY' ? ' selected' : ''}>${s}${s === 'KY' ? ' (with outlines)' : ''}</option>`).join('');
     ['pkHere', 'pkNext', 'pkMap'].forEach(id => { const b = $(id); if (b) { b.disabled = !L.length; b.title = L.length ? '' : 'Download a state first.'; } });
   }
-  /* where am I: the GPS, or on a PC with none, the grid square typed in MY STATION (its centre: rough, and the answer says so) */
+  /* where am I: the GPS, or on a PC with none, the grid square typed in MY STATION (its center: rough, and the answer says so) */
   const gridCenter = g => { g = String(g || '').toUpperCase(); if (g.length < 4) return null; const lon = (g.charCodeAt(0) - 65) * 20 - 180 + (+g[2]) * 2 + (g.length >= 6 ? (g.charCodeAt(4) - 65) / 12 + 1 / 24 : 1), lat = (g.charCodeAt(1) - 65) * 10 - 90 + (+g[3]) + (g.length >= 6 ? (g.charCodeAt(5) - 65) / 24 + 1 / 48 : 0.5); return { la: lat, lo: lon, acc: g.length >= 6 ? 3000 : 50000, grid: g }; };
   async function gps() { try { return await AP.gps({ maxAge: 15000 }); } catch (e) { const c = gridCenter(AP.me().grid); if (c && AP.pc) return c; throw e; } }
   async function here() {
@@ -111,7 +111,7 @@
       box.className = 'st ok';
       box.innerHTML = w.inside.map(p => `✅ You are inside ${line(p)} — ${p.src === 'official' ? 'official outline (' + esc(p.agency || p.layer) + ')' : '<b>approximate</b> outline (' + esc(p.layer) + ')'}${p.note ? ' · ' + esc(p.note) : ''}` + (w.inside.length > 1 ? '' : '')).join('<br>') +
         `<div class="row"><button type="button" class="b gold sm" id="pkUse">USE ${esc(w.inside.map(p => p.ref).join(' '))} AS MY PARK</button></div>` +
-        `<small>${pos.grid ? 'From your grid square ' + esc(pos.grid) + ' (rough: no GPS on this computer)' : 'GPS ±' + Math.round(pos.acc || 0) + ' m'} · ${pos.la.toFixed(5)}, ${pos.lo.toFixed(5)}</small>`;
+        `<small>${pos.grid ? 'From your grid square ' + esc(pos.grid) + ' (rough: no GPS on this computer)' : 'GPS ±' + Math.round((pos.acc || 0) * 3.28084) + ' ft'} · ${pos.la.toFixed(5)}, ${pos.lo.toFixed(5)}</small>`;
       $('pkUse').onclick = () => { AP.S.ref = w.inside.map(p => p.ref).join(' '); AP.save(); $('stRef').value = AP.S.ref; AP.fire('me'); AP.toast('My park = ' + esc(AP.S.ref), 3000, 'log'); };
       return;
     }

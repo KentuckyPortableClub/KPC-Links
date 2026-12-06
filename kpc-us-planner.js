@@ -379,7 +379,7 @@ async function sotaFacts(s){const [a,r]=s.c.split('/');if(!(s.c in SOTAI))SOTAI[
   h+=ln(`<b>${esc(j.points||s.pts||0)} point${(j.points||s.pts)==1?'':'s'}</b>${+j.bonusPoints?` + ${esc(j.bonusPoints)} winter bonus`:''}${j.regionName?' · '+esc(j.regionName):''}`);
   h+=ln(n?`Activated <b>${n.toLocaleString()}</b> time${n===1?'':'s'}${j.activationDate?' · last '+esc(ymd(j.activationDate)):''}${j.activationCall?' by '+esc(j.activationCall):''}${n<=5?' · <b style="color:#b45309">RARE</b>':''}`:'<b style="color:#c2410c">Never activated: a SOTA "ATNO"!</b>')}
  else if(s.m)h+=ln(`${Math.round(s.m*3.28084).toLocaleString()} ft (${s.m.toLocaleString()} m) · ${s.pts||0} points`);
- h+=ln('Activation zone: within 25 m (82 ft) of the top, on foot (no vehicles). 4 contacts to score the points.');
+ h+=ln('Activation zone: within 82 ft (25 m) of the top, on foot (no vehicles). 4 contacts to score the points.');
  h+=`<div class="acts"><a href="kpc-in-park.html?ref=${encodeURIComponent(s.c)}">AM I IN THE ZONE?</a><a href="https://sotl.as/summits/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">SOTLAS (ROUTES, PHOTOS) ↗</a></div>`;
  return h}
 /* WWFF (KFF) facts from our weekly copy of the WWFF directory (data/wwff/KFF.json) */

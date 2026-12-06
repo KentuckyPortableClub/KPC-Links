@@ -31,7 +31,7 @@
   const GUEST = !!(window.KPCGate && !window.KPCGate.member()), SOON = '2-fer and 3-fer information coming soon!';
   const isPin = t => /^PIN/.test(t.c);
 
-  /* outline colour by the layer the piece came from (kpc-bounds.js KY list) */
+  /* outline color by the layer the piece came from (kpc-bounds.js KY list) */
   const PIECE = f => { const k = f._L && f._L.k, nm = (f.properties || {}).NAME || (f._L && f._L.name) || f._nm || '';
     if (k !== 'bkpc' && /state (resort )?park/i.test(nm)) return { color: '#f0c96b', who: 'State park land' };   // a state park piece kept in another layer (e.g. the WMA file) is still the park
     return k === 'bwma' ? { color: '#4ade80', who: 'Fish & Wildlife (WMA) land' } : k === 'bsnp' || k === 'bsna' ? { color: '#2dd4bf', who: 'Nature preserve land' }
@@ -70,7 +70,7 @@
     const lb = $('pcPad'); if (lb) { if (!PAD) lb.hidden = true; else { const sync = () => { const on = map.hasLayer(PAD.layer); lb.classList.toggle('on', on); lb.setAttribute('aria-pressed', on); };
       lb.onclick = () => { const on = !map.hasLayer(PAD.layer); if (on) PAD.layer.addTo(map); else map.removeLayer(PAD.layer); put('kpcPcPad2', on ? 1 : 0); sync(); };
       map.on('overlayadd overlayremove layeradd layerremove', sync); map.whenReady(() => setTimeout(sync, 50));
-      /* Oct 17 (Brandon: 'all state parks next to CoE land … same color as around US-1271'): the PAD-US pictures colour land by who RUNS it, so Corps
+      /* Oct 17 (Brandon: 'all state parks next to CoE land … same color as around US-1271'): the PAD-US pictures color land by who RUNS it, so Corps
          land run by Kentucky (lake WMAs, some park land) looked like state land. ky-usace.geojson = land the Corps OWNS: always the same orange outline. */
       let CO = null, coP = null; const coSync = () => { const on = true;   /* Oct 18 (Brandon: the cyan PAD-US bits were confusing): land-owner picture OFF by default, Army Corps outline always on */
         if (on && !CO && !coP) coP = kpcRel('ky-usace.geojson', p => fetch(p + '?v=20261110us')).then(j => { if (!j) return; map.createPane('pcCorps').style.zIndex = 395;
@@ -148,7 +148,7 @@
     info(x); try { history.replaceState(null, '', '?ref=' + encodeURIComponent(x.c)); } catch (e) {}
     if (k !== 'sota' && window.KPCB && KPCB.kyFor) {
       try { const ref = k === 'kff' && x.p ? x.p : x.c, F = await KPCB.kyFor(ref); if (sel !== x || !F || !F.length) return;
-        /* Oct 17 (Brandon: Taylorsville Lake 'hard to tell what is what'): each piece in its own colour, by whose land it is */
+        /* Oct 17 (Brandon: Taylorsville Lake 'hard to tell what is what'): each piece in its own color, by whose land it is */
         outline = L.geoJSON({ type: 'FeatureCollection', features: F }, { style: f => Object.assign({ weight: 3, fill: false }, PIECE(f)), interactive: false }).addTo(map);
         const seen = {}, key = F.map(f => { const P = PIECE(f), nm = (f.properties || {}).NAME || (f._L && f._L.name) || ''; if (seen[nm]) return ''; seen[nm] = 1; return `<li><i style="display:inline-block;width:22px;height:0;border-top:3px ${P.dashArray ? 'dashed' : 'solid'} ${P.color};vertical-align:middle;margin-right:6px"></i>${esc(nm)} <span class="pc-tag">${esc(P.who)}</span></li>`; }).join('');
         PCS.ref = x.c; PCS.html = `<div class="pc-k" style="margin-top:8px">🗺 THE OUTLINE ON THE MAP</div><ul class="pc-list">${key}</ul>${(() => { const CO = window.__pcCO, ob = outline.getBounds(); let n = false; if (CO && ob.isValid()) CO.eachLayer(l => { if (!n && l.getBounds && l.getBounds().intersects(ob)) n = true; }); return n ? '<p class="pc-note">Orange outline = Army Corps land.</p>' : ''; })()}`; const box = document.getElementById('pcPieces'); if (box) box.innerHTML = PCS.html;
@@ -193,7 +193,7 @@
       <div id="pcPieces">${PCS.ref === x.c ? PCS.html : ''}</div>
       ${trailBox}
       ${ap.length ? `<div class="pc-k" style="margin-top:8px">🅿 PARKING &amp; ACCESS POINTS </div><ul class="pc-list">${ap.map((p, i) => `<li${i >= 8 ? ' class="pc-apx" hidden' : ''}><a href="#" data-ap="${i}">📍 ${esc(p[2] || 'Access point')}</a> · <a href="${dirUrl(p[0], p[1])}" target="_blank" rel="noopener">DIRECTIONS</a></li>`).join('')}</ul>${ap.length > 8 ? `<button type="button" class="pc-more" id="pcApMore">SHOW ALL ${ap.length} ▾</button>` : ''}<p class="pc-note">✅ gold = KPC field check · blue = official maps (P parking, ⛵ boat launch, 🚧 gate, 🧺 shelter, ⛺ campground). 🅿 PARKING shows them on the map.</p>` : ''}
-      <p class="pc-note">GPS ${x.la.toFixed(5)}, ${x.lo.toFixed(5)}${k === 'sota' ? ' · activation zone = within 25 m (82 ft) of the top, no vehicle' : ' · the pin is a guide; the official boundary decides'}</p>`;
+      <p class="pc-note">GPS ${x.la.toFixed(5)}, ${x.lo.toFixed(5)}${k === 'sota' ? ' · activation zone = within 82 ft (25 m) of the top, no vehicle' : ' · the pin is a guide; the official boundary decides'}</p>`;
     $('pcAdd').onclick = () => { if (!TRIP.some(t => t.c === x.c)) { TRIP.push({ c: x.c, n: x.n, la: x.la, lo: x.lo }); if (TRIP.length > 10) TRIP.shift(); put('kpcPcTrip', TRIP); } trip(); info(x); };
     $('pcInfo').querySelectorAll('[data-ref]').forEach(a => a.onclick = e => { e.preventDefault(); const y = byRef(a.dataset.ref); if (y) pick(y); });
     const apm = document.getElementById('pcApMore'); if (apm) apm.onclick = () => { $('pcInfo').querySelectorAll('.pc-apx').forEach(li => li.hidden = false); apm.remove(); };

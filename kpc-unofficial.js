@@ -1,7 +1,7 @@
 /* KPC unofficial pages + maps, LAST RESORT (rule DOCS-U, Brandon Oct 31 2:53 PM).
    When a park has NO official agency page and / or NO official map, a page or map from a REAL NAMED organisation (friends group,
    tourism office, land trust, trail association, local club, town site) may be shown BELOW the official slot, never as official,
-   labelled 'Unofficial page / map (from <organisation>): check with the agency before you go'. Directions / description / maps only.
+   labeled 'Unofficial page / map (from <organisation>): check with the agency before you go'. Directions / description / maps only.
    Data: KPC-Data data/unofficial.json {about, parks: {REF: {page: {url, org, checked}, map: {url, org, checked}}}}
    (filled by the documents bot, graded by chat 11; an entry is dropped when an official page / map is found).
    Use: put <div data-unoff="US-1234" data-has="page map"></div> under a card's official links; data-has lists the official

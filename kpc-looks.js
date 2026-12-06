@@ -1,7 +1,7 @@
 /* KPC page LOOKS (Oct 17 2026, Brandon: looks, no effects, for the CW Practice Room, Happening Now and Voice Pileup Practice; Oct 17 also Community, Activation Board, Park Notes, Campgrounds + AURORA / OVERLOOK from Brandon's pictures).
-   Mount: <div id="kpc-looks"></div>. 🏕 CLASSIC = the page as it was; 🔥 CABIN LODGE / 🌌 NIGHT SKY / 🔥 CAMPFIRE = dark colours with a
+   Mount: <div id="kpc-looks"></div>. 🏕 CLASSIC = the page as it was; 🔥 CABIN LODGE / 🌌 NIGHT SKY / 🔥 CAMPFIRE = dark colors with a
    blurred club picture behind every section (fixed, so it reads as one backdrop); 🌑 DARK = plain dark. Saved per page in
-   localStorage kpcLook:<page>; kpc-theme.js reads it before the page draws (no flash) and turns the dark colours on for it. */
+   localStorage kpcLook:<page>; kpc-theme.js reads it before the page draws (no flash) and turns the dark colors on for it. */
 (function () {
   const mount = document.getElementById('kpc-looks'); if (!mount) return;
   const H = document.documentElement, PAGE = location.pathname.split('/').pop() || 'index.html', KEY = 'kpcLook:' + PAGE;

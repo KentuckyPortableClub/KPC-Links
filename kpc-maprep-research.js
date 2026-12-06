@@ -22,6 +22,7 @@
   const CP_LOC = { AB: 1, BC: 2, MB: 3, NB: 4, NL: 5, NT: 6, NS: 7, NU: 8, ON: 9, PE: 10, QC: 11, SK: 12, YT: 13 };
   const CA_CODES = Object.keys(CP_LOC);
   const MAX_PLACES = 150, NAME_KM = 30, NEAR_PIN_KM = 60;
+  const miTxt = km => { const mi = km / 1.609344; return (mi < 10 ? mi.toFixed(1) : String(Math.round(mi))) + ' mi'; };
 
   /* ---------- pure logic (tested in tests/test_maprep_research_nov8.py with node) ---------- */
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ')
@@ -60,7 +61,7 @@
     if (top && top.share >= 0.5 && top.same) return { v: 'already', label: 'Already a POTA park', why: top.ref + ' (same name) has an official outline over ' + pct(top.share) + ' of this land.' };
     if (top && top.share >= 0.9) return { v: 'person', label: 'Inside ' + top.ref + ': possible 2-fer', why: 'This land sits inside ' + top.ref + '\u2019s official outline (' + pct(top.share) + '), under its own name and record. A separately designated area inside a park can be a park of its own (a 2-fer). Check that it is designated separately before you submit it.' };
     if (top && top.share >= 0.5) return { v: 'probably', label: 'Probably part of ' + top.ref, why: top.ref + '\u2019s official outline covers ' + pct(top.share) + ' of this land. It is probably part of that park; check the agency map.' };
-    if ((c.named || []).length) return { v: 'probably', label: 'Probably already a park (' + c.named[0].ref + ')', why: c.named[0].ref + ' has the same name, ' + c.named[0].km.toFixed(1) + ' km away. Check that it is the same land.' };
+    if ((c.named || []).length) return { v: 'probably', label: 'Probably already a park (' + c.named[0].ref + ')', why: c.named[0].ref + ' has the same name, ' + miTxt(c.named[0].km) + ' away. Check that it is the same land.' };
     if ((c.pinIn || []).length) return { v: 'probably', label: 'Probably already a park (' + c.pinIn[0] + ')', why: c.pinIn[0] + '\u2019s POTA pin is inside this land, under another name.' };
     const notes = [];
     if (top && top.share >= 0.05) notes.push('Overlaps ' + top.ref + ' (' + pct(top.share) + ' of this land): it may be part of that park, or a 2-fer');
@@ -68,7 +69,7 @@
     if (c.cat && /easement/i.test(c.cat)) notes.push('It is an easement, not land the agency owns');
     if (c.own && /private/i.test(c.own)) notes.push('The owner is private');
     if (notes.length) return { v: 'person', label: 'Needs a person', why: notes.join('. ') + '.' };
-    return { v: 'new', label: 'Possible candidate', why: 'No POTA park on this official record, no park outline over it, no POTA pin inside it, no park with this name nearby.' + (c.nearest ? ' Nearest POTA park: ' + c.nearest.ref + ', ' + c.nearest.km.toFixed(1) + ' km.' : '') };
+    return { v: 'new', label: 'Possible candidate', why: 'No POTA park on this official record, no park outline over it, no POTA pin inside it, no park with this name nearby.' + (c.nearest ? ' Nearest POTA park: ' + c.nearest.ref + ', ' + miTxt(c.nearest.km) + '.' : '') };
   }
   const RANK = { new: 0, person: 1, probably: 2, already: 3 };
   /* group the official records into places (the same name + manager = one place, acres added up) */
@@ -87,10 +88,10 @@
     if (p.access) L.push('Public access: ' + p.access);
     if (p.protection) L.push('Protection: ' + p.protection);
     if (p.acres) L.push('Size: about ' + Math.round(p.acres).toLocaleString('en-US') + ' acres');
-    L.push('Official record: ' + p.source + (p.priv ? ' (private lookup: licence not read yet)' : '') + (p.ids && p.ids.length ? ', id ' + p.ids.join(', ') : ''));
+    L.push('Official record: ' + p.source + (p.priv ? ' (private lookup: license not read yet)' : '') + (p.ids && p.ids.length ? ', id ' + p.ids.join(', ') : ''));
     if (p.credit) L.push('Credit: ' + p.credit);
     factRows(p).filter(r => r.vals.some(x => x.src !== p.source) || p.kind === 'state').forEach(r => L.push(r.label + ': ' + r.vals.map(x => x.v + ' (' + x.src + ')').join('; ') + (r.differ ? ' [sources differ]' : '')));
-    (p.also || []).forEach(x => L.push('Also in: ' + x.source + (x.name && norm(x.name) !== norm(p.name) ? ' (' + x.name + ')' : '') + (x.priv ? ' (private lookup: licence not read yet)' : '') + (x.credit ? ', credit: ' + x.credit : '') + (x.link ? ', ' + x.link : '')));
+    (p.also || []).forEach(x => L.push('Also in: ' + x.source + (x.name && norm(x.name) !== norm(p.name) ? ' (' + x.name + ')' : '') + (x.priv ? ' (private lookup: license not read yet)' : '') + (x.credit ? ', credit: ' + x.credit : '') + (x.link ? ', ' + x.link : '')));
     if (p.link) L.push('Record link: ' + p.link);
     L.push('POTA check: ' + p.verdict.label + '. ' + p.verdict.why);
     L.push('Checked with the KPC Mapping Rep Tool Box. Confirm with the managing agency before you submit.');
@@ -216,7 +217,7 @@
      data/maprep-state-layers.json (built by hand with .github/scripts/kpc_maprep_state_layers.py) lists the layers the answer keys use for
      each state or province, with only the ones this tool is set up to query live (ok: true). Kentucky is the model:
      every place from every source gets the same checks. Each layer is one query, at most 4 at a time, each with a time limit.
-     Hosts that may be used only as a saved copy (services.arcgis.com, services1.arcgis.com, apps.fs.usda.gov) are labelled
+     Hosts that may be used only as a saved copy (services.arcgis.com, services1.arcgis.com, apps.fs.usda.gov) are labeled
      saved copy and are never queried live. */
   const FACT_KEYS = ['owner', 'manager', 'agency', 'designation', 'acres', 'website'];
   let SLP = null;
@@ -238,7 +239,7 @@
   const SAVED_ONLY_HOSTS = /^(?:www\.)?(?:services\d*\.arcgis\.com|apps\.fs\.usda\.gov)$/i;   /* Nov 11 (job 3): services2..9 too (house rules: services*.arcgis.com) */
   function isSavedCopy(L) {
     if (!L) return false;
-    if (L.verified === true) return false;   /* Nov 14: on the verified-layers list (licence checked, or a private live lookup): read live in the member's browser (checked first) */
+    if (L.verified === true) return false;   /* Nov 14: on the verified-layers list (license checked, or a private live lookup): read live in the member's browser (checked first) */
     if (L.live === false || L.read === 'saved copy') return true;
     try { return SAVED_ONLY_HOSTS.test(new URL(L.url).hostname); } catch (e) { return false; }
   }
@@ -487,14 +488,14 @@
   }
   function card(p, i) {
     const X = W.KPCMapExtras, c = p.checks || {};
-    const official = p.kind === 'pad' ? (X && X.padCard ? X.padCard(p.a) : '') : p.kind === 'state' ? '<p class="mr-help mr-rs-src">From the state / province layer: <b>' + esc(p.source) + '</b> (not in ' + (p.source && /CPCAD/.test(p.source) ? 'CPCAD' : 'PAD-US or CPCAD') + ')' + (p.priv ? '<br>Private lookup: licence not read yet' : '') + (p.credit ? '<br>Credit: ' + esc(p.credit) : '') + '</p>' : (X && X.caCard ? X.caCard(p.a) : '');
+    const official = p.kind === 'pad' ? (X && X.padCard ? X.padCard(p.a) : '') : p.kind === 'state' ? '<p class="mr-help mr-rs-src">From the state / province layer: <b>' + esc(p.source) + '</b> (not in ' + (p.source && /CPCAD/.test(p.source) ? 'CPCAD' : 'PAD-US or CPCAD') + ')' + (p.priv ? '<br>Private lookup: license not read yet' : '') + (p.credit ? '<br>Credit: ' + esc(p.credit) : '') + '</p>' : (X && X.caCard ? X.caCard(p.a) : '');
     const also = (p.also || []).length ? '<p class="mr-help mr-rs-src">Also in: ' + p.also.map(x => '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.source) + (norm(x.name) !== norm(p.name) ? ' (\u201c' + esc(x.name) + '\u201d)' : '') + '</a>' + (x.priv ? ' (private lookup)' : '') + (x.credit ? ' (credit: ' + esc(x.credit) + ')' : '')).join(' \u00b7 ') + '</p>' : '';
     const lines = [];
     if (c.same.length) lines.push('Same official record as: ' + c.same.join(', '));
     (c.cover || []).forEach(x => lines.push('Park outline over it: ' + x.ref + ' covers ' + Math.round(x.share * 100) + '%'));
     if (c.pinIn.length) lines.push('POTA pin inside it: ' + c.pinIn.join(', '));
-    (c.named || []).forEach(x => lines.push('Same name: ' + x.ref + ', ' + x.km.toFixed(1) + ' km'));
-    lines.push('Nearest POTA park: ' + (c.nearest ? c.nearest.ref + ' ' + c.nearest.name + ', ' + c.nearest.km.toFixed(1) + ' km' : 'none within about 60 km'));
+    (c.named || []).forEach(x => lines.push('Same name: ' + x.ref + ', ' + miTxt(x.km)));
+    lines.push('Nearest POTA park: ' + (c.nearest ? c.nearest.ref + ' ' + c.nearest.name + ', ' + miTxt(c.nearest.km) : 'none within about ' + miTxt(NEAR_PIN_KM)));
     return '<details class="mr-rs-card mr-rs-' + p.verdict.v + '" data-rs="' + i + '"><summary><span class="mr-rs-v">' + esc(p.verdict.label) + '</span><b>' + esc(p.name) + '</b><small>'
       + esc([(p.sources || []).length > 1 ? p.sources.length + ' sources' : p.kind === 'state' ? p.source : '', p.designation, p.kind === 'state' ? '' : p.manager].map(x => String(x || '').trim()).concat([ p.acres ? Math.round(p.acres).toLocaleString('en-US') + ' acres' : '']).filter(Boolean).join(' \u00b7 ')) + '</small></summary>'
       + '<p class="mr-rs-why">' + esc(p.verdict.why) + '</p>'

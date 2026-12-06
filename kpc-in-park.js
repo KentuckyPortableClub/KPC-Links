@@ -143,7 +143,7 @@
       (L.access && L.access !== 'OA' ? `<span class="ip-w">⚠ ${esc(B.ACCESS[L.access] || L.access)}</span>` : '') + (L.ease ? '<span class="ip-w">⚠ Conservation easement: often private land, not open to the public.</span>' : '') +
       (L.note ? `<span class="ip-w">⚠ ${esc(L.note)}</span>` : '') + '</div>';
   }
-  /* SOTA: the activation zone is everything within 25 m (82 ft) of height below the summit, so we compare ground height */
+  /* SOTA: the activation zone is everything within 82 ft (25 m) of height below the summit, so we compare ground height */
   async function sotaPanel() {
     const box = $('ipSota'), { la, lo, alt } = st.here, T = st.target;
     const list = (T && T.prog === 'SOTA') ? [{ ref: T.ref, name: T.name, la: T.la, lo: T.lo, m: T.ft ? T.ft / 3.28084 : null, ft: T.ft, d: B.km(la, lo, T.la, T.lo) }] : (st.area.sota || []).map(x => Object.assign({}, x, { d: B.km(la, lo, x.la, x.lo) })).filter(x => x.d < 3).sort((a, b) => a.d - b.d).slice(0, 2);

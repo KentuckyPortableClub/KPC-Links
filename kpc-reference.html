@@ -255,7 +255,7 @@ body.field .page-jump-nav{display:none!important}
 
  <div class="rb"><h3>POTA · SOTA · WWFF Numbers</h3><table><tbody>
   <tr><td>POTA</td><td>10 contacts from the park = activation</td></tr>
-  <tr><td>SOTA</td><td>4 contacts from within 25 m (vertical) of the summit</td></tr>
+  <tr><td>SOTA</td><td>4 contacts from within 82 ft (25 m) vertical of the summit</td></tr>
   <tr><td>WWFF</td><td>44 contacts for award credit (can add up over visits)</td></tr>
   <tr><td>P2P</td><td>Exchange park references so both logs count</td></tr>
   <tr><td>Logs</td><td>UTC date &amp; time, call, band, mode — and your reference</td></tr>
@@ -278,7 +278,7 @@ var rows=[6,9,12,15,18,21].map(function(h){var l=h>12?(h-12)+' PM':h===12?'Noon'
 document.getElementById('tzT').innerHTML=rows.join('');
 })();
 </script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261130c" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
