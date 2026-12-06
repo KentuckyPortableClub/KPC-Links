@@ -355,11 +355,27 @@
       polys.forEach(function (pg) { var o = pg[0] || [], hit = o.some(function (q) { return q[0] >= bx[0] - 0.01 && q[0] <= bx[2] + 0.01 && q[1] >= bx[1] - 0.01 && q[1] <= bx[3] + 0.01; }) || x.shape.some(function (q) { return pip(q[0], q[1], o); }); if (hit) out.push(o); }); }); });
     return out;
   }
-  function patchRings(g) { var out = [], seenB = {}; visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
+  function isPt(q) { return Array.isArray(q) && q.length >= 2 && typeof q[0] === 'number' && typeof q[1] === 'number'; }
+  function isRing(r) { return Array.isArray(r) && r.length > 2 && isPt(r[0]); }
+  function isPoly(p) { return Array.isArray(p) && p.length && isRing(p[0]); }
+  /* spots[i].zone = GeoJSON MultiPolygon coords [ [ [exterior], hole, … ], … ]; a legacy list of rings still works */
+  function zonePolys(z) {
+    if (!z || !z.length) return [];
+    if (isPoly(z[0])) return z.map(function (p) { return { ring: p[0], holes: (p || []).slice(1).filter(isRing) }; }).filter(function (o) { return isRing(o.ring); });
+    return z.filter(isRing).map(function (r) { return { ring: r, holes: [] }; });
+  }
+  function pairHasZone(g) {
+    return (g.patches || []).some(function (s) { return zonePolys(s.zone).length || (s._kids || []).some(function (k) { return zonePolys(k.zone).length; }); });
+  }
+  function inPatch(x, lon, lat) { return !!(x && x.ring && pip(lon, lat, x.ring) && !(x.holes || []).some(function (h) { return pip(lon, lat, h); })); }
+  function patchRings(g) { var out = [], seenB = {}, hasZ = pairHasZone(g); visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
     if (x.water_route && x.shape.length > 3) { var rg = x.shape.slice(), a0 = rg[0], z0 = rg[rg.length - 1]; if (a0[0] !== z0[0] || a0[1] !== z0[1]) rg.push(a0); out.push({ s: x, ring: rg, line: null, bank: true }); return; }   /* the bank strip, as saved */
-    if (x.kind === 'trail' || x.kind === 'river') { var z = (x.zone || []).filter(function (r) { return r && r.length > 2; });   /* the overlap = the row's exported zone; the site builds no band */
-      if (z.length) { z.forEach(function (r, i) { out.push({ s: x, ring: r, line: x.shape, zone: true, first: i === 0 }); }); return; }
-      /* no zone saved: the trail's exported band pieces at this stretch (clipped on screen to the other park, clipTrail); the map fits to the stretch itself */
+    var z = zonePolys(x.zone);   /* the overlap = the row's exported zone; the site builds no band */
+    if (z.length) { z.forEach(function (p, i) { out.push({ s: x, ring: p.ring, holes: p.holes, line: (x.kind === 'trail' || x.kind === 'river') ? x.shape : null, zone: true, first: i === 0 }); }); return; }
+    if (x.kind === 'trail' || x.kind === 'river') {
+      /* a neighbour row of this pair may have no zone because an earlier row already covers it: draw nothing extra (no band-fallback slivers) */
+      if (hasZ) { out.push({ s: x, ring: x.shape, line: x.shape, fit: x.shape, nozone: true, hide: true, first: true }); return; }
+      /* band fallback only when this pair has no zone at all */
       var fb = bandRingsAt(g, x);
       if (fb.length) { fb.forEach(function (r, i) { var k = JSON.stringify(r[0]) + r.length; out.push({ s: x, ring: r, line: x.shape, fit: x.shape, bandfb: true, hide: !!seenB[k], first: i === 0 }); seenB[k] = 1; }); return; }
       out.push({ s: x, ring: x.shape, line: x.shape, noband: true, first: true }); }
@@ -548,7 +564,9 @@
       if (p.line) cur.rings.forEach(function (x) { if (x.line && x.first) gAll.addLayer(L.polyline(x.line.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls })); });   /* the trail line, on top of its band */
     });
     if (step > parks.length && OVON) cur.rings.forEach(function (x) { if (x.hide) return;   // the same band piece is drawn once
-      var ll = x.ring.map(function (q) { return [q[1], q[0]]; }), fc = (fading ? ' ov-in-patch' : '') + (x.line && !x.zone ? ' ov-tclip' : '');
+      var toLL = function (r) { return r.map(function (q) { return [q[1], q[0]]; }); };
+      var ll = toLL(x.ring); if (x.holes && x.holes.length) ll = [ll].concat(x.holes.map(toLL));
+      var fc = (fading ? ' ov-in-patch' : '') + (x.line && !x.zone ? ' ov-tclip' : '');
       if (look === 1) gAll.addLayer(L.polygon(ll, { color: '#b8860b', weight: 2, fillColor: '#ffd34d', fillOpacity: 0.6, className: fc, interactive: act }).bindPopup(patchPop(x.s)));
       else if (look === 2) { gAll.addLayer(L.polygon(ll, { color: '#ffffff', weight: 8, opacity: 0.95, fillOpacity: 0, className: fc, interactive: false })); gAll.addLayer(L.polygon(ll, { color: '#111', weight: 3, dashArray: '10 6', fill: true, fillOpacity: 0, className: fc, interactive: act }).bindPopup(patchPop(x.s))); }
       else if (look === 3) gAll.addLayer(L.polygon(ll, { color: '#ffffff', weight: 5, fillColor: '#ffd34d', fillOpacity: 0.85, className: 'ov-glow' + fc, interactive: act }).bindPopup(patchPop(x.s)));
@@ -609,7 +627,7 @@
   /* ---------- GPS walk-in / dropped pin ---------- */
   function status(p, acc, isPin) {
     if (!cur) return; var lat = p[0], lon = p[1], g = $('ovGps'), cls = 'out', t = '', body = '', who = isPin ? 'the pin' : 'you', look = isPin ? ' looks' : ' look';
-    var inPatch = null, dPatch = 1e12; cur.rings.forEach(function (x) { var inn = pip(lon, lat, x.ring), d = edgeM(lon, lat, x.ring, true); if (inn && !inPatch) inPatch = x; dPatch = Math.min(dPatch, d); });
+    var inPatch = null, dPatch = 1e12; cur.rings.forEach(function (x) { var inn = inPatch(x, lon, lat), d = edgeM(lon, lat, x.ring, true); if (inn && !inPatch) inPatch = x; dPatch = Math.min(dPatch, d); });
     var B = window.KPCB, n = parks.length, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
     var known = ins.filter(function (x) { return x !== null; }).length, k = ins.filter(Boolean).length, accM = acc / YD;
     if (inPatch) {
