@@ -167,6 +167,30 @@
     "121124378c9f"
    ]
   ],
+  "outlines/US-KY.geojson.gz": [
+   [
+    "outlines/US-KY.geojson.gz",
+    "9f31598476ed"
+   ],
+   [
+    "outlines/US-KY.p2.geojson.gz",
+    "19bee9cefa68"
+   ],
+   [
+    "outlines/US-KY.p3.geojson.gz",
+    "5e0d8dbc91db"
+   ],
+   [
+    "outlines/US-KY.p4.geojson.gz",
+    "91c4e5f4bbc8"
+   ]
+  ],
+  "us-key/US-KY.json": [
+   [
+    "us-key/US-KY.json",
+    "7d2536931241"
+   ]
+  ],
   "us-key/layers.json": [
    [
     "us-key/layers.json",
@@ -182,6 +206,15 @@
    "run": "47402304222",
    "sha": "4ac317cb09c44ae9f5e130265e7a26d7255e3276",
    "time": "2026-12-04T18:53:13Z"
+  },
+  "US-KY": {
+   "build": "2026-12-05-223858",
+   "from": "PC export kpc_website_export 2 (2026-12-05)",
+   "kind": "US",
+   "rules": "",
+   "run": "47614824119",
+   "sha": "54bf9c4d1fb274f88c726c4d3ec892d541338c7b",
+   "time": "2026-12-06T05:49:01Z"
   }
  },
  "subs": {
