@@ -247,7 +247,7 @@
     const polys = !g ? [] : g.type === 'Polygon' ? [g.coordinates || []] : g.type === 'MultiPolygon' ? (g.coordinates || []) : [];
     return polys.some(p => p && p[0] && p[0].length > 2 && insideRing(lon, lat, p[0]) && !p.slice(1).some(h => h && h.length > 2 && insideRing(lon, lat, h)));
   }
-  /* Metres from the pin to the nearest outline edge. No name is required. */
+  /* Meters from the pin to the nearest outline edge. No name is required. */
   function pinDistance(lat, lon, g) {
     const sx = 111195 * Math.cos(lat * Math.PI / 180), sy = 110946;
     let best = Infinity;

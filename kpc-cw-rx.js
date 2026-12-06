@@ -215,7 +215,7 @@ async function useTab() {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     graph(ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks())));
     msg('Decoding the shared tab. Tune the WebSDR to a CW signal — you\'ll keep hearing it from that tab.');
-  } catch (e) { msg('Tab sharing was cancelled or isn\'t supported in this browser.'); }
+  } catch (e) { msg('Tab sharing was canceled or isn\'t supported in this browser.'); }
 }
 /* built-in practice signal, so you can see how it works without a radio */
 const SAMPLES = ['CQ POTA CQ POTA DE K4TEST K4TEST K', 'K4TEST GM UR 5NN 5NN KY KY BK', 'CQ SOTA DE K4TEST/P K', 'TU 73 E E', 'BK TU UR 579 579 TN TN BK', 'CQ CQ DE K4ZSR K4ZSR K'];

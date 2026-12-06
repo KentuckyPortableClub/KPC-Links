@@ -325,7 +325,7 @@ main.lg .lg-sb{background:rgba(255,255,255,.12);color:#fff}main.lg .lg-sb.good{b
 <section class="lg-sec"><div class="lg-sh"><span class="lg-ic">⛅</span><div><h3>Weather &amp; bands</h3><p>Is it a good day to go, and which band?</p></div></div><div class="lg-grid">
 <a class="lg-tool lg-s4" href="kpc-weather.html"><i>🌦</i><b>Field Weather</b><span class="d">Forecast, radar and lightning, plus warnings and the weather radio station.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
 <a class="lg-tool lg-s4" href="kpc-space-weather.html"><i>☀️</i><b>Radio Conditions &amp; Propagation</b><span class="d">Solar flux, Kp, band maps and what is open right now.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
-<a class="lg-tool lg-s4" href="kpc-band-plan.html"><i>📻</i><b>Band Plan</b><span class="d">Where each licence class may operate, and where the modes live.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s4" href="kpc-band-plan.html"><i>📻</i><b>Band Plan</b><span class="d">Where each license class may operate, and where the modes live.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
 </div></section>
 <section class="lg-sec lg-bands"><div class="lg-sh"><span class="lg-ic">📡</span><div><h3>Which bands are open right now?</h3><p>Real signal reports, the day / night gray line and the solar numbers, so you can pick a band before you leave the truck. (Around where this device says you are; tap USE MY LOCATION inside.)</p></div></div><div id="kpc-bands" data-where="me"></div></section>
 
@@ -364,7 +364,7 @@ main.lg .lg-sb{background:rgba(255,255,255,.12);color:#fff}main.lg .lg-sb.good{b
 <script src="kpc-closures.js?v=20261029f" defer></script>
 <script src="kpc-facilities.js?v=20261025b" defer></script>
 <script src="kpc-unofficial.js?v=20261031a"></script><script src="kpc-lounge.js?v=20261111r" defer></script><script src="kpc-cx.js?v=20261017c" defer></script><link rel="stylesheet" href="kpc-band-maps.css"><script src="kpc-band-maps.js?v=20261111a" defer></script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261130c" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}

@@ -3,7 +3,7 @@
    - solar flux + Kp from NOAA SWPC (free, no key; the same two numbers the website's Activation Kit and Activators Lounge read),
      kept on the device so the last reading shows with no signal (with its age);
    - a rough band-by-band guess for right now at MY grid (day or night here, flux, Kp) — a guide, not a promise;
-   - sunrise / sunset at my grid and the grey line times;
+   - sunrise / sunset at my grid and the gray line times;
    - a world map with the night side shaded, me, and the spots shown on the SPOTS tab (satellite picture with signal, plain grid without). */
 (function (G) {
   'use strict';
@@ -103,7 +103,7 @@
     if ($('prTop')) $('prTop').innerHTML = v ? `<b class="prl">HF ${lvl}</b> Solar flux <b>${sfi != null ? Math.round(sfi) : '?'}</b> · Kp <b>${kp != null ? (+kp).toFixed(kp % 1 ? 1 : 0) : '?'}</b> · ${day ? '☀ daytime' : '🌙 night'} at ${esc(AP.myGrid() || 'your grid (set it in STATION)')}${ageM > 45 ? ' · <i>last reading ' + (ageM < 120 ? ageM + ' min' : Math.round(ageM / 60) + ' h') + ' old (no signal)</i>' : ''}` : 'No solar numbers yet: they need signal once. The day / night map works anyway.';
     const g = bands(sfi, kp, day), W = ['poor', 'fair', 'good'];
     if ($('prBands')) $('prBands').innerHTML = Object.entries(g).map(([b, x]) => `<span class="pb q${x}"><b>${b}</b>${W[x]}</span>`).join('');
-    if (me && $('prSun')) { const rs = riseSet(me.la, me.lo, now); $('prSun').innerHTML = `At ${esc(AP.myGrid())}: sunrise <b>${loc(rs.rise)}</b> (${hm(rs.rise)}) · sunset <b>${loc(rs.set)}</b> (${hm(rs.set)}). The grey line (half an hour either side) often opens long paths on 40 and 80 m.`; }
+    if (me && $('prSun')) { const rs = riseSet(me.la, me.lo, now); $('prSun').innerHTML = `At ${esc(AP.myGrid())}: sunrise <b>${loc(rs.rise)}</b> (${hm(rs.rise)}) · sunset <b>${loc(rs.set)}</b> (${hm(rs.set)}). The gray line (half an hour either side) often opens long paths on 40 and 80 m.`; }
     const cv = $('prMap'); if (!cv || !G.KPCMap) return;
     const spots = G.KPCSpots ? KPCSpots.shown().filter(s => isFinite(s.la) && isFinite(s.lo)).slice(0, 300) : [];
     const m = KPCMap.create(cv, { sat: AP.net.online(), draw(ctx, P) {

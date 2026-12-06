@@ -603,7 +603,7 @@ async function activatorLoop(gen) {
     }
     const near = !exact && callers.find(c => callMatch(ts, c.call) === 'near');
     if (near) { await say(near.v, `${near.call} ${near.call}`, gen); ui.hint(`Close! They corrected their call: ${near.call}`); continue; }
-    if (!exact) { ui.note('No one recognised their call in that. Send a call you heard, a partial with ?, or QRZ?'); continue; }
+    if (!exact) { ui.note('No one recognized their call in that. Send a call you heard, a partial with ?, or QRZ?'); continue; }
     await workHunter(exact, ts, gen);
     if (gen !== GEN) return;
     callers.splice(callers.indexOf(exact), 1); worked.add(exact.call); exact.v.dispose();
@@ -798,7 +798,7 @@ async function chatLoop(gen) {
 }
 
 /* ================================================================ Real band noise
-   'Typical' and 'Rough' add static crashes, a neighbour station a few hundred Hz away and the odd tuner-upper. */
+   'Typical' and 'Rough' add static crashes, a neighbor station a few hundred Hz away and the odd tuner-upper. */
 const band = { timers: [], live: [] };
 function bandStop() { band.timers.forEach(clearTimeout); band.timers = []; band.live.forEach(n => { try { n.stop(); } catch (e) {} }); band.live = []; }
 function crash(rough) {
@@ -1068,7 +1068,7 @@ const GR = [null,
   { name: 'Fast copy', how: 'Calls at 35 WPM and up, played once. Type the call.', n: 8 },
   { name: 'Cut numbers & tricky calls', how: 'Type the call and the exchange as numbers: 5NN = 599, T = 0, N = 9, A = 1, E = 5.', n: 6 },
   { name: 'Pileup from hell', how: 'A dozen stations at once, look-alike calls. Type every full call you can pick out (space between them). Two or more right clears it.', n: 4 },
-  { name: 'Rough band', how: 'A weak station with deep fading, static and a loud neighbour 100 Hz away. Type the call and exchange.', n: 5 },
+  { name: 'Rough band', how: 'A weak station with deep fading, static and a loud neighbor 100 Hz away. Type the call and exchange.', n: 5 },
   { name: 'Sloppy fists', how: 'A bug with long dahs and a ragged straight key, at speed. Type what they sent.', n: 4 }];
 let GPB = {}; try { GPB = JSON.parse(localStorage.getItem('kpcGauntlet') || '{}') || {}; } catch (e) { GPB = {}; }
 const gt = { on: false, gen: 0, round: 0, idx: 0, lists: null, busts: 0, pts: 0, agn: 0, v: null, timer: 0, t0: 0, weekly: false, busy: false };
@@ -1112,7 +1112,7 @@ function gtShow(msg) {
     const sh = $('gtShare'); if (sh) sh.onclick = async () => { const txt = `${myCall() || 'I'} scored ${best.pts} on the KPC Expert CW Gauntlet (round ${best.round} of 5${best.cleared ? ', cleared it!' : ''}) ⚔️ https://kentuckyportableclub.github.io/KPC-Links/kpc-cw.html#gaunt`; const o = $('gtShared'); try { if (navigator.share) { await navigator.share({ text: txt }); return; } await navigator.clipboard.writeText(txt); if (o) o.textContent = ' Copied.'; } catch (e) { if (o) o.textContent = ' ' + txt; } };
   }
 }
-function gtEnv(on) { // round 4: loud hiss, static crashes and a loud neighbour
+function gtEnv(on) { // round 4: loud hiss, static crashes and a loud neighbor
   bandStop(); if (gt.qrm) { gt.qrm.dispose(); gt.qrm = null; }
   if (!AC) return;
   noiseG.gain.setTargetAtTime(on ? 0.22 : (gt.on ? 0.03 : 0), AC.currentTime, 0.1);

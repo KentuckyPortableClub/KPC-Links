@@ -21,13 +21,13 @@
   var SHORT = '⚠️ Parks\' boundaries may overlap here, but we can\'t confirm it. Check both official boundary maps and make your own call before you count it.';   /* Brandon Oct 27 4:23 PM: 'Say this instead' */
   var YD = 1.09361, BAND = 30.48, COL = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#8E6CEF', '#9A9A9A', '#F0E442', '#E69F00'];   /* Brandon Oct 27 3:04 PM: no gold/orange for the first parks: gold is the overlap */
   var DASH = ['', '12 6', '3 6', '12 6 3 6', '2 8', '18 6 4 6 4 6', '8 4', '1 5 9 5', '22 8'];
-  var APX_COL = ['#B85C38', '#3D5A80', '#6B4C9A', '#8A5A00', '#4A6B4A', '#7A3D5C'];  /* distinct from confirmed park colours and from gold overlap */
+  var APX_COL = ['#B85C38', '#3D5A80', '#6B4C9A', '#8A5A00', '#4A6B4A', '#7A3D5C'];  /* distinct from confirmed park colors and from gold overlap */
   var APX_NOTE = 'Not the official boundary. We believe this is a 2-fer, but it needs more research.';
   var MEMBER = !window.KPCGate || KPCGate.member();
   function toast(t) { var e = $('ovToast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 4500); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  /* ---------- small geometry on [lon, lat] rings, in metres around a point ---------- */
+  /* ---------- small geometry on [lon, lat] rings, in meters around a point ---------- */
   function mxy(lat0) { var kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540; return { f: function (p) { return [p[0] * kx, p[1] * ky]; }, b: function (q) { return [q[0] / kx, q[1] / ky]; } }; }
   function pip(lon, lat, ring) { var c = false; for (var i = 0, k = ring.length - 1; i < ring.length; k = i++) { var a = ring[i], b = ring[k]; if ((a[1] > lat) !== (b[1] > lat) && lon < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function dseg(p, a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1); t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
@@ -124,7 +124,7 @@
      graded, its other park is (a pin drops the row). Point-circle parks and picture-trace parks (data/fers-approx-outlines.json)
      are approximate, not pins. A park graded approximate makes the row an APPROXIMATE 2-FER with the not-official note.
      A park missing from its region's key is graded in the state its spot lies in (kpc-us-states.json). A key that does not load
-     = nothing is shown (never a guessed list). A line row shorter than 25 metres in all is not shown (the 25 m rule, kpc_fers.py). */
+     = nothing is shown (never a guessed list). A line row shorter than 25 meters in all is not shown (the 25 m rule, kpc_fers.py). */
   var GR = null, HELD = { pin: [], short: [], unknown: [], apx: [] }, APXP = {}, KEYC = {}, STRETCH_M = 25;
   var RANK = { unknown: -2, pin: 0, approximate: 1, official: 2 };
   function keyStatus(p) {
@@ -161,7 +161,7 @@
       var ax = ks.pop(); APXP = { _p: APXP._p }; Object.keys((ax && ax.parks) || {}).forEach(function (r) { APXP[r] = 1; });
       if (ks.some(function (k) { return !k; })) return null;
       var G = { g: {}, line: {} }; ks.forEach(function (k) { addKey(G, k); });
-      /* refs the region's own key does not list (a neighbour state's park on a border river): the key of the state the spot lies in */
+      /* refs the region's own key does not list (a neighbor state's park on a border river): the key of the state the spot lies in */
       var need = {};
       (files || []).forEach(function (d) { (d && d.spots || []).forEach(function (s) { if (!ok3(s)) return; (s.refs || []).forEach(function (r) { if (!(r in G.g) && /^US-/.test(r) && s.center) (need[r] = need[r] || []).push(s.center); }); }); });
       var refs = Object.keys(need); if (!refs.length) return G;
@@ -464,9 +464,9 @@
   /* Brandon Oct 27 2:22 PM: 'slow down the animation': each park fades in over ~1.6 s, 3 s apart, then the overlap patch fades in */
   var fading = false;
   function animate() { step = 0; draw(); (function next() { timer = setTimeout(function () { step++; fading = true; draw(); setTimeout(function () { fading = false; }, 2000); if (step <= parks.length) next(); }, step ? 3000 : 900); })(); }
-  /* Brandon Oct 27 2:37 PM ('Daniel Boone forest hard to tell the boundaries … lightly shade out private land, land not a park'): one light grey
-     veil per park over everything that is NOT that park (holes = the park's own land, inholdings stay grey). Outside both = darker,
-     inside one park = lighter, inside both = clear (+ gold). Daniel Boone's outline is Forest Service-OWNED land, so private land shows grey. */
+  /* Brandon Oct 27 2:37 PM ('Daniel Boone forest hard to tell the boundaries … lightly shade out private land, land not a park'): one light gray
+     veil per park over everything that is NOT that park (holes = the park's own land, inholdings stay gray). Outside both = darker,
+     inside one park = lighter, inside both = clear (+ gold). Daniel Boone's outline is Forest Service-OWNED land, so private land shows gray. */
   var shade = true;
   /* Brandon Oct 27 2:48 PM ('shading good on open source but no private shading on other layers'): stronger on satellite / topo */
   var baseNow = 'Satellite + streets';
@@ -480,9 +480,9 @@
     return L.polygon([box].concat(rings.map(function (r) { return r.map(function (q) { return [q[1], q[0]]; }); })), { stroke: false, fillColor: '#000', fillOpacity: veilOp(), interactive: false, fillRule: 'evenodd' });
   }
   /* Brandon Oct 27 4:00 PM ('one park shaded light one color and the other park another … overlap is clear … I want the overlap to really stand out … let me see some examples'):
-     LOOK 1 = grey outside + gold patch (before); 2 = each park tinted its own colour, the overlap CLEAR with a bold white + black dashed border;
-     3 = each park tinted, the overlap bright gold with a white glowing border; 4 = grey outside, the overlap clear with a moving gold/black border. */
-  var look = +(new URLSearchParams(location.search).get('look') || 4) || 4;   /* Brandon Oct 27 4:06 PM picked LOOK 4 ('4!'): grey outside, the overlap clear with a moving gold/black border */
+     LOOK 1 = gray outside + gold patch (before); 2 = each park tinted its own color, the overlap CLEAR with a bold white + black dashed border;
+     3 = each park tinted, the overlap bright gold with a white glowing border; 4 = gray outside, the overlap clear with a moving gold/black border. */
+  var look = +(new URLSearchParams(location.search).get('look') || 4) || 4;   /* Brandon Oct 27 4:06 PM picked LOOK 4 ('4!'): gray outside, the overlap clear with a moving gold/black border */
   function tint(p, f, cls, act) {
     var B = window.KPCB; (B && B.ringsOf ? B.ringsOf(f.geometry) : []).forEach(function (poly) {
       var ll = poly.map(function (r) { return r.map(function (q) { return [q[1], q[0]]; }); });
@@ -566,7 +566,7 @@
     if (gps) { gAll.addLayer(L.circle(gps.p, { radius: gps.acc / YD, color: '#1e78ff', weight: 1, fillOpacity: 0.15 })); gAll.addLayer(L.circleMarker(gps.p, { radius: 7, color: '#fff', weight: 3, fillColor: '#1e78ff', fillOpacity: 1 }).bindTooltip('You are here')); }
   }
   /* Brandon Oct 27 3:13 PM ('The private property in a park needs better clarification'): tap any spot on the map = which park
-     land it is on by the official outlines. Grey inside a park's outer line = land the park does NOT own or manage (private
+     land it is on by the official outlines. Gray inside a park's outer line = land the park does NOT own or manage (private
      property or another owner): not part of the park, even though it sits inside the park. */
   /* Brandon Oct 27 3:37 PM ('Drop a pin … options to open in US Trip Planner'): the US Trip Planner's shared-trip link = the dropped pin */
   function tripLink(lat, lon) {
@@ -601,7 +601,7 @@
     var el = keyCtl.getContainer(); if (!el) return;
     var ks = store('kpcOvKey'), open = ks ? ks !== '0' : innerWidth > 700;   /* phones start with the key folded */
     el.innerHTML = '<button type="button" class="ov-kh" data-key>' + (open ? '▾ KEY (HIDE)' : '▸ KEY') + '</button>' + (open ? '<div class="ov-kb">' : '<div class="ov-kb" hidden>') + parks.map(function (p) { return '<div><span class="ov-num" style="background:' + p.c + '">' + p.n + '</span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="' + p.c + '" stroke-width="4" stroke-dasharray="' + p.dash + '"/></svg><b>' + esc(p.ref) + '</b> ' + esc(nm(cur, p.ref)) + (p.line ? ' (100-ft band)' : '') + '</div>'; }).join('') +
-      (look === 2 || look === 3 ? parks.map(function (p) { return '<div><span class="ov-sw" style="background:' + p.c + ';opacity:.45"></span>' + esc(p.ref) + ' land</div>'; }).join('') + '<div>no colour = NOT park land (private property or another owner), even inside a park\'s outer line</div><div>👆 Tap any spot to see whose land it is.</div>' : (shade ? '<div><span class="ov-sw" style="background:#000;opacity:.5"></span><b>dark grey = NOT park land</b>: private property or another owner, even inside a park\'s outer line. Don\'t set up there.</div><div><span class="ov-sw" style="background:#000;opacity:.25"></span>light grey = land of one park only</div><div>👆 Tap any spot on the map to see whose land it is.</div>' : '<div><span class="ov-sw" style="background:' + (parks[0] ? parks[0].c : '#999') + ';opacity:.3"></span>light tint in a park\'s colour = inside that park</div>')) +
+      (look === 2 || look === 3 ? parks.map(function (p) { return '<div><span class="ov-sw" style="background:' + p.c + ';opacity:.45"></span>' + esc(p.ref) + ' land</div>'; }).join('') + '<div>no color = NOT park land (private property or another owner), even inside a park\'s outer line</div><div>👆 Tap any spot to see whose land it is.</div>' : (shade ? '<div><span class="ov-sw" style="background:#000;opacity:.5"></span><b>dark gray = NOT park land</b>: private property or another owner, even inside a park\'s outer line. Don\'t set up there.</div><div><span class="ov-sw" style="background:#000;opacity:.25"></span>light gray = land of one park only</div><div>👆 Tap any spot on the map to see whose land it is.</div>' : '<div><span class="ov-sw" style="background:' + (parks[0] ? parks[0].c : '#999') + ';opacity:.3"></span>light tint in a park\'s color = inside that park</div>')) +
       (look === 2 ? '<div><span class="ov-sw" style="background:#fff;border:3px dashed #111"></span><b>clear with a black-and-white border = inside both parks: where our maps suggest they may overlap</b></div>' : look === 4 ? '<div><span class="ov-sw" style="background:#fff;border:3px dashed #d5a63a;outline:2px solid #111"></span><b>clear with a moving gold border = inside both parks: where our maps suggest they may overlap</b></div>' : '<div><span class="ov-sw" style="background:#ffd34d;border:2px solid ' + (look === 3 ? '#fff' : '#b8860b') + '"></span><b>gold = inside both parks: where our maps suggest they may overlap</b></div>') + '</div>';
     var kb = el.querySelector('[data-key]'); if (kb) kb.onclick = function (e) { e.preventDefault(); store('kpcOvKey', open ? '0' : '1'); mapKey(); };
   }
@@ -724,7 +724,7 @@
     $('ovReg').addEventListener('change', function () { if (!this.value) return; US_PICK = true; loadRegion(this.value); usMark(); });
   }
   /* Oct 28 (Brandon: 'under the hero have a state level clickable map'): every state drawn from kpc-us-states.json; gold = a
-     checked list, grey = not checked yet; a tap does what the STATE / PROVINCE box does. Alaska + Hawaii in small boxes. */
+     checked list, gray = not checked yet; a tap does what the STATE / PROVINCE box does. Alaska + Hawaii in small boxes. */
   var US_P = null;
   function usMap() {
     var svg = $('ovUsMap'); if (!svg) return;
@@ -770,7 +770,7 @@
       }
   }
   /* WORLD + CANADA maps: kpc-world-map.json (Natural Earth, public domain: 1:110m countries, 1:50m provinces). Gold = has a list,
-     grey = no list yet; on the world map the US and Canada open their own views. */
+     gray = no list yet; on the world map the US and Canada open their own views. */
   var WM_P = null;
   function worldMap(v) {
     var svg = $('ovUsMap'); if (!svg) return;
@@ -864,7 +864,7 @@
         var v = P(wrap === 2 && c[1] < 0 ? c[1] + 360 : c[1], c[0]); n++;
         for (var t = 0, a0 = v.slice(); t < 24 && PLACED.some(function (q) { return Math.hypot(q[0] - v[0], q[1] - v[1]) < 15; }); t++) { var ang = t * 2.4, rad = 15 * (1 + Math.floor(t / 6)); v = [a0[0] + rad * Math.cos(ang), a0[1] + rad * Math.sin(ang)]; }
         PLACED.push(v);
-        var nn = Math.min(7, Math.max(2, g.n || 2)); NC[nn] = (NC[nn] || 0) + 1;   /* Brandon Nov 1: a colour per number of parks (2-7+) + a legend */
+        var nn = Math.min(7, Math.max(2, g.n || 2)); NC[nn] = (NC[nn] || 0) + 1;   /* Brandon Nov 1: a color per number of parks (2-7+) + a legend */
         DOTS.push([nn, '<g class="dot n' + nn + '" data-k="' + esc(g.key) + '" tabindex="0" role="button" aria-label="' + esc(g.refs.join(' + ')) + ' (' + g.n + ' parks)"><title>' + esc(g.refs.join(' + ') + ' · ' + Object.values(g.names || {}).join(' + ')) + '</title><circle cx="' + v[0].toFixed(1) + '" cy="' + v[1].toFixed(1) + '" r="' + (g.n > 2 ? 9 : 7) + '" style="fill:' + ({ 2: '#f0c96b', 3: '#56b4e9', 4: '#3ddc84', 5: '#cc79a7', 6: '#ff7a45', 7: '#b98cff' })[nn] + '"></circle></g>']);
       });
       html += DOTS.sort(function (a, b) { return a[0] - b[0]; }).map(function (d) { return d[1]; }).join('');   // small groups first, big ones on top

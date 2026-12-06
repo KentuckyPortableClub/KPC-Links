@@ -29,7 +29,7 @@
     if (!map.getPane('kpcTrails')) { map.createPane('kpcTrails'); map.getPane('kpcTrails').style.zIndex = 390; }
     const rend = L.svg({ pane: 'kpcTrails', padding: .5 });
     const KIND = { NST: ['National Scenic Trail', '#ff5fa2', null], NHT: ['National Historic Trail', '#ffb347', '9 6'], ST: ['State Trail', '#3ddc84', null], NRT: ['National Recreation Trail', '#b388ff', '4 5'], TP: ['Trail park', '#3ddc84', null], WSR: ['Wild and Scenic River', '#4fc3f7', null] };   /* Oct 25: designated river stretches */
-    /* Nov 2 (PR 4, Brandon: official lines preferred, OpenStreetMap only as a labelled fallback): source 'osm' / official false =
+    /* Nov 2 (PR 4, Brandon: official lines preferred, OpenStreetMap only as a labeled fallback): source 'osm' / official false =
        'Unofficial line (OpenStreetMap)', drawn dotted; water: true = a paddle route, drawn light blue with long dashes */
     const UNOFF = t => t.official === false || t.source === 'osm';
     const pop = t => { const k = KIND[t.kind] || KIND.ST; return `<div class="us-pop"><b>${esc(t.name)}</b><div class="meta">POTA <b>${esc(t.ref)}</b> · ${esc(t.type || k[0])}${t.km ? ' · about ' + t.km + (t.kind === 'WSR' ? ' km of river drawn' : ' km of trail drawn') : ''}</div>` +

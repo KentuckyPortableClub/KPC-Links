@@ -100,7 +100,7 @@
   $('dgCalls').addEventListener('click', e => { const b = e.target.closest('[data-dgc]'); if (!b) return; $('dgCall').value = b.dataset.dgc; const sp = H.spotRef(b.dataset.dgc); if (sp) $('dgRef').value = sp.reference; });
   function mkRtty() { rtty = new D.RttyRx({ center: G.rtty.center, shift: G.rtty.shift, baud: G.rtty.baud, rev: G.rtty.rev }); let pend = ''; rtty.onChar = c => { /* squelch: noise passes only about half the stop bits, a real signal nearly all */ if (rtty.q > 0.72) { if (pend) { rxChar(pend); pend = ''; } rxChar(c); } else pend = (pend + c).slice(-8); }; }
   let pGate = 0; function mkPsk() { if (!D.PskRx) { psk = null; return; } psk = new D.PskRx(G.psk.hz); psk.afc = G.psk.afc; psk.sq = G.psk.sq / 100; psk.onChar = c => { if (performance.now() < pGate || G.psk.sq === 0) rxChar(c); }; }
-  /* only print when the waterfall shows a signal right there (a strong neighbour 50 Hz away also 'decodes', as garbage) */
+  /* only print when the waterfall shows a signal right there (a strong neighbor 50 Hz away also 'decodes', as garbage) */
   function pskGate(vals) { const srt = Array.from(vals).sort((a, b) => a - b), med = srt[Math.floor(srt.length * 0.5)]; let mx = -1e9; for (let f = psk.fc - 10; f <= psk.fc + 10; f += 2) mx = Math.max(mx, valAt(f)); if (mx > med + 8 && Math.abs(snapPsk(psk.fc) - psk.fc) < 7) pGate = performance.now() + 2500; }
   /* PSK31 signal browser: a decoder on every signal on the waterfall */
   const BR = []; let brT = 0;
@@ -125,7 +125,7 @@
   function valAt(hz) { const v = H.vals(); if (!v) return -200; const [F0, F1] = H.hzRange(), x = Math.round((hz - F0) / (F1 - F0) * v.length); return v[Math.max(0, Math.min(v.length - 1, x))]; }
   function snapRtty(hz) { let best = hz, bv = -1e9; for (let c = hz - 120; c <= hz + 120; c += 2) { const a = valAt(c + G.rtty.shift / 2), b = valAt(c - G.rtty.shift / 2), s = Math.min(a, b) * 2 + a + b; if (s > bv) { bv = s; best = c; } } return best; }
   function snapPsk(hz) { const v = H.vals(); if (!v) return hz; let sw = 0, sx = 0; for (let f = hz - 22; f <= hz + 22; f += 1) { const p = Math.pow(10, valAt(f) / 10); sw += p; sx += p * f; } return sw ? sx / sw : hz; }
-  /* RTTY AFC: keep the pair centred */
+  /* RTTY AFC: keep the pair centered */
   let afcT = 0; function rttyAfc() { if (!G.rtty.afc || TXSRC) return; const now = performance.now(); if (now - afcT < 2000) return; afcT = now; if (rtty.q < 0.5) return; const c = snapRtty(G.rtty.center); if (Math.abs(c - G.rtty.center) > 4 && Math.abs(c - G.rtty.center) < 60) rttyTune((c + G.rtty.center) / 2); }
   /* macros (digital: whole lines, sent with a new line before and after) */
   const MAC0 = h => h ? [['CALL', '{THEIR} DE {MY} {MY} K'], ['REPORT', '{THEIR} TU 599 599 {ST} {ST} DE {MY} K'], ['73', 'TU 73 GL {THEIR} DE {MY} SK'], ['AGN', 'AGN AGN DE {MY} K'], ['P2P', '{THEIR} TU 599 599 {ST} P2P {REF} {REF} DE {MY} K'], ['MY CALL', '{MY} {MY}'], ['QRL', 'QRL? DE {MY}'], ['TNX', 'TNX FOR THE PARK 73 DE {MY}']]

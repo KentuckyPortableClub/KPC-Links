@@ -136,17 +136,17 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
  return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',o)};
 /* KPC official public-land layer for Leaflet maps (US Trip Planner).
    Source: USGS PAD-US (Protected Areas Database of the US), The National Map map service, no key.
-   The service draws every owner as a solid colour block, which would hide a satellite picture, so each tile is
+   The service draws every owner as a solid color block, which would hide a satellite picture, so each tile is
    repainted here: federal and state land become a bright outline with a light tint, everything else is removed
    (city, county, private, non-profit, tribal, military and easements are not POTA parks). The service's own
-   colour for each land manager tells us who runs it (legend checked Oct 16 2026).
+   color for each land manager tells us who runs it (legend checked Oct 16 2026).
    If a browser will not let the page read the picture, the tile is shown faintly as-is instead.
    Use: const pad = KPCPad(map); pad.layer is a Leaflet layer, pad.legend a control. Groups remembered in localStorage kpcPadG. */
 (function () {
   'use strict';
   const SRV = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/export';
   const EXT = 20037508.342789244, MINZ = 8;
-  /* [legend colour, group]  groups: fed, state, usace, other */
+  /* [legend color, group]  groups: fed, state, usace, other */
   const CAT = [
     [[134, 198, 108], 'fed'],   // Other Federal (TVA etc.)
     [[242, 220, 145], 'fed'],   // BLM
@@ -378,7 +378,7 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
           const p = d.data; let cat = new Uint8Array(S * S);
           for (let i = 0, j = 0; j < cat.length; i += 4, j++) {
             if (p[i + 3] < 60) continue;
-            const k = classify(p[i], p[i + 1], p[i + 2]); if (GROUPS[CAT[k - 1][1]].on) cat[j] = GI[CAT[k - 1][1]];   // compare by group, not by legend colour
+            const k = classify(p[i], p[i + 1], p[i + 2]); if (GROUPS[CAT[k - 1][1]].on) cat[j] = GI[CAT[k - 1][1]];   // compare by group, not by legend color
           }
           /* Oct 18 (Brandon's phone: whole areas painted solid): some phone browsers add 'privacy noise' to pictures read
              from a canvas, so every pixel looked like an edge. Smooth the groups first (3x3 majority) when the read-back is noisy. */

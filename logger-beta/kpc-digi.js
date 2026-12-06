@@ -25,7 +25,7 @@
   if (!(+S.wd >= 2)) S.wd = 2; if (+S.wd > 10) S.wd = 10;
   /* Oct 28 (Fable, readiness review): measured on synthetic signals in noise, 'deeper decoding' copies one more dB (−18 6/6 vs 4/6, −19 4/6 vs 2/6) for ~45 ms a pass: on by default on a PC (a phone keeps it off for the battery) */
   if (S.dpv !== 1) { if (!(G.KPCNative && KPCNative.native)) S.deep = true; S.dpv = 1; }
-  /* Nov 18 (FT8 review 4.4: deeper decoding measured 22 vs 21 of 30 at −18 dB for 4× the work): off for everyone, labelled for what it is */
+  /* Nov 18 (FT8 review 4.4: deeper decoding measured 22 vs 21 of 30 at −18 dB for 4× the work): off for everyone, labeled for what it is */
   if (S.dpv !== 2) { S.deep = false; S.dpv = 2; }
   /* Nov 18 (Brandon Nov 17: 'hide the auto hunt and auto cq maybe give it less time'): the AUTO buttons are hidden unless switched on
      (⚙ FT8 → SHOW THE AUTO BUTTONS), and they run 5 to 60 minutes at most (default 30); 'until I press STOP' is gone. */
@@ -730,7 +730,7 @@
      and AUTO may NOT switch transmit back on by themselves; it is cleared by the operator arming TX again (📣 CQ, ENABLE TX, tapping a
      station, a Tx NOW button, an AUTO button). Before, a station answering my CQ — or my contact sending its next message — after HALT
      or STOP ALL switched TX back on and the radio keyed in the next slot; and AUTO RUN re-armed itself after a phone left the link.
-     A hard halt also ends AUTO RUN / HUNT. halt(why, true) = a soft stop that keeps the old behaviour (the no-answer timers, a band
+     A hard halt also ends AUTO RUN / HUNT. halt(why, true) = a soft stop that keeps the old behavior (the no-answer timers, a band
      change, the radio link lost): the sequencer may carry on from those. */
   let HALTN = 0, HELD = false;
   function halt(why, soft) { HALTN++; TXON = false; NOWTX = false; if (!soft) { HELD = true; autoStop(); } chk(); if (txBusy) { A.stopTx().catch(() => {}); } if (why) AP.toast(why, 4000); }
@@ -1012,7 +1012,7 @@
       <p class="hint">Changes as you slide. Brightness lifts the noise floor; contrast makes weak traces stand out more (too much and the noise sparkles).</p>
       <h3 class="sh">Light up in the decode list</h3>
       ${Object.entries(HLD).map(([k, v]) => ck('shHl_' + k, !!(S.hl || {})[k], `<span class="hlk hl-${k}">${v[0]}</span> ${v[1]}`)).join('')}
-      <p class="hint">Each kind has its own colour; a station calling you always shows in orange. Special events: the KPC website's list of special-event stations on the air today, + 1x1 calls. DXpeditions: spots that say so. The announced DXpeditions: <a href="https://www.ng3k.com/Misc/adxo.html" target="_blank" rel="noopener">NG3K's list ›</a></p>
+      <p class="hint">Each kind has its own color; a station calling you always shows in orange. Special events: the KPC website's list of special-event stations on the air today, + 1x1 calls. DXpeditions: spots that say so. The announced DXpeditions: <a href="https://www.ng3k.com/Misc/adxo.html" target="_blank" rel="noopener">NG3K's list ›</a></p>
       <h3 class="sh">Decoding</h3>
       ${ck('shDeep', S.deep, 'Deeper decoding (experimental: tests found about the same stations for 4× the work; uses more battery)')}
       <p class="hint">Sound card, how the radio is keyed and your call sign live in STATION, so they are in one place for every mode.</p>`,

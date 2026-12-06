@@ -1,7 +1,7 @@
 /* KPC RARELY ACTIVATED PARKS, EVERYWHERE (Opus Oct 24 2026; Activators Lounge step 3).
    Kentucky: POTA's public records read live (KPC.history in kpc-tools.js: activations with 10+ QSOs, QSOs, last date), as before.
    Every other US state, Canadian province and 64 countries: the activation counts the nightly bots keep
-   (data/parkinfo/index.json field 6, CA.json / <PFX>.json field 7). Colours: never / 1-5 / 6-20 / 21-75 / 76+.
+   (data/parkinfo/index.json field 6, CA.json / <PFX>.json field 7). Colors: never / 1-5 / 6-20 / 21-75 / 76+.
    HIDE MY PARKS uses the file loaded in the Park Tracker (localStorage kpcTrackActs). NEAR ME sorts by distance. */
 (function () {
   'use strict';

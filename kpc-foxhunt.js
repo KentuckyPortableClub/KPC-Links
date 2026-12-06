@@ -54,7 +54,7 @@ const msg = t => { const m = $('btMsg'); if (m) m.textContent = t || ''; };
 function draw() {
   if (!map) return;
   layer.clearLayers();
-  const rng = (+$('btRange').value || 5) * 1000;
+  const rng = (+$('btRange').value || 3.1) * 1609.344;
   const list = B.map(b => Object.assign({}, b, { t: trueOf(b) }));
   list.forEach((b, i) => {
     const end = dest(b.la, b.lo, b.t, rng);
@@ -91,7 +91,7 @@ function add(la, lo, raw, kind) {
 function fit() {
   if (!map || !B.length) return;
   const pts = B.map(b => [b.la, b.lo]);
-  const est = estimate(fixes(B.map(b => Object.assign({}, b, { t: trueOf(b) })), (+$('btRange').value || 5) * 1000));
+  const est = estimate(fixes(B.map(b => Object.assign({}, b, { t: trueOf(b) })), (+$('btRange').value || 3.1) * 1609.344));
   if (est) pts.push(est.c);
   if (pts.length === 1) map.setView(pts[0], Math.max(map.getZoom(), 14));
   else map.fitBounds(L.latLngBounds(pts).pad(0.35), { maxZoom: 16, animate: false });

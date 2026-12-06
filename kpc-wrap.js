@@ -1,6 +1,6 @@
 /* KPC picture-wrapped boxes, site wide (Oct 17 2026, Brandon: 'what you did to Park Commander and the trip planners, website wide').
-   The empty space inside each box shows a soft, blurred club picture under a veil made from the box's OWN colour, so light boxes stay
-   light and dark boxes stay dark (in dark mode too, after kpc-theme.js recolours them); boxes get a soft gold glow.
+   The empty space inside each box shows a soft, blurred club picture under a veil made from the box's OWN color, so light boxes stay
+   light and dark boxes stay dark (in dark mode too, after kpc-theme.js recolors them); boxes get a soft gold glow.
    Skipped: the Hunters Lounge / KPC Logger apps, maps, boxes that already have a picture, small boxes, printing and the guide pages. */
 (function () {
   const H = document.documentElement, P = location.pathname.split('/').pop() || 'index.html';
@@ -31,7 +31,7 @@
   const go = f => { try { wrap(f); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => go()); else go();
   addEventListener('load', () => { go(); setTimeout(() => go(true), 900); });
-  /* dark mode switches recolour the boxes: redo the veils to match */
+  /* dark mode switches recolor the boxes: redo the veils to match */
   new MutationObserver(() => setTimeout(() => go(true), 700)).observe(H, { attributes: true, attributeFilter: ['data-theme'] });
   ['click', 'toggle'].forEach(ev => document.addEventListener(ev, () => setTimeout(() => go(), 400), true));   /* folded sections opened later */
   let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => go(), 500); }).observe(document.body || H, { childList: true, subtree: true });

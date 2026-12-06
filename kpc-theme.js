@@ -1,8 +1,8 @@
 /* KPC dark mode (Oct 2026). Load in <head> on every page: <script src="kpc-theme.js?v=..."></script>
    - Follows the phone / computer setting (prefers-color-scheme) unless the visitor picks Dark or Light with the
      🌗 button this script adds to the top bar (saved in localStorage kpcTheme = auto | dark | light).
-   - The site's pages use many hand-written light colours, so instead of a stylesheet per page this reads each
-     element's real colours and swaps light backgrounds for dark ones and dark text for light text (same hue).
+   - The site's pages use many hand-written light colors, so instead of a stylesheet per page this reads each
+     element's real colors and swaps light backgrounds for dark ones and dark text for light text (same hue).
      Pictures, maps tiles, the QR code and anything inside [data-keep-light] are left alone.
    - Printing (and the PDF printer) always uses the normal light look. */
 (function () {
@@ -10,11 +10,11 @@
   var KEY = 'kpcTheme', root = document.documentElement;
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function pref() { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } }
-  /* page LOOKS (kpc-looks.js, Oct 17 2026): a picked look (Cabin Lodge, Night Sky, Campfire, Dark) on this page always uses the dark colours */
+  /* page LOOKS (kpc-looks.js, Oct 17 2026): a picked look (Cabin Lodge, Night Sky, Campfire, Dark) on this page always uses the dark colors */
   try { var LK = localStorage.getItem('kpcLook:' + (location.pathname.split('/').pop() || 'index.html')); if (/^(lodge|night|camp|aurora|overlook|dark)$/.test(LK || '')) root.setAttribute('data-look', LK); } catch (e) {}
   function wantDark() { if (root.hasAttribute('data-look')) return true; var p = pref(); return p === 'dark' || (p === 'auto' && mq && mq.matches); }
   var noDark = /[?&](print|pdf)=/.test(location.search) || root.hasAttribute('data-no-dark');
-  // paint the page dark straight away (no white flash), then fix colours once it has loaded
+  // paint the page dark straight away (no white flash), then fix colors once it has loaded
   var early = document.createElement('style'); early.id = 'kpc-theme-early';
   early.textContent = 'html[data-theme=dark]{background:#0e100e;color-scheme:dark}html[data-theme=dark] body{background:#0e100e}' +
     'html[data-theme=dark].kpc-th-wait body{opacity:0}' +
@@ -24,7 +24,7 @@
   (document.head || root).appendChild(early);
   if (!noDark && wantDark()) { root.setAttribute('data-theme', 'dark'); root.classList.add('kpc-th-wait'); setTimeout(function () { root.classList.remove('kpc-th-wait'); }, 1500); }
 
-  /* ---------- colour helpers ---------- */
+  /* ---------- color helpers ---------- */
   function parse(c) { var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c || ''); return m ? [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]] : null; }
   function hsl(r, g, b) { r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
     if (d) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
@@ -65,7 +65,7 @@
     effBg.set(el, myL);
     return myL;
   }
-  function svgFix(el) {   // line drawings on white: soft invert so they sit on the dark page (colours keep their hue)
+  function svgFix(el) {   // line drawings on white: soft invert so they sit on the dark page (colors keep their hue)
     if (el.tagName.toLowerCase() !== 'svg' || el.closest('.leaflet-container,[data-keep-light]')) return;
     var cs = getComputedStyle(el), bg = parse(cs.backgroundColor), light = bg && bg[3] > .35 && hsl(bg[0], bg[1], bg[2])[2] > .8;
     if (!light) { var r = el.querySelector(':scope > rect'); if (r) { var fl = parse(getComputedStyle(r).fill); var w = parseFloat(r.getAttribute('width') || '0'); light = fl && hsl(fl[0], fl[1], fl[2])[2] > .85 && (String(r.getAttribute('width')).indexOf('%') > 0 || w >= (el.viewBox && el.viewBox.baseVal ? el.viewBox.baseVal.width * .9 : 1e9)); } }
@@ -113,7 +113,7 @@
     if (d) { root.setAttribute('data-theme', 'dark'); if (document.readyState !== 'loading') start(); }
     else { root.removeAttribute('data-theme'); root.classList.remove('kpc-th-wait'); stop(); }
     var b = document.querySelector('.kpc-theme-btn'); if (b) { var p = pref(); b.textContent = p === 'dark' ? '🌙' : p === 'light' ? '☀️' : '🌗';
-      b.title = 'Colours: ' + (p === 'auto' ? 'automatic (follows your device)' : p) + '. Tap to change.'; b.setAttribute('aria-label', b.title); }
+      b.title = 'Colors: ' + (p === 'auto' ? 'automatic (follows your device)' : p) + '. Tap to change.'; b.setAttribute('aria-label', b.title); }
   }
   function addButton() {
     var host = document.querySelector('.site-nav .nav-inner') || document.querySelector('header .nav-inner');

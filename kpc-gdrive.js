@@ -24,7 +24,7 @@
   async function token(interactive) {
     if (TOK && Date.now() < TOKexp - 60e3) return TOK; if (!interactive) return null;
     await gis();
-    return new Promise((ok, no) => { tc = google.accounts.oauth2.initTokenClient({ client_id: CID, scope: SCOPE, callback: r => { if (r && r.access_token) { TOK = r.access_token; TOKexp = Date.now() + (+r.expires_in || 3600) * 1000; ok(TOK); } else no(new Error((r && r.error) || 'sign-in cancelled')); }, error_callback: e => no(new Error((e && e.type) || 'sign-in closed')) });
+    return new Promise((ok, no) => { tc = google.accounts.oauth2.initTokenClient({ client_id: CID, scope: SCOPE, callback: r => { if (r && r.access_token) { TOK = r.access_token; TOKexp = Date.now() + (+r.expires_in || 3600) * 1000; ok(TOK); } else no(new Error((r && r.error) || 'sign-in canceled')); }, error_callback: e => no(new Error((e && e.type) || 'sign-in closed')) });
       tc.requestAccessToken({ prompt: get('kpcDriveOK', 0) ? '' : 'consent' }); });
   }
   const api = async (url, opt) => { const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + TOK }, (opt && opt.headers) || {}) })); if (r.status === 401) { TOK = null; throw new Error('Google sign-in ran out: tap again to sign in.'); } if (!r.ok) throw new Error('Google Drive answered ' + r.status); return r; };

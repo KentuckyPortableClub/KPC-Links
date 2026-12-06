@@ -57,7 +57,7 @@
     };
     fireT = requestAnimationFrame(step);
   }
-  /* 🎆 fireworks: rockets climb from the bottom and burst into colour */
+  /* 🎆 fireworks: rockets climb from the bottom and burst into color */
   function fireworks(msg) {
     const cv = CV(), cx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = Math.round(innerHeight * .7);
     cv.style.height = '70vh';

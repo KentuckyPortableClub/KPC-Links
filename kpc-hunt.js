@@ -572,7 +572,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   /* this CALL is in my log today (UTC) — different from 'park hunted before' (Brandon Oct 17) */
   /* Nov 8 (Brandon 7:43 AM CST): three park states, the UTC day worked out on EVERY render (rolls over at 0000 UTC, no reload).
-     'today' = this park is in my log today (UTC) -> greyed + HUNTED TODAY (UTC); 'before' = hunted before (POTA list or my log),
+     'today' = this park is in my log today (UTC) -> grayed + HUNTED TODAY (UTC); 'before' = hunted before (POTA list or my log),
      not today -> normal card + subtle WORKED BEFORE; 'new' = never worked -> NEW PARK. No log loaded -> '' (no state shown). */
   const parkState = (s, now) => { if (!s || !s.ref || !hasLog()) return ''; const d = utc(now || new Date()).d, r = String(s.ref).toUpperCase();
     const mine = q => String(q.ref || '').toUpperCase().split(/[ ,]+/).includes(r);
@@ -619,7 +619,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       && (F.where === 'all' || (F.where === 'us' && s.us) || (F.where === 'usca' && (s.us || s.ca)) || (F.where === 'range' && dist(s) != null && !isFar(s)))
       && (!F.st || s.st === F.st)
       && (!q || [s.call, s.ref, s.name, s.st, ST[s.st] || '', s.loc, s.com].join(' ').toUpperCase().includes(q))
-      && (!window.KPCHuntX || KPCHuntX.pass(s)));   /* Nov 10: 📜 IN MY LICENCE CLASS (kpc-hunt-x.js) */
+      && (!window.KPCHuntX || KPCHuntX.pass(s)));   /* Nov 10: 📜 IN MY LICENSE CLASS (kpc-hunt-x.js) */
     const srt = { new: (a, b) => (b.t || 0) - (a.t || 0), old: (a, b) => (a.t || 0) - (b.t || 0), freq: (a, b) => a.khz - b.khz, freqd: (a, b) => b.khz - a.khz, mode: (a, b) => modeOf(a.mode).localeCompare(modeOf(b.mode)) || String(a.mode).localeCompare(String(b.mode)) || a.khz - b.khz, call: (a, b) => a.call.localeCompare(b.call), park: (a, b) => String(a.ref || '~').localeCompare(String(b.ref || '~')), mine: (a, b) => (isNew(b) - isNew(a)) || (b.t || 0) - (a.t || 0), far: (a, b) => (dist(a) ?? 1e9) - (dist(b) ?? 1e9) }[F.sort] || null;
     if (srt) L.sort(srt);
     const CHP = SP.filter(s => isCh(s) && !isQrt(s)), CHK = new Set(CHP.map(keyOf));
@@ -1645,7 +1645,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     };
     fireT = requestAnimationFrame(step);
   }
-  /* 🎆 fireworks: rockets climb from the bottom and burst into colour */
+  /* 🎆 fireworks: rockets climb from the bottom and burst into color */
   function fireworks(msg) {
     const cv = $('hlFire'), cx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
     cv.style.height = '100vh';

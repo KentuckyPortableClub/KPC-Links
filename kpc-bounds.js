@@ -558,7 +558,7 @@
   }
   /* Oct 22 (Brandon: 'note boundaries that we dont know for sure'): ONE answer for every tool that draws a US park.
      {fs, label: 'official' | 'approx' | 'none', why, src, site}. Checked list first; a park it doesn't know falls back to a
-     live name search, which is labelled approximate because nobody has checked it. */
+     live name search, which is labeled approximate because nobody has checked it. */
   async function usOutline(ref, name, la, lo, states) {
     const T = await tractsReady();   /* Nov 7: the tract switch, read once here (off = exactly as before) */
     let k = null; try { k = await usKey(ref, states); } catch (e) {}
@@ -689,9 +689,9 @@
   }
   /* Oct 22 (Brandon's schedule: 'hook the world key into KPCB like usKey'): data/world-key/XX.json lists, per park, the
      official areas the checking bot joined (by name, or by the pin when names are written differently). The outline comes
-     straight from that agency's map by id. A join made on the pin alone is labelled approximate. */
+     straight from that agency's map by id. A join made on the pin alone is labeled approximate. */
   const wkCache = {}; let WLAY = null;
-  /* the licence label an NC source must show with each outline (data/CREDITS-NC.md): WA DBCA layers on SLIP, by address or label */
+  /* the license label an NC source must show with each outline (data/CREDITS-NC.md): WA DBCA layers on SLIP, by address or label */
   const ncLabel = (url, label) => (/^https?:\/\/public-services\.slip\.wa\.gov\.au\//i.test(String(url || '')) || /\bDBCA\b/.test(String(label || ''))) ? 'CC BY-NC 4.0, DBCA' : '';
   const wlayers = () => WLAY || (WLAY = relKey('data/world-key/layers.json', true));
   async function worldKey(ref) {
@@ -712,7 +712,7 @@
     }
     if (!fs.length) return { state: 'error' };
     /* Next round v2 (Brandon's 10 answers, item 1, 'Yes, go with your picks', relayed via Super 8:55 AM CST Nov 5; NC ruling 8:00 AM
-       CST Nov 5): a WA DBCA outline (CC BY-NC 4.0) carries its own licence label in the popup; see data/CREDITS-NC.md */
+       CST Nov 5): a WA DBCA outline (CC BY-NC 4.0) carries its own license label in the popup; see data/CREDITS-NC.md */
     fs.forEach(f => { const nc = ncLabel(L[f._src] || '', f._src); if (nc && String(f._src).indexOf(nc) < 0) f._src = f._src + ' \u00b7 ' + nc; });
     const nm = (m.find(x => L[x[2]]) || m[0])[1], how = m.map(x => String(x[3] || ''));
     const approx = !how.some(h => /^(name|same name|exact name)/.test(h)), why = approx ? 'the official name is written differently, so this was matched by where the park\u2019s pin sits' : '';
@@ -721,7 +721,7 @@
     return { state: 'ok', fs, approx, why };
   }
   /* any non-US official outline we know how to get: Canada file, then the checked world list, then a live Europe guess
-     (labelled approximate when the checked list knows the park but found nothing sure) */
+     (labeled approximate when the checked list knows the park but found nothing sure) */
   async function worldByName(ref, name, la, lo, o) {
     const c = await canada(ref); if (c.length) return c;
     let k = null; try { k = await worldKey(ref); } catch (e) {}
@@ -806,7 +806,7 @@
     return { ref, tracts: splitRecs(ref, (d.parks || {})[ref], twins), parent: par ? par.parent : null, parentShare: par ? par.share : null,
       children: nest.filter(x => x.parent === ref).map(x => x.child), sameArea: (d.same_area || []).filter(x => x.park === ref || x.other === ref), doc: d };
   }
-  function polyAcres(poly) {   /* outer minus holes, flat-earth metres around the ring (good to a few % for a label) */
+  function polyAcres(poly) {   /* outer minus holes, flat-earth meters around the ring (good to a few % for a label) */
     let t = 0; (poly || []).forEach((r, n) => { if (!r.length) return; const la = r[0][1] * Math.PI / 180, sx = 111320 * Math.cos(la), sy = 110540; let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * sx) * (r[i][1] * sy) - (r[i][0] * sx) * (r[j][1] * sy); t += (n ? -1 : 1) * Math.abs(a / 2); });
     return Math.max(0, t) / 4046.8564224;
   }

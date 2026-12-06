@@ -110,7 +110,7 @@
     if (TALK) return; const m = ACT, khz = m ? +m.khz() || 0 : 0, cls = AP.S.cls || 'E';
     if (!AP.canKey()) { AP.toast('Nothing can key the radio yet: connect it in STATION → Radio control (or pick VOX).', 5000, 'bad'); return; }
     if (m && m.txing && m.txing()) { AP.toast(m.id + ' is transmitting: STOP it first.', 3000, 'bad'); return; }
-    if (khz && !AP.bandPlan.allowed(khz, cls, 'SSB')) { AP.toast('🎤 Voice is not allowed on ' + (khz / 1000).toFixed(3) + ' (a CW / data part of the band' + (AP.S.cls ? ' for your licence' : '') + '). Talk in the phone part of the band, e.g. on the LOG screen with the voice keyer.', 6500, 'bad'); return; }
+    if (khz && !AP.bandPlan.allowed(khz, cls, 'SSB')) { AP.toast('🎤 Voice is not allowed on ' + (khz / 1000).toFixed(3) + ' (a CW / data part of the band' + (AP.S.cls ? ' for your license' : '') + '). Talk in the phone part of the band, e.g. on the LOG screen with the voice keyer.', 6500, 'bad'); return; }
     if (AP.native) { AP.toast('🎤 On a phone at the radio, talk into the radio\'s own microphone (its PTT). HOLD TO TALK sends a microphone through the sound card on the PC app and from the REMOTE tab.', 6500); return; }
     if (!AP.running()) { AP.toast('Press START (the radio\'s sound) first: the microphone goes out through it.', 4000, 'bad'); return; }
     TALK = { t0: Date.now() }; $('dgTalk').classList.add('on'); $('dgTalk').textContent = '🎤 TALKING… (let go)';
