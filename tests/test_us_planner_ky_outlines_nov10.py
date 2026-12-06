@@ -15,8 +15,8 @@ pad = (ROOT / 'kpc-padus-layer.js').read_text(encoding='utf-8')
 us = (ROOT / 'kpc-us-planner.js').read_text(encoding='utf-8')
 html = (ROOT / 'kpc-planner-us.html').read_text(encoding='utf-8')
 
-check('US planner turns on skipKY and kyOfficial',
-      "KPCPad(map,{keyPos:'bottomleft',minz:7,skipKY:true,kyOfficial:true,kyStart:FIRST,usOfficial:true,parksInView:pinsInView})" in us)
+check('US planner draws Kentucky from the website export and does not turn on other-state outlines',
+      'KPCKyExport.draw(map)' in us and 'usOfficial:true' not in us)
 check('kyOfficial implies skipKY so the PAD-US raster is cut out of Kentucky',
       'if (opts.kyOfficial || opts.usOfficial) opts.skipKY = true' in pad or 'if (opts.kyOfficial) opts.skipKY = true' in pad)
 check('Kentucky official outlines are the saved ky-*.geojson files, drawn as SVG',
@@ -46,7 +46,7 @@ check('no new services*.arcgis.com calls added',
 
 check('US planner loads the shared answer key and bumped stamps',
       'kpc-answer-key.js?v=20261111zr' in html and 'kpc-padus-layer.js?v=20261115ms' in html
-      and 'kpc-us-planner.js?v=20261111zr' in html)
+      and 'kpc-us-planner.js?v=20261206b' in html and 'kpc-ky-export.js?v=20261206b' in html)
 
 pages = list(ROOT.glob('*.html'))
 vs = {}

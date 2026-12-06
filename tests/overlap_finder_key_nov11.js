@@ -44,6 +44,19 @@ const resp = (o, st) => new Response(o == null ? '' : JSON.stringify(o), { statu
 function fakeFetch(u) {
   u = String(u); asked.push(u); everAsked.push(u); const q = u.replace(/\?.*$/, '');
   if (q.startsWith(DATA)) { const p = q.slice(DATA.length); return Promise.resolve(resp(KEYS[p] || null)); }
+  if (q === 'kpc-fers-v2.json') return Promise.resolve(resp({
+    format: 2,
+    extra_field: 'ignored',
+    areas: {
+      'US-OH': { spots: [sp(['US-1', 'US-2'], 'area', { id: 'ohio' })] },
+      'US-KY': { spots: [
+        sp(['US-0703', 'US-3790'], 'area', { id: 'ky-show', bonus: 'kept', acres: 12.5 }),
+        sp(['US-0703', 'US-10105'], 'area', { id: 'ky-drop', status: 'dropped: not public' }),
+        { refs: ['US-1260', 'US-1281'], names: { 'US-1260': 'One' }, center: { lat: 37.7, lon: -84.2 } },
+        sp(['US-1'], 'area', { id: 'one-park' })
+      ] }
+    }
+  }));
   if (q === 'kpc-fers-regions.json') return Promise.resolve(resp(REGIONS));
   if (q === 'kpc-fers-reviewed.json') return Promise.resolve(resp({ reviewed: {} }));
   if (q === 'kpc-us-states.json') return Promise.resolve(resp(STATES));
@@ -86,43 +99,16 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'kpc-overlap-finder.js'), 'utf8'
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   for (let i = 0; i < 50 && !window.KPCOverlap; i++) await sleep(20);
-  await sleep(200);
+  await sleep(300);
   const O = window.KPCOverlap, ids_ = () => O.rows().map(g => g.patches.map(s => s.id)).flat().sort();
-  const pinShown = () => O.rows().some(g => g.patches.some(s => { const lines = Object.keys(s.line_source || {}); const gr = O.grades(); return gr && gr.g && s.refs.some(r => gr.g[r] === 'pin' && lines.indexOf(r) < 0 && (s.point_circle || []).indexOf(r) < 0); }));
-
-  asked.length = 0; await O.load('OH');
-  check(everAsked.some(u => u.startsWith('data/released/us-key/US-OH.json?v=v1')), 'OH (the first region, read at page load and kept) reads the RELEASED US-OH key (data/released, its own version)');
-  check(!everAsked.some(u => /(^|\/)data\/(us|ca|world)-key\//.test(u)), 'no working key file read from this site or the KPC-Data site (job 3: the map data rule)');
-  check(!everAsked.some(u => /\.\.\/KPC-Data\/data\/(us|ca|world)-key/.test(u)), 'no key read from the old ../KPC-Data/data/ path');
-  check(everAsked.some(u => u.startsWith('data/released/us-key/US-WV.json')), 'a park missing from the OH key is graded in the state its spot lies in (released WV key read)');
+  check(!!O && typeof O.kentucky === 'function', 'the finder exposes the v2 reader');
+  const bare = O.kentucky({ spots: [{ refs: 'US-1+US-2', extra: 1 }, { refs: ['US-9'], status: 'candidate' }, { refs: ['US-3', 'US-4'], status: 'not sure: owner' }] });
+  check(bare.spots.length === 1 && bare.spots[0].refs.join('+') === 'US-1+US-2' && bare.spots[0].extra === 1 && bare.spots[0].passes.join(',') === '1,1,1', 'a bare file keeps extra fields, fills passes, and drops a one-park row and a not-sure row');
   const got = ids_();
-  check(JSON.stringify(ids_()) === JSON.stringify(['US-1+US-2@area', 'US-1+US-5@trail', 'US-1+US-8@area', 'US-2+US-10@area', 'US-2+US-4@area']), 'OH shows exactly the allowed rows: ' + got.join(', '));
-  const H = O.held();
-  check(H.pin.length === 5 && H.short.length === 1 && H.unknown.length === 0, `OH held back: ${H.pin.length} pin (area, same land, trail area half, neighbour-state pin, tight list), ${H.short.length} under 25 m`);
-  check(!pinShown(), 'OH lists no row with a bare-pin park (the line park of a trail row excepted)');
-  const apxRow = O.rows().filter(g => g.key === 'US-2+US-4')[0];
-  check(apxRow && apxRow.patches[0]._apx === true && H.apx.indexOf('US-2+US-4@area') >= 0, 'the approximate park\'s row is marked approximate (APPROXIMATE 2-FER + not-official note)');
-  check(String(ids['ovList'].innerHTML).indexOf('US-3') < 0, 'the list never names the pin-only park US-3');
-  const ol = O.rows().filter(g => g.key === 'US-1+US-2')[0];
-  check(ol && !ol.patches[0]._apx, 'an official + official row is not marked approximate');
-
-  asked.length = 0; await O.load('CA-SK');
-  check(asked.some(u => u.startsWith('data/released/ca-key/CA-SK.json?v=v3')), 'CA-SK reads the released CA-SK key');
-  check(JSON.stringify(ids_()) === JSON.stringify(['CA-1+CA-3@area']) && O.rows()[0].patches[0]._apx === true && O.held().pin.length === 1, 'CA-SK: the pin row is hidden, the approximate row shown as approximate');
-
-  asked.length = 0; await O.load('KY');
-  check(!asked.some(u => /-key\//.test(u)), 'Kentucky reads no key file (its own hand-checked list)');
-  check(ids_().length === 1, 'Kentucky\'s list is shown as it is');
-
-  asked.length = 0; await O.load('WY');
-  check(!asked.some(u => /us-key\/US-WY/.test(u)), 'WY: its key is not in the release, so no key file is read at all (never the working copy)');
-  check(O.rows().length === 0 && /Could not load the park answer key/.test(ids['ovList'].innerHTML), 'a key that does not load: nothing is listed, and the page says why (fail safe)');
-
-  /* every real region in kpc-fers-regions.json maps to a key file (KY excepted) */
-  const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'kpc-fers-regions.json'), 'utf8'));
-  const miss = R.regions.filter(r => r.files.some(f => !(f === 'US-KY' || /^(US|CA)-[A-Z]{2}$/.test(f) || /^W-[A-Z]{2}$/.test(f))));
-  check(miss.length === 0 && R.regions.length > 30, `all ${R.regions.length} real regions have a key file the finder knows (none needs a 'key' field)`);
+  check(got.indexOf('ky-show') >= 0 && got.indexOf('ohio') < 0 && got.indexOf('ky-drop') < 0 && got.indexOf('one-park') < 0, 'the page shows the Kentucky row only: ' + got.join(', '));
+  check(got.some(id => id.indexOf('US-1260') >= 0), 'a Kentucky row with no status and a lat/lon center is still listed');
+  check(!/\d+ park/.test(String(ids['ovList'].innerHTML)), 'the list does not announce a park count');
   const js = fs.readFileSync(path.join(ROOT, 'kpc-overlap-finder.js'), 'utf8');
-  check(!/REG\.key\b/.test(js) && !/keyBase/.test(js), 'the old region "key" field / keyBase path is gone');
+  check(js.indexOf('feet</b> across') >= 0 && js.indexOf("j('kpc-fers-v2.json')") >= 0, 'sizes are in feet and the page reads kpc-fers-v2.json');
   console.log(fails ? 'SOME FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL ' + (e && e.stack || e)); console.log('SOME FAILED'); process.exit(1); });

@@ -198,7 +198,7 @@ function setTab(k,o){o=o||{};if(!TABS.includes(k))k='where';curTab=k;
  TABS.forEach(t=>{const b=$('uptab-'+t),p=document.querySelector('[data-uppanel="'+t+'"]'),on=t===k;if(!b||!p)return;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;p.hidden=!on});
  if(!o.nosave)store.set('kpcUsPlanTab',k);
  setTimeout(()=>{if(map)map.invalidateSize()},0);setTimeout(()=>{if(map)map.invalidateSize()},250)}   /* the page under the panel moved: the map re-measures itself */
-function updCounts(){const a=$('uptab-trip-n'),b=$('uptab-near-n');if(a)a.textContent='('+trip.length+')';if(b)b.textContent='('+(center?vis().length:0)+')'}
+ function updCounts(){const a=$('uptab-trip-n'),b=$('uptab-near-n');if(a)a.textContent='';if(b)b.textContent=''}
 function flashTab(k){const b=$('uptab-'+k);if(!b||curTab===k)return;b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>b.classList.remove('flash'),1500)}
 function hdrH(){const h=document.querySelector('header.site-nav'),v=h&&getComputedStyle(h).position==='sticky'?Math.round(h.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--usp-hdr',v+'px');return v}
 function goNear(){setTab('near');const t=$('usp-tabwrap');if(!t)return;const r=t.getBoundingClientRect(),h=hdrH();if(r.top<h-2||r.top>innerHeight*.5)scrollTo({top:Math.max(0,scrollY+r.top-h-8),behavior:'smooth'})}   /* a finished search: show the list (measure the wrapper: the bar itself is sticky on phones) */
@@ -257,9 +257,10 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
  const hyb=L.layerGroup([L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
   L.tileLayer(esri+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:8}),kpcPlaceLabels(9)]);
  const terrain=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors'});
- /* Official boundaries (USGS PAD-US, kpc-padus-layer.js): federal + state land outlined over any map */
+ /* Kentucky park polygons come from the website export. Every other park stays a pin. */
  function pinsInView(){if(!map||!map.getBounds)return [];const b=map.getBounds();return ALL.filter(s=>s&&s.p==='POTA'&&isFinite(s.la)&&isFinite(s.lo)&&b.contains([s.la,s.lo])).map(s=>({ref:s.c,la:s.la,lo:s.lo}))}
- const pad=window.KPCPad?KPCPad(map,{keyPos:'bottomleft',minz:7,skipKY:true,kyOfficial:true,kyStart:FIRST,usOfficial:true,parksInView:pinsInView}):null;   /* Nov 11: Kentucky's saved outlines load when the map shows Kentucky */
+ const pad=null;
+ if(window.KPCKyExport)KPCKyExport.draw(map);
  const offi=L.layerGroup([L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
   L.tileLayer(esri+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:8}),kpcPlaceLabels(9)]);   /* streets + names above the boundary outlines (zIndex 6) */
  const OFF='Satellite + Streets + Official Boundaries';
@@ -300,7 +301,7 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
    if(q!==seq)return;
    let v=ALL.filter(s=>progs.includes(s.p)&&b.contains([s.la,s.lo]));if(KM&&KM.filtering())v=v.filter(s=>KM.show(s.c));
    const many=v.length>VCAP;if(many)v=v.map(s=>({s,d:(s.la-c.lat)**2+((s.lo-c.lng)*Math.cos(c.lat*Math.PI/180))**2})).sort((a,b)=>a.d-b.d).slice(0,VCAP).map(x=>x.s);
-   VIEW=v;nt.textContent=many?`Showing the ${VCAP.toLocaleString()} spots closest to the middle: zoom in for the rest`:'';nt.hidden=!many;redraw()};
+   VIEW=v;nt.textContent=many?'Zoom in to see the rest':'';nt.hidden=!many;redraw()};
   window.__usView=()=>{clearTimeout(tm);tm=setTimeout(upd,250)};map.on('moveend zoomend',window.__usView);setTimeout(upd,600)}
  /* drop mode wins over dots: with big phone tap areas most taps land on a dot, so drop the pin there too */
  let dropBusy=0;const dropAt=ll=>{if(!dropMode||dropBusy)return;dropBusy=1;map.closePopup();setTimeout(()=>{dropBusy=0;const nm=prompt('Name this pin (campsite, gas stop, lookout…):','My pin');if(nm===null)return;
@@ -347,12 +348,12 @@ async function noBound(s,el){if(s.p!=='POTA'||!/^US-/.test(s.c)||(window.KPCB&&K
  const d=document.createElement('div');d.className='nob';d.style.cssText='margin:8px 0 4px;padding:7px 9px;border:2px solid #b5452b;border-radius:8px;background:#fff4f0;color:#8a2b17;font-size:13px;line-height:1.35';
  d.innerHTML='<b style="font-size:14px">Sorry, no boundary available at this time.</b><br>'+(site&&site.length?'Its map pin sits inside <b>'+esc(site[0][1])+'</b>, a different place. ':'')+'Lines on the map are other land, not this park. Check the park’s own map.';
  const at=el.querySelector('.pinfo');at?at.before(d):el.querySelector('.us-pop').appendChild(d)}
-function setDrop(on){dropMode=on;if(on&&map)map.closePopup();$('us-drop').setAttribute('aria-pressed',on);$('usmap').classList.toggle('dropping',on);$('us-maphint').textContent=on?'Tap the map where you want your pin.':'Tap a dot to add it to your trip, see Street View or show its boundary. Zoom in to county level to see official park outlines from the saved US and Canada key files, and from saved world outline files where those exist. If a state has no saved outline yet, a note appears. The layers button switches maps (Satellite + Streets + Official Boundaries) or turns the boundaries off.'}
+function setDrop(on){dropMode=on;if(on&&map)map.closePopup();$('us-drop').setAttribute('aria-pressed',on);$('usmap').classList.toggle('dropping',on);$('us-maphint').textContent=on?'Tap the map where you want your pin.':'Tap a dot to add it to your trip or open Street View. The layers button switches maps.'}
 function links(s){const sv=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.la},${s.lo}`;
  const page=s.p==='POTA'?KPC.links.pota(s.c):s.p==='SOTA'?(s.url||KPC.links.sota(s.c)):s.p==='WWFF'?KPC.links.kff(s.c):'';
  return{sv,dir:KPC.links.dir(s.la,s.lo),page}}
 function popup(s){const l=links(s),d=center?KPC.miles(center[0],center[1],s.la,s.lo):null;
- const what=s.p==='POTA'?'POTA park':s.p==='SOTA'?`SOTA summit${s.m?' • '+s.m.toLocaleString()+' m ('+Math.round(s.m*3.28084).toLocaleString()+' ft)':''}${s.pts?' • '+s.pts+' pts':''}`:s.p==='WWFF'?'WWFF reference':'Your pin';
+ const what=s.p==='POTA'?'POTA park':s.p==='SOTA'?`SOTA summit${s.m?' • '+Math.round(s.m*3.28084).toLocaleString()+' ft':''}${s.pts?' • '+s.pts+' pts':''}`:s.p==='WWFF'?'WWFF reference':'Your pin';
  const div=`<div class="us-pop"><div class="us-top"><b>${esc(s.n)}</b><div class="meta">${s.p==='PIN'?'':esc(s.c)+' • '}${what}${d!=null?' • '+d.toFixed(1)+' mi away':''} • grid ${KPC.grid(s.la,s.lo).slice(0,6)}</div>${s.p==='POTA'?'<div class="us-grade"></div>':''}</div>
 ${kmBadge(s)?'<div style="margin:4px 0">'+kmBadge(s)+'</div>':''}<div class="pinfo"></div><div class="live"></div>
 <div class="acts"><button type="button" class="go" data-a="add">${inTrip(s.c)?'&#10003; IN TRIP (REMOVE)':'+ ADD TO TRIP'}</button><a href="${l.sv}" target="_blank" rel="noopener">&#128064; STREET VIEW</a><a href="${l.dir}" target="_blank" rel="noopener">DIRECTIONS</a>${s.p==='POTA'||s.p==='WWFF'?`<a href="kpc-in-park.html?ref=${encodeURIComponent(s.c)}">📍 AM I IN THE PARK?</a>`:''}${s.p!=='PIN'&&s.p!=='SOTA'?`<a href="${/iPhone|iPad|iPod/.test(navigator.userAgent)?'https://maps.apple.com/?q=parking&sll='+s.la+','+s.lo+'&z=14':'https://www.google.com/maps/search/parking/@'+s.la+','+s.lo+',14z'}" target="_blank" rel="noopener">🅿 LOOK FOR PARKING</a>`:''}${s.p!=='PIN'&&s.p!=='SOTA'?'<button type="button" data-a="bound">SHOW THIS PARK\u2019S OUTLINE</button>':''}${l.page?`<a href="${esc(l.page)}" target="_blank" rel="noopener">${esc(s.p)} PAGE &#8599;</a>`:''}</div></div>`;
@@ -378,7 +379,7 @@ async function sotaFacts(s){const [a,r]=s.c.split('/');if(!(s.c in SOTAI))SOTAI[
  if(j){const n=+j.activationCount||0;
   h+=ln(`<b>${esc(j.points||s.pts||0)} point${(j.points||s.pts)==1?'':'s'}</b>${+j.bonusPoints?` + ${esc(j.bonusPoints)} winter bonus`:''}${j.regionName?' · '+esc(j.regionName):''}`);
   h+=ln(n?`Activated <b>${n.toLocaleString()}</b> time${n===1?'':'s'}${j.activationDate?' · last '+esc(ymd(j.activationDate)):''}${j.activationCall?' by '+esc(j.activationCall):''}${n<=5?' · <b style="color:#b45309">RARE</b>':''}`:'<b style="color:#c2410c">Never activated: a SOTA "ATNO"!</b>')}
- else if(s.m)h+=ln(`${Math.round(s.m*3.28084).toLocaleString()} ft (${s.m.toLocaleString()} m) · ${s.pts||0} points`);
+ else if(s.m)h+=ln(`${Math.round(s.m*3.28084).toLocaleString()} ft · ${s.pts||0} points`);
  h+=ln('Activation zone: within 82 ft (25 m) of the top, on foot (no vehicles). 4 contacts to score the points.');
  h+=`<div class="acts"><a href="kpc-in-park.html?ref=${encodeURIComponent(s.c)}">AM I IN THE ZONE?</a><a href="https://sotl.as/summits/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">SOTLAS (ROUTES, PHOTOS) ↗</a></div>`;
  return h}
@@ -392,8 +393,6 @@ async function wwffFacts(s){const pf=String(s.c).split('-')[0];if(!(pf in WWROWS
  return h}
 async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
  const P=s.p,sts=[...new Set([stateAt(s.la,s.lo),...statesNear(s.la,s.lo,3)])].filter(Boolean);let h='';
- /* Oct 30 (Brandon via chat 11): the outline grade sits in the card's pinned top (Official / Approximate / Pin only), when the key knows the park */
- if(P==='POTA'&&/^US-/.test(s.c)&&window.KPCB&&KPCB.gradeText){const gEl=el.closest('.us-pop')&&el.closest('.us-pop').querySelector('.us-grade');(async()=>{for(const st of sts){if(st==='KY')continue;if(!(st in UKEY))UKEY[st]=relKey('data/us-key/US-'+st+'.json');const k=await UKEY[st],e=k&&k.parks&&k.parks[s.c];if(e&&e.g&&gEl){const lab=e.g==='official'?'official':e.g==='approximate'?'approx':'pin';gEl.textContent=KPCB.gradeText({label:lab,line:!!e.line,pinOff:!!e.pin_may_be_wrong,ref:s.c});if(lab==='pin'&&KPCB.pointCircle)KPCB.pointCircle(s.c).then(pc=>{if(pc)gEl.textContent=KPCB.gradeText({label:lab,pinOff:!!e.pin_may_be_wrong,pc});}).catch(()=>{});gEl.dataset.g=lab;return}}})().catch(()=>{})}   /* the key file only (no outline read) */
  const pre=String(s.c).split('-')[0];
  /* Canada + the rest of North America (Brandon Oct 17): data/parkinfo/<PREFIX>.json, same fields + the province / area */
  if(P==='POTA'&&pre!=='US'){if(!(pre in PINFO))PINFO[pre]=dfetch('data/parkinfo/'+pre+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
@@ -593,6 +592,13 @@ async function showBoundary(s,btn){
  if(bound&&boundRef===s.c){bound.remove();bound=null;boundRef='';btn.textContent='SHOW THIS PARK\u2019S OUTLINE';status('Outline hidden.');return}
  if(bound){bound.remove();bound=null}boundRef=s.c;btn.textContent='LOOKING…';btn.disabled=true;
  const stale=()=>{if(boundRef===s.c)return false;btn.textContent='SHOW THIS PARK\u2019S OUTLINE';btn.disabled=false;return true};   /* Nov 11: another park was tapped while this one loaded: its outline is not drawn (it could never be hidden again) */
+ /* Kentucky polygons come from the website export. Any other park stays a pin, with no extra note. */
+ if(window.KPCKyExport){try{const fs=await KPCKyExport.features(s.c);if(stale())return;if(fs&&fs.length){
+   if(bound)bound.remove();bound=L.geoJSON({type:'FeatureCollection',features:fs},{interactive:false,style:{color:'#f0c96b',weight:3,fillColor:'#f0c96b',fillOpacity:.15}}).addTo(map);
+   const nm=(fs[0].properties&&fs[0].properties.name)||s.n;btn.textContent='HIDE OUTLINE';btn.disabled=false;
+   try{map.fitBounds(bound.getBounds(),{maxZoom:14,padding:[20,20]})}catch(e){}
+   status(`Official outline: <b>${esc(nm)}</b>. Check the park's own map too.`);return}}catch(e){}}
+ btn.textContent='SHOW THIS PARK\u2019S OUTLINE';btn.disabled=false;boundRef='';return;
  /* Canada (Oct 17): the official CPCAD outline saved by kpc-canada-bounds.yml (data/canada-bounds/<REF>.json); Oct 24: with no
     saved file, KPCB.canada falls back to the Canada answer key (data/ca-key) and fetches the joined land by id */
  if(/^CA-/.test(s.c)&&window.KPCB&&KPCB.canada){try{const fs=await KPCB.canada(s.c);if(stale())return;if(fs&&fs.length){const ap=fs.some(f=>f._approx);

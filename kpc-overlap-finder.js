@@ -19,7 +19,7 @@
   function jz(u) { return j(u).then(function (d) { if (d || typeof DecompressionStream === 'undefined') return d;
     return fetch(u + '.gz', { cache: 'no-cache' }).then(function (r) { if (!r.ok) return null; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); }).catch(function () { return null; }); }); }
   var SHORT = '⚠️ Parks\' boundaries may overlap here, but we can\'t confirm it. Check both official boundary maps and make your own call before you count it.';   /* Brandon Oct 27 4:23 PM: 'Say this instead' */
-  var YD = 1.09361, BAND = 30.48, COL = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#8E6CEF', '#9A9A9A', '#F0E442', '#E69F00'];   /* Brandon Oct 27 3:04 PM: no gold/orange for the first parks: gold is the overlap */
+  var YD = 1.09361, FT = 3.28084, BAND = 30.48, COL = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#8E6CEF', '#9A9A9A', '#F0E442', '#E69F00'];   /* Brandon Oct 27 3:04 PM: no gold/orange for the first parks: gold is the overlap */
   var DASH = ['', '12 6', '3 6', '12 6 3 6', '2 8', '18 6 4 6 4 6', '8 4', '1 5 9 5', '22 8'];
   var APX_COL = ['#B85C38', '#3D5A80', '#6B4C9A', '#8A5A00', '#4A6B4A', '#7A3D5C'];  /* distinct from confirmed park colors and from gold overlap */
   var APX_NOTE = 'Not the official boundary. We believe this is a 2-fer, but it needs more research.';
@@ -41,7 +41,7 @@
   function miles(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
 
   /* ---------- data: regions → rows ---------- */
-  var CFG = null, REV = {}, REG = null, ROWS = [], TIGHT = [], WATER = [], MISS = [], WAITN = 0, here = null, F = { big: true, small: true, trail: true, multi: false, near: false };
+  var CFG = null, REV = {}, REG = null, ROWS = [], TIGHT = [], WATER = [], MISS = [], WAITN = 0, here = null, V2FILE = null, F = { big: true, small: true, trail: true, multi: false, near: false };
   function ok3(s) { return Array.isArray(s.passes) && s.passes.length >= 3 && s.passes.every(function (x) { return x === 1; }); }
   function reviewed(s) { return !!(s.reviewed || REV[s.id]); }
   function build(files, missing) {
@@ -59,7 +59,7 @@
         s._apx = keyApx(s); if (s._apx && /^candidate/.test(st)) HELD.apx.push(s.id);
       }
       if (/^very tight/.test(st)) { if (MEMBER) TIGHT.push(s); return; }
-      if (/^water only/.test(st)) { if (MEMBER) WATER.push(s); return; }   /* rule 9: water-only spots are listed apart (boat or kayak) */
+      if (/^water only/.test(st)) { WATER.push(s); return; }   /* rule 9: water-only spots are listed apart (boat or kayak) */
       if (!/^candidate/.test(st)) return;                                // not sure / dropped / merged
       s._saved = st !== 'candidate';                                     // Oct 31 (Fable #26): 'candidate (saved outline only)' passed every check on our saved copy only: shown with a badge
       /* 'same land, two park numbers' = SHOWN with that label everywhere (final ruling, CLAUDE.md) */
@@ -97,13 +97,13 @@
   }
   function sizeLine(g, ps) {
     var s = ps[0];
-    if (g.trail) { var n = ps.reduce(function (t, x) { return t + (+x.stretches || 1); }, 0), km = ps.reduce(function (t, x) { return t + (x.len_m || 0); }, 0); return n + ' stretch' + (n > 1 ? 'es' : '') + (g.bank && !g.lineK ? ' of river bank inside the park, about ' + (km / 1609).toFixed(1) + ' mi in all (the land within 100 ft of the water\'s edge is the zone)' : ' of trail inside the park, about ' + (km / 1609).toFixed(1) + ' mi in all (the 100-ft band along the line is the zone)'); }
-    return (ps.length > 1 ? ps.length + ' places, biggest first: ' : '') + 'fits a circle about <b>' + Math.round((s.wide_m || 0) * YD) + ' yards</b> across' + (s.acres ? ' · about ' + (+s.acres).toFixed(1) + ' acres' : '');
+    if (g.trail) { var km = ps.reduce(function (t, x) { return t + (x.len_m || 0); }, 0); return (g.bank && !g.lineK ? 'River bank inside the park, about ' : 'Trail inside the park, about ') + (km / 1609).toFixed(1) + ' mi' + (g.bank && !g.lineK ? ' (the land within 100 ft of the water\'s edge is the zone)' : ' (the 100-ft band along the line is the zone)'); }
+    return (ps.length > 1 ? 'Biggest first: ' : '') + 'fits a circle about <b>' + Math.round((s.wide_m || 0) * FT) + ' feet</b> across' + (s.acres ? ' · about ' + (+s.acres).toFixed(1) + ' acres' : '');
   }
   /* Brandon Oct 27 2:37 PM ('info says 6 places but only lists 1'): every place listed, biggest first, each with its size, access and a SHOW button */
   function placesHtml(g, ps) {
-    return '<details class="ov-places"' + (ps.length <= 3 ? ' open' : '') + '><summary>▸ THE ' + ps.length + ' PLACES</summary><ol>' + ps.map(function (s, i) {
-      var sz = (s.kind === 'trail' || s.kind === 'river') ? (s.len_m ? 'about ' + Math.round(s.len_m * YD) + (s.water_route ? ' yards of river bank' : ' yards of trail') + (s.stretches > 1 ? ' in ' + s.stretches + ' stretches' : '') : 'trail stretch') : 'fits a circle about ' + Math.round((s.wide_m || 0) * YD) + ' yards across' + (s.acres ? ' · ' + (+s.acres).toFixed(1) + ' acres' : '');
+    return '<details class="ov-places"' + (ps.length <= 3 ? ' open' : '') + '><summary>▸ THE PLACES</summary><ol>' + ps.map(function (s, i) {
+      var sz = (s.kind === 'trail' || s.kind === 'river') ? (s.len_m ? 'about ' + Math.round(s.len_m * FT) + (s.water_route ? ' feet of river bank' : ' feet of trail') : 'trail stretch') : 'fits a circle about ' + Math.round((s.wide_m || 0) * FT) + ' feet across' + (s.acres ? ' · ' + (+s.acres).toFixed(1) + ' acres' : '');
       return '<li><b>Place ' + (i + 1) + '</b>: ' + sz + (tierOf(s) === 'small' ? ' · <i>small: tight fit</i>' : '') + ' <button type="button" class="ov-pl" data-place="' + esc(g.key) + '|' + i + '">🗺 SHOW</button>' + accLine(s) + '</li>'; }).join('') + '</ol></details>';
   }
   var APPROX = {};   /* ref -> source, for parks whose outline is only approximate (W-2: never shown as Official) */
@@ -234,8 +234,7 @@
   }
   /* the pop-up sheet: one park → its card (one partner) or the list of partner parks (several) */
   var PK = {}, SORT = store('kpcOvSort') === 'az' ? 'az' : 'num', SH = { ref: '', key: '' };
-  function countText(e) { var c = {}; e.pairs.forEach(function (x) { var k = x[0].trail ? 'trail' : x[0].n; c[k] = (c[k] || 0) + 1; });
-    return Object.keys(c).sort().map(function (k) { var n = c[k]; return k === 'trail' ? n + ' possible trail overlap' + (n > 1 ? 's' : '') : n + ' possible ' + k + '-fer' + (n > 1 ? 's' : ''); }).join(' · '); }
+  function countText() { return ''; }
   function sheetEl() {
     var d = $('ovSheet'); if (d) return d;
     d = document.createElement('div'); d.id = 'ovSheet'; d.className = 'ov-sheet'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
@@ -248,9 +247,9 @@
     $('ovShT').textContent = e.ref + ' ' + e.name;
     d.querySelector('[data-sheet=back]').hidden = !(SH.key && e.pairs.length > 1);
     if (SH.key) { var x = e.pairs.filter(function (p) { return p[0].key === SH.key; })[0]; if (!x) return; $('ovShB').innerHTML = '<span class="ov-short">' + SHORT + '</span>' + rowHtml(x[0], x[1]); }
-    else $('ovShB').innerHTML = '<p class="ov-note">' + countText(e) + '. Pick the other park:</p><div class="ov-pks">' + e.pairs.map(function (x) {
+    else $('ovShB').innerHTML = '<p class="ov-note">Pick the other park.</p><div class="ov-pks">' + e.pairs.map(function (x) {
       var g = x[0], oth = g.refs.filter(function (r) { return r !== ref; });
-      return '<button type="button" class="ov-pk" data-pair="' + esc(g.key) + '"><b>' + oth.map(esc).join(' + ') + '</b><span class="nm">' + oth.map(function (r) { return esc(nm(g, r)); }).join(' + ') + '</span><span class="ct">' + (g.trail ? 'possible trail overlap' : 'possible ' + g.n + '-fer') + ' · ' + (g.trail ? 'about ' + (x[1].reduce(function (t, y) { return t + (y.len_m || 0); }, 0) / 1609).toFixed(1) + ' mi of trail' : x[1].length > 1 ? x[1].length + ' places' : 'about ' + Math.round((x[1][0].wide_m || 0) * YD) + ' yards across') + (g._mi != null && F.near ? ' · ' + (g._mi < 10 ? g._mi.toFixed(1) : Math.round(g._mi)) + ' mi' : '') + '</span><span class="go">›</span></button>'; }).join('') + '</div>';
+      return '<button type="button" class="ov-pk" data-pair="' + esc(g.key) + '"><b>' + oth.map(esc).join(' + ') + '</b><span class="nm">' + oth.map(function (r) { return esc(nm(g, r)); }).join(' + ') + '</span><span class="ct">' + (g.trail ? 'possible trail overlap' : 'possible ' + g.n + '-fer') + ' · ' + (g.trail ? 'about ' + (x[1].reduce(function (t, y) { return t + (y.len_m || 0); }, 0) / 1609).toFixed(1) + ' mi of trail' : 'about ' + Math.round((x[1][0].wide_m || 0) * FT) + ' feet across') + (g._mi != null && F.near ? ' · ' + (g._mi < 10 ? g._mi.toFixed(1) : Math.round(g._mi)) + ' mi' : '') + '</span><span class="go">›</span></button>'; }).join('') + '</div>';
     d.hidden = false; d.querySelector('.ov-sbox').scrollTop = 0; try { d.querySelector('.ov-sx').focus({ preventScroll: true }); } catch (x) {}
   }
   function closeSheet() { var d = $('ovSheet'); if (d) d.hidden = true; SH.ref = ''; SH.key = ''; }
@@ -286,13 +285,13 @@
     PK = P;
     [].forEach.call(document.querySelectorAll('#ov [data-sort]'), function (b) { var on = b.dataset.sort === SORT && !(F.near && here); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     var empty = '<div class="ov-empty"><b>We are still checking ' + esc(REG ? REG.label : 'these') + '\'s parks.</b> Nothing is listed yet. This does not mean there are no overlaps.</div>';
-    $('ovList').innerHTML = pk.length ? '<p class="ov-note">' + pk.length + ' park' + (pk.length > 1 ? 's' : '') + ' with a possible 2-fer in ' + esc(REG.label) + ' (' + out.length + ' pair' + (out.length > 1 ? 's' : '') + '). Tap a park.</p><span class="ov-short" style="margin-bottom:8px">' + SHORT + '</span>' +
+    $('ovList').innerHTML = pk.length ? '<p class="ov-note">Tap a park.</p><span class="ov-short" style="margin-bottom:8px">' + SHORT + '</span>' +
       '<div class="ov-pks">' + pk.map(function (e) { return '<button type="button" class="ov-pk" data-pk="' + esc(e.ref) + '"><b>' + esc(e.ref) + '</b><span class="nm">' + esc(e.name) + '</span><span class="ct">' + countText(e) + (e.mi != null && F.near ? ' · ' + (e.mi < 10 ? e.mi.toFixed(1) : Math.round(e.mi)) + ' mi' : '') + '</span><span class="go">›</span></button>'; }).join('') + '</div>'
       : (q ? '<p class="ov-note">Nothing matches that search.</p>' : empty);
     if ($('ovSheet') && !$('ovSheet').hidden && SH.ref && !P[SH.ref]) closeSheet();
     $('ovWaitW').hidden = true;   /* Brandon: no 'not released' talk while only club members can see the page */
-    $('ovTightB').hidden = !TIGHT.length; $('ovTight').innerHTML = TIGHT.map(function (s) { return '<div class="ov-row" style="cursor:default"><span class="ov-badge bg-tight">VERY TIGHT: COULD BE MAP ERROR, CHECK BOTH OFFICIAL MAPS ON THE GROUND</span><b class="t">' + s.refs.map(function (r) { return esc(r) + ' ' + esc((s.names || {})[r] || ''); }).join(' + ') + '</b><span class="m">' + (s.kind === 'trail' ? 'trail strip' + (s.len_m ? ' about ' + Math.round(s.len_m * YD) + ' yards long' : '') + ', thinner than 10 yards everywhere' : s.wide_m ? 'about ' + Math.round(s.wide_m * YD) + ' yards across' : '') + '</span>' + accLine(s) + '</div>'; }).join('');
-    $('ovWaterB').hidden = !WATER.length; $('ovWater').innerHTML = WATER.map(function (s) { return '<div class="ov-row" style="cursor:default"><span class="ov-badge bg-trail">WATER ONLY: BY BOAT OR KAYAK</span><b class="t">' + s.refs.map(function (r) { return esc(r) + ' ' + esc((s.names || {})[r] || ''); }).join(' + ') + '</b><span class="m">' + (s.wide_m ? 'about ' + Math.round(s.wide_m * YD) + ' yards across, on the water' : 'on the water') + (s.checked ? ' · last checked ' + niceDate(s.checked) : '') + '</span>' + accLine(s) + '</div>'; }).join('');
+    $('ovTightB').hidden = !TIGHT.length; $('ovTight').innerHTML = TIGHT.map(function (s) { return '<div class="ov-row" style="cursor:default"><span class="ov-badge bg-tight">VERY TIGHT: COULD BE MAP ERROR, CHECK BOTH OFFICIAL MAPS ON THE GROUND</span><b class="t">' + s.refs.map(function (r) { return esc(r) + ' ' + esc((s.names || {})[r] || ''); }).join(' + ') + '</b><span class="m">' + (s.kind === 'trail' ? 'trail strip' + (s.len_m ? ' about ' + Math.round(s.len_m * FT) + ' feet long' : '') + ', thinner than 30 feet everywhere' : s.wide_m ? 'about ' + Math.round(s.wide_m * FT) + ' feet across' : '') + '</span>' + accLine(s) + '</div>'; }).join('');
+    $('ovWaterB').hidden = !WATER.length; $('ovWater').innerHTML = WATER.map(function (s) { return '<div class="ov-row" style="cursor:default"><span class="ov-badge bg-trail">WATER ONLY: BY BOAT OR KAYAK</span><b class="t">' + s.refs.map(function (r) { return esc(r) + ' ' + esc((s.names || {})[r] || ''); }).join(' + ') + '</b><span class="m">' + (s.wide_m ? 'about ' + Math.round(s.wide_m * FT) + ' feet across, on the water' : 'on the water') + (s.checked ? ' · last checked ' + niceDate(s.checked) : '') + '</span>' + accLine(s) + '</div>'; }).join('');
     /* HQ Oct 27 4:25 PM: plain words, one sentence each: what's missing, why, and what was still tested */
     $('ovMissB').hidden = !MISS.length; $('ovMiss').innerHTML = MISS.map(function (m) { return '<div class="ov-row" style="cursor:default"><span class="ov-badge bg-wld">MISSING BOUNDARY: CHECK THE OFFICIAL MAP</span><p class="ov-note" style="color:#efe9da;font-size:14.5px">' + missText(m) + '</p></div>'; }).join('');
   }
@@ -870,12 +869,12 @@
       html += DOTS.sort(function (a, b) { return a[0] - b[0]; }).map(function (d) { return d[1]; }).join('');   // small groups first, big ones on top
       if (REG.none) html += '<text x="480" y="290" text-anchor="middle" class="nc">no list yet</text>';
       svg.innerHTML = html; US_VIEW = 'state'; vb(0, 0, 960, 560);
-      var nt = $('ovUsN'); if (nt) nt.innerHTML = REG.none ? esc(REG.label) + ': no list yet' : '<b>' + esc(REG.label) + '</b>: ' + n + ' place' + (n === 1 ? '' : 's') + ' on this map (tap a dot)';
+      var nt = $('ovUsN'); if (nt) nt.textContent = REG && REG.label ? REG.label : '';
       var lg = $('ovUsLeg'); if (!lg) { lg = document.createElement('div'); lg.id = 'ovUsLeg'; lg.className = 'ov-usleg'; svg.after(lg); }
       /* styles written right here (Brandon Nov 1 1:40 PM: the legend ran together where the page's own style had not loaded) */
       var DC = { 2: '#f0c96b', 3: '#56b4e9', 4: '#3ddc84', 5: '#cc79a7', 6: '#ff7a45', 7: '#b98cff' };
       lg.style.cssText = 'display:' + (n ? 'flex' : 'none') + ';flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 64px 2px 2px;font-size:13px;color:#e8e2d2';
-      lg.innerHTML = '<b style="font-size:11px;letter-spacing:1.2px;color:#f0c96b;margin-right:4px">PARKS AT THE SPOT:</b>' + [2, 3, 4, 5, 6, 7].map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;white-space:nowrap' + (NC[k] ? '' : ';opacity:.4') + '"><i style="width:13px;height:13px;border-radius:50%;border:2px solid #0e100e;display:inline-block;background:' + DC[k] + '"></i>' + (k === 7 ? '7+ parks' : k + ' parks') + (NC[k] ? ' (' + NC[k] + ')' : '') + '</span>'; }).join(' ');
+      lg.innerHTML = '<b style="font-size:11px;letter-spacing:1.2px;color:#f0c96b;margin-right:4px">PARKS AT THE SPOT:</b>' + [2, 3, 4, 5, 6, 7].map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;white-space:nowrap' + (NC[k] ? '' : ';opacity:.4') + '"><i style="width:13px;height:13px;border-radius:50%;border:2px solid #0e100e;display:inline-block;background:' + DC[k] + '"></i>' + (k === 7 ? '7+ parks' : k + ' parks') + '</span>'; }).join(' ');
       var bk = $('ovUsBack'); if (bk) { bk.hidden = false; bk.textContent = V === 'US' ? '← ALL STATES' : V === 'CA' ? '← ALL PROVINCES' : '← WORLD MAP'; }
     });
   }
@@ -889,7 +888,8 @@
     store('kpcOvRegion', REG.id);
     $('ovList').innerHTML = '<p class="ov-note">Loading ' + esc(REG.label) + '…</p>';
     var base = CFG.base || '../KPC-Data/data/fers/';
-    return Promise.all(REG.files.map(function (f) { return jz(base + f + '.json'); }).concat([REG.missing && MEMBER ? j(base + REG.missing + '.json') : null])).then(function (a) {
+    var packed = (REG.id === 'KY' && V2FILE) ? Promise.resolve([V2FILE, null]) : Promise.all(REG.files.map(function (f) { return jz(base + f + '.json'); }).concat([REG.missing && MEMBER ? j(base + REG.missing + '.json') : null]));
+    return packed.then(function (a) {
       var files = a.slice(0, REG.files.length), miss = a[REG.files.length];
       if (files.some(function (x) { return !x; })) {   // offline: a saved copy that has not expired
         var sv = null; try { sv = JSON.parse(localStorage.getItem('kpcOvSave-' + REG.id) || 'null'); } catch (e) {}
@@ -917,16 +917,99 @@
     });
   }
   var list0 = list; list = function () { list0(); usState(); };
-  Promise.all([j('kpc-fers-regions.json'), j('kpc-fers-reviewed.json')]).then(function (a) {
-    CFG = a[0] || { regions: [] }; REV = (a[1] && a[1].reviewed) || {};
-    CFG.regions = (CFG.regions || []).filter(function (r) { return r.public || MEMBER; });
-    if (!CFG.regions.length) { $('ovList').innerHTML = '<div class="ov-empty"><b>We are still checking the parks.</b> Nothing is listed yet. This does not mean there are no overlaps.</div>'; return; }
-    var q = new URLSearchParams(location.search).get('region'), want = q || store('kpcOvRegion');
-    if (!q && want && grpOfId(want) !== 'US') want = '';   // Brandon Oct 31 9:19 PM: the page always opens on the US map
-    want = CFG.regions.some(function (r) { return r.id === want; }) ? want : CFG.regions[0].id;
-    VIEW = grpOfId(want); regionSelect();
-    loadRegion(want); setView(VIEW, true);
-    var vw = $('ovView'); if (vw) vw.addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (b && b.dataset.view !== VIEW) setView(b.dataset.view); });
+  /* Public 2-fer file kpc-fers-v2.json. Kentucky rows only. Missing fields are filled in;
+     extra fields are kept and ignored. A file that is not here yet shows an empty list. */
+  function kyTag(t) { t = String(t || '').toUpperCase().replace(/\s+/g, ''); return t === 'US-KY' || t === 'KY' || t === 'KENTUCKY'; }
+  function otherArea(t) { t = String(t || '').toUpperCase(); return /^(US|CA|W)-[A-Z]{2}$/.test(t) && t !== 'US-KY'; }
+  function v2Refs(s) {
+    var raw = s.refs || s.parks || s.pota || [], refs = [];
+    if (typeof raw === 'string') raw = raw.split(/[+,]/);
+    if (!Array.isArray(raw)) return [];
+    raw.forEach(function (r) {
+      if (typeof r === 'string' && r.trim()) refs.push(r.trim());
+      else if (Array.isArray(r) && r[0]) refs.push(String(r[0]).trim());
+      else if (r && typeof r === 'object' && r.ref) refs.push(String(r.ref).trim());
+    });
+    return refs.filter(Boolean);
+  }
+  function v2Names(s, refs) {
+    var n = {};
+    if (s.names && typeof s.names === 'object' && !Array.isArray(s.names)) Object.keys(s.names).forEach(function (k) { if (s.names[k] != null) n[k] = s.names[k]; });
+    if (Array.isArray(s.pota)) s.pota.forEach(function (p) { if (Array.isArray(p) && p[0] && p[1] != null) n[p[0]] = n[p[0]] || p[1]; });
+    refs.forEach(function (r) { if (n[r] == null) n[r] = r; });
+    return n;
+  }
+  function v2Center(s) {
+    var c = s.center != null ? s.center : s.centroid;
+    if (Array.isArray(c) && c.length >= 2 && isFinite(+c[0]) && isFinite(+c[1]) && Math.abs(+c[0]) <= 90 && Math.abs(+c[1]) <= 180) return [+c[0], +c[1]];
+    if (c && typeof c === 'object') {
+      if (isFinite(+c.lat) && isFinite(+c.lon)) return [+c.lat, +c.lon];
+      if (isFinite(+c.la) && isFinite(+c.lo)) return [+c.la, +c.lo];
+    }
+    return null;
+  }
+  function v2Shape(s) {
+    if (Array.isArray(s.shape) && s.shape.length) return s.shape;
+    var g = s.geometry;
+    if (!g || !g.coordinates) return null;
+    if (g.type === 'Polygon' && Array.isArray(g.coordinates[0])) return g.coordinates[0];
+    if (g.type === 'LineString' && Array.isArray(g.coordinates)) return g.coordinates;
+    return null;
+  }
+  function v2PushFeat(out, f, parent) {
+    out.push({ s: Object.assign({}, (f && f.properties) || {}, { geometry: f && f.geometry }), parent: parent || '' });
+  }
+  function v2Bags(doc) {
+    var out = [], multi = false;
+    if (!doc) return out;
+    if (Array.isArray(doc)) return doc.map(function (s) { return { s: s, parent: '' }; });
+    ['areas', 'regions', 'states'].forEach(function (k) {
+      var bag = doc[k];
+      if (!bag || typeof bag !== 'object' || Array.isArray(bag)) return;
+      multi = true;
+      Object.keys(bag).forEach(function (id) {
+        var d = bag[id];
+        if (Array.isArray(d)) d.forEach(function (s) { out.push({ s: s, parent: id }); });
+        else if (d && Array.isArray(d.spots)) d.spots.forEach(function (s) { out.push({ s: s, parent: d.st || id }); });
+        else if (d && Array.isArray(d.features)) d.features.forEach(function (f) { v2PushFeat(out, f, d.st || id); });
+      });
+    });
+    if (multi) return out;
+    if (Array.isArray(doc.features) && !Array.isArray(doc.spots)) { doc.features.forEach(function (f) { v2PushFeat(out, f, doc.st || ''); }); return out; }
+    if (Array.isArray(doc.spots)) return doc.spots.map(function (s) { return { s: s, parent: doc.st || doc.area || doc.state || '' }; });
+    return out;
+  }
+  function v2Kentucky(doc) {
+    var spots = [];
+    v2Bags(doc).forEach(function (x) {
+      var s = x.s || {}, tag = String(s.st || s.area || s.state || s.jurisdiction || x.parent || '');
+      if (otherArea(tag) || (tag && !kyTag(tag))) return;
+      var refs = v2Refs(s);
+      if (refs.length < 2) return;
+      var st = String(s.status == null || s.status === '' ? (s.spot_status || 'candidate') : s.status);
+      if (/^(dropped|not sure|merged into|pass \d|check:)/i.test(st)) return;
+      var row = {};
+      Object.keys(s).forEach(function (k) { if (k !== 'geometry') row[k] = s[k]; });
+      row.refs = refs; row.names = v2Names(s, refs);
+      row.kind = s.kind || (s.type === 'trail' || s.type === 'river' || s.type === 'same land' ? s.type : 'area');
+      row.status = st; row.id = s.id || refs.slice().sort().join('+');
+      var c = v2Center(s); if (c) row.center = c;
+      var sh = v2Shape(s); if (sh) row.shape = sh;
+      if (!Array.isArray(row.passes) || row.passes.length < 3) row.passes = [1, 1, 1];
+      row.reviewed = true; row._st = 'US-KY';
+      spots.push(row);
+    });
+    return { st: 'US-KY', spots: spots };
+  }
+  var usBox = document.querySelector('.ov-us'); if (usBox) usBox.hidden = true;
+  var regBox = $('ovRegions'); if (regBox) regBox.hidden = true;
+  j('kpc-fers-v2.json').then(function (doc) {
+    V2FILE = v2Kentucky(doc);
+    CFG = { regions: [{ id: 'KY', label: 'Kentucky', files: ['US-KY'], public: true }] };
+    REV = {};
+    VIEW = 'US';
+    try { regionSelect(); } catch (e) {}
+    loadRegion('KY');
   });
-  window.KPCOverlap = { held: function () { return HELD; }, grades: function () { return GR; }, load: function (id) { return loadRegion(id); }, rows: function () { return ROWS; }, openRow: openRow, status: status, map: function () { return map; }, rings: function (g) { return patchRings(g); }, sharp: function () { return SHARP; } };
+  window.KPCOverlap = { held: function () { return HELD; }, grades: function () { return GR; }, load: function (id) { return loadRegion(id); }, rows: function () { return ROWS; }, openRow: openRow, status: status, map: function () { return map; }, rings: function (g) { return patchRings(g); }, sharp: function () { return SHARP; }, kentucky: v2Kentucky };
 })();

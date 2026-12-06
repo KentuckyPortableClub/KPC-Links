@@ -17,8 +17,8 @@ us = (ROOT / 'kpc-us-planner.js').read_text(encoding='utf-8')
 html = (ROOT / 'kpc-planner-us.html').read_text(encoding='utf-8')
 finder = (ROOT / 'finder.html').read_text(encoding='utf-8')
 
-check('US planner turns on usOfficial (and keeps Kentucky official vectors)',
-      "KPCPad(map,{keyPos:'bottomleft',minz:7,skipKY:true,kyOfficial:true,kyStart:FIRST,usOfficial:true,parksInView:pinsInView})" in us)
+check('US planner keeps other parks as pins and draws Kentucky from the website export',
+      'KPCKyExport.draw(map)' in us and 'const pad=null' in us)
 check('Park Commander turns on usOfficial for other-state outlines',
       'KPCPad(map,{skipKY:true,legend:false,usOfficial:true,parksInView:function' in finder)
 check('usOfficial skips the PAD-US raster GridLayer',
@@ -58,7 +58,7 @@ check('every state that had no published outline file now has one',
 
 # no new data files in this change set — the test only reads existing published files
 check('stamps bumped on the US planner',
-      'kpc-padus-layer.js?v=20261115ms' in html and 'kpc-us-planner.js?v=20261111zr' in html
+      'kpc-padus-layer.js?v=20261115ms' in html and 'kpc-us-planner.js?v=20261206b' in html
       and 'kpc-bounds.js?v=20261111zr' in html)
 pages = list(ROOT.glob('*.html'))
 vs = {}
