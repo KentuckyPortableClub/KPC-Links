@@ -44,7 +44,7 @@ const resp = (o, st) => new Response(o == null ? '' : JSON.stringify(o), { statu
 function fakeFetch(u) {
   u = String(u); asked.push(u); everAsked.push(u); const q = u.replace(/\?.*$/, '');
   if (q.startsWith(DATA)) { const p = q.slice(DATA.length); return Promise.resolve(resp(KEYS[p] || null)); }
-  if (q === 'kpc-fers-v2.json') return Promise.resolve(resp({
+  if (q === 'kpc-fers-v2-ky.json') return Promise.resolve(resp({
     format: 2,
     extra_field: 'ignored',
     areas: {
@@ -52,6 +52,7 @@ function fakeFetch(u) {
       'US-KY': { spots: [
         sp(['US-0703', 'US-3790'], 'area', { id: 'ky-show', bonus: 'kept', acres: 12.5 }),
         sp(['US-0703', 'US-10105'], 'area', { id: 'ky-drop', status: 'dropped: not public' }),
+        { id: 'ky-unsure', refs: ['US-0001', 'US-0002'], names: ['One', 'Two'], answer: 'not sure: owner', home: 'US-KY', center: [37.5, -85] },
         { refs: ['US-1260', 'US-1281'], names: { 'US-1260': 'One' }, center: { lat: 37.7, lon: -84.2 } },
         sp(['US-1'], 'area', { id: 'one-park' })
       ] }
@@ -105,10 +106,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const bare = O.kentucky({ spots: [{ refs: 'US-1+US-2', extra: 1 }, { refs: ['US-9'], status: 'candidate' }, { refs: ['US-3', 'US-4'], status: 'not sure: owner' }] });
   check(bare.spots.length === 1 && bare.spots[0].refs.join('+') === 'US-1+US-2' && bare.spots[0].extra === 1 && bare.spots[0].passes.join(',') === '1,1,1', 'a bare file keeps extra fields, fills passes, and drops a one-park row and a not-sure row');
   const got = ids_();
-  check(got.indexOf('ky-show') >= 0 && got.indexOf('ohio') < 0 && got.indexOf('ky-drop') < 0 && got.indexOf('one-park') < 0, 'the page shows the Kentucky row only: ' + got.join(', '));
+  check(got.indexOf('ky-show') >= 0 && got.indexOf('ohio') < 0 && got.indexOf('ky-drop') < 0 && got.indexOf('one-park') < 0 && got.indexOf('ky-unsure') < 0, 'the page shows the Kentucky row only: ' + got.join(', '));
   check(got.some(id => id.indexOf('US-1260') >= 0), 'a Kentucky row with no status and a lat/lon center is still listed');
   check(!/\d+ park/.test(String(ids['ovList'].innerHTML)), 'the list does not announce a park count');
   const js = fs.readFileSync(path.join(ROOT, 'kpc-overlap-finder.js'), 'utf8');
-  check(js.indexOf('feet</b> across') >= 0 && js.indexOf("j('kpc-fers-v2.json')") >= 0, 'sizes are in feet and the page reads kpc-fers-v2.json');
+  check(js.indexOf('feet</b> across') >= 0 && js.indexOf("j('kpc-fers-v2-ky.json')") >= 0, 'sizes are in feet and the page reads the Kentucky extract');
   console.log(fails ? 'SOME FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL ' + (e && e.stack || e)); console.log('SOME FAILED'); process.exit(1); });

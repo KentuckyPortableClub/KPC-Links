@@ -917,8 +917,8 @@
     });
   }
   var list0 = list; list = function () { list0(); usState(); };
-  /* Public 2-fer file kpc-fers-v2.json. Kentucky rows only. Missing fields are filled in;
-     extra fields are kept and ignored. A file that is not here yet shows an empty list. */
+  /* Kentucky extract of the public 2-fer file (kpc-fers-v2-ky.json). Missing fields are filled in;
+     extra fields are kept and ignored. The file's own notice text is not shown. A missing file shows an empty list. */
   function kyTag(t) { t = String(t || '').toUpperCase().replace(/\s+/g, ''); return t === 'US-KY' || t === 'KY' || t === 'KENTUCKY'; }
   function otherArea(t) { t = String(t || '').toUpperCase(); return /^(US|CA|W)-[A-Z]{2}$/.test(t) && t !== 'US-KY'; }
   function v2Refs(s) {
@@ -934,10 +934,18 @@
   }
   function v2Names(s, refs) {
     var n = {};
-    if (s.names && typeof s.names === 'object' && !Array.isArray(s.names)) Object.keys(s.names).forEach(function (k) { if (s.names[k] != null) n[k] = s.names[k]; });
+    if (Array.isArray(s.names)) refs.forEach(function (r, i) { if (s.names[i] != null) n[r] = s.names[i]; });
+    else if (s.names && typeof s.names === 'object') Object.keys(s.names).forEach(function (k) { if (s.names[k] != null) n[k] = s.names[k]; });
     if (Array.isArray(s.pota)) s.pota.forEach(function (p) { if (Array.isArray(p) && p[0] && p[1] != null) n[p[0]] = n[p[0]] || p[1]; });
     refs.forEach(function (r) { if (n[r] == null) n[r] = r; });
     return n;
+  }
+  function v2Status(s) {
+    var a = String(s.status != null && s.status !== '' ? s.status : (s.answer || s.spot_status || 'candidate'));
+    if (/not sure/i.test(a)) return 'not sure';
+    if (/very tight/i.test(a)) return 'very tight: could be map error';
+    if (/^dropped/i.test(a)) return 'dropped';
+    return 'candidate';
   }
   function v2Center(s) {
     var c = s.center != null ? s.center : s.centroid;
@@ -986,7 +994,7 @@
       if (otherArea(tag) || (tag && !kyTag(tag))) return;
       var refs = v2Refs(s);
       if (refs.length < 2) return;
-      var st = String(s.status == null || s.status === '' ? (s.spot_status || 'candidate') : s.status);
+      var st = v2Status(s);
       if (/^(dropped|not sure|merged into|pass \d|check:)/i.test(st)) return;
       var row = {};
       Object.keys(s).forEach(function (k) { if (k !== 'geometry') row[k] = s[k]; });
@@ -996,14 +1004,16 @@
       var c = v2Center(s); if (c) row.center = c;
       var sh = v2Shape(s); if (sh) row.shape = sh;
       if (!Array.isArray(row.passes) || row.passes.length < 3) row.passes = [1, 1, 1];
+      if (/small overlap/i.test(String(s.answer || ''))) row.small = row.small || 'small overlap: tight fit, check carefully';
       row.reviewed = true; row._st = 'US-KY';
+      delete row.notice;
       spots.push(row);
     });
     return { st: 'US-KY', spots: spots };
   }
   var usBox = document.querySelector('.ov-us'); if (usBox) usBox.hidden = true;
   var regBox = $('ovRegions'); if (regBox) regBox.hidden = true;
-  j('kpc-fers-v2.json').then(function (doc) {
+  j('kpc-fers-v2-ky.json').then(function (doc) {
     V2FILE = v2Kentucky(doc);
     CFG = { regions: [{ id: 'KY', label: 'Kentucky', files: ['US-KY'], public: true }] };
     REV = {};

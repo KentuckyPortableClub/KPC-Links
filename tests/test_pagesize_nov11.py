@@ -10,7 +10,7 @@ def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails += 1
 STAMP = '20261111zr'   # Nov 11 (job 3 loaders, on top of page size): the released copies
-STAMPS = {'kpc-padus-layer.js': '20261205a'}   # Dec 5: Kentucky from a released US-KY
+STAMPS = {'kpc-padus-layer.js': '20261205a', 'kpc-bounds.js': '20261205a', 'kpc-park-control.js': '20261205a', 'kpc-us-planner.js': '20261206b'}   # Dec 6: US trip planner reads the Kentucky export. Dec 5: Kentucky from a released US-KY
 CHANGED = ['kpc-us-planner.js', 'kpc-padus-layer.js', 'gis-overlays.js', 'kpc-planner.js', 'kpc-bounds.js', 'kpc-park-control.js', 'kpc-gps-wire.js', 'kpc-offline.js']
 pages = glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '.claude/build/**/*.html'), recursive=True)
 bad = []
@@ -20,7 +20,7 @@ for f in pages:
         for v in re.findall(r'(?<![A-Za-z0-9_-])' + re.escape(s) + r'\?v=([A-Za-z0-9_.-]+)', t):
             if v != STAMPS.get(s, STAMP): bad.append((os.path.relpath(f, ROOT), s, v))
 ok(not bad, f'every page (and .claude/build page source) loads the changed scripts at ?v={STAMP} (kpc-padus-layer.js {STAMPS["kpc-padus-layer.js"]}): ' + str(bad[:6]))
-gw = R('kpc-gps-wire.js'); ok("kpc-bounds.js?v=" + STAMP in gw, 'kpc-gps-wire.js loads kpc-bounds.js at the same new stamp')
+gw = R('kpc-gps-wire.js'); ok("kpc-bounds.js?v=20261205a" in gw, 'kpc-gps-wire.js loads kpc-bounds.js at the same new stamp')
 # one address for the Kentucky boundary files on every page
 addr = {
  'kpc-planner.js': re.findall(r"kpcRel\(B\[k\]\.file,p=>\{const u=p\+'\?v=([^']+)'", R('kpc-planner.js')),
@@ -38,7 +38,7 @@ for fn in ['async function search(q){q=q.trim();if(!q)return;if(!LOADED)await re
     ok(fn in us, 'US planner: waits for the park list before using it: ' + fn[:48])
 ok("if(!LOADED){$('t-offmsg').textContent='Loading the park list first…';await ready()}" in us, 'US planner: SAVE FOR NO SIGNAL reads the park list first, so the saved copy still has it')
 ok("if(qs.get('t')||qs.get('q')||(last&&isFinite(last.la)))ready();" in us, 'US planner: a shared trip, a ?q= search or the last search still read the list at once')
-ok("kyStart:FIRST" in us, 'US planner: Kentucky outlines wait for the first view (kyStart)')
+ok('KPCKyExport.draw(map)' in us and 'kyOfficial:true' not in us, 'US planner draws the Kentucky export outlines and does not start the old Kentucky layer pack')
 # padus: Kentucky files only when the layer is on and the map shows Kentucky
 pad = R('kpc-padus-layer.js')
 ok("const check = () => { if (began || !go || !map.hasLayer(host) || !showsKY()) return; began = true; loadAll(); };" in pad and "map.on('moveend zoomend', check);" in pad, 'kpc-padus-layer.js: the 13 Kentucky files start once, when the layer is on and the map shows Kentucky')
