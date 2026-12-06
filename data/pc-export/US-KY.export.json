@@ -1,0 +1,25 @@
+{
+ "about": "The PC website export of one area: which PC build these files came from.",
+ "area": "US-KY",
+ "build": "2026-12-05-193122",
+ "counts": {
+  "outlined": 193,
+  "pin_only": 2
+ },
+ "decimals": 5,
+ "files": {
+  "data/outlines/US-KY.geojson.gz": "09d445cc713d24125be91b3c36a3f2c2e10b3c1410699294071de859a1d03e56",
+  "data/outlines/US-KY.p2.geojson.gz": "28c1af180ab528e4ba28a2612c8f040d0954f8eba2d60ddd4e984d3583d7cb58",
+  "data/outlines/US-KY.p3.geojson.gz": "42c7b745ec859700738776baf147d8148dc11c865c0d88504121b739e3d16d3b",
+  "data/outlines/US-KY.p4.geojson.gz": "7925836b00168ef910789ba9ccb18eed2e082bf0da3a2888c90fe437e59c63d5",
+  "data/us-key/US-KY.json": "b0c70e71629df863036652930232bd28d47aa087480b42e468006b503de57322"
+ },
+ "format": 1,
+ "key_fingerprint": "df587d0c55f36b29fa088c195b4397805e05a161c00367229caec7eb9e490028",
+ "key_made": "2026-12-05T19:26:59-06:00",
+ "made": "2026-12-05T19:43:28-06:00",
+ "max_off_m": 3.0,
+ "outline_file": "US-KY.outlines.json.gz",
+ "simplify_m": 2.2,
+ "tool": "kpc_website_export 2 (2026-12-05)"
+}
