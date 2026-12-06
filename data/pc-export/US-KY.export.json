@@ -37,18 +37,100 @@
  "decimals": 5,
  "files": {
   "data/bands/US-KY.bands.geojson.gz": "ac00ba07d820ad4cc8362b0473555d10df3cbf6ed05c8080cf2402e6425cbedc",
-  "data/outlines/US-KY.geojson.gz": "9f31598476ed1586e5d6996684766bacb75efb51e260e0dd4d5a45541b5ff863",
-  "data/outlines/US-KY.p2.geojson.gz": "19bee9cefa68722ca9c0dabd8aed060a3747f7fb476708063401ec471fda6df1",
-  "data/outlines/US-KY.p3.geojson.gz": "5e0d8dbc91db969ed5810fd876af7d0a2ae6ddcf8aa987423000bcc155b843eb",
-  "data/outlines/US-KY.p4.geojson.gz": "91c4e5f4bbc8d03989f42e2b2da76bcb3e86a7ffb6538822e102897662e47043",
+  "data/outlines/US-KY.geojson.gz": "0d4a09ea41535c181b96bc6df5e268d3acff60144afa80f4ff5f02b003cda6ba",
+  "data/outlines/US-KY.p2.geojson.gz": "af1db1f0caec4db07329b196801d27b8c483098928b646997411c86353201a9e",
+  "data/outlines/US-KY.p3.geojson.gz": "bd433139abf71d4c87f842e90d595846af9814464fd9e6aa077cc56b7fe96f1c",
+  "data/strips/US-KY.strips.geojson.gz": "264c03e1a5581261f8f8bd439ce662f15f23932ac91565cb9984a57e73f3a884",
   "data/us-key/US-KY.json": "7d25369312411b509c2fb95f810c26759f68b976691f196e31ce0ef0254ca429"
  },
  "format": 1,
  "key_fingerprint": "7f6b9911c2f7490eea33f3e11b354fc7144bb794f1004d2b2820102d4d233326",
  "key_made": "2026-12-05T22:28:45-06:00",
- "made": "2026-12-06T09:45:39-06:00",
+ "made": "2026-12-06T13:07:24-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,
+ "strips": {
+  "about": "KDFWR lake shoreline strips: only the strip is public KDFWR land or easement. The line is the strip's outer edge (the drawn water outline grown by width_ft). Land past it is private. Widths: lake-strips file on the PC.",
+  "file": "data/strips/US-KY.strips.geojson.gz",
+  "lakes": [
+   {
+    "checked": "2026-12-06",
+    "lake": "Beaver Lake",
+    "legal": "owned",
+    "name": "Beaver Lake State Fishing Lake",
+    "ref": "US-13598",
+    "width_ft": 50
+   },
+   {
+    "checked": "2026-12-06",
+    "lake": "Boltz Lake",
+    "legal": "easement",
+    "name": "Boltz State Fishing Lake",
+    "ref": "US-13607",
+    "width_ft": 50
+   },
+   {
+    "checked": "2026-12-06",
+    "lake": "Bullock Pen Lake",
+    "legal": "easement",
+    "name": "Bullock Pen State Fishing Lake",
+    "ref": "US-13606",
+    "width_ft": 50
+   },
+   {
+    "checked": "2026-12-06",
+    "lake": "Carpenter Lake",
+    "legal": "owned/easement",
+    "name": "Carpenters Lake State Fishing Lake",
+    "ref": "US-13600",
+    "width_ft": 30
+   },
+   {
+    "checked": "2026-12-06",
+    "lake": "Guist Creek Lake",
+    "legal": "owned/easement",
+    "name": "Guist Creek Lake State Fishing Lake",
+    "ref": "US-13601",
+    "width_ft": 50
+   },
+   {
+    "checked": "2026-12-06",
+    "lake": "New & Old Kingfisher Lakes",
+    "legal": "owned/easement",
+    "name": "Kingfisher Lakes State Fishing Lake",
+    "ref": "US-13599",
+    "width_ft": 50
+   }
+  ],
+  "not_drawn": [
+   {
+    "lake": "Kincaid Lake",
+    "note": "On hold (Brandon, 6 Dec 2026): Kincaid Lake State Park keeps its state park outline. Strip not drawn.",
+    "ref": "US-1261",
+    "status": "hold"
+   },
+   {
+    "lake": "Lake Malone",
+    "note": "On hold (Brandon, 6 Dec 2026): Lake Malone State Park keeps its state park outline. Strip not drawn.",
+    "ref": "US-1263",
+    "status": "hold"
+   },
+   {
+    "lake": "Corinth Lake",
+    "note": "No POTA park yet. Not drawn until POTA adds one; then put its reference in the ref column and set status to draw.",
+    "ref": "",
+    "status": "no-ref"
+   },
+   {
+    "lake": "Elmer Davis Lake",
+    "note": "No POTA park yet. Not drawn until POTA adds one; then put its reference in the ref column and set status to draw.",
+    "ref": "",
+    "status": "no-ref"
+   }
+  ],
+  "role": "lake_strip",
+  "warnings": []
+ },
  "tool": "kpc_website_export 2 (2026-12-05)"
 }
