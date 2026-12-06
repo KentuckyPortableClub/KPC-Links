@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 10:26",
+ "updated": "2026-12-06 13:01",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -253,9 +253,9 @@
    "routine": false,
    "cat": "park closure",
    "first": "2026-12-06",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": [
     "US-0019"
    ]
