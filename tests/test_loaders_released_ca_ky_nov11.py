@@ -79,7 +79,7 @@ vs = {n: set() for n in TOUCHED}
 for p in srcs:
     t = p.read_text(encoding='utf-8', errors='replace')
     for n in TOUCHED: vs[n] |= set(re.findall(r'(?<![\w.-])' + re.escape(n) + r'\?v=([A-Za-z0-9_-]+)', t))
-LATER = {'kpc-gps.js': '20261114a', 'kpc-padus-layer.js': '20261205a', 'kpc-map-extras.js': '20261204a', 'kpc-bounds.js': '20261205a', 'kpc-park-control.js': '20261205a'}   # Dec 5: kpc-bounds.js, kpc-padus-layer.js, kpc-park-control.js bumped (Kentucky drawn from a released US-KY)   # Dec 4: kpc-map-extras.js bumped (Park Overlaps left out while the 2-fers are hidden)   # Nov 15: kpc-padus-layer.js bumped by the map store hook
+LATER = {'kpc-gps.js': '20261114a', 'kpc-padus-layer.js': '20261205a', 'kpc-map-extras.js': '20261204a', 'kpc-bounds.js': '20261205a', 'kpc-park-control.js': '20261206c', 'kpc-us-planner.js': '20261206b'}   # Dec 6: park cards use the public overlap list; the US trip planner already uses 20261206b   # Dec 5: kpc-bounds.js, kpc-padus-layer.js bumped   # Dec 4: kpc-map-extras.js bumped   # Nov 15: kpc-padus-layer.js bumped by the map store hook
    # Nov 14: bumped again by a later change (2-fer export: candidate rows only)
 check(f'every touched script is loaded with ?v={STAMP} everywhere (or its later stamp)', all(v == {LATER.get(n, STAMP)} for n, v in vs.items()) and all(vs.values()))
 
