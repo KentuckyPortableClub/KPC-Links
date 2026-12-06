@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:27:02Z",
+ "updated": "2026-12-06T12:16:57Z",
  "week": [
   {
    "name": "ARRL 160-Meter Contest",
@@ -466,6 +466,94 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4w2v",
+   "when": "0000Z, Dec 12 to 2400Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "PODXS 070 Club Triple Play Low Band Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003geyri",
+   "when": "0000Z, Dec 12 to 2359Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "TRC Digi Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7wfx",
+   "when": "0600Z, Dec 12 to 1800Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T06:00Z",
+     "2026-12-13T18:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "SKCC Weekend Sprintathon",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2bnw",
+   "when": "1200Z, Dec 12 to 2400Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T12:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARI 40/80 Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4oqm",
+   "when": "1300Z, Dec 12 to 1259Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T13:00Z",
+     "2026-12-13T12:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "International Naval Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6e3k",
+   "when": "1600Z, Dec 12 to 1559Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T16:00Z",
+     "2026-12-13T15:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
@@ -504,24 +592,6 @@
    "src": "CORRAL",
    "bands": "3.5-28",
    "exch": "RS, serial"
-  },
-  {
-   "name": "PRO CW Contest",
-   "url": "https://proradiocontestclub.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-05T12:00Z",
-     "2026-12-06T12:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "RST, serial, \"/M\" if mbr"
   },
   {
    "name": "INORC Contest",
@@ -1847,7 +1917,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (31)",
-  "CORRAL": "ok (34)"
+  "WA7BNM": "ok (37)",
+  "CORRAL": "ok (33)"
  }
 }

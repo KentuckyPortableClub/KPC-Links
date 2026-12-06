@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:26:55Z",
+ "updated": "2026-12-06T12:16:49Z",
  "stations": [
   {
    "title": "Amateur Radio Software Award",
@@ -52,74 +52,6 @@
    "qsl": "Certificate & QSL",
    "url": "http://WW-2.us",
    "note": ", Middle River, MD. Amateur Radio Club of the National Electronics Museum. 7.041 7.241 14.041 14.241. Certificate & QSL. ARCNEM, c/o Fred Heath AI3Z, 202 Baltimore-Annapolis Blvd., Severna Park, MD 21146-1368. Amateur Radio Club of the National Electronics Museum (ARCNEM) will operate W2W in commemoration of the anniversary of Pearl Harbor Day and the role of electronics in WWII. Primary operation"
-  },
-  {
-   "title": "Christmas in Bethlehem special event",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "times": "1400Z-2330Z",
-   "call": "W9WWI",
-   "calls": [
-    "W9WWI"
-   ],
-   "where": "Bethlehem, IN",
-   "st": "IN",
-   "by": "Clark County Amateur radio club of Indiana",
-   "freqs": "7.180",
-   "qsl": "QSL",
-   "url": "https://www.clarkcountyarc.org",
-   "note": ", Bethlehem, IN. Clark County Amateur radio club of Indiana . 7.180. QSL. Clark County Amateur Radio Club , c/o N9DPR ( secretary ) , P.O.Box 201, Sellersburg, IN 47172."
-  },
-  {
-   "title": "Pearl Harbor Remembrance - Road To Victory Military Museum",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "times": "1300Z-2000Z",
-   "call": "K4V",
-   "calls": [
-    "K4V"
-   ],
-   "where": "Stuart, FL",
-   "st": "FL",
-   "by": "Martin County Amateur Radio Assoc.",
-   "freqs": "14.280",
-   "qsl": "Certificate",
-   "url": "https://mcaraweb.com/event-6851842",
-   "note": ", Stuart, FL. Martin County Amateur Radio Assoc.. 14.280. Certificate. Martin County Amateur Radio Assoc., P.O. Box 1901, Stuart, FL 34995."
-  },
-  {
-   "title": "Punta Gorda Military Heritage Museum 25th Anniversary",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "times": "1500Z-2000Z",
-   "call": "W7MHM",
-   "calls": [
-    "W7MHM"
-   ],
-   "where": "Punta Gorda, FL",
-   "st": "FL",
-   "by": "Military Heritage Museum Amateur Radio Club.",
-   "freqs": "14.265",
-   "qsl": "QSL",
-   "url": "http://www.w7mhm.org",
-   "note": ", Punta Gorda, FL. Military Heritage Museum Amateur Radio Club.. 14.265. QSL. Don Kumpost, 24771 Rio Villa Lakes Circle, Punta Gorda, FL 33950."
-  },
-  {
-   "title": "USS Orleck Amateur Radio Society (OARS) Pearl Harbor Remembrance Event",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "times": "1400Z-2100Z",
-   "call": "WJ4DD",
-   "calls": [
-    "WJ4DD"
-   ],
-   "where": "Jacksonville, FL",
-   "st": "FL",
-   "by": "USS Orleck Amateur Radio Society (OARS)",
-   "freqs": "7.190 7.250 14.250 14.320",
-   "qsl": "Certificate",
-   "url": "",
-   "note": ", Jacksonville, FL. USS Orleck Amateur Radio Society (OARS). 7.190 7.250 14.250 14.320. Certificate. Kenneth Krull, 6143 Winding Bridge Dr, Jacksonville, FL 32099."
   },
   {
    "title": "Pearl Harbor Remembrance Battleship USS Wisconsin BB-64 on the air",
@@ -442,6 +374,23 @@
    "qsl": "Certificate & QSL",
    "url": "",
    "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
+  },
+  {
+   "title": "Ice Station WØJH - Frozen Minnesota Lake Portable",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "times": "1800Z-2300Z",
+   "call": "W0JH",
+   "calls": [
+    "W0JH"
+   ],
+   "where": "Stillwater, MN",
+   "st": "MN",
+   "by": "Stillwater Amatuer Radio Association",
+   "freqs": "21.360 14.260 7.260 3.860",
+   "qsl": "Certificate",
+   "url": "",
+   "note": ", Stillwater, MN. Stillwater Amatuer Radio Association . 21.360 14.260 7.260 3.860. Certificate. Shel Mann, 1618 Pine St W, Stillwater, MN 55082. W0JH will operate portable from a frozen lake in Washington County, Minnesota (Grid Square EN34). In a meager attempt to drive away the remainder of Minnesota winter, the Stillwater Amateur Radio Association will be generating as much RF as possible over"
   }
  ],
  "yearly": [
@@ -501,6 +450,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (26)"
+  "ARRL": "ok (23)"
  }
 }
