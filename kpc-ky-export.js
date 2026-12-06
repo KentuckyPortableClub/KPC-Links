@@ -3,6 +3,9 @@
      data/pc-export/US-KY.export.json     manifest (which outline parts, and the key)
      data/us-key/US-KY.json               the key (parks[ref]: n, g, ac, t, …)
      data/outlines/US-KY.geojson.gz       part 1, then US-KY.p2.geojson.gz … as kpc_part says
+   Dec 6: TRAIL BANDS. The site never builds a band. A trail park (its saved outline is a line) is drawn with the band the PC export
+   carries for it (a translucent fill with a clear edge, the trail line on top). Where the band lives and what its fields are called is
+   ONE small function, adaptBand(), driven by kpc-ky-band-config.json. A trail park with no band gets a visible warning on the map.
    Read straight from this site. A missing file draws nothing. Extra part files named in the
    manifest are read; a part that does not match the rest is left out (never half an outline). */
 (function (w) {
@@ -10,29 +13,8 @@
   var KEY = 'data/us-key/US-KY.json';
   var MAN = 'data/pc-export/US-KY.export.json';
   var PART1 = 'data/outlines/US-KY.geojson.gz';
-  var ready = null, keyDoc = null, feats = null, bandM = 30.48, bandFs = null;
-  /* Dec 6 (Brandon: 'trails dont look like 100' both sides of trail'): a trail the export saves as its LINE gets its zone drawn
-     too: the band along the line, bandM each side (the KPC trail rule, 100 ft = 30.48 m; the manifest's trail_band_m wins when
-     the export carries one). The export's own polygons are drawn exactly as saved; only line features get a band. */
-  function bandRing(line) {
-    var k = 111320 * Math.cos(line[0][1] * Math.PI / 180), m = 110540, pts = line.map(function (q) { return [q[0] * k, q[1] * m]; }), L = [], R = [];
-    for (var i = 0; i < pts.length; i++) {
-      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-      L.push([(pts[i][0] + nx * bandM) / k, (pts[i][1] + ny * bandM) / m]); R.unshift([(pts[i][0] - nx * bandM) / k, (pts[i][1] - ny * bandM) / m]);
-    }
-    var r = L.concat(R); r.push(r[0]); return r;
-  }
-  function bands() {
-    if (bandFs || !feats) return bandFs || [];
-    bandFs = [];
-    feats.forEach(function (f) {
-      var g = f && f.geometry, ls = !g ? [] : g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
-      var polys = [];
-      ls.filter(function (l) { return l && l.length > 1; }).forEach(function (l) { if (w.KPCBand) polys = polys.concat(w.KPCBand.polys(l, bandM, 1)); else polys.push([bandRing(l)]); });   // kpc-band.js: true buffer, round corners
-      if (polys.length) bandFs.push({ type: 'Feature', properties: Object.assign({}, f.properties, { kpc_band_m: bandM }), geometry: { type: 'MultiPolygon', coordinates: polys } });
-    });
-    return bandFs;
-  }
+  var CONF = 'kpc-ky-band-config.json';
+  var ready = null, keyDoc = null, feats = null, bandFs = [], cfg = {};
 
   function parseBuf(ab) {
     var u8 = new Uint8Array(ab);
@@ -95,9 +77,54 @@
   function loadParts(names) {
     return Promise.all(names.map(get)).then(join);
   }
+
+  /* THE ADAPTER: the one place that knows the band's field names (all of them come from kpc-ky-band-config.json).
+     In : one GeoJSON feature the export wrote (from an outline file or from cfg.band_file).
+     Out: {type:'Feature', properties:{ref, name, kpc_band:true}, geometry:Polygon|MultiPolygon}, or null when it is not a band.
+     A feature is a band when its geometry is a Polygon / MultiPolygon AND (cfg.role_field is empty, or properties[role_field] === cfg.band_role).
+     Its park is properties[cfg.ref_field]. */
+  function adaptBand(f, c, fromFile) {
+    if (!f || !f.geometry || !f.properties) return null;
+    if (f.geometry.type !== 'Polygon' && f.geometry.type !== 'MultiPolygon') return null;   // a band is an area
+    var isBand = fromFile ? (!c.role_field || f.properties[c.role_field] == null || f.properties[c.role_field] === c.band_role) : (!!c.role_field && f.properties[c.role_field] === c.band_role);
+    var ref = f.properties[c.ref_field];
+    if (!isBand || !ref) return null;
+    return { type: 'Feature', properties: { ref: ref, name: f.properties.name || ref, kpc_band: true }, geometry: f.geometry };
+  }
+  function isLineGeom(g) { return !!g && (g.type === 'LineString' || g.type === 'MultiLineString'); }
+  function splitBands(all, c) {   // outline features -> {plain: features that are not bands, bands: adapted bands}
+    var plain = [], bands = [];
+    all.forEach(function (f) { var b = adaptBand(f, c, false); if (b) bands.push(b); else plain.push(f); });
+    return { plain: plain, bands: bands };
+  }
+  function bandsFor(ref) { return load().then(function () { return bandFs.filter(function (b) { return b.properties.ref === ref; }); }); }
+  /* trail parks (a line outline) that have no band: [{ref, name}] */
+  function missingBands(refs) {
+    var have = {}, out = [], seen = {};
+    bandFs.forEach(function (b) { have[b.properties.ref] = true; });
+    (feats || []).forEach(function (f) {
+      var r = f.properties && f.properties.ref;
+      if (!r || seen[r] || !isLineGeom(f.geometry) || have[r] || (refs && refs.indexOf(r) < 0)) return;
+      seen[r] = true; out.push({ ref: r, name: f.properties.name || r });
+    });
+    return out;
+  }
+  /* a visible warning on a map (one per map); an empty list removes it */
+  function warn(map, list) {
+    if (!map || !w.L) return;
+    var c = map.__kyWarn;
+    if (!list || !list.length) { if (c) { map.removeControl(c); map.__kyWarn = null; } return; }
+    var txt = String(cfg.warn_text || 'No trail band was exported for {names}.').replace('{names}', list.map(function (x) { return x.name + ' (' + x.ref + ')'; }).join(', '));
+    if (!c) {
+      c = map.__kyWarn = w.L.control({ position: cfg.warn_position || 'topright' });
+      c.onAdd = function () { var d = w.L.DomUtil.create('div', 'kpc-band-warn'); d.setAttribute('role', 'alert'); d.style.cssText = cfg.warn_css || ''; w.L.DomEvent.disableClickPropagation(d); c._d = d; return d; };
+      c.addTo(map);
+    }
+    c._d.textContent = '\u26A0 ' + txt;
+  }
   function load() {
     if (ready) return ready;
-    ready = get(MAN).then(function (man) {
+    ready = get(CONF).then(function (c) { cfg = c && typeof c === 'object' ? c : {}; return get(MAN); }).then(function (man) {
       var names = outlineNames(man);
       var parts = names.length ? loadParts(names) : get(PART1).then(function (d) {
         if (!d) return null;
@@ -107,13 +134,16 @@
         for (var i = 2; i <= k[1]; i++) list.push(get(partName(PART1, i)));
         return Promise.all(list).then(join);
       });
-      if (man && +man.trail_band_m > 0) bandM = +man.trail_band_m;
       var keyPath = (man && man.files && man.files[KEY]) ? KEY : KEY;
       return Promise.all([get(keyPath), parts]);
     }).then(function (a) {
       keyDoc = a && a[0] && a[0].parks && typeof a[0].parks === 'object' ? a[0] : null;
       feats = a && a[1] ? a[1] : null;
-      return true;
+      bandFs = [];
+      if (feats) { var sp = splitBands(feats, cfg); feats = sp.plain; bandFs = sp.bands; }
+      return cfg.band_file ? get(cfg.band_file).then(function (d) {   // bands in their own file (optional)
+        ((d && d.features) || []).forEach(function (f) { var b = adaptBand(f, cfg, true); if (b) bandFs.push(b); });
+        return true; }) : true;
     }).catch(function () { keyDoc = null; feats = null; return false; });
     return ready;
   }
@@ -121,7 +151,7 @@
     return load().then(function () {
       if (!feats || !ref) return [];
       var mine = function (f) { return f && f.properties && f.properties.ref === ref; };
-      return feats.filter(mine).concat(bands().filter(mine));   // a trail line comes with its 100-ft band
+      return feats.filter(mine).concat(bandFs.filter(mine));   // a trail's band comes with its line
     });
   }
   function draw(map) {
@@ -132,24 +162,26 @@
         p.style.zIndex = 450;
         p.style.pointerEvents = 'none';
       }
-      var st = { color: '#f0c96b', weight: 2.5, opacity: 0.95, fillColor: '#f0c96b', fillOpacity: 0.12 };
-      var layer = w.L.geoJSON({ type: 'FeatureCollection', features: feats }, { pane: 'kyexport', interactive: false, style: st });
-      layer.addTo(map);
-      /* the trails' 100-ft bands: only zoomed in (BAND_ZOOM and closer), where a 200-ft strip can be seen; built once, on first need */
-      var bandLayer = null, BAND_ZOOM = 12;
-      var showBands = function () {
-        var on = map.getZoom() >= BAND_ZOOM;
-        if (on && !bandLayer) { var bf = bands(); if (bf.length) bandLayer = w.L.geoJSON({ type: 'FeatureCollection', features: bf }, { pane: 'kyexport', interactive: false, style: { color: '#f0c96b', weight: 1.5, opacity: 0.9, dashArray: '4 4', fillColor: '#f0c96b', fillOpacity: 0.18 } }); }
-        if (bandLayer) { if (on && !map.hasLayer(bandLayer)) bandLayer.addTo(map); else if (!on && map.hasLayer(bandLayer)) map.removeLayer(bandLayer); }
-      };
-      map.on('zoomend', showBands); showBands();
-      return layer;
+      var ST = cfg.style || {}, isLn = function (f) { return isLineGeom(f.geometry); };
+      var group = w.L.layerGroup();
+      /* bottom to top: the trail bands (translucent fill, clear edge), the park outlines, then the trail lines */
+      group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: bandFs }, { pane: 'kyexport', interactive: false, style: ST.band || {} }));
+      group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(function (f) { return !isLn(f); }) }, { pane: 'kyexport', interactive: false, style: ST.outline || {} }));
+      group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(isLn) }, { pane: 'kyexport', interactive: false, style: ST.line || {} }));
+      group.addTo(map);
+      warn(map, missingBands());
+      return group;
     }).catch(function () { return null; });
   }
   w.KPCKyExport = {
     load: load,
     features: features,
     draw: draw,
+    bandsFor: bandsFor,
+    missingBands: missingBands,
+    warn: warn,
+    config: function () { return cfg; },
+    adaptBand: adaptBand,
     key: function () { return load().then(function () { return keyDoc; }); },
     isKyRef: function (ref) { return load().then(function () { return !!(keyDoc && keyDoc.parks && keyDoc.parks[ref]); }); }
   };
