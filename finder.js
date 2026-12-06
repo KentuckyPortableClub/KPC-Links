@@ -158,13 +158,17 @@ function crossInfo(d,kp,card){const also=[],add=s=>{if(s&&!also.includes(s))also
  else if(d[0]==='SOTA'){if(!sotaToPota){sotaToPota=new Map();kyGuide.forEach(p=>{if(p&&Array.isArray(p.sota)&&/^US-/.test(p.c))p.sota.forEach(s=>{const a=sotaToPota.get(s)||[];if(!a.includes(p.c))a.push(p.c);sotaToPota.set(s,a)})})}(sotaToPota.get(d[1])||[]).forEach(r=>add('POTA '+r))}
  if(also.length){const n=node('div','meta alsoin');n.append(node('b','','Also: '),document.createTextNode(also.slice(0,6).join(' · ')+(also.length>6?' +'+(also.length-6)+' more':'')));card.append(n)}
  const tf=d[0]==='POTA'?twoFerRefs(d[1],kp):[];
- if(FGUEST_()&&d[0]==='POTA'&&kp&&Array.isArray(kp.tf)&&kp.tf.length){card.append(node('div','twofer','2-fer and 3-fer information coming soon!'))}
+ if(FGUEST_()&&d[0]==='POTA'&&kySet&&kySet.has(d[1])){const ps=(ferByRef&&ferByRef.get(d[1]))||[];if(ps.length){const n=node('div','twofer');n.append(document.createTextNode('Possible overlap with '));ps.forEach((p,i)=>{if(i)n.append(document.createTextNode(', '));n.append(link(p.ref+(p.name&&p.name!==p.ref?' '+p.name:''),'kpc-overlap-finder.html?id='+encodeURIComponent(p.id)))});n.append(document.createTextNode('.'));card.append(n)}}
  if(tf.length){const n=node('div','twofer');n.append(node('b','','Possible POTA 2-fer'),document.createTextNode(' with '+tf.slice(0,4).map(r=>{const o=kyGuide.get(r);return r+(o&&o.n?' ('+o.n+')':'')}).join(', ')+(tf.length>4?' and '+(tf.length-4)+' more':'')+'. Do your own research before activating.'));card.append(n)}}
 /* 2-fer partners: the park file's list plus mapped boundary overlaps of two POTA references (ky-overlaps.geojson, v20261010j) */
 let ovIdx=null;
 if(window.KPCX)KPCX.overlapIndex().then(ix=>{ovIdx=ix;if(data.length)render()}).catch(()=>{});
-/* PR1 Nov 2: guests get 'coming soon' instead of unreviewed 2-fer partners (same rule as kpc-park-control.js) */
+/* Guests: a Kentucky park lists the same public overlaps as the overlap finder. Anywhere else, no line. */
 function FGUEST_(){return !!(window.KPCGate&&!window.KPCGate.member())}
+let kySet=null,ferByRef=null;
+function hideFer(s){const a=String((s&&(s.answer||s.status))||'');return /very tight|not sure|^dropped|merged into/i.test(a)||!s||!Array.isArray(s.refs)||s.refs.length<2}
+function indexFers(doc){ferByRef=new Map();((doc&&doc.spots)||[]).forEach(s=>{if(hideFer(s))return;const refs=s.refs,names=Array.isArray(s.names)?s.names:[],id=refs.slice().sort().join('+');refs.forEach((r,i)=>{const list=ferByRef.get(r)||[];refs.forEach((o,j)=>{if(o===r||list.some(x=>x.ref===o&&x.id===id))return;list.push({ref:o,name:names[j]||'',id})});ferByRef.set(r,list)})})}
+Promise.all([(window.KPCKyExport?KPCKyExport.key():fetch('data/us-key/US-KY.json').then(r=>r.ok?r.json():null).catch(()=>null)),fetch('kpc-fers-v2-ky.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([key,doc])=>{kySet=new Set(key&&key.parks?Object.keys(key.parks):[]);indexFers(doc);if(typeof data!=='undefined'&&data.length)render()}).catch(()=>{kySet=new Set();ferByRef=new Map()});
 function twoFerRefs(ref,kp){if(FGUEST_())return [];const out=[...((kp&&Array.isArray(kp.tf))?kp.tf:[])];
  if(ovIdx)for(const o of ovIdx.get(ref)||[])if(o.kind==='2fer')o.others.forEach(r=>{if(!out.includes(r[0]))out.push(r[0])});
  return out.filter(r=>r!==ref)}
