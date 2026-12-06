@@ -9,7 +9,9 @@
    GPS card 'By our maps you look inside both outlines', never 'you are in both parks'. FULL notice on the page, SHORT on every
    row, popup, GPS card and exported file.
    PARTIAL BOUNDARY (KPC owner, 2026-11-15): a row whose data carries partial_boundary gets a badge naming the park(s) whose public
-   official outline covers only PART of the park. Nothing is ever shown as "not a 2-fer": the bot writes no such row. */
+   official outline covers only PART of the park. Nothing is ever shown as "not a 2-fer": the bot writes no such row.
+   Dec 6: KY lake shoreline strips already loaded by kpc-ky-export.js (KPCKyExport.stripsNow) are drawn dashed, in the park
+   colour with no fill, over the park fill and under the trail lines. The park popup names the strip width. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -553,6 +555,26 @@
       (p.fs || []).forEach(function (f) {
         if (look === 2 || look === 3) { tint(p, f, cls, act); return; }
         var gl = L.geoJSON(f, { style: (p.line && /Polygon$/.test(f.geometry.type)) ? { color: p.c, weight: 2, opacity: 1, dashArray: p.dash, fillColor: p.c, fillOpacity: 0.25, className: cls } : { color: p.c, weight: p.apx ? 1.5 : 3, opacity: hasLines ? 0.35 : 1, dashArray: p.dash, fillColor: p.c, fillOpacity: shade ? 0 : (p.apx ? 0.05 : 0.08), className: cls + (p.apx ? ' ov-apx' : '') }, interactive: act }).bindPopup(parkPop(p)); gAll.addLayer(gl); p._g.push(gl); });
+    });
+    /* KY lake shoreline strips (from the already-loaded strips file): dashed, park colour, no fill; over the park fill, under the trail lines */
+    (function () {
+      var KE = window.KPCKyExport, all = KE && KE.stripsNow ? KE.stripsNow() : [];
+      if (!all.length) return;
+      all.forEach(function (s) {
+        var pr = s.properties || {}, ref = pr.ref, p = parks.filter(function (q) { return q.on && q.ref === ref; })[0];
+        var c = (p && p.c) || '#f0c96b';   /* same gold as Commander when the park is not one of the two on this row */
+        var layer = L.geoJSON(s, { style: { color: c, weight: 2.5, opacity: 1, dashArray: '6 6', fill: false, className: 'ov-lakestrip' }, interactive: act });
+        if (p) layer.bindPopup(parkPop(p));
+        else {
+          var w = pr.width_ft;
+          layer.bindPopup('<b>' + esc(ref || '') + (pr.name ? ' · ' + esc(pr.name) : '') + '</b><br><span style="color:#8a5a00"><b>Shoreline strip only' + (w ? ' (about ' + esc(String(w)) + ' ft)' : '') + ':</b> ' + esc(pr.note || '') + ' The dashed line on the map is the strip edge.</span>');
+        }
+        gAll.addLayer(layer);
+      });
+    })();
+    parks.forEach(function (p, i) {
+      if (!p.on || i >= step) return;
+      var cls = fading && i === step - 1 ? 'ov-in' : '';
       /* Brandon Oct 27 5:29 PM ('the overlap lines … do not look like they follow the boundary lines'): the gold border is cut from the agency's
          LIVE full-detail map, the park lines above are our saved copy (a few yards different, up to ~20). When the data carries the live
          edges near the spot (s.lines {ref: [[[lon,lat]…]…]}, chat 2), they are drawn bold and the saved copy goes faint. */
@@ -597,9 +619,16 @@
       : '<b style="color:#8a5a00">🟡 Inside ' + inN.map(function (q) { return esc(q.ref); }).join(', ') + ' only.</b><br>Not part of ' + outN.map(function (q) { return esc(q.ref) + ' ' + esc(nm(cur, q.ref)); }).join(', ') + ' here (that park does not own or manage this land).';
     return t + '<br><small>Official outlines can be off by several yards: check the agency map.</small>';
   }
+  function stripLine(p) {
+    var KE = window.KPCKyExport, s = KE && KE.stripsNow && KE.stripsNow(p.ref)[0];
+    if (!s) return '';
+    var pr = s.properties || s, w = pr.width_ft;
+    return '<br><span style="color:#8a5a00"><b>Shoreline strip only' + (w ? ' (about ' + esc(String(w)) + ' ft)' : '') + ':</b> ' + esc(pr.note || '') + ' The dashed line on the map is the strip edge.</span>';
+  }
   function parkPop(p) { var s = cur.best, m = (s.maps || []).filter(function (x) { return x[0] === p.ref; })[0];
     return '<span class="ov-num" style="background:' + p.c + ';display:inline-grid;width:22px;height:22px;border-radius:50%;place-items:center;font-weight:900">' + p.n + '</span> <b>' + esc(p.ref) + ' · ' + esc(nm(cur, p.ref)) + '</b>' + (p.line ? '<br>A line park: the band = POTA\'s 100 ft from the line.' : '') +
       (p.apx || (s && s.approx_note) ? '<br><span style="color:#8a5a00">' + esc((s && s.approx_note) || APX_NOTE) + '</span>' : '') + (s.pc_note && s.pc_note[p.ref] ? '<br><span style="color:#8a5a00">📍 ' + esc(s.pc_note[p.ref]) + '</span>' : '') +
+      stripLine(p) +
       '<br>' + (m ? '<a target="_blank" rel="noopener" href="' + esc(m[1]) + '">Official map</a> · ' : '') + '<a target="_blank" rel="noopener" href="https://pota.app/#/park/' + esc(p.ref) + '">POTA page</a>'; }   /* Brandon: the overlap message only on the overlap */
   function patchPop(s) { return (isApxSpot(s) ? '<p class="ov-note ov-apx" style="color:#8a5a00">' + esc(apxNoteOf([s])) + '</p>' : '') + pcLine([s]) + '<b>' + (s.kind === 'trail' ? 'Possible trail overlap (100-ft band)' : s.kind === 'river' ? 'Possible river overlap (100 ft from the bank)' : 'Possible overlap') + '</b><br>' + cur.refs.map(function (r) { return '<b>' + esc(r) + '</b> ' + esc(nm(cur, r)); }).join('<br>') + '<br>' + (s.wide_m ? 'Fits a circle about ' + Math.round(s.wide_m * YD) + ' yards across' + (s.acres ? ' · ' + (+s.acres).toFixed(1) + ' acres' : '') + '<br>' : s.len_m ? 'About ' + Math.round(s.len_m * YD) + ' yards of trail<br>' : '') +
     'Last checked ' + esc(s.checked || '') + apxLine(cur.refs).replace(/<\/?p[^>]*>/g, '<br>') + '<span class="ov-short">' + SHORT + '</span>'; }
