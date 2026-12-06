@@ -10,7 +10,29 @@
   var KEY = 'data/us-key/US-KY.json';
   var MAN = 'data/pc-export/US-KY.export.json';
   var PART1 = 'data/outlines/US-KY.geojson.gz';
-  var ready = null, keyDoc = null, feats = null;
+  var ready = null, keyDoc = null, feats = null, bandM = 30.48, bandFs = null;
+  /* Dec 6 (Brandon: 'trails dont look like 100' both sides of trail'): a trail the export saves as its LINE gets its zone drawn
+     too: the band along the line, bandM each side (the KPC trail rule, 100 ft = 30.48 m; the manifest's trail_band_m wins when
+     the export carries one). The export's own polygons are drawn exactly as saved; only line features get a band. */
+  function bandRing(line) {
+    var k = 111320 * Math.cos(line[0][1] * Math.PI / 180), m = 110540, pts = line.map(function (q) { return [q[0] * k, q[1] * m]; }), L = [], R = [];
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      L.push([(pts[i][0] + nx * bandM) / k, (pts[i][1] + ny * bandM) / m]); R.unshift([(pts[i][0] - nx * bandM) / k, (pts[i][1] - ny * bandM) / m]);
+    }
+    var r = L.concat(R); r.push(r[0]); return r;
+  }
+  function bands() {
+    if (bandFs || !feats) return bandFs || [];
+    bandFs = [];
+    feats.forEach(function (f) {
+      var g = f && f.geometry, ls = !g ? [] : g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+      var polys = [];
+      ls.filter(function (l) { return l && l.length > 1; }).forEach(function (l) { if (w.KPCBand) polys = polys.concat(w.KPCBand.polys(l, bandM, 1)); else polys.push([bandRing(l)]); });   // kpc-band.js: true buffer, round corners
+      if (polys.length) bandFs.push({ type: 'Feature', properties: Object.assign({}, f.properties, { kpc_band_m: bandM }), geometry: { type: 'MultiPolygon', coordinates: polys } });
+    });
+    return bandFs;
+  }
 
   function parseBuf(ab) {
     var u8 = new Uint8Array(ab);
@@ -85,6 +107,7 @@
         for (var i = 2; i <= k[1]; i++) list.push(get(partName(PART1, i)));
         return Promise.all(list).then(join);
       });
+      if (man && +man.trail_band_m > 0) bandM = +man.trail_band_m;
       var keyPath = (man && man.files && man.files[KEY]) ? KEY : KEY;
       return Promise.all([get(keyPath), parts]);
     }).then(function (a) {
@@ -97,7 +120,8 @@
   function features(ref) {
     return load().then(function () {
       if (!feats || !ref) return [];
-      return feats.filter(function (f) { return f && f.properties && f.properties.ref === ref; });
+      var mine = function (f) { return f && f.properties && f.properties.ref === ref; };
+      return feats.filter(mine).concat(bands().filter(mine));   // a trail line comes with its 100-ft band
     });
   }
   function draw(map) {
@@ -108,12 +132,17 @@
         p.style.zIndex = 450;
         p.style.pointerEvents = 'none';
       }
-      var layer = w.L.geoJSON({ type: 'FeatureCollection', features: feats }, {
-        pane: 'kyexport',
-        interactive: false,
-        style: { color: '#f0c96b', weight: 2.5, opacity: 0.95, fillColor: '#f0c96b', fillOpacity: 0.12 }
-      });
+      var st = { color: '#f0c96b', weight: 2.5, opacity: 0.95, fillColor: '#f0c96b', fillOpacity: 0.12 };
+      var layer = w.L.geoJSON({ type: 'FeatureCollection', features: feats }, { pane: 'kyexport', interactive: false, style: st });
       layer.addTo(map);
+      /* the trails' 100-ft bands: only zoomed in (BAND_ZOOM and closer), where a 200-ft strip can be seen; built once, on first need */
+      var bandLayer = null, BAND_ZOOM = 12;
+      var showBands = function () {
+        var on = map.getZoom() >= BAND_ZOOM;
+        if (on && !bandLayer) { var bf = bands(); if (bf.length) bandLayer = w.L.geoJSON({ type: 'FeatureCollection', features: bf }, { pane: 'kyexport', interactive: false, style: { color: '#f0c96b', weight: 1.5, opacity: 0.9, dashArray: '4 4', fillColor: '#f0c96b', fillOpacity: 0.18 } }); }
+        if (bandLayer) { if (on && !map.hasLayer(bandLayer)) bandLayer.addTo(map); else if (!on && map.hasLayer(bandLayer)) map.removeLayer(bandLayer); }
+      };
+      map.on('zoomend', showBands); showBands();
       return layer;
     }).catch(function () { return null; });
   }

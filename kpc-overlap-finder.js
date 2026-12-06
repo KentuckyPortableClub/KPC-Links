@@ -33,6 +33,8 @@
   function dseg(p, a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1); t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
   function edgeM(lon, lat, pts, closed) { var P = mxy(lat), p = P.f([lon, lat]), m = 1e12; for (var i = 0; i < pts.length - 1 + (closed ? 1 : 0); i++) { var a = P.f(pts[i]), b = P.f(pts[(i + 1) % pts.length]); m = Math.min(m, dseg(p, a, b)); } return m; }
   function bandRing(line) {   /* the 100-ft zone along a line, as a ring */
+    /* Dec 6 (Review: the point-by-point band folded where the saved line zig-zags a few feet): a true buffer with round corners (kpc-band.js) */
+    if (window.KPCBand && line && line.length > 1) { var tb = KPCBand.ring(line, BAND); if (tb.length > 3) return tb; }
     var P = mxy(line[0][1]), L = [], R = [], pts = line.map(P.f);
     for (var i = 0; i < pts.length; i++) { var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
       L.push(P.b([pts[i][0] + nx * BAND, pts[i][1] + ny * BAND])); R.unshift(P.b([pts[i][0] - nx * BAND, pts[i][1] - ny * BAND])); }
@@ -457,7 +459,10 @@
         p.fsAll = rz; p.fs = rz; return null; }
       var ky = /^US-/.test(p.ref) && (g.st === 'KY' || /KY/.test(g.st));
       var pr = ky && B.kyFor ? B.kyFor(p.ref) : /^CA-/.test(p.ref) && B.canada ? B.canada(p.ref) : B.usOutline ? B.usOutline(p.ref, nm(g, p.ref), g.best.center[0], g.best.center[1], [String(g.st || '').replace(/^US-/, '')]).then(function (o) { return o && o.fs; }) : Promise.resolve(null);
-      return Promise.resolve(pr).then(function (fs) { p.fsAll = (fs || []).filter(function (f) { return f && f.geometry; }); p.fs = near(g, p.fsAll); }).catch(function () { p.fs = []; p.fsAll = []; });
+      return Promise.resolve(pr).then(function (fs) { p.fsAll = (fs || []).filter(function (f) { return f && f.geometry; }); p.fs = near(g, p.fsAll);
+        /* Dec 6 (Brandon: 'trails dont look like 100' both sides of trail'): a park whose saved outline is only a LINE (a trail) is a line park:
+           its 100-ft band is drawn and shaded, and its bare line is no longer used as a clip shape (an open line clipped the gold band into pieces) */
+        if (g.trail && p.fsAll.length && p.fsAll.every(function (f) { return /LineString$/.test(f.geometry.type || ''); })) p.line = true; }).catch(function () { p.fs = []; p.fsAll = []; });
     }));
   }
   /* Brandon Oct 27 2:22 PM: 'slow down the animation': each park fades in over ~1.6 s, 3 s apart, then the overlap patch fades in */
