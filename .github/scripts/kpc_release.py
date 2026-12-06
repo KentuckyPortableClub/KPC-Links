@@ -15,6 +15,9 @@ A file under the limit is copied byte for byte, so git stores it once (same cont
 Offline: reads `git show <sha>:<file>` only. Fail closed: everything is built in memory first; on any error nothing is written.
 --dry-run builds the same release in memory and only lists what would be written (path, bytes, new / changed / same) and removed.
 Tracts, review pages, overrides and the 2-fers are not map files here (2-fers live in KPC-Data and are hidden).
+Dec 5 2026 (KPC owner): the PC-EXPORT LANE. A US state written by the PC's 6-TOOLS\\WEBSITE-EXPORT tool carries
+data/pc-export/US-XX.export.json; for that state the manifest (its file hashes, its build id, no TRIAL stamp) stands in for the
+key index row and the key-check file the PC build does not make. The grade, no-worse-than-live and outline guards are unchanged.
 
 Nov 13 (KPC owner): a release can name one or more areas (country, state or province), e.g. areas="DE FR US-KY".
 Each area is judged on its own. If it is green, Quality has marked it RELEASE-READY: YES, and it is no worse than
@@ -803,6 +806,34 @@ def _git_show(repo, sha, path):
     return r.stdout if r.returncode == 0 else None
 
 
+PC_EXPORT_AT = 'data/pc-export/{unit}.export.json'
+
+
+def pc_export_at(repo, sha, unit):
+    """Dec 5 2026 (KPC owner: "the final key build version needs to be put on my park control"): the PC-EXPORT LANE.
+    A US state made on the PC by 6-TOOLS\\WEBSITE-EXPORT carries data/pc-export/<unit>.export.json (the build id, the key's check
+    value and the sha256 of every file it wrote). The PC build makes no data/us-key/index.json row and no key-check file, so for
+    such a state this manifest takes their place. -> (manifest or None when the state has none, why it is refused or '').
+    Refused: unreadable, another area, a TRIAL stamp (NOT_FOR_THE_WEBSITE), no build id, or any listed file missing or not the
+    bytes the export wrote. Everything else (grade, no worse than live, the outline guards) is checked as for any US state."""
+    raw = _git_show(repo, sha, PC_EXPORT_AT.format(unit=unit))
+    if raw is None: return None, ''
+    try: man = json.loads(raw.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError): return {}, f'{unit}: its PC export file is unreadable: refused'
+    if not isinstance(man, dict) or man.get('area') != unit: return {}, f'{unit}: its PC export file is for another area: refused'
+    if man.get('NOT_FOR_THE_WEBSITE'): return man, f'{unit}: its PC export is a TRIAL (NOT FOR THE WEBSITE): refused'
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}-\d{6}', str(man.get('build') or '')): return man, f'{unit}: its PC export names no build: refused'
+    files = man.get('files') if isinstance(man.get('files'), dict) else {}
+    if not files: return man, f'{unit}: its PC export lists no files: refused'
+    for path, want in sorted(files.items()):
+        if not re.fullmatch(r'data/(outlines|us-key)/' + re.escape(unit) + r'(\.p\d+)?\.(geojson\.gz|json)', str(path)):
+            return man, f'{unit}: its PC export lists a file outside its own area ({path}): refused'
+        b = _git_show(repo, sha, path)
+        if b is None: return man, f'{unit}: {path} (from its PC export) is not at {sha[:12]}: refused'
+        if hashlib.sha256(b).hexdigest() != want: return man, f'{unit}: {path} is not the file the PC export wrote: refused'
+    return man, ''
+
+
 def key_check_why(repo, kind, unit, sha, build):
     """Refuse when this area has no key-check, or only an older / other-build check, for this build id.
     The per-area gate is the same-build index (is_green) plus an explicit gate: PASS on the check when present."""
@@ -859,13 +890,17 @@ def why_not_promote(repo, kind, unit, sha, grade):
     try:
         idx = index_at(repo, sha, kind)
         build = unit_build(idx, kind, unit)
+        pc, why = pc_export_at(repo, sha, unit) if kind == 'US' else (None, '')   # Dec 5 2026: the PC-export lane
+        if why: return why
+        if pc: build = str(pc['build'])
         if build in BLOCKED_BUILDS: return f'{build} is never released'
         why = expected_hold_why(repo, kind, unit, sha)
         if why: return why
-        why = key_check_why(repo, kind, unit, sha, build)
-        if why: return why
-        ok, why = is_green(idx, kind, unit)
-        if not ok: return why
+        if not pc:   # a PC export has no key index row and no key-check file: its manifest (checked above) stands for them
+            why = key_check_why(repo, kind, unit, sha, build)
+            if why: return why
+            ok, why = is_green(idx, kind, unit)
+            if not ok: return why
         ok, why = grade_allows(grade, unit, sha, build)
         if not ok: return why
         # Quality may already have said no_worse; still refuse a drop in outlined parks
@@ -885,8 +920,10 @@ def stamp_live(idx, kind, units, sha, run, t, repo):
     idx_src = index_at(repo, sha, kind)
     for u in units:
         row = unit_row(idx_src, kind, u) or {}
-        live[u] = {'kind': kind, 'sha': sha, 'build': unit_build(idx_src, kind, u),
+        pc = pc_export_at(repo, sha, u)[0] if kind == 'US' else None   # Dec 5 2026: a PC export records its own build
+        live[u] = {'kind': kind, 'sha': sha, 'build': str(pc['build']) if pc else unit_build(idx_src, kind, u),
                    'rules': str(row.get('rules') or ''), 'time': t, 'run': str(run or '')}
+        if pc: live[u]['from'] = 'PC export ' + str(pc.get('tool') or '')
     idx['live'] = live
     return idx
 

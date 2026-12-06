@@ -29,7 +29,7 @@ check("line-only park: a second polyline, weight 12, opacity 0, interactive, car
       and 't.bindPopup(popup(f)' in pad and "p.role === 'line' && p.ref && !hasHit[p.ref]" in pad)
 vs = {m for p in list(ROOT.glob('*.html')) + list((ROOT / '.claude/build').rglob('*.html'))
       for m in re.findall(r'kpc-padus-layer\.js\?v=([A-Za-z0-9_-]+)', p.read_text(encoding='utf-8', errors='replace'))}
-check(f'every page loads kpc-padus-layer.js at the new stamp ({sorted(vs)})', vs == {'20261115ms'})
+check(f'every page loads kpc-padus-layer.js at the new stamp ({sorted(vs)})', vs == {'20261205a'})   # Dec 5: bumped (Kentucky from a released US-KY)
 check('the loader is asked for at its own stamp', "STORE_JS = 'kpc-outline-display.js?v=20261115ms'" in pad)
 
 try:

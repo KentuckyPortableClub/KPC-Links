@@ -1,7 +1,17 @@
 {
- "about": "For the KY-FINISH key (4 Dec 2026). The website Release promotes Kentucky only when sha is the full commit that holds the new data/ky-answer-key.json AND areas.KY RELEASE-READY is YES. The owner said yes in chat on 4 Dec 2026 at 12:19 PM; merging this pull request is his acceptance.",
- "sha": "4ac317cb09c44ae9f5e130265e7a26d7255e3276",
+ "about": "US-KY website export build 2026-12-05-223858. The Release promotes that state only when sha is 54bf9c4d1fb274f88c726c4d3ec892d541338c7b (the commit that holds data/pc-export/US-KY.export.json and the outline files) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 6 Dec 2026: \"It can do it all\". The older KY map-pack YES stays in areas.KY.",
+ "sha": "54bf9c4d1fb274f88c726c4d3ec892d541338c7b",
+ "build": "2026-12-05-223858",
  "areas": {
+  "US-KY": {
+   "RELEASE-READY": "YES",
+   "no_worse_than_live": true,
+   "parks": 195,
+   "parks_with_outline": 195,
+   "pin_only": 0,
+   "from": "PC website export build 2026-12-05-223858 (kpc_website_export 2), made 2026-12-05T23:35:07-06:00. Manifest sha256 8658d2cf20beffa97499d212285a254a751cc1d23930c56a81b0a4320708a2b8.",
+   "checked_by": "KPC owner (\"It can do it all\", 6 Dec 2026)"
+  },
   "KY": {
    "RELEASE-READY": "YES",
    "no_worse_than_live": true,

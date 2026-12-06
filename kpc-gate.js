@@ -19,7 +19,8 @@
     'kpc-community.html', 'kpc-spots.html', '404.html', 'kpc-planner-us.html', 'kpc-hunters.html', 'kpc-hunters-need.html',
     'kpc-beta-room.html', 'kpc-beta-need.html', 'kpc-beta-cat.html',
     /* release Oct 29 2026 (Plan A) */ 'kpc-activators-lounge.html', 'kpc-log-checker.html', 'kpc-about-info.html', 'find.html', 'kpc-rare.html', 'kpc-guide-top25.html', 'kpc-tracker.html', 'kpc-sota.html', 'kpc-sota-az.html', 'kpc-park-info.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-sheet.html', 'kpc-access-finder.html', 'kpc-weather.html', 'kpc-space-weather.html', 'kpc-band-plan.html',
-    /* Nov 19 2026: the maintenance notice */ 'kpc-maintenance.html', 'kpc-rules-you-should-know.html', 'kpc-new-to-pota.html', 'kpc-new-to-wwff.html', 'kpc-new-to-sota.html', 'kpc-pota-room.html', 'kpc-wwff-room.html', 'kpc-sota-room.html', 'finder.html', 'kpc-planner.html', 'kpc-lookup.html', 'kpc-checker.html', 'parks.html', 'kpc-activations.html', 'kpc-live.html', 'kpc-map-room.html'];   /* beta test room: its own password (kpc-vip.js data-lock="room") */
+    /* Nov 19 2026: the maintenance notice */ 'kpc-maintenance.html', 'kpc-rules-you-should-know.html', 'kpc-new-to-pota.html', 'kpc-new-to-wwff.html', 'kpc-new-to-sota.html', 'kpc-pota-room.html', 'kpc-wwff-room.html', 'kpc-sota-room.html', 'finder.html', 'kpc-planner.html', 'kpc-lookup.html', 'kpc-checker.html', 'parks.html', 'kpc-activations.html', 'kpc-live.html', 'kpc-map-room.html',
+    /* Dec 6 2026: Park Overlap Finder is open to guests (Kentucky overlaps) */ 'kpc-overlap-finder.html'];   /* beta test room: its own password (kpc-vip.js data-lock="room") */
   var SWAP = { };
   var LABEL = { }; /* menu wording for guests when the target is swapped */
   var de = document.documentElement, page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -28,12 +29,13 @@
      in MAINT sends guests AND members to kpc-maintenance.html; the tool's own files are untouched. To bring a tool back, take its
      name out of MAINT (empty list = all back). Test browsers and the bots (navigator.webdriver) still open the real tool. */
   /* Dec 4 2026 (KPC owner): Park Commander (finder.html) is back: Kentucky's map files were checked park by park and released. */
-  var MAINT = ['kpc-park-control.html', 'kpc-planner-us.html', 'kpc-planner.html',
+  /* Dec 6 2026: US Trip Planner and Park Overlap Finder are open again. They read the Kentucky website-export files. */
+  var MAINT = ['kpc-park-control.html', 'kpc-planner.html',
     /* Brandon Nov 20 2026 7:56 AM: 'hide every card or tool that uses the maps'. Every tool that draws the park maps (the released
        outlines, the land layer, the key or 2-fers) is down for guests AND members, and every link or card to it is hidden (locked()
        and fix() below). Bringing one back = take its name out of this list. */
     'kpc-access-finder.html', 'kpc-access-finder-classic.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-info.html', 'kpc-park-sheet.html',
-    'kpc-overlap-finder.html', 'kpc-overlap-preview.html', 'kpc-multi-park-spots.html', 'kpc-maprep.html',
+    'kpc-overlap-preview.html', 'kpc-multi-park-spots.html', 'kpc-maprep.html',
     'kpc-rare.html', 'kpc-sota.html', 'kpc-lookup.html', 'kpc-map-coverage.html'];
   /* Two members' map tools that no site file may name (they are shared by hand; their own tests check it) are matched by pattern. */
   var MAINT_RX = /^kpc-map(rep-reps|-placer)\.html$/;

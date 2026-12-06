@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
-<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261204a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206b"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Park Overlap Finder | KPC</title>
 <!-- KPC icons & share preview -->
 <link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
@@ -282,7 +282,7 @@ body.field .page-jump-nav{display:none!important}
  <h1>PARK OVERLAP <span>FINDER</span></h1>
  <p class="ov-sub">Places where our maps suggest the boundaries of two or more POTA parks may overlap. Pick a result to watch the park outlines draw in, see the spot, find the closest public access, and walk in with your GPS.</p>
 </div></section>
-<section class="ov-us" aria-label="Pick a place on the map"><div class="ov-usin">
+<section class="ov-us" aria-label="Pick a place on the map" hidden><div class="ov-usin">
  <div class="ov-view" id="ovView" role="group" aria-label="Which map"><button type="button" data-view="US" class="on" aria-pressed="true">UNITED STATES</button><button type="button" data-view="CA" aria-pressed="false">CANADA</button><button type="button" data-view="W" aria-pressed="false">🌍 WORLD</button></div>
  <p class="ov-ush"><b id="ovUsH">PICK A STATE</b> <span id="ovUsN" class="ov-usk">Tap a state</span> <button type="button" id="ovUsBack" class="ov-usb" hidden>← ALL STATES</button></p>
  <svg id="ovUsMap" viewBox="0 0 960 560" role="group" aria-label="Map: tap a place to see its list"></svg>
@@ -299,7 +299,7 @@ body.field .page-jump-nav{display:none!important}
   <div class="ov-box">
    <div class="ov-filt" id="ovFilt">
     <button type="button" data-f="near">📍 NEAR ME</button>
-    <button type="button" data-f="big" aria-pressed="true">100+ YARDS</button><button type="button" data-f="small" aria-pressed="true">SMALL 50–100</button>
+    <button type="button" data-f="big" aria-pressed="true">300+ FEET</button><button type="button" data-f="small" aria-pressed="true">SMALL 150–300 FT</button>
     <button type="button" data-f="trail" aria-pressed="true">TRAILS (100 FT)</button><button type="button" data-f="multi" aria-pressed="false">3-FERS AND UP ONLY</button>
    </div>
    <p class="ov-note" id="ovNearNote" hidden>📍 Sorted by distance from you. Your location is used only on this device, never saved or sent.</p>
@@ -307,7 +307,7 @@ body.field .page-jump-nav{display:none!important}
    <label class="ov-mem" id="ovWaitW" hidden><input type="checkbox" id="ovWait"> <span>Members: also show the results <b>not released yet</b></span></label>
   </div>
   <div class="ov-box" id="ovWaterB" hidden><h2>Water only: boat or kayak</h2><p class="ov-note">Where the parks may overlap only on the water. You would need a boat or kayak to be inside both. Check both official maps and the rules for operating from a boat.</p><div id="ovWater"></div></div>
-  <div class="ov-box" id="ovTightB" hidden><h2>Very tight: could be map error</h2><p class="ov-note">Patches only 25–50 yards across, or trail strips thinner than 10 yards everywhere. Check both official maps on the ground before you count it.</p><div id="ovTight"></div></div>
+  <div class="ov-box" id="ovTightB" hidden><h2>Very tight: could be map error</h2><p class="ov-note">Patches only 75–150 feet across, or trail strips thinner than 30 feet everywhere. Check both official maps on the ground before you count it.</p><div id="ovTight"></div></div>
   <div class="ov-box" id="ovMissB" hidden><h2>Missing boundary: check the official map</h2><p class="ov-note">Not every 2-fer is here: some parks have no official boundary, so we cannot test them. These are NOT confirmed.</p><div id="ovMiss"></div></div>
  </div>
  <div id="ovMapTab" hidden>
@@ -334,7 +334,7 @@ body.field .page-jump-nav{display:none!important}
   <details class="ov-how" open><summary>▸ HOW WE CHECK (in plain words)</summary>
   <ul class="ov-note" style="padding-left:18px">
    <li>Official maps only: each park's own agency boundary first; national databases next; volunteer maps never confirm a spot.</li>
-   <li>Land spots: the overlap must fit a 50-yard circle inside every park. 100+ yards across = listed; 50–100 yards = listed with "small overlap: tight fit"; 25–50 yards = a separate "very tight: could be map error" list; under 25 yards = not listed.</li>
+   <li>Land spots: the overlap must fit a circle 150 feet across inside every park. 300 feet across or more = listed; 150–300 feet = listed with "small overlap: tight fit"; 75–150 feet = a separate "very tight: could be map error" list; under 75 feet = not listed.</li>
    <li>Only land the park really owns or manages counts, never private land inside a park line and never an outer "purchase" line. Two owners side by side is not a 2-fer.</li>
    <li>A trail or river that is only a line uses POTA's 100-ft rule: the light band along the line IS the zone. It is listed only where at least 82 feet of the line run inside the other park.</li>
    <li>Water-only spots are listed apart (boat or kayak).</li>
@@ -347,10 +347,10 @@ body.field .page-jump-nav{display:none!important}
 </main>
 <footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="kpc-bounds.js?v=20261111zr"></script>
-<script src="kpc-padus-layer.js?v=20261115ms"></script>
+<script src="kpc-bounds.js?v=20261205a"></script>
+<script src="kpc-padus-layer.js?v=20261205a"></script>
 <script src="kpc-map-tools.js?v=20261111zr"></script>
-<script src="kpc-gps.js?v=20261114a"></script><script src="kpc-gps-wire.js?v=20261111zr"></script><script src="kpc-overlap-finder.js?v=20261115p"></script>
+<script src="kpc-gps.js?v=20261114a"></script><script src="kpc-gps-wire.js?v=20261111zr"></script><script src="kpc-overlap-finder.js?v=20261206c"></script>
 <script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');

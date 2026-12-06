@@ -17,8 +17,8 @@ us = (ROOT / 'kpc-us-planner.js').read_text(encoding='utf-8')
 html = (ROOT / 'kpc-planner-us.html').read_text(encoding='utf-8')
 finder = (ROOT / 'finder.html').read_text(encoding='utf-8')
 
-check('US planner turns on usOfficial (and keeps Kentucky official vectors)',
-      "KPCPad(map,{keyPos:'bottomleft',minz:7,skipKY:true,kyOfficial:true,kyStart:FIRST,usOfficial:true,parksInView:pinsInView})" in us)
+check('US planner keeps other parks as pins and draws Kentucky from the website export',
+      'KPCKyExport.draw(map)' in us and 'const pad=null' in us)
 check('Park Commander turns on usOfficial for other-state outlines',
       'KPCPad(map,{skipKY:true,legend:false,usOfficial:true,parksInView:function' in finder)
 check('usOfficial skips the PAD-US raster GridLayer',
@@ -58,14 +58,14 @@ check('every state that had no published outline file now has one',
 
 # no new data files in this change set — the test only reads existing published files
 check('stamps bumped on the US planner',
-      'kpc-padus-layer.js?v=20261115ms' in html and 'kpc-us-planner.js?v=20261111zr' in html
-      and 'kpc-bounds.js?v=20261111zr' in html)
+      'kpc-padus-layer.js?v=20261205a' in html and 'kpc-us-planner.js?v=20261206b' in html
+      and 'kpc-bounds.js?v=20261205a' in html)
 pages = list(ROOT.glob('*.html'))
 vs = {}
 for page in pages:
     for m in re.finditer(r'src="kpc-padus-layer\.js(\?v=[^"]*)?"', page.read_text(encoding='utf-8', errors='replace')):
         vs.setdefault(m.group(1) or '', []).append(page.name)
-check(f'kpc-padus-layer.js has one bumped ?v= everywhere: {sorted(vs)}', list(vs) == ['?v=20261115ms'])   # Nov 15 (map store hook): kpc-padus-layer.js bumped alone to 20261115ms
+check(f'kpc-padus-layer.js has one bumped ?v= everywhere: {sorted(vs)}', list(vs) == ['?v=20261205a'])   # Nov 15 (map store hook): kpc-padus-layer.js bumped alone to 20261115ms
 
 # commander tabs test no longer pins an old finder.js stamp (checked in its own file)
 tabs = (ROOT / 'tests/test_commander_tabs_nov10.py').read_text(encoding='utf-8')

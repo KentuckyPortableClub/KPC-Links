@@ -110,7 +110,8 @@ for area, ref in (('US-CO', 'US-4553'), ('US-TX', 'US-4553'), ('US-MT', 'US-7816
     check(f'{ref} in the {area} file (its key does not list it; best grade anywhere approximate): saved approximate',
           area not in grades.get(ref, {}) and r_.get('g') == 'approximate' and r_.get('hash') == M.content_hash(r_))
 r_ = M.load_area('US-TN').get('US-1278') or {}
-check('US-1278 (listed by no US key): not in the TN outline file', 'US-1278' not in grades and 'US-1278' not in M.load_area('US-TN'))
+check('US-1278 (Dale Hollow, a Kentucky park; Dec 5: listed by the PC export key US-KY only): not in the TN outline file',
+      set(grades.get('US-1278', {})) <= {'US-KY'} and 'US-1278' not in M.load_area('US-TN'))
 nokey = [(p.name[:5], r) for p in sorted((ROOT / 'data/outlines').glob('US-??.geojson.gz')) for r in M.load_area(p.name[:5]) if r not in grades]
 check(f'no outline record whose park no US key lists ({nokey})', nokey == [])
 with tempfile.TemporaryDirectory() as t:
@@ -155,8 +156,10 @@ def hdr(b):
     i = 10; name = b''
     if b[3] & 8: j = b.index(b'\0', 10); name = b[10:j]
     return b[3], int.from_bytes(b[4:8], 'little'), b[8], b[9], name
+PC = {json.loads(m.read_text()).get('area') for m in (ROOT / 'data/pc-export').glob('US-??.export.json')} if (ROOT / 'data/pc-export').is_dir() else set()
 for p in sorted((ROOT / 'data/outlines').glob('US-??.geojson.gz')):
     h = hdr(p.read_bytes())
+    if p.name[:5] in PC and h[1] == 0 and h[2:4] == (2, 255): continue   # Dec 5: a PC export (its manifest holds the sha256 of these very bytes; mtime 0)
     if h != (8, 0, 2, 255, p.name[:-3].encode()): check(f'{p.name}: fixed gzip header', False, h); break
 else: check('every outline file has the fixed gzip header (mtime 0, XFL 2, OS 255, its own name): the same zlib gives the same file', True)
 with tempfile.TemporaryDirectory() as t:
@@ -408,7 +411,7 @@ pages = {'kpc-planner-us.html': ('kpc-bounds.js', 'kpc-padus-layer.js', 'kpc-us-
          'kpc-overlap-finder.html': ('kpc-bounds.js', 'kpc-padus-layer.js')}
 for h, js in pages.items():
     hs = (ROOT / h).read_text(encoding='utf-8', errors='replace')
-    check(f'{h} loads the part-aware loaders ({", ".join(js)}, ?v=20261111zr; kpc-padus-layer.js ?v=20261115ms)', all(f'{j}?v=' + ('20261115ms' if j == 'kpc-padus-layer.js' else '20261111zr') in hs for j in js))   # Nov 11 (page size): bumped again
+    check(f'{h} loads the part-aware loaders ({", ".join(js)}; Dec 5: kpc-bounds.js and kpc-padus-layer.js ?v=20261205a)', all(f'{j}?v=' + ('20261205a' if j in ('kpc-padus-layer.js', 'kpc-bounds.js') else '20261111zr') in hs for j in js))   # Nov 11 (page size): bumped again
 blk = lambda s: s[s.index('/* >>> kpc_released'):s.index('/* <<< kpc_released */')]
 srcs = [(ROOT / n).read_text(encoding='utf-8') for n in ('kpc-bounds.js', 'kpc-padus-layer.js', 'kpc-us-planner.js', 'kpc-gps.js')]
 check('the four KPCREL copies are the same and read parts on the working path', len({blk(s) for s in srcs}) == 1 and 'more(path, d, wk)' in blk(srcs[0]) and 'pieces(' in blk(srcs[0]))
