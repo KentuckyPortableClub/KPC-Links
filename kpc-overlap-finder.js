@@ -350,7 +350,8 @@
     var KE = window.KPCKyExport; if (!KE || !KE.bandsNow) return [];
     var bx = [180, 90, -180, -90]; x.shape.forEach(function (q) { bx[0] = Math.min(bx[0], q[0]); bx[1] = Math.min(bx[1], q[1]); bx[2] = Math.max(bx[2], q[0]); bx[3] = Math.max(bx[3], q[1]); });
     var out = [];
-    (g.refs || []).forEach(function (r) { KE.bandsNow(r).forEach(function (f) { var G = f.geometry, polys = G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : [];
+    var pieces = KE.bandPiecesNow || KE.bandsNow;
+    (g.refs || []).forEach(function (r) { pieces(r).forEach(function (f) { var G = f.geometry, polys = G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : [];
       polys.forEach(function (pg) { var o = pg[0] || [], hit = o.some(function (q) { return q[0] >= bx[0] - 0.01 && q[0] <= bx[2] + 0.01 && q[1] >= bx[1] - 0.01 && q[1] <= bx[3] + 0.01; }) || x.shape.some(function (q) { return pip(q[0], q[1], o); }); if (hit) out.push(o); }); }); });
     return out;
   }

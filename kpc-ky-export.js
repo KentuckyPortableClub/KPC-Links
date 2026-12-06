@@ -5,7 +5,7 @@
      data/outlines/US-KY.geojson.gz       part 1, then US-KY.p2.geojson.gz … as kpc_part says
    Dec 6: TRAIL BANDS. The site never builds a band. A trail park (its saved outline is a line) is drawn with the band the PC export
    carries for it (a translucent fill with a clear edge, the trail line on top). Where the band lives and what its fields are called is
-   ONE small function, adaptBand(), driven by kpc-ky-band-config.json. A trail park with no band gets a visible warning on the map.
+   ONE small function, adaptBand(), driven by kpc-ky-band-config.json. Same-ref cell pieces are dissolved into one (Multi)Polygon at load (one fill, one edge). A trail park with no band gets a visible warning on the map.
    Read straight from this site. A missing file draws nothing. Extra part files named in the
    manifest are read; a part that does not match the rest is left out (never half an outline). */
 (function (w) {
@@ -14,7 +14,7 @@
   var MAN = 'data/pc-export/US-KY.export.json';
   var PART1 = 'data/outlines/US-KY.geojson.gz';
   var CONF = 'kpc-ky-band-config.json';
-  var ready = null, keyDoc = null, feats = null, bandFs = [], cfg = {};
+  var ready = null, keyDoc = null, feats = null, bandFs = [], bandUn = [], unionMs = 0, cfg = {};
 
   function parseBuf(ab) {
     var u8 = new Uint8Array(ab);
@@ -97,7 +97,44 @@
     all.forEach(function (f) { var b = adaptBand(f, c, false); if (b) bands.push(b); else plain.push(f); });
     return { plain: plain, bands: bands };
   }
-  function bandsFor(ref) { return load().then(function () { return bandFs.filter(function (b) { return b.properties.ref === ref; }); }); }
+  /* Dissolve every 0.1-degree cell of the same park into one (Multi)Polygon so the map draws one fill and one edge (no dashed cell seams, no darker overlap squares). The exported files are not changed. polygon-clipping is vendored (kpc-polygon-clipping.js). A failed union falls back to the original pieces. */
+  function pcLib() { return (w.polygonClipping && typeof w.polygonClipping.union === 'function') ? w.polygonClipping : null; }
+  function asMP(g) {
+    if (!g) return [];
+    var xy = function (poly) { return (poly || []).map(function (ring) { return (ring || []).map(function (q) { return [q[0], q[1]]; }); }); };
+    if (g.type === 'Polygon') return [xy(g.coordinates)];
+    if (g.type === 'MultiPolygon') return (g.coordinates || []).map(xy);
+    return [];
+  }
+  function unionOne(list) {
+    if (!list.length) return null;
+    if (list.length === 1) return list[0];
+    var lib = pcLib();
+    if (!lib) return null;
+    var geoms = [];
+    list.forEach(function (f) { var g = asMP(f.geometry); if (g.length) geoms.push(g); });
+    if (!geoms.length) return null;
+    var u = null;
+    try { u = lib.union.apply(lib, geoms); }
+    catch (e) {
+      try { u = geoms[0]; for (var i = 1; i < geoms.length; i++) u = lib.union(u, geoms[i]); }
+      catch (e2) { u = null; }
+    }
+    if (!u || !u.length) return null;
+    var p = list[0].properties || {};
+    return { type: 'Feature', properties: { ref: p.ref, name: p.name, kpc_band: true }, geometry: u.length === 1 ? { type: 'Polygon', coordinates: u[0] } : { type: 'MultiPolygon', coordinates: u } };
+  }
+  function unionAll(list) {
+    var by = {}, out = [];
+    list.forEach(function (f) { var r = f && f.properties && f.properties.ref; if (r) (by[r] = by[r] || []).push(f); });
+    Object.keys(by).forEach(function (r) {
+      var u = unionOne(by[r]);
+      if (u) out.push(u);
+      else Array.prototype.push.apply(out, by[r]);
+    });
+    return out;
+  }
+  function bandsFor(ref) { return load().then(function () { return bandUn.filter(function (b) { return b.properties.ref === ref; }); }); }
   /* trail parks (a line outline) that have no band: [{ref, name}] */
   function missingBands(refs) {
     var have = {}, out = [], seen = {};
@@ -144,14 +181,19 @@
       return cfg.band_file ? get(cfg.band_file).then(function (d) {   // bands in their own file (optional)
         ((d && d.features) || []).forEach(function (f) { var b = adaptBand(f, cfg, true); if (b) bandFs.push(b); });
         return true; }) : true;
-    }).catch(function () { keyDoc = null; feats = null; return false; });
+    }).then(function (ok) {
+      var t0 = (w.performance && performance.now) ? performance.now() : Date.now();
+      try { bandUn = unionAll(bandFs); } catch (e) { bandUn = bandFs.slice(); }
+      unionMs = ((w.performance && performance.now) ? performance.now() : Date.now()) - t0;
+      return ok;
+    }).catch(function () { keyDoc = null; feats = null; bandFs = []; bandUn = []; return false; });
     return ready;
   }
   function features(ref) {
     return load().then(function () {
       if (!feats || !ref) return [];
       var mine = function (f) { return f && f.properties && f.properties.ref === ref; };
-      return feats.filter(mine).concat(bandFs.filter(mine));   // a trail's band comes with its line
+      return feats.filter(mine).concat(bandUn.filter(mine));   // a trail's dissolved band comes with its line
     });
   }
   function draw(map) {
@@ -165,7 +207,7 @@
       var ST = cfg.style || {}, isLn = function (f) { return isLineGeom(f.geometry); };
       var group = w.L.layerGroup();
       /* bottom to top: the trail bands (translucent fill, clear edge), the park outlines, then the trail lines */
-      group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: bandFs }, { pane: 'kyexport', interactive: false, style: ST.band || {} }));
+      group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: bandUn }, { pane: 'kyexport', interactive: false, style: ST.band || {} }));
       group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(function (f) { return !isLn(f); }) }, { pane: 'kyexport', interactive: false, style: ST.outline || {} }));
       group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(isLn) }, { pane: 'kyexport', interactive: false, style: ST.line || {} }));
       group.addTo(map);
@@ -178,7 +220,9 @@
     features: features,
     draw: draw,
     bandsFor: bandsFor,
-    bandsNow: function (ref) { return bandFs.filter(function (b) { return b.properties.ref === ref; }); },   // already loaded (sync); [] before load()
+    bandsNow: function (ref) { return bandUn.filter(function (b) { return b.properties.ref === ref; }); },   // dissolved (sync); [] before load()
+    bandPiecesNow: function (ref) { return bandFs.filter(function (b) { return b.properties.ref === ref; }); },   // original 0.1-degree cells (for overlap gold patches)
+    unionMs: function () { return unionMs; },
     missingBands: missingBands,
     warn: warn,
     config: function () { return cfg; },
