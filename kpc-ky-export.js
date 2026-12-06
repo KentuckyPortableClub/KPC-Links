@@ -6,6 +6,9 @@
    Dec 6: TRAIL BANDS. The site never builds a band. A trail park (its saved outline is a line) is drawn with the band the PC export
    carries for it (a translucent fill with a clear edge, the trail line on top). Where the band lives and what its fields are called is
    ONE small function, adaptBand(), driven by kpc-ky-band-config.json. Same-ref cell pieces are dissolved into one (Multi)Polygon at load (one fill, one edge). A trail park with no band gets a visible warning on the map.
+   Dec 6: LAKE STRIPS. At some KDFWR lakes only a shoreline strip is public. The PC export writes each strip's outer edge as a line in its
+   own file (cfg.strips_file, features with properties[role_field] === cfg.strip_role, listed in the export json's files). The map draws it
+   dashed (over the park fill, under the trail lines); the park cards show its width and note (stripFor). No strips file: nothing drawn.
    Read straight from this site. A missing file draws nothing. Extra part files named in the
    manifest are read; a part that does not match the rest is left out (never half an outline). */
 (function (w) {
@@ -14,7 +17,7 @@
   var MAN = 'data/pc-export/US-KY.export.json';
   var PART1 = 'data/outlines/US-KY.geojson.gz';
   var CONF = 'kpc-ky-band-config.json';
-  var ready = null, keyDoc = null, feats = null, bandFs = [], bandUn = [], unionMs = 0, cfg = {};
+  var ready = null, keyDoc = null, feats = null, bandFs = [], bandUn = [], unionMs = 0, cfg = {}, manDoc = null, stripFs = [];
 
   function parseBuf(ab) {
     var u8 = new Uint8Array(ab);
@@ -91,6 +94,14 @@
     if (!isBand || !ref) return null;
     return { type: 'Feature', properties: { ref: ref, name: f.properties.name || ref, kpc_band: true }, geometry: f.geometry };
   }
+  /* lake strip adapter: a line feature whose role is cfg.strip_role (field names from kpc-ky-band-config.json) */
+  function adaptStrip(f, c) {
+    if (!f || !f.geometry || !f.properties || !isLineGeom(f.geometry)) return null;
+    var pr = f.properties, ref = pr[c.ref_field || 'ref'];
+    if (!ref || !c.strip_role || pr[c.role_field || 'kpc_role'] !== c.strip_role) return null;
+    return { type: 'Feature', properties: { ref: ref, name: pr.name || ref, kpc_strip: true, width_ft: pr.width_ft, legal: pr.legal || '',
+      note: pr.note || '', source: pr.source || '', checked: pr.checked || '' }, geometry: f.geometry };
+  }
   function isLineGeom(g) { return !!g && (g.type === 'LineString' || g.type === 'MultiLineString'); }
   function splitBands(all, c) {   // outline features -> {plain: features that are not bands, bands: adapted bands}
     var plain = [], bands = [];
@@ -162,6 +173,7 @@
   function load() {
     if (ready) return ready;
     ready = get(CONF).then(function (c) { cfg = c && typeof c === 'object' ? c : {}; return get(MAN); }).then(function (man) {
+      manDoc = man && typeof man === 'object' ? man : null;
       var names = outlineNames(man);
       var parts = names.length ? loadParts(names) : get(PART1).then(function (d) {
         if (!d) return null;
@@ -182,11 +194,20 @@
         ((d && d.features) || []).forEach(function (f) { var b = adaptBand(f, cfg, true); if (b) bandFs.push(b); });
         return true; }) : true;
     }).then(function (ok) {
+      /* lake strips: read only when the export json lists the file (so a site without it asks for nothing and logs nothing) */
+      stripFs = [];
+      var sf = cfg.strips_file;
+      if (!sf || !manDoc || !manDoc.files || !manDoc.files[sf]) return ok;
+      return get(sf).then(function (d) {
+        ((d && d.features) || []).forEach(function (f) { var s = adaptStrip(f, cfg); if (s) stripFs.push(s); });
+        return ok;
+      }).catch(function () { stripFs = []; return ok; });
+    }).then(function (ok) {
       var t0 = (w.performance && performance.now) ? performance.now() : Date.now();
       try { bandUn = unionAll(bandFs); } catch (e) { bandUn = bandFs.slice(); }
       unionMs = ((w.performance && performance.now) ? performance.now() : Date.now()) - t0;
       return ok;
-    }).catch(function () { keyDoc = null; feats = null; bandFs = []; bandUn = []; return false; });
+    }).catch(function () { keyDoc = null; feats = null; bandFs = []; bandUn = []; stripFs = []; return false; });
     return ready;
   }
   function features(ref) {
@@ -206,9 +227,11 @@
       }
       var ST = cfg.style || {}, isLn = function (f) { return isLineGeom(f.geometry); };
       var group = w.L.layerGroup();
-      /* bottom to top: the trail bands (translucent fill, clear edge), the park outlines, then the trail lines */
+      /* bottom to top: the trail bands (translucent fill, clear edge), the park outlines, the lake strip edges (dashed), then the trail lines */
       group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: bandUn }, { pane: 'kyexport', interactive: false, style: ST.band || {} }));
       group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(function (f) { return !isLn(f); }) }, { pane: 'kyexport', interactive: false, style: ST.outline || {} }));
+      if (stripFs.length) group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: stripFs }, { pane: 'kyexport', interactive: false,
+        style: ST.strip || { color: '#f0c96b', weight: 2.5, opacity: 1, dashArray: '6 6', fill: false } }));   // lake strip edges: dashed, over the fill, under the trail lines
       group.addLayer(w.L.geoJSON({ type: 'FeatureCollection', features: feats.filter(isLn) }, { pane: 'kyexport', interactive: false, style: ST.line || {} }));
       group.addTo(map);
       warn(map, missingBands());
@@ -227,6 +250,10 @@
     warn: warn,
     config: function () { return cfg; },
     adaptBand: adaptBand,
+    adaptStrip: adaptStrip,
+    /* a park's lake strip for its card: {ref, name, width_ft, legal, note, source, checked}, or null (no strip / no file) */
+    stripFor: function (ref) { return load().then(function () { var s = stripFs.filter(function (x) { return x.properties.ref === ref; })[0]; return s ? s.properties : null; }); },
+    stripsNow: function (ref) { return stripFs.filter(function (x) { return !ref || x.properties.ref === ref; }); },
     key: function () { return load().then(function () { return keyDoc; }); },
     isKyRef: function (ref) { return load().then(function () { return !!(keyDoc && keyDoc.parks && keyDoc.parks[ref]); }); }
   };

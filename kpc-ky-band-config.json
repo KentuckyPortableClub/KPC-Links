@@ -27,6 +27,16 @@
       "color": "#b36b00",
       "weight": 3,
       "opacity": 1
+    },
+    "strip": {
+      "color": "#f0c96b",
+      "weight": 2.5,
+      "opacity": 1,
+      "dashArray": "6 6",
+      "fill": false
     }
-  }
+  },
+  "strips_file": "data/strips/US-KY.strips.geojson.gz",
+  "strip_role": "lake_strip",
+  "strip_about": "Dec 6, 2026: KDFWR lake shoreline strips from the WEBSITE-EXPORT (lake-strips-KY.csv on the PC). One line per lake (the strip's outer edge), properties ref, name, kpc_role='lake_strip', width_ft, legal, note, source, checked. Read only when data/pc-export/US-KY.export.json lists the file."
 }
