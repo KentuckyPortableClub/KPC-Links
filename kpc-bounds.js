@@ -180,15 +180,15 @@
     }
     function load(st) {
       st = String(st || '').replace(/^US-/i, '').toUpperCase();
-      if (!st || st === 'KY') return Promise.resolve(null);
+      if (!st || (st === 'KY' && !window.KPCREL)) return Promise.resolve(null);   /* Dec 5: Kentucky only from a RELEASED US-KY (PC export); else null = today */
       if (!cache[st]) {
         cache[st] = (window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
           : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null))
           .then(j => {
             if (!j || !Array.isArray(j.features)) return null;
-            const by = {};
-            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) by[r] = f; });
-            return { features: j.features, by, area: (j.kpc && j.kpc.area) || ('US-' + st) };
+            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line, then its land); by[ref] = the last, as before */
+            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
+            return { features: j.features, by, all, area: (j.kpc && j.kpc.area) || ('US-' + st) };
           })
           .catch(() => null);
       }
@@ -424,7 +424,28 @@
     return () => { map.off('moveend zoomend', on); clearTimeout(t); gen++; };
   }
   /* KY features that belong to one POTA ref */
-  async function kyFor0(ref) { const F = await ky(); const N = nameIndex(); return N.has(ref) ? N.get(ref) : F.filter(f => kyRefs(f).some(r => r.ref === ref)); }
+  async function kyFor0(ref) { const K = await kyKeyFor(ref); if (K) return K; const F = await ky(); const N = nameIndex(); return N.has(ref) ? N.get(ref) : F.filter(f => kyRefs(f).some(r => r.ref === ref)); }
+  /* Dec 5 2026 (KPC owner: "the final key build version needs to be put on my park control"): a Kentucky park is drawn from the
+     RELEASED US-KY outline file (the PC key build, through 6-TOOLS\WEBSITE-EXPORT) when that file is released and holds the park.
+     Not released, not loaded, or the park not in it = null: the Kentucky layer files exactly as before. Each feature gets the
+     shape the Kentucky tools expect (_L, _nm, _bb, _names); _L is the Kentucky layer of its records when there is one, else the
+     plain "Official outline" (a trail park's line: the official trail line). */
+  const KEYK = { bstate: 'bstate', bwma: 'bwma', bsnp: 'bsnp', bsna: 'bsna', bwild: 'bwild', fws: 'bfws', sgakd: 'bnps', wld: 'bwilder' };
+  async function kyKeyFor(ref) {
+    let pack = null; try { pack = window.kpcKeyOutlines && window.kpcKeyOutlines.load ? await window.kpcKeyOutlines.load('KY') : null; } catch (e) { pack = null; }
+    const list = pack && pack.all && pack.all[ref];
+    if (!list || !list.length) return null;
+    return list.filter(f => f && f.geometry).map(f => {
+      const p = f.properties || {}, line = isLine(f.geometry), ks = (p.layers || []).map(l => KEYK[l]).filter(Boolean);
+      const L0 = line ? { k: 'btrail', name: 'Official trail line', agency: 'US answer key (saved outline)' }
+        : (ks.length && ks.every(k => k === ks[0]) && (p.layers || []).every(l => KEYK[l])) ? KY.find(x => x.k === ks[0])
+        : { k: 'bkey', name: 'Official outline', agency: 'US answer key (saved outline)' };
+      const g = { type: 'Feature', properties: Object.assign({}, p, { NAME: p.name || ref }), geometry: f.geometry };
+      g._L = L0; g._nm = p.name || ref; g._bb = bbox(f.geometry); g._names = new Set([ref]); g._src = 'US answer key (saved outline)';
+      if (line) g._line = true;
+      return g;
+    });
+  }
   /* Oct 31 (chat 2 / Brandon option A): a Kentucky TRAIL park with no outline in the KY files (Trail of Tears, Lewis and Clark,
      Sheltowee Trace) is drawn as its official trail line (data/trails/<ref>.json, every line in the file), counted within 100 ft. */
   let TIDX = null;
@@ -510,8 +531,10 @@
     const savedFs = [];
     for (let si = 0; si < SL.length; si++) {
       const pack = await keyOutlines().load(SL[si]);
-      const f = pack && pack.by && pack.by[ref];
-      if (f && f.geometry) {
+      /* Dec 5: every feature of the park (a trail park with land: its line AND its land), so the card and "am I in the park" use both */
+      const list = pack ? ((pack.all && pack.all[ref]) || (pack.by && pack.by[ref] ? [pack.by[ref]] : [])) : [];
+      for (const f of list) {
+        if (!f || !f.geometry) continue;
         const p = f.properties || {};
         const ff = Object.assign({}, f);
         ff._src = 'US answer key (saved outline)';
@@ -959,6 +982,6 @@
   const WHICH = `<details class="kb-which"><summary>WHICH FILE DO I NEED? (TAP HERE)</summary><ul><li><b>iPhone or iPad:</b> tap <b>KML</b>, then pick <b>Google Earth</b> (free app) or <b>Save to Files</b>. Gaia GPS, onX and CalTopo open it too (in the app: Import).</li><li><b>Android phone:</b> tap <b>KML</b> and pick <b>Google Earth</b>, or save it and import it in Gaia GPS, onX or Google My Maps.</li><li><b>Garmin or other handheld GPS:</b> use <b>GPX</b>. Copy it into the GPS's <b>GPX</b> folder from a computer (or Garmin BaseCamp / Explore).</li><li><b>Computer:</b> <b>KML</b> opens in Google Earth, or at <b>mymaps.google.com</b> → Create a new map → Import.</li><li><b>Not sure?</b> Pick <b>KML</b>.</li></ul></details>`;
   const OSM_NOTE = 'OpenStreetMap is a free map drawn by volunteers. Its park outlines are often close, but they can be off, out of date, or missing land, and they are not official. POTA goes by the park’s official boundary, so check the park’s own map or signs, and when in doubt, set up well inside.';
 
-  window.KPCB = { pointCircle, pcSync, pcNote, tileHas, tileIndex, kyFailed: () => KYBAD > 0 && !kyFeat, trailLine, trailsNear, isLine, closeUp, gradeText, sharpLayer, landInfo, landAt, kindOf, sameKind, tilesUsed: () => Object.keys(tileCache), wwffNear, sotaNear, elevation, lookup, esc, jget, dget, ringsOf, linesOf, inside, edge, bbox, km, dir, dist, norm, sameName, KY, inKY, ky, kyRefs, kyFor, kyData: () => kyData, ACCESS, padusArea, padusByName, usKey, usKeyLayers: () => layers(), usOutline, usLandAt, keyOutlines, retired, retiredHtml, euro, canada, caKey, worldKey, worldByName, ncLabel, inEurope, potaNear, refsFor, osmAt, saveGeo, WHICH, OSM_NOTE,
+  window.KPCB = { kyKey: kyKeyFor, pointCircle, pcSync, pcNote, tileHas, tileIndex, kyFailed: () => KYBAD > 0 && !kyFeat, trailLine, trailsNear, isLine, closeUp, gradeText, sharpLayer, landInfo, landAt, kindOf, sameKind, tilesUsed: () => Object.keys(tileCache), wwffNear, sotaNear, elevation, lookup, esc, jget, dget, ringsOf, linesOf, inside, edge, bbox, km, dir, dist, norm, sameName, KY, inKY, ky, kyRefs, kyFor, kyData: () => kyData, ACCESS, padusArea, padusByName, usKey, usKeyLayers: () => layers(), usOutline, usLandAt, keyOutlines, retired, retiredHtml, euro, canada, caKey, worldKey, worldByName, ncLabel, inEurope, potaNear, refsFor, osmAt, saveGeo, WHICH, OSM_NOTE,
     tractsOn, tractsReady, tractSwitch, tractMode, countMode, tractPath, tractDoc, tractsOf, splitRecs, tractGroups, tractify, ringsToPolys, toKml, toGpx };
 })();
