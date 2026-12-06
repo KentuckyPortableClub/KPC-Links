@@ -19,7 +19,7 @@
   function jz(u) { return j(u).then(function (d) { if (d || typeof DecompressionStream === 'undefined') return d;
     return fetch(u + '.gz', { cache: 'no-cache' }).then(function (r) { if (!r.ok) return null; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); }).catch(function () { return null; }); }); }
   var SHORT = '⚠️ Parks\' boundaries may overlap here, but we can\'t confirm it. Check both official boundary maps and make your own call before you count it.';   /* Brandon Oct 27 4:23 PM: 'Say this instead' */
-  var YD = 1.09361, FT = 3.28084, BAND = 30.48, COL = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#8E6CEF', '#9A9A9A', '#F0E442', '#E69F00'];   /* Brandon Oct 27 3:04 PM: no gold/orange for the first parks: gold is the overlap */
+  var YD = 1.09361, FT = 3.28084, COL = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#8E6CEF', '#9A9A9A', '#F0E442', '#E69F00'];   /* Brandon Oct 27 3:04 PM: no gold/orange for the first parks: gold is the overlap */
   var DASH = ['', '12 6', '3 6', '12 6 3 6', '2 8', '18 6 4 6 4 6', '8 4', '1 5 9 5', '22 8'];
   var APX_COL = ['#B85C38', '#3D5A80', '#6B4C9A', '#8A5A00', '#4A6B4A', '#7A3D5C'];  /* distinct from confirmed park colors and from gold overlap */
   var APX_NOTE = 'Not the official boundary. We believe this is a 2-fer, but it needs more research.';
@@ -32,12 +32,6 @@
   function pip(lon, lat, ring) { var c = false; for (var i = 0, k = ring.length - 1; i < ring.length; k = i++) { var a = ring[i], b = ring[k]; if ((a[1] > lat) !== (b[1] > lat) && lon < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function dseg(p, a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1); t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
   function edgeM(lon, lat, pts, closed) { var P = mxy(lat), p = P.f([lon, lat]), m = 1e12; for (var i = 0; i < pts.length - 1 + (closed ? 1 : 0); i++) { var a = P.f(pts[i]), b = P.f(pts[(i + 1) % pts.length]); m = Math.min(m, dseg(p, a, b)); } return m; }
-  function bandRing(line) {   /* the 100-ft zone along a line, as a ring */
-    var P = mxy(line[0][1]), L = [], R = [], pts = line.map(P.f);
-    for (var i = 0; i < pts.length; i++) { var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-      L.push(P.b([pts[i][0] + nx * BAND, pts[i][1] + ny * BAND])); R.unshift(P.b([pts[i][0] - nx * BAND, pts[i][1] - ny * BAND])); }
-    return L.concat(R);
-  }
   function miles(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
 
   /* ---------- data: regions → rows ---------- */
@@ -351,11 +345,23 @@
     }
     out.push(out[0]); return out;
   }
-  function patchRings(g) { var out = []; visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
+  /* the outer rings of the trail's exported band pieces that touch a stretch (kpc-ky-export.js; one piece per 0.1-degree cell) */
+  function bandRingsAt(g, x) {
+    var KE = window.KPCKyExport; if (!KE || !KE.bandsNow) return [];
+    var bx = [180, 90, -180, -90]; x.shape.forEach(function (q) { bx[0] = Math.min(bx[0], q[0]); bx[1] = Math.min(bx[1], q[1]); bx[2] = Math.max(bx[2], q[0]); bx[3] = Math.max(bx[3], q[1]); });
+    var out = [];
+    (g.refs || []).forEach(function (r) { KE.bandsNow(r).forEach(function (f) { var G = f.geometry, polys = G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : [];
+      polys.forEach(function (pg) { var o = pg[0] || [], hit = o.some(function (q) { return q[0] >= bx[0] - 0.01 && q[0] <= bx[2] + 0.01 && q[1] >= bx[1] - 0.01 && q[1] <= bx[3] + 0.01; }) || x.shape.some(function (q) { return pip(q[0], q[1], o); }); if (hit) out.push(o); }); }); });
+    return out;
+  }
+  function patchRings(g) { var out = [], seenB = {}; visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
     if (x.water_route && x.shape.length > 3) { var rg = x.shape.slice(), a0 = rg[0], z0 = rg[rg.length - 1]; if (a0[0] !== z0[0] || a0[1] !== z0[1]) rg.push(a0); out.push({ s: x, ring: rg, line: null, bank: true }); return; }   /* the bank strip, as saved */
-    if (x.kind === 'trail' || x.kind === 'river') { var band = bandRing(x.shape), z = (x.zone || []).filter(function (r) { return r && r.length > 2; });
-      if (z.length) z.forEach(function (r, i) { out.push({ s: x, ring: r, line: x.shape, band: band, zone: true, first: i === 0 }); });
-      else out.push({ s: x, ring: band, line: x.shape, band: band, first: true }); }
+    if (x.kind === 'trail' || x.kind === 'river') { var z = (x.zone || []).filter(function (r) { return r && r.length > 2; });   /* the overlap = the row's exported zone; the site builds no band */
+      if (z.length) { z.forEach(function (r, i) { out.push({ s: x, ring: r, line: x.shape, zone: true, first: i === 0 }); }); return; }
+      /* no zone saved: the trail's exported band pieces at this stretch (clipped on screen to the other park, clipTrail); the map fits to the stretch itself */
+      var fb = bandRingsAt(g, x);
+      if (fb.length) { fb.forEach(function (r, i) { var k = JSON.stringify(r[0]) + r.length; out.push({ s: x, ring: r, line: x.shape, fit: x.shape, bandfb: true, hide: !!seenB[k], first: i === 0 }); seenB[k] = 1; }); return; }
+      out.push({ s: x, ring: x.shape, line: x.shape, noband: true, first: true }); }
     else out.push({ s: x, ring: x.lines ? onEdges(x.shape, x.lines) : x.shape, line: null }); }); }); return out; }
   function openRow(key) {
     if (!window.L && (openRow.tries = (openRow.tries || 0) + 1) < 40) { setTimeout(function () { openRow(key); }, 250); return; }   // the map library is still loading
@@ -368,24 +374,24 @@
     /* Brandon Oct 27 5:59 PM (Pine Mountain trail + Jefferson NF WMA opened zoomed out with the overlap in a corner): fit to the MAIN
        place only (the biggest, first in the list), so it sits zoomed in, in the middle; the other stretches/places are still drawn */
     var main = visiblePatches(g)[0], b = L.latLngBounds([]);
-    cur.rings.forEach(function (x) { if (x.s === main) x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); });
-    if (!b.isValid()) cur.rings.forEach(function (x) { x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); });
+    cur.rings.forEach(function (x) { if (x.s === main) (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); });
+    if (!b.isValid()) cur.rings.forEach(function (x) { (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); });
     /* the map was hidden in the LIST tab (size 0), so Leaflet fitted to nothing and showed the whole world: size it first, fit again once shown */
     cur.fit = b;
     /* Brandon Oct 27 6:03 PM ('would it be better with several overlaps to show them all'): open on the main one, and a button on the map
        flips to all of them and back */
-    var all = L.latLngBounds([]); cur.rings.forEach(function (x) { x.ring.forEach(function (p) { all.extend([p[1], p[0]]); }); }); cur.fitAll = all; cur.wide = false; cur.pi = Math.max(0, cur.rings.findIndex(function (x) { return x.s === main; }));
+    var all = L.latLngBounds([]); cur.rings.forEach(function (x) { (x.fit || x.ring).forEach(function (p) { all.extend([p[1], p[0]]); }); }); cur.fitAll = all; cur.wide = false; cur.pi = Math.max(0, cur.rings.findIndex(function (x) { return x.s === main; }));
     zoomBtn();
     var mz = openRow.maxZ || 17; openRow.maxZ = 0;   // Oct 28 (Brandon: 'super zoomed in'): open at 17 at most (16 from the state map)
     if (b.isValid()) { map.invalidateSize(); map.fitBounds(b.pad(0.04), { maxZoom: mz, animate: false }); setTimeout(function () { if (cur === g) { map.invalidateSize(); map.fitBounds(b.pad(0.04), { maxZoom: mz, animate: false }); } }, 120); }
     try { history.replaceState(null, '', '?region=' + encodeURIComponent(REG.id) + '&id=' + encodeURIComponent(key)); } catch (e) {}
     $('ovReport').href = reportUrl(g);
-    loadOutlines(g).then(function () { if (cur !== g) return; animate(); sharpen(g); });
+    loadOutlines(g).then(function () { if (cur !== g) return; cur.rings = patchRings(g); zoomBtn(); animate(); sharpen(g); });   // the exported bands are in now: the patches can use them
     draw();
   }
   /* Brandon Oct 27 6:11 PM: 'add in the same button if it has several overlaps look at next section': ◀ 1 OF 3 ▶ steps through each
      place / stretch (biggest first), 🔭 ALL shows every one. Taps on the bar never reach the map (it used to pop up the land card). */
-  function ringB(x) { var b = L.latLngBounds([]); x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); return b; }
+  function ringB(x) { var b = L.latLngBounds([]); (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); return b; }
   function zoomBtn() {
     var bt = $('ovZoomAll');
     if (!bt) { bt = document.createElement('div'); bt.id = 'ovZoomAll'; bt.className = 'ov-zall'; $('ovMap').parentNode.appendChild(bt);
@@ -431,25 +437,9 @@
       if (G.type === 'Polygon') return hits(G.coordinates) ? f : null;
       return f; }).filter(Boolean);
   }
-  function lineBand(g, p) {   // a line park: its zone is the 100-ft band, drawn from the patch itself
-        /* Nov 1 (Brandon: 'all trails it might not show the boundaries'): the trail's OWN 100-ft band near the spot, from its official line
-           file (KPC-Data data/trails/<ref>.json), drawn as that park's outline; the count still uses the patch */
-        var bb = [180, 90, -180, -90]; patchRings(g).forEach(function (x) { x.ring.forEach(function (q) { bb[0] = Math.min(bb[0], q[0]); bb[1] = Math.min(bb[1], q[1]); bb[2] = Math.max(bb[2], q[0]); bb[3] = Math.max(bb[3], q[1]); }); });
-        if (bb[0] > bb[2]) return Promise.resolve();
-        var pad = Math.max(0.02, 0.75 * Math.max(bb[2] - bb[0], bb[3] - bb[1])), BX = [bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad];
-        var base = String((CFG && CFG.base) || '../KPC-Data/data/fers/').replace(/fers\/?$/, 'trails/');
-        return j(base + p.ref + '.json').then(function (d) {
-          var gs = d ? (d.features ? d.features.map(function (f) { return f.geometry; }) : [d.geometry || d]) : [], out = [];
-          gs.forEach(function (G) { if (!G) return; var ls = G.type === 'LineString' ? [G.coordinates] : G.type === 'MultiLineString' ? G.coordinates : [];
-            ls.forEach(function (l) { var run = [];
-              var flush = function () { if (run.length > 1) out.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [bandRing(run).concat([bandRing(run)[0]])] } }); run = []; };
-              l.forEach(function (q) { if (q[0] >= BX[0] && q[0] <= BX[2] && q[1] >= BX[1] && q[1] <= BX[3]) run.push(q); else flush(); }); flush(); }); });
-          p.fsAll = out; p.fs = out; }).catch(function () {}); }
   function loadOutlines(g) {
     var B = window.KPCB; if (!B) return Promise.resolve();
     return Promise.all(parks.map(function (p) {
-      var trailPatch = g.patches.some(function (s) { return s.kind === 'trail' && s.line_source && s.line_source[p.ref]; });
-      if (trailPatch) { p.line = true; return lineBand(g, p); }   // a line park: the count uses the patch; its own 100-ft band is drawn (lineBand)
       if (g.patches.some(function (s) { return s.water_route && s.line_source && s.line_source[p.ref]; })) { p.bank = true;   // Oct 31: a water route counts by the bank strip (the patch)
         /* Nov 1 (Brandon: 'shows the border for the WMA but never shows the river trail boundaries'): the route's OWN zone = the land within
            100 ft of the river's edge on both banks, saved by the 2-fer line as route_zone; drawn as that park's outline (does not change the count) */
@@ -457,7 +447,16 @@
         p.fsAll = rz; p.fs = rz; return null; }
       var ky = /^US-/.test(p.ref) && (g.st === 'KY' || /KY/.test(g.st));
       var pr = ky && B.kyFor ? B.kyFor(p.ref) : /^CA-/.test(p.ref) && B.canada ? B.canada(p.ref) : B.usOutline ? B.usOutline(p.ref, nm(g, p.ref), g.best.center[0], g.best.center[1], [String(g.st || '').replace(/^US-/, '')]).then(function (o) { return o && o.fs; }) : Promise.resolve(null);
-      return Promise.resolve(pr).then(function (fs) { p.fsAll = (fs || []).filter(function (f) { return f && f.geometry; }); p.fs = near(g, p.fsAll); }).catch(function () { p.fs = []; p.fsAll = []; });
+      return Promise.resolve(pr).then(function (fs) { p.fsAll = (fs || []).filter(function (f) { return f && f.geometry; });
+        /* a park whose saved outline is only a LINE is a trail park: its zone is the band the PC export carries (kpc-ky-export.js; the site builds none).
+           The band polygons join its features (shaded, drawn, counted by the same code as any area); with no band, p.noBand = true and the map warns */
+        p.line = false; p.noBand = false;
+        var KE = window.KPCKyExport;
+        if (g.trail && ky && p.fsAll.length && p.fsAll.every(function (f) { return /LineString$/.test(f.geometry.type || ''); })) {
+          p.line = true;
+          return (KE ? KE.bandsFor(p.ref) : Promise.resolve([])).then(function (bs) { p.noBand = !bs.length; p.fsAll = p.fsAll.concat(bs); p.fs = near(g, p.fsAll); });
+        }
+        p.fs = near(g, p.fsAll); }).catch(function () { p.fs = []; p.fsAll = []; });
     }));
   }
   /* Brandon Oct 27 2:22 PM: 'slow down the animation': each park fades in over ~1.6 s, 3 s apart, then the overlap patch fades in */
@@ -472,8 +471,7 @@
   function veilOp() { return /satellite|topo|terrain/i.test(baseNow) ? 0.38 : 0.2; }
   function veil(p) {
     var B = window.KPCB, rings = [];
-    if (p.line) cur.rings.forEach(function (x) { if (x.line && x.first) rings.push(x.band || x.ring); });
-    else (p.fsAll || p.fs || []).forEach(function (f) { try { (B && B.ringsOf ? B.ringsOf(f.geometry) : []).forEach(function (poly) { poly.forEach(function (r) { rings.push(r); }); }); } catch (e) {} });
+    (p.fsAll || p.fs || []).forEach(function (f) { try { (B && B.ringsOf ? B.ringsOf(f.geometry) : []).forEach(function (poly) { poly.forEach(function (r) { rings.push(r); }); }); } catch (e) {} });
     if (!rings.length) return null;
     var c = map.getCenter(), box = [[c.lat - 3, c.lng - 4], [c.lat - 3, c.lng + 4], [c.lat + 3, c.lng + 4], [c.lat + 3, c.lng - 4]];
     return L.polygon([box].concat(rings.map(function (r) { return r.map(function (q) { return [q[1], q[0]]; }); })), { stroke: false, fillColor: '#000', fillOpacity: veilOp(), interactive: false, fillRule: 'evenodd' });
@@ -527,6 +525,7 @@
     (d.type === 'FeatureCollection' ? d.features || [] : [d]).forEach(function (f) { add(f.geometry || f); }); return L0; }
   function draw() {
     if (!map || !cur) return; gAll.clearLayers();
+    if (window.KPCKyExport) KPCKyExport.warn(map, parks.filter(function (p) { return p.on && p.noBand; }).map(function (p) { return { ref: p.ref, name: nm(cur, p.ref) }; }));   /* a trail park with no exported band: say so on the map */
     var act = !mode;   /* in pin / measure mode the shapes let the tap through to the map */
     var hasLines = liveLines().length > 0;
     if (shade && step > 0 && (look === 1 || look === 4)) parks.forEach(function (p, i) { if (!p.on || i >= step) return; var v = veil(p); if (v) gAll.addLayer(v); });
@@ -536,7 +535,7 @@
       var cls = fading && i === step - 1 ? 'ov-in' : '';
       (p.fs || []).forEach(function (f) {
         if (look === 2 || look === 3) { tint(p, f, cls, act); return; }
-        var gl = L.geoJSON(f, { style: { color: p.c, weight: p.apx ? 1.5 : 3, opacity: hasLines ? 0.35 : 1, dashArray: p.dash, fillColor: p.c, fillOpacity: shade ? 0 : (p.apx ? 0.05 : 0.08), className: cls + (p.apx ? ' ov-apx' : '') }, interactive: act }).bindPopup(parkPop(p)); gAll.addLayer(gl); p._g.push(gl); });
+        var gl = L.geoJSON(f, { style: (p.line && /Polygon$/.test(f.geometry.type)) ? { color: p.c, weight: 2, opacity: 1, dashArray: p.dash, fillColor: p.c, fillOpacity: 0.25, className: cls } : { color: p.c, weight: p.apx ? 1.5 : 3, opacity: hasLines ? 0.35 : 1, dashArray: p.dash, fillColor: p.c, fillOpacity: shade ? 0 : (p.apx ? 0.05 : 0.08), className: cls + (p.apx ? ' ov-apx' : '') }, interactive: act }).bindPopup(parkPop(p)); gAll.addLayer(gl); p._g.push(gl); });
       /* Brandon Oct 27 5:29 PM ('the overlap lines … do not look like they follow the boundary lines'): the gold border is cut from the agency's
          LIVE full-detail map, the park lines above are our saved copy (a few yards different, up to ~20). When the data carries the live
          edges near the spot (s.lines {ref: [[[lon,lat]…]…]}, chat 2), they are drawn bold and the saved copy goes faint. */
@@ -545,10 +544,9 @@
       srcLines(p.ref).forEach(function (o) { [].concat.apply([], geoLines(o.d).map(near)).forEach(function (ln) { gAll.addLayer(L.polyline(ln.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 2, opacity: 0.95, dashArray: '2 6', className: cls, interactive: act })
         .bindPopup('<b>' + esc(p.ref) + ' · ' + esc(nm(cur, p.ref)) + '</b><br>' + esc(o.note.charAt(0).toUpperCase() + o.note.slice(1)) + (o.by ? ' (' + esc(o.by) + ')' : '') + '. The 100-ft band follows the river bank / trail on the agency map; check the official map.')); }); });
       liveLines().forEach(function (x) { (x[p.ref] || []).forEach(function (ln) { gAll.addLayer(L.polyline(ln.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls, interactive: false })); }); });
-      if (p.line) cur.rings.forEach(function (x) { if (x.line && x.first) { gAll.addLayer(L.polygon((x.band || x.ring).map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 1, fillColor: p.c, fillOpacity: 0.18, dashArray: '4 4', className: cls + ' ov-tclip ov-band', interactive: act }).bindPopup(parkPop(p)));
-        gAll.addLayer(L.polyline(x.line.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls })); } });
+      if (p.line) cur.rings.forEach(function (x) { if (x.line && x.first) gAll.addLayer(L.polyline(x.line.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls })); });   /* the trail line, on top of its band */
     });
-    if (step > parks.length && OVON) cur.rings.forEach(function (x) {
+    if (step > parks.length && OVON) cur.rings.forEach(function (x) { if (x.hide) return;   // the same band piece is drawn once
       var ll = x.ring.map(function (q) { return [q[1], q[0]]; }), fc = (fading ? ' ov-in-patch' : '') + (x.line && !x.zone ? ' ov-tclip' : '');
       if (look === 1) gAll.addLayer(L.polygon(ll, { color: '#b8860b', weight: 2, fillColor: '#ffd34d', fillOpacity: 0.6, className: fc, interactive: act }).bindPopup(patchPop(x.s)));
       else if (look === 2) { gAll.addLayer(L.polygon(ll, { color: '#ffffff', weight: 8, opacity: 0.95, fillOpacity: 0, className: fc, interactive: false })); gAll.addLayer(L.polygon(ll, { color: '#111', weight: 3, dashArray: '10 6', fill: true, fillOpacity: 0, className: fc, interactive: act }).bindPopup(patchPop(x.s))); }
@@ -573,7 +571,7 @@
     return '<p style="margin:8px 0 0"><a target="_blank" rel="noopener" href="kpc-planner-us.html?t=' + encodeURIComponent(t) + '">🧭 OPEN IN KPC TRIP PLANNER</a> · <a href="#" onclick="var t=\'' + lat.toFixed(6) + ', ' + lon.toFixed(6) + '\';try{navigator.clipboard.writeText(t);this.textContent=\'COPIED: \'+t}catch(e){prompt(\'Copy the GPS:\',t)}return false">📋 COPY GPS</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + lat.toFixed(5) + ',' + lon.toFixed(5) + '">DIRECTIONS</a></p>';
   }
   function landAt(lat, lon) {
-    var B = window.KPCB, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); if (q.line) return cur.rings.some(function (x) { return x.line && pip(lon, lat, x.band || x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
+    var B = window.KPCB, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
     var inN = parks.filter(function (q, i) { return ins[i]; }), outN = parks.filter(function (q, i) { return ins[i] === false; }), unk = ins.some(function (x) { return x === null; });
     var t = !inN.length ? '<b style="color:#7a1d0e">⛔ Not park land on our maps.</b><br>None of these parks owns or manages this spot: it is private property or another owner\'s land' + (unk ? '' : ', even if it sits inside a park\'s outer line') + '. Do not set up here.'
       : !outN.length ? '<b style="color:#1d5a3a">✅ ' + (parks.some(function (q) { return q.line || q.bank; }) ? 'Inside every park\'s zone by our maps (the 100-ft band counts for a trail or river).' : 'Inside both outlines by our maps.') + '</b><br>' + inN.map(function (q) { return esc(q.ref); }).join(' + ')
@@ -611,7 +609,7 @@
   function status(p, acc, isPin) {
     if (!cur) return; var lat = p[0], lon = p[1], g = $('ovGps'), cls = 'out', t = '', body = '', who = isPin ? 'the pin' : 'you', look = isPin ? ' looks' : ' look';
     var inPatch = null, dPatch = 1e12; cur.rings.forEach(function (x) { var inn = pip(lon, lat, x.ring), d = edgeM(lon, lat, x.ring, true); if (inn && !inPatch) inPatch = x; dPatch = Math.min(dPatch, d); });
-    var B = window.KPCB, n = parks.length, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); if (q.line) return cur.rings.some(function (x) { return x.line && pip(lon, lat, x.band || x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
+    var B = window.KPCB, n = parks.length, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
     var known = ins.filter(function (x) { return x !== null; }).length, k = ins.filter(Boolean).length, accM = acc / YD;
     if (inPatch) {
       if (accM > dPatch) { cls = 'edge'; t = '⚠️ TOO CLOSE TO THE EDGE TO TELL'; body = 'GPS is good to about ±' + Math.round(acc) + ' yards and the edge of the lit patch is ' + Math.round(dPatch * YD) + ' yards away. Step farther in; we never guess.'; }
