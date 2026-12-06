@@ -29,16 +29,17 @@
      in MAINT sends guests AND members to kpc-maintenance.html; the tool's own files are untouched. To bring a tool back, take its
      name out of MAINT (empty list = all back). Test browsers and the bots (navigator.webdriver) still open the real tool. */
   /* Dec 4 2026 (KPC owner): Park Commander (finder.html) is back: Kentucky's map files were checked park by park and released. */
+  /* Dec 6 2026 (Brandon): Map Rep Tool Box (club room card) and the Map Rep password page are open again. */
   /* Dec 6 2026: US Trip Planner and Park Overlap Finder are open again. They read the Kentucky website-export files. */
   var MAINT = ['kpc-park-control.html', 'kpc-planner.html',
     /* Brandon Nov 20 2026 7:56 AM: 'hide every card or tool that uses the maps'. Every tool that draws the park maps (the released
        outlines, the land layer, the key or 2-fers) is down for guests AND members, and every link or card to it is hidden (locked()
        and fix() below). Bringing one back = take its name out of this list. */
     'kpc-access-finder.html', 'kpc-access-finder-classic.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-info.html', 'kpc-park-sheet.html',
-    'kpc-overlap-preview.html', 'kpc-multi-park-spots.html', 'kpc-maprep.html',
+    'kpc-overlap-preview.html', 'kpc-multi-park-spots.html',
     'kpc-rare.html', 'kpc-sota.html', 'kpc-lookup.html', 'kpc-map-coverage.html'];
   /* Two members' map tools that no site file may name (they are shared by hand; their own tests check it) are matched by pattern. */
-  var MAINT_RX = /^kpc-map(rep-reps|-placer)\.html$/;
+  var MAINT_RX = /^kpc-map-placer\.html$/;
   function isDown(f) { return MAINT.indexOf(f) >= 0 || MAINT_RX.test(f); }
   /* The same order, for what sits INSIDE a page that stays up (Brandon Nov 20 8:12 AM: 'hide'): hidden outright, no note. The maps in
      the Club Room and the POTA guide, and every 2-fer note, badge, list and index (campground and park-note cards, the guide, the Club
