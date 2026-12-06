@@ -1,32 +1,20 @@
 {
  "open": [
-  "KPC-Data/kpc-answer-sheet-check.yml",
   "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-convert-layers.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
-  "KPC-Data/kpc-detective.yml",
-  "KPC-Data/kpc-engine.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-fetch-files.yml",
-  "KPC-Data/kpc-flow.yml",
-  "KPC-Data/kpc-hardlook.yml",
-  "KPC-Data/kpc-helpers.yml",
-  "KPC-Data/kpc-map-pictures.yml",
-  "KPC-Data/kpc-pages-sync.yml",
-  "KPC-Data/kpc-park-pages.yml",
-  "KPC-Data/kpc-picture-trace.yml",
-  "KPC-Data/kpc-quality-sample.yml",
-  "KPC-Data/kpc-scoreboard.yml",
   "KPC-Data/kpc-storage.yml",
-  "KPC-Data/kpc-watch.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-youtube-comments.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
+  "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-band-alerts.yml",
+  "kpc-boards.yml",
   "kpc-bot-queue.yml",
-  "kpc-discord-watch.yml",
-  "kpc-hunters.json",
-  "kpc-park-alerts.yml",
-  "kpc-pota-discord.yml",
+  "kpc-discord-relay.yml",
+  "kpc-fb-comments.yml",
+  "kpc-hunters.yml",
+  "kpc-watchdog.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
@@ -373,20 +361,34 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Public_Fishing_Access_Sites/FeatureServer/28",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
+  "out:missing:D:data/truth",
   "pages-deploy.yml",
   "refs:gone:CA-ON:CA-6621",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
+  "refs:gone:US-NV:US-13465,US-13477,US-13479",
   "refs:gone:US-TN:US-7566",
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
+  "site:jserr:finder.html:desktop",
+  "site:jserr:finder.html:phone",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-05T18:25+00:00",
+ "checked": "2026-12-06T12:29+00:00",
  "weekly": {
   "site": {
    "part": "site",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "problems": [
+    {
+     "key": "site:jserr:finder.html:phone",
+     "chat": 2,
+     "msg": "finder.html (phone): JavaScript error: t is not defined"
+    },
+    {
+     "key": "site:jserr:finder.html:desktop",
+     "chat": 2,
+     "msg": "finder.html (desktop): JavaScript error: t is not defined"
+    },
     {
      "key": "site:wide:kpc-live.html:desktop",
      "chat": 1,
@@ -395,14 +397,14 @@
    ],
    "notes": [],
    "ok": [
-    "62 public pages opened as a guest at phone width (390px)",
+    "63 public pages opened as a guest at phone width (390px)",
     "members door checked on M-eb1a (members page), M-04b8 (members page), M-cbb8 (members page), M-e281 (members page)",
-    "62 public pages opened as a guest at desktop width (1280px)"
+    "63 public pages opened as a guest at desktop width (1280px)"
    ]
   },
   "refs": {
    "part": "refs",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "problems": [
     {
      "key": "refs:gone:CA-ON:CA-6621",
@@ -420,6 +422,11 @@
      "msg": "CA-SP: 1 park number(s) POTA no longer lists, still in our data: CA-0122 (answer key)"
     },
     {
+     "key": "refs:gone:US-NV:US-13465,US-13477,US-13479",
+     "chat": 2,
+     "msg": "US-NV: 3 park number(s) POTA no longer lists, still in our data: US-13465 (answer key), US-13477 (answer key), US-13479 (answer key)"
+    },
+    {
      "key": "refs:gone:US-TN:US-7566",
      "chat": 2,
      "msg": "US-TN: 1 park number(s) POTA no longer lists, still in our data: US-7566 (answer key)"
@@ -433,16 +440,28 @@
    "notes": [
     {
      "chat": 2,
+     "msg": "US-FL: 1 name(s) differ from POTA (renamed or spelled differently): US-4619 ours \"Deep Creek State Forest\" / POTA \"Nocatee Wilderness Preserve\""
+    },
+    {
+     "chat": 2,
      "msg": "US-HI: 1 name(s) differ from POTA (renamed or spelled differently): US-0121 ours \"Kure Atoll\" / POTA \"Kure Atoll State Wildlife Area\""
+    },
+    {
+     "chat": 2,
+     "msg": "US-LA: 3 name(s) differ from POTA (renamed or spelled differently): US-10456 ours \"Esler Field Wildlife Management Area\" / POTA \"Camp Beauregard Wildlife Management Area\"; US-10563 ours \"Fort Johnson-Vernon Wildlife Management Area\" / POTA \"Fort Polk-Vernon Wildlife Management Area\"; US-4072 ours \"Fort Johnson North Wildlife Management Area\" / POTA \"Fort Polk North Wildlife Management Area\""
+    },
+    {
+     "chat": 2,
+     "msg": "US-MT: 1 name(s) differ from POTA (renamed or spelled differently): US-12925 ours \"Thoreau State Beach\" / POTA \"Thibodeau State Fish and Wildlife Area\""
     }
    ],
    "ok": [
-    "18960 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
+    "18967 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
    ]
   },
   "links": {
    "part": "links",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "problems": [
     {
      "key": "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
@@ -501,11 +520,32 @@
      "confirmed": true
     },
     {
+     "key": "links:https://gis.grey.ca/server/rest/services/Public/Service_ConservationAuthorities/MapServer/3",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://gis.grey.ca/server/rest/services/Public/Service_ConservationAuthorities/MapServer/3 → server error: User couldn't access this resource 'public/service_conservat",
+     "confirmed": false
+    },
+    {
+     "key": "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0 → server error: Token Required",
+     "confirmed": false
+    },
+    {
      "key": "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9 → server error: Service not found",
      "confirmed": true
+    },
+    {
+     "key": "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
+     "chat": 2,
+     "twice": true,
+     "msg": "trails-layers.json: https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5 → server error: Service Operations/VUEWorks/MapServer not started ",
+     "confirmed": false
     },
     {
      "key": "links:https://ncnhde.natureserve.org/arcgis/rest/services/NC_Public/Managed_Areas/MapServer/0",
@@ -2865,6 +2905,13 @@
      "twice": true,
      "msg": "state-gis.json: https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1 → host not answering",
      "confirmed": true
+    },
+    {
+     "key": "links:https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11 → not a map-server answer",
+     "confirmed": false
     }
    ],
    "notes": [
@@ -2894,7 +2941,7 @@
     }
    ],
    "ok": [
-    "305 of 656 map-server / data addresses answered"
+    "301 of 656 map-server / data addresses answered"
    ]
   }
  },
@@ -2907,7 +2954,10 @@
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_WildScenicRiverSegments_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_WildScenicRiverSegments_01/MapServer/1",
+  "links:https://gis.grey.ca/server/rest/services/Public/Service_ConservationAuthorities/MapServer/3",
+  "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
   "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
+  "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
   "links:https://ncnhde.natureserve.org/arcgis/rest/services/NC_Public/Managed_Areas/MapServer/0",
   "links:https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/NYS_Park_Polygons/FeatureServer/0",
   "links:https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/NY_State_Park_Facilities/FeatureServer/0",
@@ -3244,7 +3294,8 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Parking_Areas/FeatureServer/38",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Public_Fishing_Access_Sites/FeatureServer/28",
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
-  "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1"
+  "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
+  "links:https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11"
  ],
  "sizes": {
   "L:kpc-hunters.json": {
@@ -3263,7 +3314,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10198033
+   "b": 10200816
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3299,10 +3350,10 @@
    "b": 20792
   },
   "L:kpc-special-events.json": {
-   "b": 17747
+   "b": 16319
   },
   "L:kpc-youtube.json": {
-   "b": 2948
+   "b": 2947
   },
   "L:kpc-conditions.json": {
    "b": 11265
@@ -3326,7 +3377,7 @@
    "b": 5358732
   },
   "D:data/wwff": {
-   "b": 11785645
+   "b": 11789217
   },
   "D:data/review/scoreboard.json": {
    "b": 137418
@@ -3341,7 +3392,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 168280
+   "b": 168281
   },
   "D:data/intake": {
    "b": 39695215,
