@@ -29,7 +29,7 @@ if pw:
 # not linked from anywhere public; the Club Room card is unchanged but tappable
 links = subprocess.run(['git', 'grep', '-l', 'kpc-maprep-reps.html', '--', '*.html', '*.js'], cwd=ROOT, capture_output=True, text=True).stdout.split()
 check([x for x in links if x != 'kpc-maprep-gate.js'] == [], 'no page links to the reps page (share the link by hand): ' + ' '.join(links))
-check('class="cr-app cr-tap"' in club and '<a class="cr-main" href="kpc-maprep.html">OPEN TOOL BOX ›</a>' in club and 'CANDIDATES PDF' in club, 'Club Room card: same links, whole card tappable')
+check('class="cr-app cr-tap"' in club and '<a class="cr-main" href="kpc-maprep.html">OPEN TOOL BOX ›</a>' in club and 'CANDIDATES PDF' not in club, 'Club Room card: Tool Box link only (candidates PDF removed Dec 6), whole card tappable')
 check('.cr-tap a.cr-main::after{content:"";position:absolute;inset:0' in club, 'stretched link covers the card; the PDF link stays on top')
 # limited live maps note
 js = """
