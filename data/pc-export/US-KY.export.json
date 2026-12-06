@@ -1,6 +1,34 @@
 {
  "about": "The PC website export of one area: which PC build these files came from.",
  "area": "US-KY",
+ "bands": {
+  "about": "POTA rule 5: a trail or river park counts within 100 ft of its edge. Land stretches: 100 ft each side of the line. Stretches on a river or lake: the water plus 100 ft past each bank. One piece per 0.1-degree cell; draw them all.",
+  "file": "data/bands/US-KY.bands.geojson.gz",
+  "parts": 1,
+  "trails": [
+   {
+    "land_mi": 274.51,
+    "name": "Sheltowee Trace National Recreation Trail",
+    "pieces": 37,
+    "ref": "US-11181",
+    "river_mi": 12.54
+   },
+   {
+    "land_mi": 300.37,
+    "name": "Trail of Tears National Historic Trail",
+    "pieces": 96,
+    "ref": "US-3791",
+    "river_mi": 203.58
+   },
+   {
+    "land_mi": 0.0,
+    "name": "Lewis and Clark National Historic Trail",
+    "pieces": 188,
+    "ref": "US-4572",
+    "river_mi": 827.7
+   }
+  ]
+ },
  "build": "2026-12-05-223858",
  "counts": {
   "outlined": 195,
@@ -8,6 +36,7 @@
  },
  "decimals": 5,
  "files": {
+  "data/bands/US-KY.bands.geojson.gz": "ac00ba07d820ad4cc8362b0473555d10df3cbf6ed05c8080cf2402e6425cbedc",
   "data/outlines/US-KY.geojson.gz": "9f31598476ed1586e5d6996684766bacb75efb51e260e0dd4d5a45541b5ff863",
   "data/outlines/US-KY.p2.geojson.gz": "19bee9cefa68722ca9c0dabd8aed060a3747f7fb476708063401ec471fda6df1",
   "data/outlines/US-KY.p3.geojson.gz": "5e0d8dbc91db969ed5810fd876af7d0a2ae6ddcf8aa987423000bcc155b843eb",
@@ -17,7 +46,7 @@
  "format": 1,
  "key_fingerprint": "7f6b9911c2f7490eea33f3e11b354fc7144bb794f1004d2b2820102d4d233326",
  "key_made": "2026-12-05T22:28:45-06:00",
- "made": "2026-12-05T23:35:07-06:00",
+ "made": "2026-12-06T09:45:39-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,

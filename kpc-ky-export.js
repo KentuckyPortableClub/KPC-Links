@@ -178,6 +178,7 @@
     features: features,
     draw: draw,
     bandsFor: bandsFor,
+    bandsNow: function (ref) { return bandFs.filter(function (b) { return b.properties.ref === ref; }); },   // already loaded (sync); [] before load()
     missingBands: missingBands,
     warn: warn,
     config: function () { return cfg; },

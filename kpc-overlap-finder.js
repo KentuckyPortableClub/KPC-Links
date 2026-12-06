@@ -345,11 +345,23 @@
     }
     out.push(out[0]); return out;
   }
-  function patchRings(g) { var out = []; visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
+  /* the outer rings of the trail's exported band pieces that touch a stretch (kpc-ky-export.js; one piece per 0.1-degree cell) */
+  function bandRingsAt(g, x) {
+    var KE = window.KPCKyExport; if (!KE || !KE.bandsNow) return [];
+    var bx = [180, 90, -180, -90]; x.shape.forEach(function (q) { bx[0] = Math.min(bx[0], q[0]); bx[1] = Math.min(bx[1], q[1]); bx[2] = Math.max(bx[2], q[0]); bx[3] = Math.max(bx[3], q[1]); });
+    var out = [];
+    (g.refs || []).forEach(function (r) { KE.bandsNow(r).forEach(function (f) { var G = f.geometry, polys = G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : [];
+      polys.forEach(function (pg) { var o = pg[0] || [], hit = o.some(function (q) { return q[0] >= bx[0] - 0.01 && q[0] <= bx[2] + 0.01 && q[1] >= bx[1] - 0.01 && q[1] <= bx[3] + 0.01; }) || x.shape.some(function (q) { return pip(q[0], q[1], o); }); if (hit) out.push(o); }); }); });
+    return out;
+  }
+  function patchRings(g) { var out = [], seenB = {}; visiblePatches(g).forEach(function (s) { [s].concat(s._kids || []).forEach(function (x) { if (!x.shape || x.shape.length < 2) return;
     if (x.water_route && x.shape.length > 3) { var rg = x.shape.slice(), a0 = rg[0], z0 = rg[rg.length - 1]; if (a0[0] !== z0[0] || a0[1] !== z0[1]) rg.push(a0); out.push({ s: x, ring: rg, line: null, bank: true }); return; }   /* the bank strip, as saved */
-    if (x.kind === 'trail' || x.kind === 'river') { var z = (x.zone || []).filter(function (r) { return r && r.length > 2; });   /* the overlap = the exported zone; the site builds no band. No zone saved: the stretch's own line is all there is (warned on the map) */
-      if (z.length) z.forEach(function (r, i) { out.push({ s: x, ring: r, line: x.shape, zone: true, first: i === 0 }); });
-      else out.push({ s: x, ring: x.shape, line: x.shape, noband: true, first: true }); }
+    if (x.kind === 'trail' || x.kind === 'river') { var z = (x.zone || []).filter(function (r) { return r && r.length > 2; });   /* the overlap = the row's exported zone; the site builds no band */
+      if (z.length) { z.forEach(function (r, i) { out.push({ s: x, ring: r, line: x.shape, zone: true, first: i === 0 }); }); return; }
+      /* no zone saved: the trail's exported band pieces at this stretch (clipped on screen to the other park, clipTrail); the map fits to the stretch itself */
+      var fb = bandRingsAt(g, x);
+      if (fb.length) { fb.forEach(function (r, i) { var k = JSON.stringify(r[0]) + r.length; out.push({ s: x, ring: r, line: x.shape, fit: x.shape, bandfb: true, hide: !!seenB[k], first: i === 0 }); seenB[k] = 1; }); return; }
+      out.push({ s: x, ring: x.shape, line: x.shape, noband: true, first: true }); }
     else out.push({ s: x, ring: x.lines ? onEdges(x.shape, x.lines) : x.shape, line: null }); }); }); return out; }
   function openRow(key) {
     if (!window.L && (openRow.tries = (openRow.tries || 0) + 1) < 40) { setTimeout(function () { openRow(key); }, 250); return; }   // the map library is still loading
@@ -362,24 +374,24 @@
     /* Brandon Oct 27 5:59 PM (Pine Mountain trail + Jefferson NF WMA opened zoomed out with the overlap in a corner): fit to the MAIN
        place only (the biggest, first in the list), so it sits zoomed in, in the middle; the other stretches/places are still drawn */
     var main = visiblePatches(g)[0], b = L.latLngBounds([]);
-    cur.rings.forEach(function (x) { if (x.s === main) x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); });
-    if (!b.isValid()) cur.rings.forEach(function (x) { x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); });
+    cur.rings.forEach(function (x) { if (x.s === main) (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); });
+    if (!b.isValid()) cur.rings.forEach(function (x) { (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); });
     /* the map was hidden in the LIST tab (size 0), so Leaflet fitted to nothing and showed the whole world: size it first, fit again once shown */
     cur.fit = b;
     /* Brandon Oct 27 6:03 PM ('would it be better with several overlaps to show them all'): open on the main one, and a button on the map
        flips to all of them and back */
-    var all = L.latLngBounds([]); cur.rings.forEach(function (x) { x.ring.forEach(function (p) { all.extend([p[1], p[0]]); }); }); cur.fitAll = all; cur.wide = false; cur.pi = Math.max(0, cur.rings.findIndex(function (x) { return x.s === main; }));
+    var all = L.latLngBounds([]); cur.rings.forEach(function (x) { (x.fit || x.ring).forEach(function (p) { all.extend([p[1], p[0]]); }); }); cur.fitAll = all; cur.wide = false; cur.pi = Math.max(0, cur.rings.findIndex(function (x) { return x.s === main; }));
     zoomBtn();
     var mz = openRow.maxZ || 17; openRow.maxZ = 0;   // Oct 28 (Brandon: 'super zoomed in'): open at 17 at most (16 from the state map)
     if (b.isValid()) { map.invalidateSize(); map.fitBounds(b.pad(0.04), { maxZoom: mz, animate: false }); setTimeout(function () { if (cur === g) { map.invalidateSize(); map.fitBounds(b.pad(0.04), { maxZoom: mz, animate: false }); } }, 120); }
     try { history.replaceState(null, '', '?region=' + encodeURIComponent(REG.id) + '&id=' + encodeURIComponent(key)); } catch (e) {}
     $('ovReport').href = reportUrl(g);
-    loadOutlines(g).then(function () { if (cur !== g) return; animate(); sharpen(g); });
+    loadOutlines(g).then(function () { if (cur !== g) return; cur.rings = patchRings(g); zoomBtn(); animate(); sharpen(g); });   // the exported bands are in now: the patches can use them
     draw();
   }
   /* Brandon Oct 27 6:11 PM: 'add in the same button if it has several overlaps look at next section': ◀ 1 OF 3 ▶ steps through each
      place / stretch (biggest first), 🔭 ALL shows every one. Taps on the bar never reach the map (it used to pop up the land card). */
-  function ringB(x) { var b = L.latLngBounds([]); x.ring.forEach(function (p) { b.extend([p[1], p[0]]); }); return b; }
+  function ringB(x) { var b = L.latLngBounds([]); (x.fit || x.ring).forEach(function (p) { b.extend([p[1], p[0]]); }); return b; }
   function zoomBtn() {
     var bt = $('ovZoomAll');
     if (!bt) { bt = document.createElement('div'); bt.id = 'ovZoomAll'; bt.className = 'ov-zall'; $('ovMap').parentNode.appendChild(bt);
@@ -534,7 +546,7 @@
       liveLines().forEach(function (x) { (x[p.ref] || []).forEach(function (ln) { gAll.addLayer(L.polyline(ln.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls, interactive: false })); }); });
       if (p.line) cur.rings.forEach(function (x) { if (x.line && x.first) gAll.addLayer(L.polyline(x.line.map(function (q) { return [q[1], q[0]]; }), { color: p.c, weight: 3, dashArray: p.dash, className: cls })); });   /* the trail line, on top of its band */
     });
-    if (step > parks.length && OVON) cur.rings.forEach(function (x) {
+    if (step > parks.length && OVON) cur.rings.forEach(function (x) { if (x.hide) return;   // the same band piece is drawn once
       var ll = x.ring.map(function (q) { return [q[1], q[0]]; }), fc = (fading ? ' ov-in-patch' : '') + (x.line && !x.zone ? ' ov-tclip' : '');
       if (look === 1) gAll.addLayer(L.polygon(ll, { color: '#b8860b', weight: 2, fillColor: '#ffd34d', fillOpacity: 0.6, className: fc, interactive: act }).bindPopup(patchPop(x.s)));
       else if (look === 2) { gAll.addLayer(L.polygon(ll, { color: '#ffffff', weight: 8, opacity: 0.95, fillOpacity: 0, className: fc, interactive: false })); gAll.addLayer(L.polygon(ll, { color: '#111', weight: 3, dashArray: '10 6', fill: true, fillOpacity: 0, className: fc, interactive: act }).bindPopup(patchPop(x.s))); }
