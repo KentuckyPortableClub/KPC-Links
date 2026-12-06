@@ -1,8 +1,41 @@
 {
- "updated": "2026-12-05T13:26:47+00:00",
+ "updated": "2026-12-06T13:15:25+00:00",
  "start": "2026-10-21T22:00:00+00:00",
  "days": 7,
  "items": [
+  {
+   "ref": "US-13685",
+   "prog": "pota",
+   "name": "Goat Island Wildlife Management Area",
+   "st": [
+    "NH"
+   ],
+   "la": 43.1254,
+   "lo": -70.8534,
+   "found": "2026-12-06"
+  },
+  {
+   "ref": "US-13684",
+   "prog": "pota",
+   "name": "Blair Bridge Access State Conservation Area",
+   "st": [
+    "MO"
+   ],
+   "la": 36.6544,
+   "lo": -92.2296,
+   "found": "2026-12-06"
+  },
+  {
+   "ref": "US-13683",
+   "prog": "pota",
+   "name": "Catwalk National Recreation Area",
+   "st": [
+    "NM"
+   ],
+   "la": 33.3725,
+   "lo": -108.842,
+   "found": "2026-12-06"
+  },
   {
    "ref": "US-13682",
    "prog": "pota",

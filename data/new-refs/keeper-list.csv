@@ -1,4 +1,7 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13685,Goat Island Wildlife Management Area,43.1254,-70.8534,POTA,new,2026-12-06,47653865670,kpc_new_refs
+US-13684,Blair Bridge Access State Conservation Area,36.6544,-92.2296,POTA,new,2026-12-06,47653865670,kpc_new_refs
+US-13683,Catwalk National Recreation Area,33.3725,-108.842,POTA,new,2026-12-06,47653865670,kpc_new_refs
 US-13682,Pat Fitts Oakwood WMA Wildlife Management Area,33.8693,-91.3824,POTA,new,2026-12-05,47525005315,kpc_new_refs
 US-13681,Sitting Bull Falls National Recreation Area,32.2458,-104.697,POTA,new,2026-12-05,47525005315,kpc_new_refs
 US-13680,Moon Valley Wildlife Management Area,44.1117,-92.6156,POTA,new,2026-12-04,47350436810,kpc_new_refs
