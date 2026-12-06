@@ -10,7 +10,7 @@ def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails += 1
 STAMP = '20261111zr'   # Nov 11 (job 3 loaders, on top of page size): the released copies
-STAMPS = {'kpc-padus-layer.js': '20261115ms'}   # Nov 15 (map store hook): kpc-padus-layer.js bumped alone to 20261115ms
+STAMPS = {'kpc-padus-layer.js': '20261205a'}   # Dec 5: Kentucky from a released US-KY
 CHANGED = ['kpc-us-planner.js', 'kpc-padus-layer.js', 'gis-overlays.js', 'kpc-planner.js', 'kpc-bounds.js', 'kpc-park-control.js', 'kpc-gps-wire.js', 'kpc-offline.js']
 pages = glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '.claude/build/**/*.html'), recursive=True)
 bad = []

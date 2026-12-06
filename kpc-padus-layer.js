@@ -265,15 +265,15 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
     }
     function load(st) {
       st = String(st || '').replace(/^US-/i, '').toUpperCase();
-      if (!st || st === 'KY') return Promise.resolve(null);
+      if (!st || (st === 'KY' && !window.KPCREL)) return Promise.resolve(null);   /* Dec 5: Kentucky only from a RELEASED US-KY (PC export); else null = today */
       if (!cache[st]) {
         cache[st] = (window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
           : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null))
           .then(j => {
             if (!j || !Array.isArray(j.features)) return null;
-            const by = {};
-            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) by[r] = f; });
-            return { features: j.features, by, area: (j.kpc && j.kpc.area) || ('US-' + st) };
+            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line, then its land); by[ref] = the last, as before */
+            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
+            return { features: j.features, by, all, area: (j.kpc && j.kpc.area) || ('US-' + st) };
           })
           .catch(() => null);
       }
@@ -456,7 +456,7 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
       document.head.appendChild(s);
     }
     if (opts.legend !== false) { layer.on('add', () => legend.addTo(map)); layer.on('remove', () => legend.remove()); }
-    if (opts.usOfficial) attachUsOfficial(map, layer, { minz: MINZ_, parksInView: opts.parksInView, onMissing: names => { missingNames = names || []; tellStatus(); } });
+    if (opts.usOfficial) attachUsOfficial(map, layer, { minz: MINZ_, parksInView: opts.parksInView, ky: !opts.kyOfficial, onMissing: names => { missingNames = names || []; tellStatus(); } });   /* Dec 5: Kentucky too (from a released US-KY) when the page does not draw Kentucky's own layers */
     if (opts.kyOfficial) attachKyOfficial(map, layer, opts.kyStart);
     return { layer, legend };
   };
@@ -750,7 +750,7 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
     function statesInView() {
       if (!borders || !borders.length || !map.getBounds) return [];
       const b = map.getBounds(), box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
-      return borders.filter(s => s && s.a && s.a !== 'KY' && hitsBox(s.p, box)).map(s => s);
+      return borders.filter(s => s && s.a && (s.a !== 'KY' || cfg.ky) && hitsBox(s.p, box)).map(s => s);
     }
     let req = 0;
     function refresh() {
@@ -823,10 +823,11 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
         }
         const KO = window.kpcKeyOutlines;
         /* Nov 15: the US state load goes through storeOr(): today's pack unless the display-copy loader wants this area */
+        const miss = s => { if (s.a !== 'KY') missing.push(s.n || s.a); };   /* Dec 5: Kentucky not released yet = no note (as before) */
         const jobs = sts.map(s => (KO ? storeOr('US-' + String(s.a).toUpperCase(), KO.load(s.a)) : Promise.resolve(null)).then(pack => {
-          if (!pack) { missing.push(s.n || s.a); return; }
-          if (addPack(s.a, pack) === false) missing.push(s.n || s.a);
-        }).catch(() => { missing.push(s.n || s.a); }));
+          if (!pack) { miss(s); return; }
+          if (addPack(s.a, pack) === false) miss(s);
+        }).catch(() => { miss(s); }));
         /* Canada: saved per-park files for POTA pins in the viewport (cap so a phone is not asked for thousands). */
         const b = map.getBounds(), c = map.getCenter();
         const CA_CAP = 80;

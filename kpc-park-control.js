@@ -31,13 +31,13 @@
   const GUEST = !!(window.KPCGate && !window.KPCGate.member()), SOON = '2-fer and 3-fer information coming soon!';
   const isPin = t => /^PIN/.test(t.c);
 
-  /* outline color by the layer the piece came from (kpc-bounds.js KY list) */
+  /* outline color by the layer the piece came from (kpc-bounds.js KY list; Dec 5: 'bkey' = an outline from the released key file) */
   const PIECE = f => { const k = f._L && f._L.k, nm = (f.properties || {}).NAME || (f._L && f._L.name) || f._nm || '';
     if (k !== 'bkpc' && /state (resort )?park/i.test(nm)) return { color: '#f0c96b', who: 'State park land' };   // a state park piece kept in another layer (e.g. the WMA file) is still the park
     return k === 'bwma' ? { color: '#4ade80', who: 'Fish & Wildlife (WMA) land' } : k === 'bsnp' || k === 'bsna' ? { color: '#2dd4bf', who: 'Nature preserve land' }
       : k === 'bnps' ? { color: '#60a5fa', who: 'National Park Service' } : k === 'bfws' ? { color: '#5ab0ff', who: 'U.S. Fish & Wildlife' }
       : k === 'bdbnf' ? { color: '#a3e635', dashArray: '3 5', weight: 1.5, who: 'Forest boundary line: not all land inside is public' } : k === 'bdbnfo' ? { color: '#a3e635', fill: true, fillOpacity: .15, who: 'Forest Service-owned land (ownership map, 2015 data)' } : k === 'bwild' ? { color: '#16b3c0', who: 'Wild River corridor' }
-      : k === 'bwilder' ? { color: '#c6e03a', who: 'Wilderness area' } : k === 'bpad' ? { color: '#e8b04a', who: 'Official outline (PAD-US / KY Fish & Wildlife / county parcel)' } : k === 'bkpc' ? { color: '#ffd400', dashArray: '12 5 2 5', who: 'OpenStreetMap outline (unofficial)' } : k === 'btrail' ? { color: '#f0c96b', who: 'Official trail line (100 ft each side counts)' } : { color: '#f0c96b', who: 'State park land' }; };   /* Oct 31 (Fable): a trail is not state park land */
+      : k === 'bwilder' ? { color: '#c6e03a', who: 'Wilderness area' } : k === 'bkey' ? { color: '#e8b04a', who: 'Official outline' } : k === 'bpad' ? { color: '#e8b04a', who: 'Official outline (PAD-US / KY Fish & Wildlife / county parcel)' } : k === 'bkpc' ? { color: '#ffd400', dashArray: '12 5 2 5', who: 'OpenStreetMap outline (unofficial)' } : k === 'btrail' ? { color: '#f0c96b', who: 'Official trail line (100 ft each side counts)' } : { color: '#f0c96b', who: 'State park land' }; };   /* Oct 31 (Fable): a trail is not state park land */
   function kindOf(x) { return /^US-/.test(x.c) ? 'pota' : /^KFF-/.test(x.c) ? 'kff' : 'sota'; }
   function init() {
     map = L.map('pcMap', { zoomControl: true, preferCanvas: true }).setView([37.75, -85.7], 7);
@@ -138,7 +138,10 @@
     if (hi) { map.removeLayer(hi); hi = null; }
     if (outline) { map.removeLayer(outline); outline = null; }
     apShow(x);
-    if (TR.some(t => t.ref === x.c)) { /* a trail park: light up its line instead of an outline */
+    /* Dec 5 (KPC owner: "i fixed pine mountain it should be there"): a trail park whose released key outline holds LAND (Pine
+       Mountain State Trail) is drawn by that land below; its trail line still shows on the trails layer. No such outline = as before. */
+    let keyLand = false; if (window.KPCB && KPCB.kyKey) { try { const kk = await KPCB.kyKey(x.c); keyLand = !!(kk && kk.some(f => !f._line)); } catch (e) {} if (sel !== x) return; }
+    if (!keyLand && TR.some(t => t.ref === x.c)) { /* a trail park: light up its line instead of an outline */
       if (!SHOW.trails) { SHOW.trails = true; put('kpcPcShow', SHOW); LAY.trails.addTo(map); chips(); }
       await trails(); if (sel !== x) return; info(x); try { history.replaceState(null, '', '?ref=' + encodeURIComponent(x.c)); } catch (e) {}
       hi = L.layerGroup((TL[x.c] || []).map(o => L.polyline(o.ls, { color: '#f0c96b', weight: 8, opacity: .55, interactive: false }))).addTo(map);
