@@ -52,6 +52,8 @@ function fakeFetch(u) {
       'US-KY': { spots: [
         sp(['US-0703', 'US-3790'], 'area', { id: 'ky-show', bonus: 'kept', acres: 12.5 }),
         sp(['US-0703', 'US-10105'], 'area', { id: 'ky-drop', status: 'dropped: not public' }),
+        sp(['US-0703', 'US-11111'], 'area', { id: 'ky-noacc', access_pin: { from: 'none' } }),
+        sp(['US-0703', 'US-22222'], 'area', { id: 'ky-tight', status: 'very tight: could be map error' }),
         { id: 'ky-unsure', refs: ['US-0001', 'US-0002'], names: ['One', 'Two'], answer: 'not sure: owner', home: 'US-KY', center: [37.5, -85] },
         { refs: ['US-1260', 'US-1281'], names: { 'US-1260': 'One' }, center: { lat: 37.7, lon: -84.2 } },
         sp(['US-1'], 'area', { id: 'one-park' })
@@ -82,7 +84,8 @@ function el() {
 function any() { const f = function () { return el(); }; return new Proxy(f, { get: (o, k) => (k === 'then' || typeof k === 'symbol' ? undefined : k === 'length' ? 0 : any()) }); }
 const ids = {}, store = {};
 const document = { getElementById: id => ids[id] || (ids[id] = el()), createElement: () => el(), addEventListener: () => {}, querySelectorAll: () => [], querySelector: () => null, documentElement: el(), body: el() };
-const window = { document, fetch: fakeFetch, location: { search: '', pathname: '/kpc-overlap-finder.html', origin: 'http://x' }, navigator: {},
+const window = { document, fetch: fakeFetch, location: { search: '', pathname: '/kpc-overlap-finder.html', origin: 'http://x' }, navigator: { webdriver: false },
+  KPCGate: { member: function () { return false; } },
   localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
   scrollTo: () => {}, addEventListener: () => {}, setTimeout, clearTimeout, URLSearchParams, Response, Promise, DecompressionStream, TextDecoder, Blob, Uint8Array, console };
 window.window = window; window.scrollY = 0;
@@ -108,6 +111,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const got = ids_();
   check(got.indexOf('ky-show') >= 0 && got.indexOf('ohio') < 0 && got.indexOf('ky-drop') < 0 && got.indexOf('one-park') < 0 && got.indexOf('ky-unsure') < 0, 'the page shows the Kentucky row only: ' + got.join(', '));
   check(got.some(id => id.indexOf('US-1260') >= 0), 'a Kentucky row with no status and a lat/lon center is still listed');
+  check(got.indexOf('ky-noacc') < 0, 'a row that records no public access stays off the guest list');
+  check(got.indexOf('ky-tight') < 0, 'a very tight row stays off the guest list');
   check(!/\d+ park/.test(String(ids['ovList'].innerHTML)), 'the list does not announce a park count');
   const js = fs.readFileSync(path.join(ROOT, 'kpc-overlap-finder.js'), 'utf8');
   check(js.indexOf('feet</b> across') >= 0 && js.indexOf("j('kpc-fers-v2-ky.json')") >= 0, 'sizes are in feet and the page reads the Kentucky extract');

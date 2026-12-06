@@ -63,8 +63,8 @@
       if (!/^candidate/.test(st)) return;                                // not sure / dropped / merged
       s._saved = st !== 'candidate';                                     // Oct 31 (Fable #26): 'candidate (saved outline only)' passed every check on our saved copy only: shown with a badge
       /* 'same land, two park numbers' = SHOWN with that label everywhere (final ruling, CLAUDE.md) */
-      var noAcc = !s.access_pin || !s.access_pin.at;
-      if (noAcc && !MEMBER) return;                                      // A9: members only
+      var noAcc = !!(s.access_pin && (!s.access_pin.at || s.access_pin.from === 'none'));
+      if (noAcc && !MEMBER) return;                                      // A9: a recorded "no public access" stays members-only; a row that never recorded access is shown
       var rev = reviewed(s); if (!rev) WAITN++;
       var key = s.refs.slice().sort().join('+');
       var g = groups[key] || (groups[key] = { key: key, refs: s.refs.slice().sort(function (x, y) { return +(/(\d+)$/.exec(x) || [0, 0])[1] - +(/(\d+)$/.exec(y) || [0, 0])[1]; }), names: {}, patches: [], st: s._st, trail: false });
