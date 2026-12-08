@@ -1,0 +1,72 @@
+/* KPC shared navbar — v20261010g. One file styles the navbar on every page. */
+header.site-nav{position:sticky;top:0;z-index:1000;margin:0;padding:0;background:#070707;border-bottom:1px solid rgba(213,166,58,.55);box-shadow:0 4px 20px rgba(0,0,0,.18);font-family:Arial,Helvetica,sans-serif;line-height:1.3}
+.site-nav *{box-sizing:border-box}
+.site-nav .nav-inner{width:min(1200px,100%);min-height:78px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.site-nav .brand{display:flex;align-items:center;flex:0 0 auto;gap:12px;text-decoration:none}
+.site-nav .brand img{width:58px;height:58px;object-fit:contain;display:block}
+.site-nav .brand-text{color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;line-height:1.1}
+.site-nav .brand-text small{display:block;margin-top:4px;color:#f0c96b;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px}
+.site-nav .menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:0;flex:0 0 auto;align-items:center;justify-content:center}
+
+/* Main links */
+.site-nav .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:2px;position:static;background:none;border:0;padding:0;margin:0;box-shadow:none}
+.site-nav .nav-links>a{color:#fff;padding:9px 10px;font-size:13px;font-weight:800;letter-spacing:.6px;border:0;border-bottom:2px solid transparent;border-radius:0;transition:color .2s,border-color .2s;white-space:nowrap;text-decoration:none;background:none}
+.site-nav .nav-links>a:hover,.site-nav .nav-links>a[aria-current="page"]{color:#f0c96b;border-bottom-color:#d5a63a}
+.site-nav .nav-links>a.nav-search-icon{font-size:16px;padding:9px 8px;letter-spacing:0}
+.site-nav .nav-links>a.nav-translate{font-size:16px;padding:9px 8px;letter-spacing:0}
+
+/* Live: red text with a small glowing red dot (matches the preview) */
+.site-nav .nav-links>a.nav-live{display:flex;align-items:center;gap:6px;color:#ff6b6b}
+.site-nav .nav-links>a.nav-live:hover,.site-nav .nav-links>a.nav-live[aria-current="page"]{color:#ff8a8a;border-bottom-color:#ff4444}
+.site-nav .nav-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4444;box-shadow:0 0 6px #ff4444;animation:kpcLiveDot 1.4s ease-in-out infinite;flex:0 0 auto}
+@keyframes kpcLiveDot{0%,100%{opacity:1}50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.site-nav .nav-live i{animation:none}}
+
+/* See More dropdown (single column, like the preview) */
+.site-nav .nav-more{position:relative;display:flex;align-items:center;margin-left:6px}
+.site-nav .nav-more-btn{display:flex;align-items:center;gap:5px;background:none;border:1.5px solid rgba(213,166,58,.45);color:#f0c96b;font-size:13px;font-weight:800;letter-spacing:.5px;padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s,border-color .15s}
+.site-nav .nav-more-btn:hover,.site-nav .nav-more.open .nav-more-btn{background:rgba(213,166,58,.1);border-color:#d5a63a}
+.site-nav .nav-chevron{font-size:10px;display:inline-block;transition:transform .2s}
+.site-nav .nav-more.open .nav-chevron{transform:rotate(180deg)}
+.site-nav .nav-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:230px;max-height:calc(100vh - 100px);overflow-y:auto;background:#111710;border:1.5px solid #d5a63a;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.8),0 0 0 1px rgba(213,166,58,.13);z-index:1100}
+.site-nav .nav-more.open .nav-dropdown{display:block}
+.site-nav .nav-drop-section{padding:6px 0;border-bottom:1px solid #2a3d2e}
+.site-nav .nav-drop-section:last-child{border-bottom:0}
+.site-nav .nav-drop-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:#a07c26;padding:6px 16px 2px;text-transform:uppercase}
+.site-nav .nav-dropdown a{display:flex;align-items:center;gap:10px;color:#b8c5bc;text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:0;padding:9px 16px;border:0;white-space:nowrap;transition:background .12s,color .12s}
+.site-nav .nav-dropdown a:hover,.site-nav .nav-dropdown a:focus-visible{background:#2d5440;color:#f2f0e8}
+.site-nav .nav-dropdown .ni{font-size:15px;width:20px;text-align:center;flex:0 0 auto}
+
+/* Medium screens: tighten (widened 1180->1265 Oct 30 so the squeeze covers the whole gap before the full-size nav's natural width fits, which was overflowing kpc-live.html at 1181-1265px) */
+@media(min-width:1001px) and (max-width:1265px){.site-nav .nav-inner{gap:12px}.site-nav .nav-links>a{padding:9px 7px;font-size:12px}.site-nav .brand-text{font-size:16px}}
+/* kpc-live.html's extra UTC clock widget needs its own tighter squeeze in that same range, else it still overflows at narrower laptop widths (Oct 30, chat 5) */
+@media(min-width:1001px) and (max-width:1265px){.site-nav:has(.nav-utc) .nav-inner{gap:8px}.site-nav:has(.nav-utc) .nav-utc{padding:4px 7px 5px;margin-right:0}.site-nav:has(.nav-utc) .nav-utc b{font-size:15px}.site-nav:has(.nav-utc) .nav-links>a{padding:9px 4px;font-size:11px}}
+
+/* Phones and tablets: hamburger menu */
+@media(max-width:1000px){
+  .site-nav .menu-toggle{display:flex}
+  .site-nav .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overscroll-behavior:contain;padding:8px 18px 14px;background:rgba(7,7,7,.99);border-bottom:1px solid rgba(213,166,58,.45);box-shadow:0 15px 25px rgba(0,0,0,.4);max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);overflow-y:auto}
+  .site-nav .nav-links.open{display:flex}
+  .site-nav .nav-links>*{flex-shrink:0}
+  .site-nav .nav-links>a{padding:13px 8px;font-size:14px;border-bottom:1px solid #292929}
+  .site-nav .nav-links>a:hover,.site-nav .nav-links>a[aria-current="page"]{border-bottom-color:#292929}
+  .site-nav .nav-links>a.nav-search-icon::after{content:" Search";font-size:14px;letter-spacing:.6px}
+  .site-nav .nav-links>a.nav-translate::after{content:" Translate";font-size:14px;letter-spacing:.6px}
+  .site-nav .nav-more{display:block;margin:10px 0 0}
+  .site-nav .nav-more-btn{width:100%;justify-content:space-between;padding:12px 12px;font-size:14px}
+  .site-nav .nav-dropdown{position:static;min-width:0;max-height:none;overflow:visible;margin-top:8px;box-shadow:none}
+}
+@media(max-width:760px){
+  .site-nav .nav-inner{min-height:70px;padding:8px 18px}
+  .site-nav .brand img{width:52px;height:52px}
+  .site-nav .brand-text{font-size:15px}
+  .site-nav .nav-links{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}
+}
+@media(max-width:380px){.site-nav .brand-text{font-size:13px}.site-nav .brand-text small{font-size:9px;letter-spacing:1.5px}}
+.site-nav .nav-dropdown .nav-multi{display:flex;align-items:center;flex-wrap:nowrap;padding:0 16px}
+.site-nav .nav-dropdown .nav-multi .ni{margin-right:4px}
+.site-nav .nav-dropdown .nav-multi a{padding:9px 6px;white-space:nowrap}
+.site-nav .nav-dropdown .nav-multi a:not([data-kpc-hide])~a:not([data-kpc-hide])::before{content:'\00b7';margin-right:10px;color:#a07c26}
+.site-nav .nav-dropdown .nav-multi:not(:has(a:not([data-kpc-hide]))){display:none}
+.site-nav .nav-dropdown .nav-multi .nm-tail{color:#b8c5bc;font-size:13.5px;font-weight:600;padding-left:4px}
+@media(min-width:1001px){.site-nav .nav-dropdown:has(.nav-multi){min-width:270px}}

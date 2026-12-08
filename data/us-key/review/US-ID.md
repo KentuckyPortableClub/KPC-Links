@@ -1,0 +1,215 @@
+# ID: POTA parks vs official land (USGS PAD-US)
+
+Built by `.github/scripts/kpc_us_key.py` (date: data/status/kpc_us_key.json). **225 of 362** parks joined to official land (same name + same kind of place). **17** to check by hand, **25** with nothing found. Nothing below is joined until a person checks it.
+
+## To check (not joined)
+
+- **US-0280** Oxford Slough Wetland Management District (Wetland Management District) → Oxford Slough (~2,325 ac, similar name); Oxford Slough Waterfowl Production Area (~1,865 ac, a person said NO to this record (overrides.json no: alias from chat 8's name-mismatch list (Oct 29): the official layer calls it 'Ox)); Oxford Slough Waterfowl Production Area (~1,865 ac, a person said NO to this record (overrides.json no: alias from chat 8's name-mismatch list (Oct 29): the official layer calls it 'Ox))
+- **US-11256** Brownlee/Oxbow Reservoir BLM Recreation Management Area (BLM Recreation Management Area) → Brownlee Reservoir (~11,002 ac, similar name); Oxbow Reservoir (~1,121 ac, similar name)
+- **US-11261** Big Cottonwood BLM Recreation Management Area (BLM Recreation Management Area) → Jarbidge Field Office (~1,321,755 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, the POTA pin is inside it (different name)); BIG COTTONWOOD WMA (~1,444 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline)); Big Cottonwood Wildlife Management Area (~809 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline))
+- **US-11281** Morgan Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → Morgan Creek (~24,058 ac, similar name); Challis Field Office (~792,074 ac, the POTA pin is inside it (different name))
+- **US-11301** Williams Lake Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → Williams Lake (~180 ac, similar name); Salmon Field Office (~493,795 ac, the POTA pin is inside it (different name))
+- **US-11312** Hawkins Reservoir Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → Campground - Hawkins Reservoir (~159 ac, similar name); Campground - Hawkins Reservoir (~159 ac, similar name); Hawkins Reservoir (~40 ac, similar name); Pocatello Field Office (~600,267 ac, the POTA pin is inside it (different name)); Campground - Hawkins Reservoir (~159 ac, a person said NO to this record (overrides.json no: the closest official land; bigger or a different shape than the park (hand revie))
+- **US-11326** Crater Lake Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → Crater Lake (~4 ac, similar name); Coeur D'Alene Field Office (~99,793 ac, the POTA pin is inside it (different name)); Widow Mountain (~17,836 ac, the POTA pin is inside it (different name)); Widow Mountain (~17,836 ac, the POTA pin is inside it (different name)); Widow Mountain (~17,836 ac, the POTA pin is inside it (different name))
+- **US-11335** Windy Bay Boater Park BLM Recreation Management Area (BLM Recreation Management Area) → Windy Bay RNA (~16 ac, similar name); Coeur D'Alene Field Office (~99,793 ac, the POTA pin is inside it (different name)); Coeur d'Alene Lake (~64,584 ac, the POTA pin is inside it (different name)); Coeur d'Alene Lake (~64,584 ac, the POTA pin is inside it (different name)); Coeur d'Alene Lake (~64,584 ac, the POTA pin is inside it (different name))
+- **US-11947** Lower Herd Lake Campground BLM Recreation Management Area (BLM Recreation Management Area) → Herd Lake (~17 ac, similar name); Challis Field Office (~792,074 ac, the POTA pin is inside it (different name)); Herd Creek Watershed (~16,887 ac, the POTA pin is inside it (different name))
+- **US-12212** Black Magic Canyon BLM Scenic Site (Scenic Site) → Shoshone Field Office (~1,723,598 ac, the POTA pin is inside it (different name)); Magic Reservoir (~21,285 ac, the POTA pin is inside it (different name)); Magic Reservoir (~21,285 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Magic Reservoir' (chat 11 (Oct 29-30); appl)); Magic Reservoir (~21,285 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Magic Reservoir' (chat 11 (Oct 29-30); appl))
+- **US-12220** The Forks Campground BLM Recreation Management Area (BLM Recreation Management Area) → Jarbidge Field Office (~1,321,755 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Jarbidge Forks' (chat 11 (Oct 29-30); appli)); Jarbidge Forks (~1,982 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Jarbidge Forks' (chat 11 (Oct 29-30); appli))
+- **US-12302** Sun Peak Picnic Area BLM Recreation Management Area (BLM Recreation Management Area) → Sun Peak (~554 ac, similar name); Shoshone Field Office (~1,723,598 ac, the POTA pin is inside it (different name)); North Ketchum (~296 ac, the POTA pin is inside it (different name)); North Ketchum (~296 ac, the POTA pin is inside it (different name)); North Ketchum (~296 ac, the POTA pin is inside it (different name))
+- **US-13295** Henrys Fork Snake Rive Access BLM Recreation Management Area (BLM Recreation Management Area) → Snake River (~144,078 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Snake River' (chat 11 (Oct 29-30); applied )); Snake River (~128,533 ac, the POTA pin is inside it (different name)); Snake River (~128,533 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Snake River' (chat 11 (Oct 29-30); applied )); Snake River (~128,533 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Snake River' (chat 11 (Oct 29-30); applied ))
+- **US-13296** Upper Salmon River Access BLM Recreation Management Area (BLM Recreation Management Area) → Salmon National Forest (~1,774,122 ac, similar name); Salmon River (~7,666 ac, similar name); Salmon River (~7,666 ac, similar name); Salmon River (~7,666 ac, similar name); Salmon Field Office (~493,795 ac, the POTA pin is inside it (different name))
+- **US-13577** Jarbidge River Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → Jarbidge Field Office (~1,321,755 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Jarbidge Forks' (chat 11 (Oct 29-30); appli)); Jarbidge Forks (~1,982 ac, the POTA pin is inside it (different name)); Jarbidge Forks (~1,982 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Jarbidge Forks' (chat 11 (Oct 29-30); appli)); Jarbidge Forks (~1,982 ac, a person said NO to this record (overrides.json no: 2026-10-29 23:15: gis-hunter row NO 'Jarbidge Forks' (chat 11 (Oct 29-30); appli))
+- **US-6227** Snake River National Wild and Scenic River (National Wild & Scenic River) → Snake River (~144,078 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline)); Snake River (~128,533 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline)); Snake River (~128,533 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline)); Snake River (~128,533 ac, same name far from the pin, no join at the pin (Nov 1: check, never an outline)); Bridger-Teton National Forest (~0 ac, the POTA pin is inside it (different name))
+- **US-7816** Henrys Lake Airstrip State Recreation Area (State Recreation Area) → Henrys Lake State Park (~607 ac, held (rule G-1): a similar-name piece more than 2 km from the pin and from every passed piece)
+
+## Sites on bigger public land (no outline of their own; the land around the pin)
+
+- US-10006 Idaho Centennial Trail State Trail (State Trail) → on Jarbidge Field Office (~1,321,755 ac)
+- US-10070 Menan Buttes (BLM) Natural Monument (Natural Monument) → on North Menan Butte (~781 ac); Snake River (~128,533 ac)
+- US-10072 Big Southern Butte (BLM) Natural Monument (Natural Monument) → on Upper Snake Field Office (~1,813,172 ac)
+- US-10268 Hoodoo Meadows Airstrip State Recreation Area (State Recreation Area) → on Salmon-Challis National Forest (~0 ac); Salmon National Forest (~1,774,122 ac)
+- US-10304 Experimental Breeder Reactor-1 (DOE) National Historic Site (National Historic Site) → on Department of Energy (~567,306 ac)
+- US-10418 Western Heritage National Scenic Byway National Parkway (National Parkway) → on MORLEY NELSON SNAKE RIVER BIRDS OF PREY NATIONAL CONSERVATION AREA (~0 ac); Canyon (~29,093 ac)
+- US-10422 Northwest Passage National Scenic Byway National Parkway (National Parkway) → on Nez Perce-Clearwater National Forest (~0 ac); Clearwater National Forest (~1,682,090 ac)
+- US-10427 Thomas Creek Airstrip State Recreation Area (State Recreation Area) → on Salmon-Challis National Forest (~0 ac); Idaho Department of Lands (~1,982,653 ac)
+- US-11089 Ted Trueblood Wildlife Habitat Area State Wildlife Habitat Management Area (State Wildlife Habitat Management Area) → on MORLEY NELSON SNAKE RIVER BIRDS OF PREY NATIONAL CONSERVATION AREA (~0 ac); Canyon (~29,093 ac)
+- US-11157 Lava Hot Springs State Recreation Site (State Recreation Site) → on State of Idaho (~517 ac)
+- US-11183 Joe T. Fallini Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Mackay Reservoir (~88 ac); Mackay Reservoir (~88 ac)
+- US-11255 Weiser Dunes Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Oxbow Brownlee (~4,680 ac); Oxbow Brownlee (~4,680 ac)
+- US-11275 Bayhorse Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Salmon-Challis National Forest (~0 ac); Challis National Forest (~2,197,868 ac)
+- US-11277 Deadman Hole Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Upper Salmon River (~108,152 ac); Upper Salmon River (~108,152 ac)
+- US-11278 East Fork Recreation Site BLM Special Recreation Management Area (BLM Special Recreation Management Area) → on Upper Salmon River (~108,152 ac); Upper Salmon River (~108,152 ac)
+- US-11279 Garden Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Upper Big Lost River (~4,603 ac); Upper Big Lost River (~4,603 ac)
+- US-11280 Little Boulder Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Challis Field Office (~792,074 ac)
+- US-11284 Island Bar Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-11285 Lucile Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-11286 Pine Bar Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Scenic (~20,153 ac); Lower Salmon Scenic (~20,153 ac)
+- US-11287 Shorts Bar Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-11288 Slate Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-11289 Whitebird Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-11290 McKay's Bend BLM Recreation Management Area (BLM Recreation Management Area) → on Myrtle Access Site (~11 ac); Clearwater River (~44,818 ac)
+- US-11291 Pink House Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Clearwater River (~44,818 ac); Clearwater River (~44,818 ac)
+- US-11295 Agency Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lewis-Clark Nat Hist Trail (~32,612 ac); Lewis-Clark Nat Hist Trail (~32,612 ac)
+- US-11297 Morgan Bar Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Salmon River (~7,666 ac); Salmon River (~7,666 ac)
+- US-11298 Shoup Bridge Recreation Site National Park (National Park) → on Salmon Field Office (~493,795 ac)
+- US-11299 Smokey Cubs Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Salmon Field Office (~493,795 ac)
+- US-11300 Tower Rock Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Salmon River (~7,666 ac); Salmon River (~7,666 ac)
+- US-11302 Birch Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Upper Snake Field Office (~1,813,172 ac)
+- US-11303 Kelly Island Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Snake River (~128,533 ac); Snake River (~128,533 ac)
+- US-11304 Wolf Flats Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Snake River (~128,533 ac); Snake River (~128,533 ac)
+- US-11311 Graves Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Blackfoot (~41,391 ac); Blackfoot (~41,391 ac)
+- US-11313 Heart Mountain Springs Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Pocatello Field Office (~600,267 ac)
+- US-11314 Maple Grove Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Oneida Narrows (~4,681 ac); Oneida Narrows (~4,681 ac)
+- US-11315 Morgan's Bridge Recreation Site BLM Special Recreation Management Area (BLM Special Recreation Management Area) → on Blackfoot (~41,391 ac); Blackfoot (~41,391 ac)
+- US-11316 Pipeline Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Pocatello Field Office (~600,267 ac)
+- US-11317 Redpoint Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Oneida Narrows (~4,681 ac); Oneida Narrows (~4,681 ac)
+- US-11319 Trail Creek Bridge Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Blackfoot (~41,391 ac); Blackfoot (~41,391 ac)
+- US-11327 Crater Peak Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Widow Mountain (~17,836 ac); Widow Mountain (~17,836 ac)
+- US-11331 Mica Bay Boater Park BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-11332 Orphan Point Saddle Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Grandmother Mountain (~0 ac); Lund Creek RNA (~3,220 ac)
+- US-11333 Sheep Springs Overlook Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Rochat Divide/Pine Creek (~75,080 ac); Rochat Divide/Pine Creek (~75,080 ac)
+- US-11334 Tingly Springs Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Rochat Divide/Pine Creek (~75,080 ac); Rochat Divide/Pine Creek (~75,080 ac)
+- US-12063 BLM Pioneer Trail BLM Special Recreation Management Area (BLM Special Recreation Management Area) → on Pocatello (~115,154 ac); Pocatello (~115,154 ac)
+- US-12155 Blue Creek Bay BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-12157 Poison Creek Picnic Area BLM Recreation Management Area (BLM Recreation Management Area) → on Bruneau Field Office (~1,448,603 ac)
+- US-12163 Beauty Bay BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-12211 Bruneau Canyon Scenic Overlook BLM Scenic Site (Scenic Site) → on Jarbidge Field Office (~1,321,755 ac)
+- US-12215 Snake River Vista BLM Recreation Management Area (BLM Recreation Management Area) → on Cedar Fields (~6,454 ac); Cedar Fields (~6,454 ac)
+- US-12219 Juniper Grove Campground BLM Recreation Management Area (BLM Recreation Management Area) → on Jarbidge Forks (~1,982 ac); Jarbidge Forks (~1,982 ac)
+- US-12221 Lud Drexler Park BLM Recreation Management Area (BLM Recreation Management Area) → on Salmon Falls Reservoir (~37,887 ac); Salmon Falls Reservoir (~37,887 ac)
+- US-12223 Bonneville Point BLM Historic Area (BLM Historic Area) → on Boise Front (~126,220 ac); Boise Front (~126,220 ac)
+- US-12225 Shoofly Oolite Interpretive Trail BLM Interpretive Site (BLM Interpretive Site) → on Bruneau Field Office (~1,448,603 ac)
+- US-12226 Bruneau Arm Reservoir State Fishing Lake (State Fishing Lake) → on MORLEY NELSON SNAKE RIVER BIRDS OF PREY NATIONAL CONSERVATION AREA (~0 ac); C. J. Strike Reservoir (~6,759 ac)
+- US-12229 Blackwell Island Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-12231 Portneuf Gap River Access BLM Recreation Management Area (BLM Recreation Management Area) → on Portneuf (Lower) Access Site (~53 ac)
+- US-12289 Old Lucile Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-12290 Skookumchuck Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Upper Salmon River (~5,145 ac); Lower Salmon Recreational (~25,701 ac)
+- US-12299 Mineral Ridge Scenic Area BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-12300 Cougar Bay Preserve BLM Recreation Management Area (BLM Recreation Management Area) → on Coeur d'Alene Lake (~64,584 ac); Coeur d'Alene Lake (~64,584 ac)
+- US-12363 Jackass Flats BLM Recreation Management Area (BLM Recreation Management Area) → on Upper Salmon River (~5,145 ac); Lower Salmon Recreational (~25,701 ac)
+- US-12364 Blackhawk Bar BLM Recreation Management Area (BLM Recreation Management Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-12379 Harpers Bend Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Clearwater River (~44,818 ac); Clearwater River (~44,818 ac)
+- US-12622 Blackrock Canyon Recreation Site BLM Recreation Management Area (BLM Recreation Management Area) → on Pocatello (~115,154 ac); Pocatello (~115,154 ac)
+- US-13107 Borah Earthquake Interpretive Site BLM Interpretive Site (BLM Interpretive Site) → on Salmon-Challis National Forest (~0 ac); Challis National Forest (~2,197,868 ac)
+- US-13293 McClendon Spring Campground BLM Recreation Management Area (BLM Recreation Management Area) → on Cotterell Mounain (~46,927 ac); Cotterell Mounain (~46,927 ac)
+- US-13294 Tower Creek Pyramids BLM Historic Area (BLM Historic Area) → on Salmon Field Office (~493,795 ac)
+- US-2230 Castle Rocks State Park (State Park) → on Burley Field Office (~834,935 ac)
+- US-4665 Floodwood State Forest (State Forest) → on Idaho Department of Lands (~1,982,653 ac)
+- US-4666 Priest Lake State Forest (State Forest) → on Idaho Department of Lands (~1,982,653 ac)
+- US-5617 St. Maries Wildlife Management Area (Wildlife Management Area) → on Idaho Department of Lands (~53,342 ac)
+- US-7805 Antelope Valley Airstrip State Recreation Area (State Recreation Area) → on Idaho Department of Lands (~1,982,653 ac)
+- US-7806 Atlanta Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac); Boise National Forest (~2,132,070 ac)
+- US-7807 Bear Trap Airstrip State Recreation Area (State Recreation Area) → on Shoshone Field Office (~1,723,598 ac)
+- US-7808 Big Creek Airstrip State Recreation Area (State Recreation Area) → on Payette National Forest (~0 ac); Payette National Forest (~2,287,258 ac)
+- US-7809 Big Southern Butte Airstrip State Recreation Area (State Recreation Area) → on Upper Snake Field Office (~1,813,172 ac)
+- US-7810 Bruce Meadows Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac); Boise National Forest (~2,132,070 ac)
+- US-7811 Cavanaugh Bay Airstrip State Recreation Area (State Recreation Area) → on Idaho Department of Lands (~1,289 ac)
+- US-7812 Copper Basin Airstrip State Recreation Area (State Recreation Area) → on Salmon-Challis National Forest (~0 ac); Challis National Forest (~2,197,868 ac)
+- US-7814 Garden Valley Airstrip State Recreation Area (State Recreation Area) → on Idaho Department of Lands (~1,982,653 ac)
+- US-7815 Grasmere Airstrip State Recreation Area (State Recreation Area) → on Bruneau Field Office (~1,448,603 ac)
+- US-7817 Hollow Top Airstrip State Recreation Area (State Recreation Area) → on Shoshone Field Office (~1,723,598 ac)
+- US-7818 Johnson Creek Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac)
+- US-7819 Laidlaw Corrals Airstrip State Recreation Area (State Recreation Area) → on Shoshone Field Office (~1,723,598 ac)
+- US-7820 Magee Airstrip State Recreation Area (State Recreation Area) → on Idaho Panhandle National Forests (~0 ac); Coeur d'Alene National Forest (~727,061 ac)
+- US-7822 May Airstrip State Recreation Area (State Recreation Area) → on Challis Field Office (~792,074 ac)
+- US-7823 Midway Airstrip State Recreation Area (State Recreation Area) → on Department of Energy (~567,306 ac)
+- US-7824 Murphy Hot Springs Airstrip State Recreation Area (State Recreation Area) → on Jarbidge Field Office (~1,321,755 ac)
+- US-7826 Pine Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac); Boise National Forest (~2,132,070 ac)
+- US-7828 Reed Ranch Airstrip State Recreation Area (State Recreation Area) → on Payette National Forest (~0 ac); Payette National Forest (~2,287,258 ac)
+- US-7829 Slate Creek Airstrip State Recreation Area (State Recreation Area) → on Lower Salmon Recreational (~25,701 ac); Lower Salmon Recreational (~25,701 ac)
+- US-7830 Smiley Creek Airstrip State Recreation Area (State Recreation Area) → on Sawtooth National Forest (~0 ac); Sawtooth National Recreation Area (~753,810 ac)
+- US-7831 Smith Prairie Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac)
+- US-7832 Stanley Airstrip State Recreation Area (State Recreation Area) → on Sawtooth National Forest (~0 ac); Sawtooth National Recreation Area (~753,810 ac)
+- US-7833 Twin Bridges Airstrip State Recreation Area (State Recreation Area) → on Upper Big Lost River (~4,603 ac); Upper Big Lost River (~4,603 ac)
+- US-7834 Warm Springs Creek Airstrip State Recreation Area (State Recreation Area) → on Boise National Forest (~0 ac); Penrod (~135 ac)
+
+## Nothing found in PAD-US
+
+- US-10421 International Selkirk Loop National Scenic Byway National Parkway (National Parkway)
+- US-10423 Pend Oreille National Scenic Byway National Parkway (National Parkway)
+- US-10430 St Joe River National Wild and Scenic River (National Wild and Scenic River)
+- US-10431 Cabinet Gorge State Fish Hatchery (State Fish Hatchery)
+- US-10433 Eagle State Fish Hatchery (State Fish Hatchery)
+- US-11254 Silver Creek North and South BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11260 North Fork Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11276 Cottonwood Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11283 Hammer Creek Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11296 McFarland Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11308 Blackfoot Reservoir Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11309 Cutthroat Trout Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-11318 Sage Hen Flats Recreation Site BLM Recreation Management Area (BLM Recreation Management Area)
+- US-12153 Ross Point BLM Special Recreation Management Area (BLM Special Recreation Management Area)
+- US-12210 Jump Creek Falls BLM Scenic Site (Scenic Site)
+- US-12224 Bruneau River Access BLM Wild and Scenic River (BLM Wild and Scenic River)
+- US-12230 South Fork Snake River Access State Fish and Wildlife Area (State Fish and Wildlife Area)
+- US-13297 Challis Bridge BLM Recreation Management Area (BLM Recreation Management Area)
+- US-13485 Twin Peaks Ranch State Park (State Park)
+- US-2238 Heyburn State Park (State Park)
+- US-3424 Ice Age Floods National Geologic Trail (National Geologic Trail)
+- US-7813 Cox's Well Airstrip State Recreation Area (State Recreation Area)
+- US-7821 Magic Reservoir Airstrip State Recreation Area (State Recreation Area)
+- US-7825 New Meadows Airstrip State Recreation Area (State Recreation Area)
+- US-7827 Porthill/Eckhart Airstrip State Recreation Area (State Recreation Area)
+
+## Biggest federal / state places with no POTA park joined (first 60)
+
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~2,812,486 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~2,812,486 ac
+- Nezperce National Forest · NF · Forest Service Region 01 Northern · ~2,109,873 ac
+- Idaho Department of Lands · SRMA · Idaho Department of Lands · ~1,982,653 ac
+- Upper Snake Field Office · PUB · BLM · ~1,813,172 ac
+- Shoshone Field Office · PUB · BLM · ~1,723,598 ac
+- Bruneau Field Office · PUB · BLM · ~1,448,603 ac
+- Jarbidge Field Office · PUB · BLM · ~1,321,755 ac
+- Kemmerer Field Office ERMA ·  · BLM recreation management areas · official (BLM planning area) · ~1,290,770 ac
+- Kemmerer Field Office ERMA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~1,290,770 ac
+- Owyhee Field Office · PUB · BLM · ~1,259,662 ac
+- Four Rivers Field Office · PUB · BLM · ~1,255,575 ac
+- Wyoming Range Withdrawal Area Special Designated Area ·  · Forest Service national designated areas (monuments, NRAs, scenic areas) · ~1,219,694 ac
+- Bob Marshall Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~1,064,092 ac
+- Burley Field Office · PUB · BLM · ~834,935 ac
+- Challis Field Office · PUB · BLM · ~792,074 ac
+- St. Joe National Forest · NF · Forest Service Region 01 Northern · ~724,439 ac
+- Pocatello Field Office · PUB · BLM · ~600,267 ac
+- Department of Energy · FOTH · Department of Energy (DOE) · ~567,306 ac
+- Salmon Field Office · PUB · BLM · ~493,795 ac
+- Little Owyhee ·  · BLM herd management areas · ~463,133 ac
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~453,327 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~453,327 ac
+- Eagle Cap Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~356,310 ac
+- Owyhee ·  · BLM herd management areas · ~340,969 ac
+- Great Bear Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~287,012 ac
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~262,178 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~262,178 ac
+- Scapegoat Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~259,785 ac
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~259,036 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~259,036 ac
+- Lee Metcalf Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~237,774 ac
+- Hells Canyon Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~218,097 ac
+- Sawtooth Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~217,511 ac
+- Rocky Mountain Front Conservation Management Area ·  · Forest Service national designated areas (monuments, NRAs, scenic areas) · ~198,171 ac
+- Jarbidge Foothills ERMA ·  · BLM recreation management areas · official (BLM planning area) · ~190,944 ac
+- Jarbidge Foothills ERMA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~190,944 ac
+- Jarbidge Foothills ERMA ·  · BLM Idaho recreation area polygons (76) (land, state GIS table) · ~190,944 ac
+- Canyonlands ERMA ·  · BLM recreation management areas · official (BLM planning area) · ~183,254 ac
+- Canyonlands ERMA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~183,254 ac
+- Canyonlands ERMA ·  · BLM Idaho recreation area polygons (76) (land, state GIS table) · ~183,254 ac
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~168,754 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~168,754 ac
+- Anaconda Pintler Wilderness ·  · National Wilderness Preservation System (Forest Service map) · ~158,754 ac
+- Bennett Hills BCA ·  · BLM recreation management areas · official (BLM planning area) · ~158,211 ac
+- Bennett Hills BCA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~158,211 ac
+- Bennett Hills BCA ·  · BLM Idaho recreation area polygons (76) (land, state GIS table) · ~158,211 ac
+- Hyalite-Porcupine-Buffalo Horn Wilderness Study Area ·  · Forest Service national designated areas (monuments, NRAs, scenic areas) · ~155,577 ac
+- West Pioneer Wilderness Study Area ·  · Forest Service national designated areas (monuments, NRAs, scenic areas) · ~153,690 ac
+- NA ·  · BLM recreation management areas · official (BLM planning area) · ~151,643 ac
+- NA ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~151,643 ac
+- Snake River ·  · BLM Areas of Critical Environmental Concern (national, 1,120) (land, state GIS table) · ~144,078 ac
+- Owyhee River Bighorn Sheep Habitat Area ·  · BLM Areas of Critical Environmental Concern (national, 1,120) (land, state GIS table) · ~143,911 ac
+- St. Joe National Forest · NF · Forest Service Region 01 Northern · ~143,489 ac
+- Cottonwood Field Office · PUB · BLM · ~131,336 ac
+- Snake River ·  · BLM recreation management areas · official (BLM planning area) · ~128,533 ac
+- Snake River ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~128,533 ac
+- Snake River ·  · BLM Idaho recreation area polygons (76) (land, state GIS table) · ~128,533 ac
+- Boise Front ·  · BLM recreation management areas · official (BLM planning area) · ~126,220 ac
+- Boise Front ·  · BLM recreation SITE polygons (national, 3,478) (land, state GIS table) · ~126,220 ac

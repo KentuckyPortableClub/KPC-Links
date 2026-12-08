@@ -1,0 +1,290 @@
+name: KPC saved shapes (world + Canada)
+# The world and Canada half of 'KPC saved shapes': downloads each country's official outlines ONCE, finer than the
+# live runs ever have (~220 m instead of ~1.1 km, and 250 points a ring instead of 60; Canada ~220 m instead of
+# ~2.2 km), and keeps them as files on the 'boundary-cache' release - never in the repo.
+# Brandon Oct 22: 'keep 19 busy' -> 12 at a time, leaving room for the relay, park alerts and app builds that share
+# the club's 20 GitHub slots. Each country is its own government server, so the width hurts nobody, and no job here
+# pushes to the repo, so the jobs cannot collide with each other or with the other bots. Never fails.
+on:
+  # SCHEDULE OFF (KPC owner, 2026-11-16, to download less): same reason as kpc-geo-cache.yml - this
+  # re-read every world layer blind on the 4th of each month. The keeper already checks every layer for change.
+  # Read .claude/notes/layer-refresh.md before switching it back on. The by-hand button below still works.
+  #schedule:
+  #  - cron: '43 9 4 * *'          # the 4th of each month (the US one runs on the 3rd)
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Only these (blank = every country + CA). CA = all of Canada.'
+        default: ''
+      from_requests:
+        description: "Serve only the keeper's layer requests (layer-requests.json on the boundary-cache release; none = nothing is fetched)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: kpc-world-cache
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+      full: ${{ steps.l.outputs.full }}   # R-LR2: the areas that get their one full-detail save
+    steps:
+      - name: Make sure the release exists
+        id: kept_green_1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view boundary-cache -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+          gh release create boundary-cache -R "$GITHUB_REPOSITORY" --prerelease --title 'Saved park outlines' \
+            --notes 'Official land outlines saved for the boundary answer keys. Not a release of anything.' || { kpc_rc=$?; echo "::warning title=Release::the saved-shapes release could not be made (exit $kpc_rc)"; echo "Release - the saved-shapes release could not be made (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - uses: actions/checkout@v5   # Nov 7 (world fix part A): only to read data/world-key/sheet-countries.json for the list
+        with:                         # Handoff 3: + the request planner
+          sparse-checkout: |
+            data/world-key
+            .github/scripts
+      - name: The list
+        id: l
+        env:
+          WANT: ${{ inputs.countries }}
+          FROM_REQUESTS: ${{ inputs.from_requests }}
+          GH_TOKEN: ${{ github.token }}
+          # The owner's four layer-refresh rulings (RULED 2026-11-17, .claude/notes/layer-refresh.md): 180 days for a layer with no
+          # date, a dying layer gets a full-detail save first, a changed layer is re-read whole, the keeper or a chat may ask. A repo variable overrides. What each one does: .github/scripts/kpc_layer_refresh.py.
+          KPC_LR_STALE_DAYS: ${{ vars.KPC_LR_STALE_DAYS || '180' }}
+          KPC_LR_DYING: ${{ vars.KPC_LR_DYING || 'full' }}
+          KPC_LR_CHANGED_READ: ${{ vars.KPC_LR_CHANGED_READ || 'whole' }}
+          KPC_LR_WHO: ${{ vars.KPC_LR_WHO || 'keeper+hand' }}
+        run: |
+          # Handoff 3 (KPC owner, 2026-11-17): the keeper asks, this job fetches. With from_requests the list is the keeper's request
+          # file (read only; no file, an unreadable one or nothing servable = no country = nothing is fetched), else exactly as before.
+          if [ "$FROM_REQUESTS" = true ]; then
+            # R11 / F17 (20 Nov). The keeper's asks do not open a public fetch. KPC_LR_* is not read.
+            # A GitHub variable cannot turn this on. The by-hand list below (from_requests off) is unchanged.
+            echo 'list=[]' >> "$GITHUB_OUTPUT"
+            echo "Keeper asks: switched off in code. A GitHub switch cannot open a public fetch. Nothing is fetched."
+            echo "- Keeper asks: switched off in code. A GitHub switch cannot open a public fetch. Nothing is fetched." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+            mkdir -p "$RUNNER_TEMP/lr"
+            gh release view boundary-cache -R "$GITHUB_REPOSITORY" --json assets -q '[.assets[] | {name, updatedAt}]' > "$RUNNER_TEMP/lr/asset-dates.json" || echo '[]' > "$RUNNER_TEMP/lr/asset-dates.json"
+            if grep -q '"layer-requests.json"' "$RUNNER_TEMP/lr/asset-dates.json"; then
+              gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p layer-requests.json -D "$RUNNER_TEMP/lr" --clobber || { rm -f "$RUNNER_TEMP/lr/layer-requests.json"; echo "::warning title=Layer requests::the request file is on the release but could not be downloaded: nothing is fetched"; }
+            fi
+            python3 .github/scripts/kpc_layer_refresh.py plan --job world --requests "$RUNNER_TEMP/lr/layer-requests.json" --want "$WANT" \
+              --asset-dates "$RUNNER_TEMP/lr/asset-dates.json" --receipt "$RUNNER_TEMP/lr/receipt.json" --summary "$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT" \
+              || { echo 'list=[]' >> "$GITHUB_OUTPUT"; echo "::warning title=Layer requests::the request planner stopped: nothing is fetched"; }
+            exit 0
+          fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          # Nov 7 (world fix part A): + CO ZA CL and Brandon's sheet countries (AX DO ...), the same list the world key builds, so a
+          # single-host country has a saved copy for the source fallback (a failed source no longer HOLDs it). CA stays last.
+          try: SHEETC = sorted((json.load(open('data/world-key/sheet-countries.json', encoding='utf-8')).get('countries') or {}).keys())
+          except Exception: SHEETC = []  # noqa: BLE001
+          ALL = list(dict.fromkeys('AU DE GB JP PL ES FR CH AT NL PT SE CZ SI NO RO IT BE DK FI HU SK HR IE LT LV EE LU CO ZA CL'.split() + SHEETC + ['CA']))
+          want = (os.environ.get('WANT') or '').upper().replace(',', ' ').split() or ALL
+          print('list=' + json.dumps(want))
+          PY
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY
+  fetch:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.list != '[]' && needs.prepare.outputs.list != '' }}   # Handoff 3: no request to serve = nothing fetched
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        cc: ${{ fromJSON(needs.prepare.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the moved data from KPC-Data (Step B, read only)
+        run: bash .github/scripts/kpc_overlay.sh
+      - name: Download and save ${{ matrix.cc }}
+        id: kept_green_2
+        continue-on-error: true
+        env:
+          GEO_CACHE_MODE: refresh
+          GEO_DETAIL: '0.002'
+          GEO_THIN: '250'
+          CC: ${{ matrix.cc }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Owner rule, 2026-11-10: start from the release copy and keep it in .against, so the upload sends only a copy that holds at
+          # least as many records, per source (save-check)
+          if [ "$CC" = "CA" ]; then n=CA-ALL.json.gz; d=cache/ca; else n="W-$CC.json.gz"; d=cache/world; fi
+          mkdir -p "$d" .against
+          gh release view boundary-cache -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > .against/ASSETS.txt || { rm -f .against/ASSETS.txt; echo "::warning title=Saved shapes $CC::the release asset list could not be read: nothing is uploaded this run"; }
+          if grep -qx "$n" .against/ASSETS.txt 2>/dev/null; then
+            gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "$n" -D .against --clobber && cp ".against/$n" "$d/" || { kpc_rc=$?; echo "::warning title=Saved shapes $CC::the release copy could not be downloaded (exit $kpc_rc): not uploaded this run"; echo "Saved shapes $CC - release copy not downloaded (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          fi
+          touch .against/T0
+          pip install --quiet --break-system-packages pykakasi pyshp || pip install --quiet pykakasi pyshp || { kpc_rc=$?; echo "::warning title=install::an install step failed (exit $kpc_rc); the next steps may not work"; echo "install - an install step failed (exit $kpc_rc); the next steps may not work" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          # Nov 12 (KPC owner, 2026-11-12): owner hand-W-$CC.<layer>.geojson.gz files (repo checkout, and any on the
+          # boundary-cache release) are keep-bigger merged into the saved copy AFTER T0, so a blocked live refresh that
+          # does not wsave still leaves a fuller copy for save-check / upload. The world key is not edited (no rules-hash move).
+          if [ "$CC" != "CA" ]; then
+            mkdir -p "$RUNNER_TEMP/world-hand" "$RUNNER_TEMP/world-hand-release"
+            if ls "data/outlines/hand/hand-W-${CC}."*.geojson.gz >/dev/null 2>&1; then
+              cp "data/outlines/hand/hand-W-${CC}."*.geojson.gz "$RUNNER_TEMP/world-hand/"
+            fi
+            # Quality #179 M7: download release hand files to a staging dir. Prefer the repo copy of the
+            # same name; never let --clobber replace it, and never place a file whose area is not W-$CC.
+            if [ -f .against/ASSETS.txt ] && grep -E -q "^hand-W-$CC\." .against/ASSETS.txt; then
+              gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "hand-W-$CC.*.geojson.gz" -D "$RUNNER_TEMP/world-hand-release" --clobber || { kpc_rc=$?; echo "::warning title=Saved shapes $CC::release hand files could not be downloaded (exit $kpc_rc): repo hand files, if any, are still applied"; echo "Saved shapes $CC - release hand files not downloaded (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+              for f in "$RUNNER_TEMP/world-hand-release"/"hand-W-${CC}."*.geojson.gz; do
+                [ -f "$f" ] || continue
+                bn=$(basename "$f")
+                case "$bn" in
+                  hand-W-"$CC".*)
+                    if [ -e "$RUNNER_TEMP/world-hand/$bn" ]; then
+                      echo "::notice title=Saved shapes $CC::kept the repo copy of $bn (release file not clobbered)"
+                    else
+                      cp "$f" "$RUNNER_TEMP/world-hand/"
+                    fi
+                    ;;
+                  *)
+                    echo "::warning title=Saved shapes $CC::ignored $bn: not a W-$CC hand file"
+                    ;;
+                esac
+              done
+            fi
+            if ls "$RUNNER_TEMP/world-hand"/"hand-W-${CC}."*.geojson.gz >/dev/null 2>&1; then
+              echo '[]' > "$RUNNER_TEMP/world-hand-parks.json"
+              python3 .github/scripts/kpc_master_cli.py fill --cache "$d" --states '' --areas "W-$CC" --hand "$RUNNER_TEMP/world-hand" --root data/outlines --parks "$RUNNER_TEMP/world-hand-parks.json" --work "$RUNNER_TEMP/world-hand-work" --offline --no-key || { kpc_rc=$?; echo "::warning title=Saved shapes $CC::owner hand files were not merged (exit $kpc_rc)"; echo "Saved shapes $CC - owner hand files were not merged (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+            fi
+          fi
+          if [ "$CC" = "CA" ]; then
+            python3 .github/scripts/kpc_ca_key.py || echo "::notice title=Saved shapes CA::stopped with an error"
+          else
+            COUNTRIES=$CC python3 .github/scripts/kpc_world_key.py || echo "::notice title=Saved shapes $CC::stopped with an error"
+          fi
+      - name: Put it on the release
+        id: kept_green_3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(find cache/world/W-${{ matrix.cc }}.json.gz cache/ca/CA-ALL.json.gz -newer .against/T0 2>/dev/null | head -1)
+          [ -n "$f" ] || { echo "::notice title=Saved shapes ${{ matrix.cc }}::nothing new saved"; exit 0; }
+          # owner rule, 2026-11-10: only a copy that passes the gate baseline and holds at least the release copy's records
+          python3 .github/scripts/kpc_master_cli.py save-check --against .against --assets .against/ASSETS.txt --first-ok "$f" || { kpc_rc=$?; echo "::error title=Saved shapes ${{ matrix.cc }}::save-check refused $(basename "$f") (named above): not uploaded"; echo "Saved shapes ${{ matrix.cc }} - save-check refused $(basename "$f")" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; exit 0; }
+          gh release upload boundary-cache "$f" -R "$GITHUB_REPOSITORY" --clobber || { kpc_rc=$?; echo "::warning title=download::a download failed (exit $kpc_rc); results may use old or missing files"; echo "download - a download failed (exit $kpc_rc); results may use old or missing files" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          echo "::notice title=Saved shapes ${{ matrix.cc }}::uploaded $(basename "$f") ($(du -h "$f" | cut -f1))"
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY
+  full_save:
+    # R-LR2 (ruled 'full', KPC owner, 2026-11-17): a layer that looks like it is going away gets ONE full-detail save (~1 m) before
+    # it dies, as the separate release asset full-<area>.json.gz (uploaded once, never replaced). The ~110 m copy is left as it is.
+    # Only from a request row (from_requests ticked, KPC_LR_DYING=full); the same key script, host rules and pacing as 'fetch',
+    # save-check against the ~110 m copy. .github/scripts/kpc_layer_full_save.sh
+    needs: prepare
+    if: ${{ needs.prepare.outputs.full != '[]' && needs.prepare.outputs.full != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        cc: ${{ fromJSON(needs.prepare.outputs.full) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the moved data from KPC-Data (Step B, read only)
+        run: bash .github/scripts/kpc_overlay.sh
+      - name: One full-detail save of ${{ matrix.cc }}
+        id: kept_green_2
+        continue-on-error: true
+        env:
+          GEO_CACHE: cache/full
+          GEO_DETAIL: '0.00001'
+          GEO_THIN: '1000000'
+          GH_TOKEN: ${{ github.token }}
+          UNIT: ${{ matrix.cc }}
+        run: bash .github/scripts/kpc_layer_full_save.sh world "$UNIT"
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY

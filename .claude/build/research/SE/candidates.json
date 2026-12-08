@@ -1,0 +1,116 @@
+{
+ "about": "Southeast candidate layers to add before the line reaches the region (chat 8's source book + HQ Oct 27 9:46 PM). Probed by .github/scripts/kpc_se_probe.py from a GitHub runner, because chat sessions cannot reach state map servers. 'kind' is the park kind the answer key would join; 'owner' = the field that carries land ownership (rule 14).",
+ "layers": [
+  {
+   "st": "MS",
+   "kind": "wild",
+   "ag": "MDWFP via MARIS",
+   "nm": "",
+   "url": "https://gis.mississippi.edu/server/rest/services/Administrative/MS_WildlifeManagementAreas_2019/MapServer/0",
+   "note": "round 5: the MapServer root reports no layer list, so ask layer 0 directly"
+  },
+  {
+   "st": "MS",
+   "kind": "park",
+   "ag": "MDWFP via MARIS",
+   "nm": "",
+   "url": "https://gis.mississippi.edu/server/rest/services/Cultural/MS_StateParks_2019/MapServer/0",
+   "note": "round 5: layer 0 directly"
+  },
+  {
+   "st": "MS",
+   "kind": "refuge",
+   "ag": "USFWS via MARIS",
+   "nm": "",
+   "url": "https://gis.mississippi.edu/server/rest/services/Administrative/MS_NationalWildlifeRefuges_1997/MapServer/0",
+   "note": "1997: PAD-US probably wins"
+  },
+  {
+   "st": "MS",
+   "kind": "16th-section",
+   "ag": "MS via MARIS",
+   "nm": "",
+   "url": "https://gis.mississippi.edu/server/rest/services/Cadastral/MS_16thSectLands_2021/MapServer/0",
+   "note": "SE-3 grey area: recognise it, never a 2-fer until Brandon rules"
+  },
+  {
+   "st": "MI",
+   "kind": "land",
+   "ag": "Michigan DNR",
+   "nm": "",
+   "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNR_Managed_Sites/FeatureServer",
+   "note": "from the MI search: 'DNR Managed Sites' (publisher Michigan Department of...); the MI key has no state forest layer"
+  },
+  {
+   "st": "IN",
+   "kind": "park",
+   "ag": "Indiana DNR",
+   "nm": "",
+   "url": "https://services1.arcgis.com/UWGh5lQD8ljz9ocR/arcgis/rest/services/IN_DNR_Properties/FeatureServer",
+   "note": "from the IN search: 'IN DNR Properties'; 13 lake State Recreation Areas are unjoined"
+  },
+  {
+   "st": "MN",
+   "kind": "wild",
+   "ag": "Minnesota DNR",
+   "nm": "",
+   "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/DNRWildlifeManagementAreas_Public/FeatureServer",
+   "note": "from the MN search: the WMA public layer the desk wanted"
+  }
+ ],
+ "servers": [
+  {
+   "st": "FL",
+   "what": "SFWMD conservation lands",
+   "url": "https://gis.sfwmd.gov/arcgis/rest/services"
+  },
+  {
+   "st": "FL",
+   "what": "SWFWMD lands",
+   "url": "https://www25.swfwmd.state.fl.us/arcgis/rest/services"
+  },
+  {
+   "st": "FL",
+   "what": "NWFWMD lands",
+   "url": "https://gis.nwfwater.com/arcgis/rest/services"
+  },
+  {
+   "st": "TN",
+   "what": "TVA public land / reservoir boundaries",
+   "url": "https://gisdata.tva.gov/arcgis/rest/services"
+  },
+  {
+   "st": "TN",
+   "what": "TVA (second host)",
+   "url": "https://gis.tva.gov/arcgis/rest/services"
+  },
+  {
+   "st": "NC",
+   "what": "NC state parks / trails (none found by the desk)",
+   "url": "https://services.nconemap.gov/secure/rest/services"
+  },
+  {
+   "st": "MS",
+   "what": "MARIS root (other park layers)",
+   "url": "https://www.maris.state.ms.us/server/rest/services"
+  }
+ ],
+ "round2_servers": [],
+ "round2_search": [
+  {
+   "st": "MI",
+   "q": "\"DNR Managed Sites\" OR \"State Forest\" AND Michigan",
+   "why": "confirm the Michigan host above (the guess may be wrong)"
+  },
+  {
+   "st": "IN",
+   "q": "\"IN DNR Properties\" OR \"IN DNR Trails\"",
+   "why": "confirm the Indiana hosts above"
+  },
+  {
+   "st": "MN",
+   "q": "DNRWildlifeManagementAreas_Public",
+   "why": "confirm the Minnesota WMA host above"
+  }
+ ]
+}

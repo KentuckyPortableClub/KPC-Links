@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Printable Park Sheet | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Printable Park Sheet | KPC">
+<meta property="og:description" content="A printable field sheet for a park, WWFF area or summit, with QR codes and a log sheet of 28 to 200 lines.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-park-sheet.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="A printable field sheet for a park, WWFF area or summit, with QR codes and a log sheet of 28 to 200 lines.">
+<link rel="stylesheet" href="kpc-tools.css?v=20261015a">
+<script src="kpc-tools.js?v=20261027a"></script>
+<script src="kpc-bounds.js?v=20261205a"></script>
+<script src="kpc-map-tools.js?v=20261111zr"></script>
+<script src="kpc-unofficial.js?v=20261031a"></script><script src="kpc-closures.js?v=20261029f"></script>
+<script src="kpc-facilities.js?v=20261025b"></script>
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tool-head th-map no-print"><div class="wrap">
+<p class="eyebrow">KPC FIELD TOOL</p>
+<h1>PRINTABLE <span>PARK SHEET</span></h1>
+<p class="sub">Pick any POTA park (any country), WWFF area or SOTA summit and print a one-page field sheet: QR codes to the official map, POTA page and directions, GPS, grid, how often it has been activated, the NOAA Weather Radio station for that county, places to stay, other programs at the same spot and the latest tips. Kentucky parks add parking points and 2-fers. Add a log sheet on the back: 28 lines, or up to 200 over several pages.</p>
+</div></section>
+<div class="no-print"><nav class="toolnav" aria-label="KPC tools"><div class="wrap"><a href="kpc-spots.html">On The Air</a><a href="kpc-tracker.html">Park Tracker</a><a href="kpc-sota.html">SOTA</a><a href="kpc-rare.html">Rare Parks</a><a href="kpc-planner.html">Kentucky Trip Planner</a><a href="kpc-lookup.html">Grid & County</a><a href="kpc-park-sheet.html" aria-current=page>Park Sheet</a><a href="kpc-battery.html">Battery</a><a href="kpc-antenna.html">Antenna</a><a href="parks.html">← Parks</a></div></nav>
+<aside class="kpc-disclaim" role="note" style="max-width:1160px;margin:18px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:12px 16px;color:#1c1c1c;font:14px/1.55 Arial,Helvetica,sans-serif"><b>We’re volunteers working from public maps, and we make mistakes.</b> Before you activate, check the official park map, make sure the land is public and open, and follow each program’s rules. Your activation is your responsibility. See something wrong? <a href="contact.html" style="color:#1d5a3a;font-weight:700">Let us know</a>.<br>⚠️ Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.</div></aside>
+</div>
+<section class="section no-print" style="padding-bottom:0"><div class="wrap">
+<div class="panel"><form class="controls" id="f" autocomplete="off">
+<label class="field" style="flex:1 1 320px">PARK OR SUMMIT (ANY COUNTRY: NAME OR NUMBER)<input id="q" autocomplete="off" placeholder="Yosemite, US-1271, FR-0098, GFF-0004 or W4K/EC-001"></label>
+<label class="field" style="flex:0 1 160px">YOUR CALLSIGN (OPTIONAL)<input id="call" autocapitalize="characters" spellcheck="false"></label>
+<button class="btn" type="submit" style="align-self:flex-end">MAKE SHEET</button>
+<button class="btn alt" type="button" id="clearSheet" style="align-self:flex-end">✕ CLEAR</button>
+</form>
+<div class="controls" style="margin-top:12px;align-items:center">
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="withLog" checked> Include a log sheet</label><label style="display:flex;gap:8px;align-items:center;font-weight:700">LINES <select id="logN" aria-label="How many log lines"><option value="28">28 (1 page)</option><option value="56">56 (2 pages)</option><option value="100">100 (4 pages)</option><option value="150">150 (6 pages)</option><option value="200">200 (8 pages)</option></select></label>
+<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="shareBtn" disabled>📤 SEND / SAVE</button><button class="btn alt" type="button" id="copyBtn" disabled>COPY TEXT</button><button class="btn alt" type="button" id="mailBtn" disabled>✉ EMAIL</button><button class="btn alt" type="button" id="printBtn" disabled>🖨 PRINT / PDF</button></span>
+</div>
+<p class="muted" id="msg" style="font-size:14px;margin:8px 0 0"></p></div>
+</div></section>
+
+<section class="section" style="padding-top:20px"><div class="wrap"><div id="sheet"></div></div></section>
+
+<style>
+@media screen and (max-width:700px){.ps-page{padding:18px 14px;overflow-x:auto}}
+.ps-page{background:#fff;color:#111;border:1px solid #d8cfbf;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:34px 38px;max-width:850px;margin:0 auto 26px;font-family:Arial,Helvetica,sans-serif}
+.ps-top{display:flex;align-items:center;gap:14px;border-bottom:3px solid #d5a63a;padding-bottom:12px}
+.ps-top img{width:58px;height:58px;border-radius:50%}
+.ps-k{font-size:11px;font-weight:900;letter-spacing:2.5px;color:#1d5a3a}
+.ps-name{font:700 28px/1.1 Georgia,serif;margin:3px 0}
+.ps-sub{font-size:14px;color:#444}
+.ps-ref{margin-left:auto;text-align:right}.ps-ref b{display:block;font:700 26px Georgia,serif}.ps-ref span{font-size:12px;color:#555}
+.ps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.ps-box{border:1px solid #d8cfbf;border-left:4px solid #d5a63a;padding:8px 10px}
+.ps-a{color:#0b5cad;text-decoration:underline}.ps-q a.ps-a{text-decoration:none}.ps-box small{display:block;font-size:10px;font-weight:900;letter-spacing:1.5px;color:#666}.ps-box b{font-size:15px}
+.ps-qr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 14px}
+.ps-q{text-align:center;border:1px solid #e3dccb;padding:10px}.ps-q .qr{display:flex;justify-content:center;min-height:120px;align-items:center}.ps-q .qr img,.ps-q .qr canvas{width:120px;height:120px}
+.ps-q b{display:block;margin-top:6px;font-size:13px}.ps-q span{display:block;font-size:10px;color:#666;word-break:break-all}
+.ps-h{font:700 16px Georgia,serif;margin:14px 0 6px;border-bottom:1px solid #e3dccb;padding-bottom:3px}
+.ps-list{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+.ps-warn{margin-top:14px;padding:9px 12px;border:2px solid #111;font-size:12px;line-height:1.45}
+.ps-foot{margin-top:12px;font-size:10px;color:#666;display:flex;justify-content:space-between;gap:10px}
+.field .kta-wrap{flex:0 0 auto;width:100%}.field .kta-wrap>input{width:100%}
+.ps-log{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.ps-log th,.ps-log td{border:1px solid #999;padding:0 5px;height:24px;text-align:left}.ps-log th{background:#eee;font-size:10px;letter-spacing:.8px;height:22px}
+.ps-log tr.ten td{border-bottom:3px solid #111}
+.ps-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-size:12px}
+.ps-fields div{border-bottom:1px solid #999;padding:14px 2px 2px}.ps-fields small{display:block;font-size:9px;font-weight:900;letter-spacing:1.4px;color:#666}
+@media(max-width:700px){.ps-page{padding:20px 16px}.ps-grid{grid-template-columns:repeat(2,1fr)}.ps-qr{grid-template-columns:1fr 1fr}.ps-fields{grid-template-columns:1fr 1fr}.ps-top{flex-wrap:wrap}.ps-ref{margin-left:0;text-align:left}}
+.no-print button[disabled]{opacity:.5}@media print{body footer.kpc-about-footer,body footer{display:none!important}
+ @page{size:letter;margin:0.45in}
+ .ps-log td{height:27px}.ps-log{table-layout:fixed}.ps-log th:nth-child(1){width:4.5%}.ps-log th:nth-child(2){width:9%}.ps-log th:nth-child(3){width:17%}.ps-log th:nth-child(4){width:11%}.ps-log th:nth-child(5){width:8%}.ps-log th:nth-child(6),.ps-log th:nth-child(7){width:6.5%}.ps-log th:nth-child(8){width:13%}
+ body{background:#fff!important}
+ .no-print,.site-nav,footer,.toolnav,.section.no-print{display:none!important}
+ .section{padding:0!important}.wrap{width:auto!important;max-width:none!important;padding:0!important}
+ .ps-page{border:0;box-shadow:none;padding:0;margin:0;max-width:none;page-break-after:always;break-after:page}
+ .ps-page:last-child{page-break-after:auto;break-after:auto}
+ .ps-grid{grid-template-columns:repeat(4,1fr)}.ps-qr{grid-template-columns:repeat(3,1fr)}.ps-fields{grid-template-columns:repeat(4,1fr)}
+}
+footer.kpc-about-footer{padding:38px 24px;background:#070707;color:#fff;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px}footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}footer.kpc-about-footer .footer-actions a:hover{border-color:#e5c87b;color:#e5c87b}@media(max-width:600px){footer.kpc-about-footer{flex-direction:column;align-items:flex-start}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+<script>
+/* KPC Park Sheet (Oct 16 2026, Brandon: 'update it: any state + more'). Any US POTA park: Kentucky parks use our files
+   (parking points, 2-fers, KFF/SOTA, campgrounds); other states use POTA's park page + our weekly copies
+   (data/parkinfo, data/campfed, data/nwr, data/wwff + data/sota tiles via kpc-bounds.js). Everyone gets activation
+   count (POTA), NOAA Weather Radio for the county (geo.fcc.gov county + data/nwr), places to stay and latest tips. */
+const $=id=>document.getElementById(id);let D,T,cur=null,txt=null;
+const esc=KPC.esc;
+const jget=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);const f=(/^data\/(nwr|parkinfo|campfed|access)\//.test(u)&&window.KPC&&KPC.dataUrl)?KPC.dataUrl(u,{signal:c.signal}):fetch(u,{signal:c.signal});return f.then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(t))};
+const J={};const once=u=>J[u]||(J[u]=jget(u));
+async function init(){D=await KPC.data();try{T=await fetch('kpc-ky-towns.json').then(r=>r.json())}catch(e){T=[]}
+ 
+ const q=new URLSearchParams(location.search);if(q.get('call'))$('call').value=q.get('call');if(q.get('ref')){$('q').value=q.get('ref');make()}}
+const pad=r=>{const m=String(r).toUpperCase().match(/^(US|K)-?(\d{1,5})$/);return m?'US-'+m[2].padStart(4,'0'):''};
+/* a Kentucky park from our files, else any US POTA park from POTA (by number or by name) */
+async function find(v){v=String(v||'').trim();const anyRef=v.toUpperCase().match(/^\s*([A-Z0-9]{1,4}\/[A-Z0-9]{2}-\d{1,3}|[A-Z0-9]{1,4}-\d{3,5})(?:\s|$)/);
+ if(anyRef&&!/^(US|K)-/.test(anyRef[1])){const o=window.KPCB?await KPCB.lookup(anyRef[1]).catch(()=>null):null;if(!o)return null;return{ky:false,prog:o.prog,us:!!o.us,c:o.ref,n:o.name,la:o.la,lo:o.lo,t:o.type||'',web:o.web||'',off:'',co:'',st:o.st||'',where:o.where||'',ft:o.ft}}
+ let ref=pad((v.match(/(US|K)-?\d{1,5}/i)||[''])[0]||(/^\d{1,5}$/.test(v)?v:''));
+ if(ref){const k=D.parks.find(p=>p.c===ref);if(k)return Object.assign({ky:true,st:'KY'},k)}
+ else{const l=v.toLowerCase(),k=D.parks.find(p=>p.n.toLowerCase()===l)||D.parks.find(p=>p.n.toLowerCase().includes(l));if(k)return Object.assign({ky:true,st:'KY'},k);
+  const L=await jget('https://api.pota.app/lookup?search='+encodeURIComponent(v)+'&size=40');const h=(L||[]).find(x=>x.type==='park'&&/^US-/.test(x.value))||(L||[]).find(x=>x.type==='park');if(!h)return null;ref=h.value}
+ const o=window.KPCB?await KPCB.lookup(ref).catch(()=>null):null;if(!o)return null;
+ /* Oct 24 (Activators Lounge step 4): any POTA park in any country, any WWFF area, any SOTA summit */
+ if(o.prog!=='POTA'||!o.us)return{ky:false,prog:o.prog,us:!!o.us,c:o.ref,n:o.name,la:o.la,lo:o.lo,t:o.type||'',web:o.web||'',off:'',co:'',st:o.st||'',where:o.where||'',ft:o.ft};
+ if(o.ky){const k=D.parks.find(p=>p.c===o.ref);if(k)return Object.assign({ky:true,st:'KY'},k)}
+ return{ky:false,c:o.ref,n:o.name,la:o.la,lo:o.lo,t:o.type||'',web:o.web||'',off:'',co:'',st:o.st||'',where:o.where||''}}
+const dir=(a,b,c,d)=>{const y=Math.sin((d-b)*Math.PI/180)*Math.cos(c*Math.PI/180),x=Math.cos(a*Math.PI/180)*Math.sin(c*Math.PI/180)-Math.sin(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.cos((d-b)*Math.PI/180);const br=(Math.atan2(y,x)*180/Math.PI+360)%360;return['N','NE','E','SE','S','SW','W','NW'][Math.round(br/45)%8]};
+function qr(el,url){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});return}catch(e){}}el.innerHTML='<span style="font-size:11px">QR code needs an internet connection — the link is printed below.</span>'}
+function short(u){return String(u).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,60)}
+const GEN=/\b(state|national|park|parks|forest|wildlife|management|area|recreation|historic|historical|site|refuge|preserve|nature|the|of|and|lake|river|scenic|wild|memorial|monument|conservation|wma|nwr|sp|np|nf)\b/g;
+const words=t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(GEN,' ').split(/\s+/).filter(w=>w.length>2);
+const sim=(a,b)=>{const A=words(a),B=new Set(words(b));if(!A.length||!B.size)return 0;return A.filter(w=>B.has(w)).length/Math.max(A.length,B.size)};
+const fmtD=d=>{d=String(d||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))d+='T12:00:00';const t=d.length===8?new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)):new Date(d);return isNaN(t)?'':t.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})};
+/* everything extra for the sheet, each piece with its own time limit so a slow service never blocks the sheet */
+async function extras(p){
+ const X={};const tasks=[];
+ const PG=p.prog||'POTA';
+ if(PG==='SOTA'){const [a,r]=p.c.split('/');tasks.push(jget('https://api2.sota.org.uk/api/summits/'+encodeURIComponent(a)+'/'+encodeURIComponent(r)).then(x=>{if(x&&x.activationCount!=null){X.acts=+x.activationCount;X.last=String(x.activationDate||'').slice(0,10)}}))}
+ /* Oct 25 (HQ): closures + notices (KY alerts/reports, US state agencies) and which agencies are watched (kpc-closures.js) */
+ /* Oct 25 (HQ, round 7): Kentucky hours, overnight rules and extra fees from official pages (kpc-ky-hours.json) */
+ if(p.ky&&PG==='POTA')tasks.push(once('kpc-ky-hours.json').then(H=>{X.hrs=H&&H.parks&&H.parks[p.c];X.feeNote=H&&H.feeNote;X.hdef=H&&H.default}));
+ if(p.ky&&PG==='POTA'&&window.KPCFac){const a=(p.ap||[])[0];tasks.push(KPCFac.html(p.c,{print:true,la:a?a[0]:p.la,lo:a?a[1]:p.lo}).then(h=>{X.fac=h}))}
+ if(window.KPCClos&&PG==='POTA'&&(p.ky||p.us!==false))tasks.push(KPCClos.html(p.c,p.ky?'KY':p.st,{print:true}).then(h=>{X.clos=h}));
+ if(PG==='POTA')tasks.push(jget('https://api.pota.app/park/activations/'+p.c+'?count=all').then(a=>{if(Array.isArray(a)){const v=a.filter(x=>x.totalQSOs==null||+x.totalQSOs>=10);X.acts=v.length;X.last=v.map(x=>String(x.qso_date||'')).sort().pop()||''}})   /* valid activations only (10+ contacts), like Rare Parks */);
+ if(p.us!==false)tasks.push(jget(`https://geo.fcc.gov/api/census/area?lat=${p.la}&lon=${p.lo}&format=json`).then(async g=>{const r=g&&g.results&&g.results[0];if(r){X.county=r.county_name;X.same='0'+r.county_fips;X.st2=r.state_code}
+  const st=p.st||X.st2||'';const N=st==='KY'?await once('kpc-nwr.json'):await once('data/nwr/'+st+'.json');const tx=(N&&N.tx)||[];
+  const cov=X.same?tx.filter(t=>(t.same||[]).includes(X.same)):[];const L=(cov.length?cov:tx).map(t=>Object.assign({mi:KPC.miles(p.la,p.lo,t.la,t.lo),cov:cov.includes(t)},t)).sort((a,b)=>a.mi-b.mi).slice(0,2);X.nwr=L}));
+ const [kyN,usN]=await Promise.all([once('kpc-park-notes.json'),once('kpc-park-notes-us.json')]);
+ X.tips=[].concat((kyN&&kyN.notes)||[],(usN&&usN.notes)||[]).filter(t=>t.ref===p.c).slice(-3).reverse();
+ if(p.ky){const C=await once('kpc-campgrounds.json');const cg=((C&&C.parks)||[]).find(x=>x.pota===p.c);X.stay=cg?[].concat(cg.campgrounds||[],cg.lodging||[]).slice(0,5).map(c=>({n:c.name,d:[c.sites,c.season].filter(Boolean).join(' · ')})):[]}
+ else{if(p.us!==false&&(p.prog||'POTA')==='POTA')tasks.push((async()=>{const st=p.st;if(!st)return;const [I,F,A]=await Promise.all([once('data/parkinfo/US-'+st+'.json'),once('data/campfed/US-'+st+'.json')/* Oct 30: camping outside KY shown again */,once('data/access/US-'+st+'.json')]);
+   /* Oct 25 (HQ hand-off): official parking / entrance / gate / ramp points outside Kentucky (chat 2's data/access, same as the Kit) */
+   if(!(p.ap||[]).length){const ap=A&&A.parks&&A.parks[p.c];if(ap&&ap.length)p.ap=ap}
+   const r=I&&I.parks&&I.parks[p.c];if(r){X.how=String(r[3]||'').split(',').map(x=>({Automobile:'car',Campground:'campground',Pedestrian:'on foot',Boat:'boat',Bicycle:'bike'}[x.trim()]||x.trim().toLowerCase())).filter(Boolean);X.stateSite=I.stateSite;if(!p.web)p.web=r[1]}
+   const near=((F&&F.camps)||[]).map(c=>({c,mi:KPC.miles(p.la,p.lo,c[2],c[3])})).filter(o=>o.mi<=10).sort((a,b)=>a.mi-b.mi);
+   const AG={FS:'Forest Service',NPS:'National Park Service',USACE:'Army Corps',BLM:'BLM',FWS:'Fish & Wildlife'};
+   X.stay=near.filter(o=>o.c[7]!=='s').slice(0,4).map(o=>({n:o.c[1],d:`${o.mi.toFixed(1)} mi · ${AG[o.c[4]]||o.c[4]||''} · ${o.c[5]?'reserve on Recreation.gov':'first come'}`}));
+   X.shel=near.filter(o=>o.c[7]==='s').slice(0,3).map(o=>({n:o.c[1],d:`${o.mi.toFixed(1)} mi`}));
+   const cm=F&&/^(\d{4})-(\d{2})-(\d{2})/.exec(F.updated||'');if(cm&&!p.ky)X.chk=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+cm[2]-1]+' '+(+cm[3])+', '+cm[1]})());
+  if(window.KPCB)tasks.push(Promise.all([KPCB.wwffNear(p.la,p.lo,12).catch(()=>[]),KPCB.sotaNear(p.la,p.lo,3.2).catch(()=>[])]).then(([w,so])=>{
+   const m=w.map(x=>Object.assign({sc:sim(p.n,x.name)},x)).filter(x=>x.sc>=.6||(x.d<.4&&x.sc>0)).sort((a,b)=>b.sc-a.sc||a.d-b.d)[0];X.wwff=m?[m.ref+' '+m.name]:[];
+   X.sota=so.slice(0,4).map(x=>`${x.ref} ${x.name} (${Number(x.ft).toLocaleString()} ft, ${(x.d/1.609).toFixed(1)} mi)`)}))}
+ await Promise.all(tasks.map(t=>t.catch(()=>{})));return X}
+async function make(){$('msg').textContent='Making the sheet…';const p=await find($('q').value);
+ if(!p){$('msg').textContent='Not found. Pick a Kentucky park from the list, or type any park, WWFF or SOTA number (US-1234, FR-0098, GFF-0001, W4K/EC-001) or a park name.';return}
+ const PG=p.prog||'POTA',PGU={POTA:`https://pota.app/#/park/${p.c}`,WWFF:`https://wwff.co/directory/?showRef=${encodeURIComponent(p.c)}`,SOTA:`https://sotl.as/summits/${p.c}`}[PG];
+ cur=p;history.replaceState(null,'','?ref='+p.c+($('call').value?'&call='+encodeURIComponent($('call').value.toUpperCase()):''));
+ const X=await extras(p);$('msg').textContent='';
+ const grid=KPC.grid(p.la,p.lo),towns=p.ky?T.map(t=>[t[0],KPC.miles(t[1],t[2],p.la,p.lo),dir(t[1],t[2],p.la,p.lo)]).sort((a,b)=>a[1]-b[1]).slice(0,2):[];
+ const FINDER=new URL(p.ky?'finder.html?q='+encodeURIComponent(p.c):'kpc-planner-us.html?q='+encodeURIComponent(p.c),location.href).href;
+ const off=p.off||p.web||PGU,potaU=PGU,dirU=`https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}`;
+ const isWMA=/wildlife|wma|hunting|forest|game land/i.test(p.n+' '+p.t),ap=(p.ap||[]).slice(0,8),call=($('call').value||'').toUpperCase();
+ const where=p.ky?KPC.cty(p.co):(X.county?X.county+' County, ':'')+(p.where||p.st);
+ const rare=X.acts===0?' · <b>ATNO: never activated!</b>':X.acts!=null&&X.acts<=5?' · <b>RARE</b>':'';
+ const actBox=PG==='WWFF'?'check the WWFF directory':X.acts!=null?`${X.acts.toLocaleString()} time${X.acts===1?'':'s'}${X.last?'<br><span style="font-size:12px">last '+esc(fmtD(X.last))+'</span>':''}${rare}`:'check pota.app';
+ const radio=(X.nwr||[]).length?X.nwr.map(t=>`${esc(t.freq)} MHz · ${esc(t.call)} ${esc(t.site)}${t.cov?'':' (nearest)'}`).join('<br>'):p.us===false?'— (NOAA Weather Radio is US only)':'check weather.gov/nwr';
+ const extrasL=p.ky?(p.tf&&p.tf.length?[`Possible 2-fer: ${p.tf.map(esc).join(', ')} — stand inside both boundaries.`]:[]).concat(p.kff&&p.kff.length?[`WWFF: ${p.kff.map(esc).join(', ')}`]:[]).concat(p.sota&&p.sota.length?[`SOTA summits inside: ${p.sota.map(esc).join(', ')}`]:[])
+  :(X.wwff||[]).map(w=>`WWFF: ${esc(w)} (same place; one activation can count for both)`).concat((X.sota||[]).length?[`SOTA summits within 2 miles: ${X.sota.map(esc).join('; ')} (count for POTA only when the summit is inside the park)`]:[]);
+ const chkL=X.chk?`<p style="font-size:12px;margin:4px 0 0">Camping info last checked ${esc(X.chk)}. Check the agency before you go.</p>`:'';const stay0=(X.stay||[]).length?`<ul class="ps-list">${X.stay.map(c=>`<li><b>${esc(c.n)}</b>${c.d?' — '+esc(c.d):''}</li>`).join('')}</ul>`:`<p style="font-size:13px;margin:0">${'No campground or cabins listed inside this park.'}</p>`;const stay=stay0+chkL;
+ const shel=(X.shel||[]).length?`<p style="font-size:13px;margin:6px 0 0"><b>Picnic shelters nearby (good for activating):</b> ${X.shel.map(c=>esc(c.n)+' ('+esc(c.d)+')').join('; ')}</p>`:'';
+ const tips=(X.tips||[]).length?`<div class="ps-h">Tips from other operators</div><ul class="ps-list">${X.tips.map(t=>`<li>${esc(String(t.text).slice(0,220))}${String(t.text).length>220?'…':''} <span style="color:#666">— ${esc(t.call||'')}${t.date?', '+esc(t.date):''}</span></li>`).join('')}</ul>`:'';
+ const page1=`<div class="ps-page"><div class="ps-top"><img src="KPC-logo.png" alt=""><div><div class="ps-k">KENTUCKY PORTABLE CLUB • PARK SHEET</div><div class="ps-name">${esc(p.n)}</div><div class="ps-sub">${esc(where)}${p.t?' • '+esc(p.t):''}${(X.how||[]).length?' • activate by '+esc(X.how.join(', ')):''}</div></div><div class="ps-ref"><b>${p.c}</b><span>${PG} reference${p.ft?' · '+Number(p.ft).toLocaleString()+' ft':''}</span></div></div>
+ <div class="ps-grid"><div class="ps-box"><small>GPS (${PG} POINT)</small><b><a class="ps-a" href="https://www.google.com/maps/search/?api=1&query=${p.la},${p.lo}">${(+p.la).toFixed(5)}, ${(+p.lo).toFixed(5)}</a></b></div><div class="ps-box"><small>GRID SQUARE</small><b>${grid}</b></div><div class="ps-box"><small>${p.ky?'NEAREST TOWNS':p.us===false?'WHERE':'COUNTY'}</small><b>${p.ky?towns.map(t=>`${t[1].toFixed(0)} mi ${t[2]} of ${esc(t[0])}`).join('<br>'):esc(X.county||(p.us===false?p.where:'')||'—')}</b></div><div class="ps-box"><small>ACTIVATED</small><b>${actBox}</b></div></div>
+ <div class="ps-grid" style="grid-template-columns:1fr;margin-top:-4px"><div class="ps-box"><small>NOAA WEATHER RADIO${X.county?' ('+esc(X.county).toUpperCase()+' CO.)':''}: THE WX BUTTON ON MOST HTs</small><b style="font-size:13px">${radio}</b></div></div>
+ <div class="ps-qr"><div class="ps-q"><div class="qr" id="qr1"></div><a class="ps-a" href="${esc(off)}"><b>OFFICIAL MAP / SITE</b></a><span>${esc(short(off))}</span></div><div class="ps-q"><div class="qr" id="qr2"></div><a class="ps-a" href="${potaU}"><b>${PG==='POTA'?'POTA PARK PAGE':PG==='WWFF'?'WWFF PAGE':'SOTLAS SUMMIT PAGE'}</b></a><span>${esc(short(potaU))}</span></div><div class="ps-q"><div class="qr" id="qr3"></div><a class="ps-a" href="${dirU}"><b>DIRECTIONS</b></a><span>Google Maps to the POTA point</span></div></div>
+ <div data-unoff="${esc(p.c||p.ref||'')}" data-has="${p.off?'map':''} ${p.web?'page':''}"></div>
+ ${ap.length?`<div class="ps-h">Official parking &amp; access points</div><ul class="ps-list">${ap.map(a=>`<li><a class="ps-a" href="https://www.google.com/maps/search/?api=1&query=${a[0]},${a[1]}">${a[0].toFixed(5)}, ${a[1].toFixed(5)}</a> — ${esc(a[2])}</li>`).join('')}</ul>`:`<div class="ps-h">Parking &amp; access</div><p style="font-size:13px;margin:0">${p.acc?`${p.acc} access points for this park are in the KPC POTA map file (KML/GPX) on the Parks page.`:'Check the official map for parking and access, or search “parking” at the POTA point in Google or Apple Maps.'}</p>`}
+ <div class="ps-h">Also here — other programs</div><ul class="ps-list">${extrasL.map(x=>`<li>${x}</li>`).join('')||'<li>No 2-fers, WWFF or SOTA references found for this park.</li>'}</ul>
+ ${(X.stay||[]).length||(X.shel||[]).length||p.ky?'<div class="ps-h">Where to stay</div>'+stay+shel:''}
+ ${tips}
+ ${p.ky&&PG==='POTA'&&X.hdef?(()=>{const h=X.hrs||{},def=!h.hours&&!h.fee&&!h.access;return '<div class="ps-h">Hours &amp; fees</div><ul class="ps-list">'+(h.access?'<li><b>Access: '+esc(h.access)+'</b></li>':'')+(def?'<li>'+esc(X.hdef)+'</li>':'')+(h.hours?'<li>Hours: '+esc(h.hours)+'</li>':'')+(h.fee?'<li>Fee: '+esc(h.fee)+'</li>':'')+(h.night?'<li>After dark: '+esc(h.night)+'</li>':'')+(h.extra?'<li>Extra fees: '+esc(h.extra)+'</li>':'')+(/state (resort )?park|state historic/i.test(p.n+' '+(p.t||''))&&!h.fee&&X.feeNote?'<li>Statewide: '+esc(X.feeNote)+'</li>':'')+'<li style="font-size:12px">'+(h.link?'From the official page ('+esc(h.link)+'). ':'')+'Confirm before you go.</li></ul>'})():''}
+ ${X.fac?'<div class="ps-h">Shelters, restrooms &amp; trailheads</div>'+X.fac:''}
+ ${X.clos?'<div class="ps-h">Closures &amp; notices</div>'+X.clos:''}
+ <div class="ps-h">See the boundary</div><p style="font-size:13px;margin:0 0 4px"><a class="ps-a" href="${esc(FINDER)}">${p.ky?'Open this park in Park Commander →</a> (map, boundary, trail layers, offline)':'Open this park in the US Trip Planner →</a> (official boundary, campgrounds, nearby parks)'}</p><p style="font-size:13px;margin:0 0 4px"><a class="ps-a" href="${esc(new URL('kpc-in-park.html?ref='+encodeURIComponent(p.c),location.href).href)}">Am I in the Park? →</a> (on your phone at the park: are you inside the boundary, and how far to the edge)</p><div class="ps-h">Before you go</div><ul class="ps-list"><li>Confirm the boundary on the official map — you and your gear must be inside it, on public land.</li><li>10 contacts in one UTC day makes a valid activation. Log times in UTC.</li>${isWMA?'<li><b>Hunting land:</b> check season dates and wear blaze orange during gun seasons.</li>':''}<li>Check weather, closures and posted rules. Tell someone where you are going.</li></ul>
+ <div class="ps-warn"><b>Notes:</b> ______________________________________________________________________________<br><br>_______________________________________________________________________________________</div>
+ <div class="ps-foot"><span>KPC Park Sheet • kentuckyportableclub.github.io/KPC-Links • printed ${new Date().toLocaleDateString()}</span><span>Planning aid only — always check the official map and current rules.</span></div></div>`;
+ const NEED={POTA:10,SOTA:4,WWFF:44}[PG],LN=Math.max(28,+($('logN')&&$('logN').value)||28),PER=28,NP=Math.ceil(LN/PER);
+ const logPage=k=>{const a=k*PER,b=Math.min(LN,a+PER),rows=Array.from({length:b-a},(_,j)=>{const i=a+j;return `<tr class="${NEED&&i===NEED-1?'ten':''}"><td style="width:34px">${i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`}).join('');
+ return `<div class="ps-page"><div class="ps-top"><img src="KPC-logo.png" alt=""><div><div class="ps-k">KENTUCKY PORTABLE CLUB • ACTIVATION LOG${NP>1?' • PAGE '+(k+1)+' OF '+NP:''}</div><div class="ps-name">${esc(p.n)}</div></div><div class="ps-ref"><b>${p.c}</b><span>Grid ${grid}</span></div></div>
+ ${k===0?`<div class="ps-fields"><div><small>STATION CALLSIGN</small>${esc(call)}</div><div><small>OPERATOR</small></div><div><small>DATE (UTC)</small></div><div><small>RIG / POWER / ANTENNA</small></div></div>`:''}
+ <table class="ps-log"><thead><tr><th>#</th><th>TIME UTC</th><th>CALLSIGN</th><th>BAND / FREQ</th><th>MODE</th><th>SENT</th><th>RCVD</th><th>STATE / PARK</th><th>NOTES</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="ps-foot"><span>${PG==='POTA'?'Heavy line after #10 = valid activation. Upload your log to pota.app → My Log Uploads.':PG==='SOTA'?'Heavy line after #4 = valid activation. Enter your log at sotadata.org.uk.':'Heavy line after #44 = a full WWFF activation; send your log to your WWFF log manager.'}</span><span>${p.c} • ${esc(p.n)}</span></div></div>`};
+ const page2=Array.from({length:NP},(_,k)=>logPage(k)).join('');
+ $('sheet').innerHTML=page1+($('withLog').checked?page2:'');
+ qr($('qr1'),off);qr($('qr2'),potaU);qr($('qr3'),dirU);$('printBtn').disabled=false;['shareBtn','copyBtn','mailBtn'].forEach(i=>$(i).disabled=false);txt={p,grid,towns,off,potaU,dirU,FINDER,sheet:location.href,X,where}}
+$('clearSheet').onclick=()=>{cur=null;txt=null;['shareBtn','copyBtn','mailBtn'].forEach(i=>$(i).disabled=true);$('q').value='';$('sheet').innerHTML='';$('printBtn').disabled=true;$('msg').textContent='';try{history.replaceState(null,'',location.pathname)}catch(e){}$('q').focus()};
+$('f').onsubmit=e=>{e.preventDefault();make()};$('withLog').onchange=()=>cur&&make();try{const n=localStorage.getItem('kpcSheetLogN');if(n)$('logN').value=n}catch(e){}$('logN').onchange=()=>{try{localStorage.setItem('kpcSheetLogN',$('logN').value)}catch(e){}if(cur)make()};$('printBtn').onclick=()=>window.print();
+function body(){if(!txt)return '';const {p,grid,towns,off,potaU,dirU,FINDER,sheet,X,where}=txt;
+ return [p.n+' ('+p.c+')',where+(p.t?' - '+p.t:''),'Grid '+grid+'  GPS '+(+p.la).toFixed(5)+', '+(+p.lo).toFixed(5),towns.length?'Nearest: '+towns.map(t=>t[1].toFixed(0)+' mi '+t[2]+' of '+t[0]).join('; '):'',
+ X.acts!=null?'Activated '+X.acts+' times'+(X.last?' (last '+fmtD(X.last)+')':''):'',(X.nwr||[]).length?'NOAA Weather Radio: '+X.nwr.map(t=>t.freq+' MHz '+t.call+' '+t.site).join('; '):'','',
+ 'Directions: '+dirU,'POTA page: '+potaU,'Official map/site: '+off,'Boundary: '+FINDER,'Full park sheet: '+sheet,'','From the Kentucky Portable Club - kentuckyportableclub.github.io/KPC-Links'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(body());flash($('copyBtn'),'COPIED ✓')}catch(e){const a=document.createElement('textarea');a.value=body();document.body.append(a);a.select();try{document.execCommand('copy');flash($('copyBtn'),'COPIED ✓')}catch(_){}a.remove()}};
+$('mailBtn').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent(txt.p.n+' ('+txt.p.c+') - KPC park sheet')+'&body='+encodeURIComponent(body())};
+$('shareBtn').onclick=async()=>{if(navigator.share){try{await navigator.share({title:txt.p.n+' ('+txt.p.c+')',text:body().split('\n').slice(0,4).join('\n'),url:txt.sheet})}catch(e){}}else{$('copyBtn').click()}};
+/* Oct 24 PM (Brandon: phone list did not suggest outside KY and showed a see-through list + a black list): the shared
+   KPC type-ahead (kpc-map-tools.js KPCTA: KY POTA/WWFF/SOTA, POTA parks anywhere, typed WWFF/SOTA numbers) replaces the datalist */
+if(window.KPCTA)KPCTA.attach($('q'),ref=>{$('q').value=ref;make()});
+init();
+</script>
+
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+</body></html>

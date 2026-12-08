@@ -1,0 +1,272 @@
+{
+ "updated": "2026-12-07 18:18",
+ "pending": [],
+ "seen": {
+  "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
+   "who": "Kentucky State Parks",
+   "title": "DLRT - Trailhead Caution",
+   "text": "Please avoid the Breathitt County section and beware of rough spots between the Jane Beshear Trailhead to Tip Top.",
+   "link": "https://parks.ky.gov/",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": false
+  },
+  "ky-976ad384-e2d4-41ab-bd17-685c33b092e7": {
+   "who": "Kentucky State Parks",
+   "title": "Improvements",
+   "text": "The Kentucky State Parks system is currently undergoing renovations at select park locations to enhance facilities and visitor experiences.",
+   "link": "https://parks.ky.gov/improvements",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": false
+  },
+  "nps-F322E0B6-54E5-4887-A604-7F59C4F08765": {
+   "who": "MACA",
+   "title": "Elevator for Accessible Tour Out of Service",
+   "text": "Due to mechanical issues with the cave elevator, the Accessible Tour is currently unavailable. Please check back for updates or call the visitor center at (270) 758-2180.",
+   "link": "https://www.nps.gov/",
+   "cat": "Park Closure",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": false
+  },
+  "nps-41955910-CBC1-4A0A-B3B6-6749C6D6FF39": {
+   "who": "BISO",
+   "title": "The Use of Drones is Prohibited at Big South Fork National River & Recreation Area",
+   "text": "Currently, the use of drones is prohibited at Big South Fork and all National Parks. Detailed information about the policy is available...",
+   "link": "https://www.nps.gov/subjects/sound/uas.htm",
+   "cat": "Information",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": true
+  },
+  "nps-442E4F2B-C87C-4984-8315-DA2B02F729F3": {
+   "who": "BISO",
+   "title": "Big South Fork Announces Temporary Closure of Blue Heron Tipple Bridge",
+   "text": "Big South Fork NRRA has announced the temporary closure of the historic Blue Heron Tipple Bridge, effective immediately in the interest of visitor safety. A recent bridge safety inspection conducted by the Federal Highway Administration identified structural issues specific to the pier’s bridge decking which is now leaning beyond acceptable standards.",
+   "link": "https://www.nps.gov/biso/learn/news/big-south-fork-announces-temporary-closure-of-blue-heron-tipple-bridge.htm",
+   "cat": "Information",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": true
+  },
+  "nps-3FDA6968-C4B7-4A28-8169-B0E4B1272765": {
+   "who": "MACA",
+   "title": "Tickets are required to enter Mammoth Cave",
+   "text": "Reservations are strongly recommended. Reservations are the only way to ensure a spot is available for your party. Please plan accordingly by visiting Recreation.gov to secure your tickets in advance. Availability of walk-up tickets is not guaranteed.",
+   "link": "https://www.nps.gov/maca/planyourvisit/cave-tours.htm",
+   "cat": "Information",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [
+    "US-0050"
+   ],
+   "routine": true
+  },
+  "nps-6B262C5A-387C-4AAE-B3A4-31461DB05D04": {
+   "who": "BISO",
+   "title": "Firewood ban is in effect for the park.",
+   "text": "Firewood ban is in effect for the park. Only firewood from the surrounding counties of Scott, Morgan, Pickett, and Fentress, in Tennessee, and McCreary in Kentucky, can be brought into the park. Firewood is for sale or you may use dead and down wood.",
+   "link": "https://www.nps.gov/biso/planyourvisit/firewood-quarantine.htm",
+   "cat": "Information",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": true
+  },
+  "nps-2F92DCC9-55CD-440F-A35C-8B08AA1558B5": {
+   "who": "BISO",
+   "title": "Black Bears at Big South Fork",
+   "text": "Black bears call Big South Fork NRRA home. Help keep them healthy and safe by storing all food, cooking items, feed, cosmetics and coolers properly stored when at campgrounds or in the backcountry.",
+   "link": "https://www.nps.gov/biso/learn/nature/blackbear.htm",
+   "cat": "Information",
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": [],
+   "routine": true
+  },
+  "lbl-x-road-214-temporary-closure-between-roads": {
+   "who": "Land Between the Lakes",
+   "title": "Road 214 Temporary closure between roads 215 and 372 due to a failing culvert.",
+   "text": "Road 214 Temporary closure between roads 215 and 372 due to a failing culvert.",
+   "link": "https://www.landbetweenthelakes.us/alerts/",
+   "routine": false,
+   "refs": [
+    "US-3792"
+   ],
+   "first": "2026-10-21",
+   "runs": 2,
+   "missing": 0,
+   "announced": true
+  },
+  "kdfwr-regulatory-amendments-filed-pending-and-recently-enacted": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Regulatory Amendments Filed, Pending and Recently Enacted",
+   "text": "Regulatory Amendments Filed, Pending and Recently Enacted",
+   "link": "https://fw.ky.gov/Pages/Administrative-Regulations.aspx",
+   "routine": true,
+   "first": "2026-10-22",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-wildlife-diversity": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Wildlife Diversity",
+   "text": "Wildlife Diversity",
+   "link": "https://fw.ky.gov/Wildlife/Pages/Nongame-Wildlife.aspx",
+   "routine": false,
+   "first": "2026-10-22",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-landowner-services": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Landowner Services",
+   "text": "Landowner Services",
+   "link": "https://fw.ky.gov/Wildlife/Pages/Landowner-Services.aspx",
+   "routine": false,
+   "first": "2026-10-22",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-education-and-outreach": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Education and Outreach",
+   "text": "Education and Outreach",
+   "link": "https://fw.ky.gov/Education/Pages/default.aspx",
+   "routine": false,
+   "first": "2026-10-22",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-open-records-requests": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Open Records Requests",
+   "text": "Open Records Requests",
+   "link": "https://fw.ky.gov/More/Pages/Open-Records-Procedures.aspx",
+   "routine": false,
+   "first": "2026-10-22",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "lbl-x-wildlife-refuges-will-be-closed-from-nov": {
+   "who": "Land Between the Lakes",
+   "title": "Wildlife Refuges will be closed from November 1, 2026 through March 15, 2027, seasonal wildlife refuge closures include:",
+   "text": "Wildlife Refuges will be closed from November 1, 2026 through March 15, 2027, seasonal wildlife refuge closures include:",
+   "link": "https://www.landbetweenthelakes.us/alerts/",
+   "routine": false,
+   "refs": [
+    "US-3792"
+   ],
+   "first": "2026-10-30",
+   "runs": 2,
+   "missing": 0,
+   "announced": true
+  },
+  "nps-B489F041-FD1B-40F2-992D-9D36C841B7E5": {
+   "who": "MACA",
+   "title": "Green River Ferry Temporarily Out of Service",
+   "text": "The Green River Ferry is temporarily out of service due to rising water levels and debris. Ferry service will resume once conditions are safe. A river forecast is available at: water.noaa.gov/gauges/03309000",
+   "link": "https://www.nps.gov/",
+   "routine": false,
+   "cat": "park closure",
+   "first": "2026-11-09",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "nps-553AA852-64F2-4278-A236-A73A34EBB0DA": {
+   "who": "CUGA",
+   "title": "No potable water at Pinnacle Overlook",
+   "text": "Due to freezing conditions, no potable water is available at the Pinnacle overlook. The Pinnacle restrooms are closed, but portable restrooms are available for use instead.",
+   "link": "https://www.nps.gov/",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-11-17",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "nps-202234CC-FE07-4769-97FA-B1CE9D0AA902": {
+   "who": "FODO",
+   "title": "Winter Hours",
+   "text": "Visitor Access to Fort Donelson NB Park Lands: Pedestrian Access is from sunrise to sunset. Automobile Access to Fort Donelson NB Park Roads 8:00 AM – 4:30 PM daily. The National Cemetery is open until 5:00 PM daily.",
+   "link": "https://www.nps.gov/",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-12-02",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-rolling-fork-wma-2026-27-season-changes": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Rolling Fork WMA 2026-27 Season changes",
+   "text": "Rolling Fork WMA 2026-27 Season changes",
+   "link": "https://fw.ky.gov/Alerts/Pages/Rolling-Fork-WMA-Changes.aspx",
+   "routine": false,
+   "first": "2026-12-04",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "lbl-x-fort-henry-trail-is-closed-from-point-1": {
+   "who": "Land Between the Lakes",
+   "title": "Fort Henry Trail is Closed from Point 1-23 and Picket Loop from tornado damage.",
+   "text": "Fort Henry Trail is Closed from Point 1-23 and Picket Loop from tornado damage.",
+   "link": "https://www.landbetweenthelakes.us/alerts/",
+   "routine": false,
+   "refs": [
+    "US-3792"
+   ],
+   "first": "2026-12-07",
+   "runs": 2,
+   "missing": 0,
+   "announced": true
+  }
+ },
+ "burn_queue": [],
+ "sources": [
+  "fs",
+  "kdfwr",
+  "ky",
+  "lbl",
+  "nps"
+ ],
+ "burns_posted_on": "2026-11-09"
+}

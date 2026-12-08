@@ -1,0 +1,38 @@
+{
+"US-13687":{
+"data":{
+"accessMethods":"Automobile,Foot,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Other,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Brian Schmidt",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-06",
+"firstActivator":"N0CKL",
+"firstHuntDate":"2026-12-06",
+"firstHunter":"NI0P",
+"grid4":"EN11",
+"grid6":"EN11dk",
+"latitude":41.4237,
+"locationDesc":"US-NE",
+"locationName":"Nebraska",
+"longitude":-97.7343,
+"name":"Don Dworak",
+"parkComments":"Have fun.",
+"parkId":150770,
+"parkURLs":null,
+"parktypeDesc":"Wildlife Management Area",
+"parktypeId":123,
+"reference":"US-13687",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":24,
+"website":"https://outdoornebraska.gov/conservation/land-management/wildlife-management-areas/"
+},
+"saved":1796642533
+}
+}

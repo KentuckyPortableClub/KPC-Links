@@ -1,0 +1,959 @@
+name: KPC US answer key
+# Every state but KY: POTA parks joined to official land (USGS PAD-US) only when name + kind match; the rest goes on review lists.
+# Oct 28 (HQ: key rebuild speed-up): the states are SPLIT over 3 jobs at once, balanced by last run's seconds per state
+# (data/us-key/index.json 'seconds'); each job runs the same script on its own states (a state's result never depends on
+# another state's); a JOIN job puts the files together and runs the all-state steps at the end (parks joined in another
+# state, totals, the pin check), then the review issue and ONE save.
+on:
+  # Nov 2 review (G11): a watchdog restart passes as_schedule=<the missed cron>, so it runs exactly like that scheduled run.
+  # schedule: OFF 19 Nov 2026 6 PM CST (owner, after Fable's review of revision 3: no key build until the sample kit is graded).
+  # The two daily starts were '17 9 * * *' (nightly) and '46 11 * * *' (backup). By hand only until the owner turns them back on.
+  # S2 (keys-first rev 3.1, F22): when the owner turns the schedule back on, only the nightly start returns; the backup start is gone.
+  workflow_dispatch:
+    inputs:
+      as_schedule:
+        description: 'Set by the watchdog only: run as the missed scheduled run of this cron (empty = a normal by-hand run)'
+        required: false
+        default: ''
+      states:
+        description: "States, e.g. TN IN OH; blank = the states chat 11's new answers touch (BOT A), or 'all' = all but KY"
+        default: ''
+      jobs:
+        description: 'Jobs at once (1-3)'
+        default: '3'
+      debug:
+        description: 'Trace these park refs through every step (e.g. US-5684); a traced run still saves'
+        default: ''
+      force:
+        description: "yes = build even while chat 11 grades a held build (Brandon's freeze, Nov 2: by hand only)"
+        default: 'no'
+      refresh:
+        description: "all = the FRESH START (Nov 10): the master step walks every layer of every state (layers.json + state-gis.json) and refills or verifies it from allowed sources; what a bot may not fetch goes on the needs-download list; a smaller re-read never replaces the saved copy. Blank = the normal run. By hand only (no cron)."
+        default: ''
+      full_rebuild:
+        description: "yes = build every listed state, never reuse one (per-area hashes; default is reuse)"
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: kpc-us-key
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.store_plan.outputs.groups || steps.p.outputs.groups }}
+      rematch: ${{ steps.p.outputs.rematch }}   # Nov 9 evening: 1 = a declared change asks to re-match parks with saved ids
+      only_states: ${{ steps.p.outputs.only_states }}   # Nov 9 evening: states where only the named parks are re-matched
+      only_parks: ${{ steps.p.outputs.only_parks }}
+      full: ${{ steps.p.outputs.full }}   # Nov 4 (links-04): 1 = every state is built (the join stamps the rules hash only then)
+      area_plan: ${{ steps.p.outputs.area_plan }}   # Nov 12 (KPC owner, 2026-11-12; D4, US): the plan job's per-state plan (its reused states), for the join's stamp-rows
+    steps:
+      - uses: actions/checkout@v5
+      - name: FREEZE CHECK (Brandon Nov 2 7:11 AM; Nov 4 links-04, Brandon 4:51 AM CST, relayed via Super Head Bot) - a held build on the CURRENT rules, at most 3 days old, with no person's sign-off (Brandon / KZ4CP, after the Nov 2 restart; or signed YES and not yet released) means no new build
+        # Nov 2 (before the 3:17 AM run): moved BEFORE BOT A, so a frozen US key also gets no new US answers (see BOT A below)
+        env:
+          KPC_INDEX_REF: origin/main   # Nov 4 PM fix bundle (items 1-2): decide on the NEWEST main's stamp, not this queued run's checkout
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: python3 .github/scripts/kpc_key_freeze.py check us-key || { kpc_rc=$?; echo "::error title=kpc_key_freeze.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_key_freeze.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: BOT A, the answers writer (Fable Oct 29 11:15 PM; plan KPC_Key_And_2fer_Automation_Plan.md)
+        # chat 11's YES / NO rows in KPC-Data data/waiting/questions/*.json -> data/us-key/overrides.json (join / no / alias) +
+        # the ledger answers-applied.json + answers-states.txt (the states to rebuild). Saved first, so the build jobs read it.
+        env:
+          KPC_ANSWERS_WHILE_FROZEN: ${{ vars.KPC_ANSWERS_WHILE_FROZEN || 'no' }}
+          KPC_ANSWERS_SKIP: ${{ vars.KPC_ANSWERS_SKIP || 'map-audit' }}
+        run: |
+          # Nov 6: those two directories include the .gz copies (questions/*.json.gz, ready.json.gz). The readers prefer .gz.
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data kpcdata 2>/dev/null \
+            && git -C kpcdata sparse-checkout set --no-cone data/waiting/questions data/intake 2>/dev/null && git -C kpcdata checkout -q 2>/dev/null || true   # ok: optional git step; the next step reports
+          # Nov 2 review: the four writers go in one file so the save can run them AGAIN on top of the newest main (save by overwrite).
+          # A writer that stops is now loud (::error) instead of hidden by '|| true'.
+          cat > /tmp/bota.sh <<'SH'
+          # Nov 2: while the US key is FROZEN (the check above), US answers wait; nothing is lost, the ledger applies them after the release.
+          # Repo variable KPC_ANSWERS_WHILE_FROZEN=yes = the old way (apply them even while frozen).
+          if [ "${FROZEN:-}" = "1" ] && [ "${KPC_ANSWERS_WHILE_FROZEN:-no}" != "yes" ]; then
+            echo "::notice title=BOT A::US key frozen (build ${FROZEN_BUILD:-?}): US answers not applied tonight; they wait for the release"
+          else
+            DATA=kpcdata python3 .github/scripts/kpc_key_answers.py || echo '::error title=BOT A::kpc_key_answers.py stopped (see its log above)'
+          fi
+          DATA=kpcdata python3 .github/scripts/kpc_key_layers.py || echo '::error title=BOT A::kpc_key_layers.py stopped (see its log above)'
+          DATA=kpcdata python3 .github/scripts/kpc_ca_answers.py || echo '::error title=BOT A::kpc_ca_answers.py stopped (see its log above)'
+          DATA=kpcdata python3 .github/scripts/kpc_world_answers.py || echo '::error title=BOT A::kpc_world_answers.py stopped (see its log above)'
+          SH
+          bash /tmp/bota.sh
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Oct 31: ONE missing path made the whole 'git add' fail; Oct 30-Nov 2: 'git pull --rebase' failed on unstaged files and
+          # '|| true' hid it, so chat 11's answers were never saved. Now: save by overwrite (fresh main + the writers again), red on failure.
+          # KPC_SAVE_MODE (repo variable) = overwrite (default) | rebase (the old way, still loud).
+          KPC_SAVE_MODE="${{ vars.KPC_SAVE_MODE || 'overwrite' }}" bash .github/scripts/kpc_save_overwrite.sh "Key: chat 11's answers applied (BOT A)" 'bash /tmp/bota.sh' -- data/us-key/overrides.json 'data/us-key/overrides-parks-*.json' data/us-key/answers-applied.json data/us-key/answers-states.txt data/state-gis.json data/ca-key/answers-provinces.txt data/ca-key/overrides.json data/ca-key/answers-applied.json data/world-key/answers-countries.txt data/world-key/extra-layers.json data/world-key/overrides.json data/world-key/answers-applied.json
+          rm -rf kpcdata
+      - name: Area hashes - the POTA pins (KPC-Data, public, read only; Nov 12, KPC owner, 2026-11-12)
+        run: |
+          rm -rf .pi; GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pi 2>/dev/null \
+            && git -C .pi sparse-checkout set --no-cone data/parkinfo data/trails data/access-leads data/park-facts.json.gz 2>/dev/null && git -C .pi checkout -q 2>/dev/null || { rm -rf .pi; echo "::warning title=Area hashes::KPC-Data pins not read: the pins part is left out this run"; }
+      - id: p
+        env:
+          STATES: ${{ inputs.states || (inputs.refresh == 'all' && 'all' || '') }}   # Nov 10: refresh=all with no states = every state
+          AREA_MODE: ${{ vars.KPC_AREA_HASH || 'reuse' }}   # Nov 12 (KPC owner, 2026-11-12): default reuse; format/composition-only is restamped, not rebuilt; the repo variable still wins if set
+          FULL_REBUILD: ${{ inputs.full_rebuild || ((github.event.schedule || inputs.as_schedule) == '37 9 1 * *' && 'yes') || '' }}
+          FORCE: ${{ inputs.force }}
+          NJOBS: ${{ inputs.jobs }}
+          SCHED: ${{ (github.event.schedule || inputs.as_schedule) }}
+        run: |
+          # Quality #179 M9: honour REBUILD_LEVEL when the owner set it, or when this checkout still differs from origin/main.
+          # After merge, a nightly on main has an empty diff, so hashes / RULES_VERIFY decide. The level never sets KPC_FULL_BUILD.
+          if [ -z "${REBUILD_LEVEL:-}" ]; then
+            _rl_out=$(python3 .github/scripts/kpc_rebuild_level.py diff --base origin/main 2>/dev/null) || _rl_out=   # ok: origin/main may be missing in a shallow checkout; the level stays unset and hashes decide
+            _rl=$(printf '%s\n' "$_rl_out" | awk 'NF{print $1}' | tail -1)
+            case "$_rl" in [1-5]) export REBUILD_LEVEL="$_rl" ;; esac
+          fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          if os.environ.get('FROZEN') == '1':
+              print('groups=[]'); print(f"::notice title=US key plan::FROZEN: build {os.environ.get('FROZEN_BUILD')} waits for chat 11 / its release; nothing builds (BOT A's answers were still saved)", file=__import__('sys').stderr); raise SystemExit(0)
+          # Nov 3 (Brandon YES 5:29 PM): a nightly/backup start (or the watchdog's late restart of one) does nothing when a build
+          # already FINISHED today after 09:17 UTC (the nightly time). Nov 3 had 4 builds: the backup and two late restarts rebuilt
+          # the same states. The monthly run and by-hand runs with states are never skipped.
+          import datetime as _dt
+          # Nov 4 (links-04): RULES_CHANGED=1 (the freeze check: the newest build was not a full build on the current rules) = this start
+          # builds EVERY state and is never skipped as 'already built today'.
+          # Key hotfix Nov 5 (Brandon's approval relayed via Super Head Bot 4:21 AM CST): WHATEVER the states input says. The boundary bot
+          # queue (41984445602) dispatched 41984527710 with STATES=CT ID ME ND OH TN WV; the freeze check saw RULES CHANGED 6bb847b4f6cd ->
+          # 3dc53f70256a, but the states input won (KPC_FULL_BUILD 0): 7 states on the new rules, the index kept rules=6bb847b4f6cd.
+          _rules = os.environ.get('RULES_CHANGED') == '1'
+          _given = ' '.join((os.environ.get('STATES') or '').split())
+          if _rules and _given and _given.upper() != 'ALL' and not (os.environ.get('RULES_SCOPE') or '').strip():
+              print(f"::warning title=US key plan::RULES CHANGED since the newest build: the states input '{_given}' is OVERRIDDEN - building ALL states on the current rules (a partial build would mix rules)", file=__import__('sys').stderr)
+          elif _rules: print('::notice title=US key plan::RULES CHANGED since the newest build: ' + (f"building only the declared states ({os.environ.get('RULES_SCOPE')}) on the current rules" if (os.environ.get('RULES_SCOPE') or '').strip() else 'building ALL states on the current rules (no force needed)'), file=__import__('sys').stderr)
+          # Next round C2 (Nov 5, Brandon's yes relayed via Super): EVERY message of this step goes to stderr (FROZEN, already built today,
+          # no new answers, the job split), not only the two rules lines below; stdout is only the step outputs.
+          # Key hotfix 3 (Nov 5): these two go to stderr = the run log. stdout is >> $GITHUB_OUTPUT, so a ::notice printed there is
+          # never shown (the plan job of 41984527710 has no 'US key plan' annotation at all).
+          if not _rules and os.environ.get('SCHED') in ('17 9 * * *', '46 11 * * *') and not (os.environ.get('STATES') or '').strip():
+              try: _b = json.load(open('data/us-key/index.json', encoding='utf-8')).get('built') or ''
+              except Exception: _b = ''
+              _now = _dt.datetime.now(_dt.timezone.utc); _t0 = _now.replace(hour=9, minute=17, second=0, microsecond=0)
+              try: _bt = _dt.datetime.strptime(_b, '%Y-%m-%d %H:%M UTC').replace(tzinfo=_dt.timezone.utc)
+              except Exception: _bt = None
+              if _bt and _now >= _t0 and _bt >= _t0:
+                  print('groups=[]'); print(f"::notice title=US key plan::a build already finished today at {_b} (after the 09:17 UTC nightly time): this {os.environ.get('SCHED')} start does nothing", file=__import__('sys').stderr); raise SystemExit(0)
+          # Nov 7 (Brandon 7:36 PM CST): force only skips the freeze; it does not pick states. With force=yes and an EMPTY states input
+          # the run builds only data/us-key/answers-states.txt (BOT B), so say that loudly instead of letting it look like a full build.
+          if str(os.environ.get('FORCE') or '').strip().lower() in ('yes', 'y', 'true', '1') and not (os.environ.get('STATES') or '').strip() and not _rules:
+              try: _ans = ' '.join(open('data/us-key/answers-states.txt').read().split()) or 'none'
+              except Exception: _ans = 'none'
+              print(f"::warning title=US key plan::force=yes with an EMPTY states input: force only skips the freeze, it does not pick states. This run builds only the answers-states list ({_ans}); give states (e.g. WI) or 'all' to build more", file=__import__('sys').stderr)
+          ALL = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
+          want = (os.environ.get('STATES') or '').upper().replace(',', ' ').split()
+          # Nov 9 evening (Brandon t915u; KZ4CP 5:12 PM CST): a rules change rebuilds ONLY the states its declared scope names
+          # (.github/us-key-rule-scope.json, in the rules hash; the freeze check puts them in RULES_SCOPE); building them all is enough
+          # to stamp the new rules. An undeclared change (or scope 'all') still builds every state. 'all' by hand = emergency full rebuild.
+          _scope = [x[3:] if x.startswith('US-') else x for x in (os.environ.get('RULES_SCOPE') or '').split()]
+          _monthly = (os.environ.get('FULL_REBUILD') or '').strip().lower() in ('yes', 'true', '1') or (not want and os.environ.get('SCHED') == '37 9 1 * *')
+          _verify = os.environ.get('RULES_VERIFY') == '1'
+          try: _level = int(os.environ.get('REBUILD_LEVEL') or 0)
+          except Exception: _level = 0
+          if _level == 5: _verify = True   # Quality #179 M9: level 5 is verify, never KPC_FULL_BUILD
+          _level_blocks_all = (_level == 1 and not _monthly and want != ['ALL'])
+          if want == ['ALL'] or _monthly or (not _level_blocks_all and ((_rules and not _scope) or (_rules and _verify and not want))): st = ALL      # 'all' / monthly / undeclared-or-verify with no states input = consider every state
+          elif _rules: st = sorted(set(_scope) | {x for x in want if x not in ('KY', 'ALL')})
+          elif want: st = [x for x in want if x != 'KY']
+          else:                                                                                               # BOT B: only the states new answers touched
+              try: st = [x for x in open('data/us-key/answers-states.txt').read().split() if x != 'KY']
+              except Exception: st = []
+              if not st and (os.environ.get('AREA_MODE') or 'shadow').strip().lower() not in ('add', 'reuse'):
+                  print('groups=[]'); print('::notice title=US key plan::no new answers and no states given: nothing to rebuild', file=__import__('sys').stderr); raise SystemExit(0)
+          # Nov 12 (KPC owner, 2026-11-12; per-area input hashes, handoff part B): each state's input hash (its layers, overrides, boxes,
+          # host verdicts, POTA pins, the shared code). SHADOW by default: the table is printed and the list is NOT changed. add = also build
+          # every state whose inputs moved since its last build (nothing removed); reuse = also leave out a state whose inputs did not move;
+          # full_rebuild=yes = no reuse. An error here = the list as planned (never a reuse).
+          import subprocess as _sp, sys as _sys
+          _ah = _sp.run([_sys.executable, '.github/scripts/kpc_area_hash.py', 'plan', 'us', '--list', ' '.join(st), '--mode', os.environ.get('AREA_MODE') or 'shadow',
+                         '--full', os.environ.get('FULL_REBUILD') or '', *(['--data', '.pi'] if os.path.isdir('.pi') else []),
+                         '--out', os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'area-plan.json')], capture_output=True, text=True)
+          _sys.stderr.write(_ah.stderr)
+          if _ah.returncode == 0: st = [x for x in _ah.stdout.split() if x in ALL]
+          if not st:
+              print('groups=[]'); print('::notice title=US key plan::nothing to rebuild (no new answers, no states given, no state whose inputs moved, or every state reused)', file=__import__('sys').stderr); raise SystemExit(0)
+          n = max(1, min(3, int(os.environ.get('NJOBS') or 3), len(st)))
+          try: sec = {k: (v.get('seconds') or 60) for k, v in json.load(open('data/us-key/index.json'))['states'].items()}
+          except Exception: sec = {}
+          g = [[] for _ in range(n)]; load = [0] * n
+          for s in sorted(st, key=lambda s: -sec.get(s, 60)):   # biggest first, each to the lightest job
+              i = load.index(min(load)); g[i].append(s); load[i] += sec.get(s, 60)
+          print('groups=' + json.dumps([{'i': i, 'states': ' '.join(sorted(x))} for i, x in enumerate(g) if x]))
+          # Nov 12 (KPC owner, 2026-11-12): states=all means consider every state; KPC_FULL_BUILD stays off unless the monthly run or an explicit owner full_rebuild. A verify restamp writes top-level rules once every area row is current.
+          print('full=' + ('1' if _monthly else '0'))
+          print('rematch=' + ('1' if os.environ.get('RULES_REMATCH_IDS') == '1' else ''))
+          # Nov 12 (KPC owner, 2026-11-12; D4 reuse wired for the US, Brandon 10:59 AM CT): the plan that chose the reuse goes to the join, so
+          # a state reused under a valid proof moves to the new code hash there (stamp-rows --plan); one compact line, nothing when no plan
+          try: print('area_plan=' + json.dumps(json.load(open(os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'area-plan.json'))), sort_keys=True, separators=(',', ':')))
+          except Exception: pass   # no plan file (the hash step failed): the join reuses nothing  # noqa: BLE001
+          # Nov 9 evening (KZ4CP 5:41 PM CST): a park-scoped change reads its states again, but only the named parks get a fresh result
+          # there; a state given by hand, 'all' and the monthly run are rebuilt in full
+          _ost = [] if set(st) >= set(ALL) else [x[3:] if x.startswith('US-') else x for x in (os.environ.get('RULES_ONLY_STATES') or '').split() if (x[3:] if x.startswith('US-') else x) not in want]
+          print('only_states=' + ' '.join(_ost)); print('only_parks=' + (' '.join((os.environ.get('RULES_PARKS') or '').split()) if _ost else ''))
+          print(f'::notice title=US key plan::{n} jobs: ' + ' | '.join(f'{" ".join(sorted(x))} (~{l // 60} min)' for x, l in zip(g, load)), file=__import__('sys').stderr)
+          PY
+      - name: Store mode (KPC owner, 2026-11-15) - a state with no saved copy on the boundary-cache release is left out with a plain line (its key is left as it is)
+        # Only when the repo variable KPC_KEY_SOURCE=store. A store-mode key reads saved copies only (GEO_CACHE_MODE=only), so a state with no
+        # saved copy cannot be built: it is not planned (never emptied, never named failed). A failed asset listing changes nothing here
+        # (the build job holds every state it cannot download).
+        id: store_plan
+        if: ${{ vars.KPC_KEY_SOURCE == 'store' && steps.p.outputs.groups != '' && steps.p.outputs.groups != '[]' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUPS: ${{ steps.p.outputs.groups }}
+        run: |
+          gh release view boundary-cache -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > "$RUNNER_TEMP/store-assets.txt" || { echo "::warning title=Store mode::the boundary-cache asset list could not be read: the plan is kept as it is (the build holds what it cannot download)"; exit 0; }
+          python3 - <<'PY'
+          import json, os, sys
+          have = set(open(os.path.join(os.environ['RUNNER_TEMP'], 'store-assets.txt')).read().split())
+          out, skip = [], []
+          for g in json.loads(os.environ['GROUPS']):
+              keep = [s for s in g['states'].split() if f'US-{s}.json.gz' in have]
+              skip += [s for s in g['states'].split() if f'US-{s}.json.gz' not in have]
+              if keep: out.append({'i': g['i'], 'states': ' '.join(keep)})
+          for s in skip: print(f'US key {s}: no saved copy on the boundary-cache release; left out of this store-mode run, its key is left as it is', file=sys.stderr)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f: f.write('groups=' + json.dumps(out) + '\n')
+          PY
+  build:
+    needs: plan
+    if: ${{ needs.plan.outputs.groups != '[]' && needs.plan.outputs.groups != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        g: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # Nov 2 review: see the overrides BOT A pushed in the plan job (github.sha predates them)
+      - name: Park facts from KPC-Data (read only; the official sizes for the size readers; the owner, 20 Nov 2:51 PM)
+        continue-on-error: true
+        run: |
+          rm -rf .pf; GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pf 2>/dev/null \
+            && git -C .pf sparse-checkout set --no-cone data/park-facts.json.gz 2>/dev/null && git -C .pf checkout -q 2>/dev/null \
+            && echo "PARK_FACTS=$PWD/.pf/data/park-facts.json.gz" >> "$GITHUB_ENV" \
+            && PARK_FACTS="$PWD/.pf/data/park-facts.json.gz" python3 .github/scripts/kpc_park_facts_read.py acres --out data/acres.json \
+            || { kpc_rc=$?; echo "::warning title=Park facts::KPC-Data's park facts file was not read (exit $kpc_rc); the size readers go on without official sizes"; echo "Park facts - KPC-Data's park facts file was not read (exit $kpc_rc); the size readers go on without official sizes" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Read the moved data from KPC-Data (Step B, read only)
+        run: bash .github/scripts/kpc_overlay.sh
+      - name: Master outlines - read master first (is the checked master whole; which layer, if any, needs a live read)
+        # Nov 10: data/outlines/ holds one small checked outline per POTA park (README there). This step only CHECKS the master files and PRINTS the
+        # refresh plan (a layer is re-read only when it is older than KPC_MASTER_MAX_DAYS, its lastEditDate changed, or its count is off).
+        # It reads no agency layer unless the repo variable KPC_MASTER_PROBE=1 (then: robots.txt, 2 s per host, never the no-contact hosts).
+        id: kept_green_master
+        continue-on-error: true
+        env:
+          STATES: ${{ matrix.g.states }}
+          KPC_MASTER_PROBE: ${{ vars.KPC_KEY_SOURCE == 'store' && '0' || vars.KPC_MASTER_PROBE || '0' }}
+        run: |
+          python3 .github/scripts/kpc_master_cli.py check || { kpc_rc=$?; echo "::error title=Master check::the master outlines failed their check (exit $kpc_rc)"; echo "Master check - failed (exit $kpc_rc)" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          areas=$(for st in $STATES; do printf 'US-%s,' "$st"; done); areas="${areas%,}"
+          python3 .github/scripts/kpc_master_cli.py plan --areas "$areas" $([ "$KPC_MASTER_PROBE" = 1 ] || echo --no-probe) > /dev/null
+      - name: Store mode (KPC owner, 2026-11-15) - download this job's saved copies from the boundary-cache release (GitHub; before the key step, no map server)
+        # Only when the repo variable KPC_KEY_SOURCE=store: THE MASTER STEP below is skipped (no refill, no live read, no needs-download rows),
+        # so this step is the one place a store-mode build gets its whole-layer saved copies: release assets of this repo, read from GitHub.
+        # A copy the release has but that failed to download holds its state (not built, key left as it is, named failed).
+        if: ${{ vars.KPC_KEY_SOURCE == 'store' }}
+        env:
+          STATES: ${{ matrix.g.states }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p cache/us .against; touch "$RUNNER_TEMP/cache-t0"; : > "$RUNNER_TEMP/download-held.txt"
+          gh release view boundary-cache -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > .against/ASSETS.txt || { rm -f .against/ASSETS.txt; echo "::error title=Store mode::the boundary-cache asset list could not be read: every state of this job is held"; }
+          for st in $STATES; do
+            if [ ! -f .against/ASSETS.txt ]; then echo "US-$st" >> "$RUNNER_TEMP/download-held.txt"
+            elif ! grep -qx "US-$st.json.gz" .against/ASSETS.txt; then echo "US key $st: no saved copy on the boundary-cache release; skipped in store mode, its key is left as it is"
+            elif gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D cache/us --clobber; then cp "cache/us/US-$st.json.gz" .against/
+            else echo "::error title=US key $st::US-$st.json.gz is on the release but its download failed: $st is held (not built, key left as it is)"; echo "US-$st" >> "$RUNNER_TEMP/download-held.txt"; fi
+          done
+      - name: THE MASTER STEP (Nov 10) - refill / verify the saved copies before the gate (the one writer of the saved copies)
+        # Between the plan (above) and the gate (next step). kpc_master_cli.py fill: the needs-download rows for these states + the copies
+        # that are short against their gate baseline or missing a layer + the checked downloads a person sent (hand-*.geojson.gz, the PC
+        # helper) + with refresh=all every layer. Per layer: the official read where the host rules and robots.txt allow it (never a
+        # services*.arcgis.com host, apps.fs.usda.gov, ncnhde or the Grant County server), then `trim` (fail closed), `raw-add`, and the
+        # keep-bigger merge into the saved copy. The gate and the baselines are unchanged; 'Save this job's new live reads' uploads it.
+        # What a bot may not or could not fetch goes on the ONE needs-download list (KPC-Data data/needs-download.json). A layer is listed only
+        # when the live key joins records of it that the copy does not hold. refresh=all (the fresh-start run) also downloads the official
+        # direct files of the open bot rows (same pre-request check, robots.txt and pacing).
+        id: master_fill
+        if: ${{ vars.KPC_KEY_SOURCE != 'store' }}   # KPC owner, 2026-11-15: store mode = no refill, no live read (the step above downloads)
+        env:
+          STATES: ${{ matrix.g.states }}
+          REFRESH: ${{ inputs.refresh }}
+          GH_TOKEN: ${{ github.token }}
+          GEO_CACHE_MODE: ${{ vars.KPC_KEY_LIVE == '1' && 'off' || 'use' }}
+          GEO_DETAIL: '0.001'
+          GEO_PAGE: '200'
+        run: |
+          set -o pipefail
+          pip install --quiet --break-system-packages pyshp pyproj shapely || { kpc_rc=$?; echo "::warning title=install::an install step failed (exit $kpc_rc); the next steps may not work"; echo "install - an install step failed (exit $kpc_rc); the next steps may not work" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          mkdir -p cache/us .master/hand; touch "$RUNNER_TEMP/cache-t0"
+          [ "$GEO_CACHE_MODE" = use ] || { echo "::notice title=Master step::KPC_KEY_LIVE=1 (all-live read): no saved copies, nothing to fill"; exit 0; }
+          # Owner rule, 2026-11-10: a copy the release HAS but that failed to download holds its state (not built from live, not uploaded);
+          # only an asset the release does not have is a first copy. A failed asset listing holds every state of this job (fail closed).
+          : > "$RUNNER_TEMP/download-held.txt"; mkdir -p .against
+          gh release view boundary-cache -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > .against/ASSETS.txt || { rm -f .against/ASSETS.txt; echo "::error title=Master step::the boundary-cache asset list could not be read: every state of this job is held"; }
+          for st in $STATES; do
+            if [ ! -f .against/ASSETS.txt ]; then echo "US-$st" >> "$RUNNER_TEMP/download-held.txt"
+            elif ! grep -qx "US-$st.json.gz" .against/ASSETS.txt; then echo "::notice title=US key $st::no saved outlines yet; the build reads live and saves the first copy"
+            elif gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D cache/us --clobber; then cp "cache/us/US-$st.json.gz" .against/
+            else echo "::error title=US key $st::US-$st.json.gz is on the release but its download failed: $st is held (not built, not uploaded)"; echo "US-$st" >> "$RUNNER_TEMP/download-held.txt"; fi
+          done
+          FILL_STATES=$(for st in $STATES; do grep -qx "US-$st" "$RUNNER_TEMP/download-held.txt" || printf '%s ' "$st"; done)
+          gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p 'hand-US-*.geojson.gz' -D .master/hand --clobber 2>/dev/null || echo "no checked hand downloads waiting"
+          touch "$RUNNER_TEMP/cache-t0"
+          rm -rf .mdata; git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .mdata \
+            && git -C .mdata sparse-checkout set --no-cone data/needs-download.json locations-pota.json && git -C .mdata checkout -q \
+            || { echo "::error title=Master step::KPC-Data (the parks + the needs-download list) could not be read; the gate decides on the copies as they are"; exit 0; }
+          rm -rf .master/root; cp -a data/outlines .master/root
+          python3 .github/scripts/kpc_master_cli.py fill --cache cache/us --states "$FILL_STATES" --root .master/root --parks .mdata/locations-pota.json \
+            --needs .mdata/data/needs-download.json --hand .master/hand --refresh "$REFRESH" --work .master/work --out-rows .master/needs-rows.json $( [ "$REFRESH" = all ] && echo --official-files ) 2>&1 | tee us-master-${{ matrix.g.i }}.log \
+            || { kpc_rc=$?; if [ "$kpc_rc" = 4 ]; then echo "::error title=Master step::licence block (exit 4): this job stops; nothing it read is built or saved"; exit 4; fi; echo "::warning title=Master step::stopped (exit $kpc_rc); the gate decides on the copies as they are"; echo "Master step - stopped (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          # Nov 11 (Quality CONFIRMED, owner fix): the part holds ONLY this job's states (their outline files, the layer / cache / raw rows that
+          # changed from the checkout, their solver-queue files) and names them in outlines/states.txt. Copying the whole root let a later
+          # part put a stale checkout copy over an earlier part's new outline (collect is last-write-wins by name; run 42956018092 lost HI MD MN MO NV UT).
+          python3 .github/scripts/kpc_master_cli.py part --root .master/root --base data/outlines --states "$STATES" --out part/outlines \
+            || { kpc_rc=$?; echo "::error title=Master step::the part was not written (exit $kpc_rc): this job's master records do not reach the join"; rm -rf part/outlines; }
+          cp .master/needs-rows.json part/outlines/needs-rows.json 2>/dev/null || true   # ok: no rows is fine
+          find cache/us -maxdepth 1 -name 'US-*.json.gz' -newer "$RUNNER_TEMP/cache-t0" | sort > "$RUNNER_TEMP/master-changed.txt"   # the copies THIS step changed (saved even if the build fails)
+          rm -rf .mdata
+      - name: The Recreation.gov saved copy (the one keyed pull, read only; HQ Oct 29 8:50 PM)
+        id: kept_green_1
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .ridb 2>/dev/null \
+            && git -C .ridb sparse-checkout set --no-cone data/access-leads/keyed-pull-raw.json.gz 2>/dev/null && git -C .ridb checkout -q 2>/dev/null || true   # ok: optional git step; the next step reports
+          mkdir -p data/access-leads && cp -f .ridb/data/access-leads/keyed-pull-raw.json.gz data/access-leads/ 2>/dev/null || true; rm -rf .ridb   # ok: an optional file or tidy step
+      - name: Build the answer key (this job's states)
+        env:
+          STATES: ${{ matrix.g.states }}
+          DEBUG_REFS: ${{ inputs.debug }}
+          KPC_KEY_REMATCH_IDS: ${{ needs.plan.outputs.rematch }}
+          KPC_KEY_ONLY_STATES: ${{ needs.plan.outputs.only_states }}   # Nov 9 evening (KZ4CP 5:41 PM CST): park-scoped rule changes
+          KPC_KEY_ONLY_PARKS: ${{ needs.plan.outputs.only_parks }}
+          MINUTES: '300'
+          GH_TOKEN: ${{ github.token }}
+          # Nov 9 evening (Brandon t909u, 4:33 PM CST: 'saved outlines first'): each state's outlines come from the saved copy on
+          # the boundary-cache release; only a layer / record id the copy does not have is read live, and that read is saved
+          # (the same 'use' mode and detail the nightly boundary check has used since Oct 22). The re-read of every outline about
+          # once a month stays with kpc-boundary-check.yml (two states a night, oldest first). KPC_KEY_LIVE=1 = the old all-live read.
+          GEO_CACHE_MODE: ${{ vars.KPC_KEY_SOURCE == 'store' && 'only' || (vars.KPC_KEY_LIVE == '1' && 'off' || 'use') }}   # KPC owner, 2026-11-15: store mode = saved copies only, no network
+          GEO_DETAIL: ${{ vars.KPC_KEY_SOURCE == 'store' && '0.001' || (vars.KPC_KEY_LIVE == '1' && '' || '0.001') }}
+          KPC_KEY_OFFLINE: ${{ vars.KPC_KEY_SOURCE == 'store' && '1' || '' }}   # KPC owner, 2026-11-15: store mode = the key opens no connection (kpc_key_offline.py via kpc_host_pace; a refusal = exit 89, the area keeps its key)
+          GEO_PAGE: '200'
+          KPC_GATE_STALE_REFUSE: ${{ vars.KPC_GATE_STALE_REFUSE || '0' }}   # S3: OFF; the reviewer turns it on after the first report
+          KPC_READY_BLOCK: ${{ vars.KPC_READY_BLOCK || '0' }}   # S3: OFF; a hand download never holds a state
+        run: |
+          set -o pipefail
+          pip install --quiet --break-system-packages pyshp pyproj shapely || { kpc_rc=$?; echo "::warning title=install::an install step failed (exit $kpc_rc); the next steps may not work"; echo "install - an install step failed (exit $kpc_rc); the next steps may not work" >> "$RUNNER_TEMP/kpc-hidden.txt"; }   # Oct 28: zipped-shapefile layers (Mississippi)
+          # Nov 10: the master step above downloaded the saved copies (and touched cache-t0 before it filled them, so its changes are saved)
+          mkdir -p cache/us; [ -f "$RUNNER_TEMP/cache-t0" ] || touch "$RUNNER_TEMP/cache-t0"
+          if [ "$GEO_CACHE_MODE" = use ]; then for st in $STATES; do
+            if [ -f "cache/us/US-$st.json.gz" ] || grep -qx "US-$st" "$RUNNER_TEMP/download-held.txt" 2>/dev/null; then continue; fi
+            if [ -f .against/ASSETS.txt ] && ! grep -qx "US-$st.json.gz" .against/ASSETS.txt; then echo "::notice title=US key $st::no saved outlines yet; read live and saved"; continue; fi
+            if gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D cache/us; then mkdir -p .against; cp "cache/us/US-$st.json.gz" .against/
+            else echo "::error title=US key $st::the saved copy could not be downloaded: $st is held"; echo "US-$st" >> "$RUNNER_TEMP/download-held.txt"; fi
+          done; fi
+          PLANNED_STATES="$STATES"; python3 .github/scripts/kpc_key_freeze.py mark-rows data/us-key/index.json "$STATES"   # owner rule, 2026-11-10: a row the builder does not rewrite = not built
+          # Nov 10 (master outlines, read master first): a saved copy shorter than its layer's own baseline (the Nov 3 truncated copies) is moved aside
+          # and its state is NOT built tonight; the job goes red at the end (Master gate verdict) so a short read never becomes the key.
+          rm -f "$RUNNER_TEMP/master-short.txt"; python3 .github/scripts/kpc_master_cli.py gate --cache cache/us --report "$RUNNER_TEMP/master-short.txt" --expect "$(for st in $STATES; do grep -qx "US-$st" "$RUNNER_TEMP/download-held.txt" 2>/dev/null || printf 'US-%s ' "$st"; done)" --state-gis data/state-gis.json $( [ -f .mdata/data/needs-download.json ] && echo --needs .mdata/data/needs-download.json ) --ready-report part-ready.json && mg=0 || mg=$?   # S3 (keys-first rev 3.1): findings + ready check, report only (KPC_GATE_STALE_REFUSE / KPC_READY_BLOCK off)
+          [ "$mg" = 0 ] || [ "$mg" = 7 ] || { echo "::error title=Master gate::stopped (exit $mg)"; exit 1; }
+          cat "$RUNNER_TEMP/download-held.txt" >> "$RUNNER_TEMP/master-short.txt" 2>/dev/null || true   # ok: no held download = nothing added
+          [ -s "$RUNNER_TEMP/master-short.txt" ] || rm -f "$RUNNER_TEMP/master-short.txt"
+          # Nov 10 (run 42821613637: 11 states held, the same 11 every run): the refill of a short copy is now THE MASTER STEP above (before
+          # this gate), so a held state is refilled every run. Still short after it = held, as before (fail closed).
+          if [ -s "$RUNNER_TEMP/master-short.txt" ]; then ok=""; for st in $STATES; do [ -f "cache/us/short/US-$st.json.gz" ] || ok="$ok $st"; done; export STATES="${ok# }"; fi
+          if [ -s "$RUNNER_TEMP/download-held.txt" ]; then ok=""; for st in $STATES; do grep -qx "US-$st" "$RUNNER_TEMP/download-held.txt" || ok="$ok $st"; done; export STATES="${ok# }"; fi
+          [ -n "$STATES" ] || { echo '::error title=Master gate::every state in this job has a short saved copy: nothing built'; exit 1; }
+          touch "$RUNNER_TEMP/key-t0"   # Nov 11: the zip-<prefix>.json files this build WRITES are newer than this (the part sends only those)
+          KPC_MASTER_OWNS=1 python3 .github/scripts/kpc_us_key.py 2>&1 | tee us-key-${{ matrix.g.i }}.log   # Nov 10: the build only READS the saved copies (the master step owns them)
+          python3 .github/scripts/kpc_key_freeze.py take-rows data/us-key/index.json "$PLANNED_STATES" > /tmp/not-built-states.txt
+          if [ -s /tmp/not-built-states.txt ]; then echo "::error title=US key::planned but NOT built (named failed in the stamp): $(tr '\n' ' ' < /tmp/not-built-states.txt)"; fi
+          # Nov 6: a state whose shape source returned zero or under half the last live key (KPC-Data) must not
+          # be published as pins. Run 42230313177 timed out on every Wisconsin DNR layer and still wrote WI
+          # (1,585 shapes vs 80,934 live): 18 parks went outline -> pin with bk=noshape. Refill a short state
+          # from the saved outlines (boundary-cache, offline). If that is still short, put the live state file
+          # back and fail after the artifact upload (the short read is not what gets saved).
+          rm -f /tmp/shape-guard-fail /tmp/shape-short.txt /tmp/shape-guard-failed-states
+          rm -rf .livekey
+          if GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .livekey \
+              && git -C .livekey sparse-checkout set --no-cone data/us-key/index.json \
+              && git -C .livekey checkout -q; then
+            python3 .github/scripts/kpc_shape_guard.py --built data/us-key --live-index .livekey/data/us-key/index.json --states "$STATES" > /tmp/shape-short.txt && sc=0 || sc=$?
+            if [ "$sc" = 3 ]; then
+              echo "::error title=Shape guard::the live US key index was not readable"
+              echo "live US key index not readable" >> /tmp/shape-guard-fail
+            elif [ "$sc" = 2 ]; then
+              cp /tmp/shape-short.txt /tmp/shape-short-live.txt
+              mkdir -p cache/us
+              recover=""
+              while read -r st got live; do
+                [ -n "$st" ] || continue
+                echo "::error title=US key $st::shape source returned $got vs $live in the last live key (zero or under half). Refilling from the saved outlines so parks are not dropped to pins."
+                if gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D cache/us --clobber; then
+                  recover="$recover $st"
+                else
+                  echo "::error title=US key $st::saved outlines US-$st.json.gz were not on the boundary-cache release"
+                fi
+              done < /tmp/shape-short-live.txt
+              if [ -n "$recover" ]; then
+                STATES="$recover" GEO_CACHE_MODE=only python3 .github/scripts/kpc_us_key.py 2>&1 | tee -a us-key-${{ matrix.g.i }}.log \
+                  || { kpc_rc=$?; echo "::error title=Shape guard::saved-copy refill failed (exit $kpc_rc), see the log above"; echo "Shape guard - saved-copy refill failed (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+              fi
+              python3 .github/scripts/kpc_shape_guard.py --built data/us-key --live-index .livekey/data/us-key/index.json --states "$STATES" > /tmp/shape-short.txt && sc=0 || sc=$?
+              # The live read was short either way: the job fails after upload so it is not a silent pin drop.
+              # sc 0 = the saved outlines refilled the state (that file is what gets saved).
+              # anything else = still short, so put the live key's state file back (or drop the short file).
+              if [ "$sc" = 0 ]; then
+                while read -r st got live; do
+                  [ -n "$st" ] || continue
+                  echo "::error title=US key $st::live shape source was $got vs $live. The saved outlines were used. This job fails so that drop is not silent."
+                  echo "$st live shape source $got vs $live; refilled from the saved outlines (not published as pins)" >> /tmp/shape-guard-fail
+                done < /tmp/shape-short-live.txt
+              else
+                src=/tmp/shape-short.txt
+                [ -s "$src" ] || src=/tmp/shape-short-live.txt
+                while read -r st got live; do
+                  [ -n "$st" ] || continue
+                  if git -C .livekey sparse-checkout add "data/us-key/US-$st.json" && git -C .livekey checkout -q \
+                      && [ -s ".livekey/data/us-key/US-$st.json" ]; then
+                    cp ".livekey/data/us-key/US-$st.json" "data/us-key/US-$st.json"
+                    rm -f "data/us-key/tracts/US-$st.json"   # the short read's tract file does not match the live key
+                    echo "$st" >> /tmp/shape-guard-failed-states
+                    # Keep the index row in step with the restored file (run 42797939226 wrote FL padus 5198 into the
+                    # index while US-FL.json was put back at 21993). The next shape guard reads the live index.
+                    python3 -c 'import json,sys; from pathlib import Path; st=sys.argv[1]; f=Path("data/us-key/US-%s.json"%st); idxp=Path("data/us-key/index.json"); counts=(json.loads(f.read_text()).get("counts") or {}) if f.exists() else {}; d=json.loads(idxp.read_text()) if idxp.exists() else {}; row=dict((d.get("states") or {}).get(st) or {}); row.update(counts); row.pop("rules", None); d.setdefault("states", {})[st] = row; idxp.write_text(json.dumps(d, indent=1, ensure_ascii=False)+"\n") if counts and idxp.exists() else None' "$st"
+                    echo "::error title=US key $st::shape source still $got vs $live after the saved-copy refill. The live key's US-$st.json is what will be saved, not the short read."
+                    echo "$st shape source $got vs live $live; saved the live key file instead of the short read" >> /tmp/shape-guard-fail
+                  else
+                    rm -f "data/us-key/US-$st.json"   # do not upload the short read
+                    echo "::error title=US key $st::shape source $got vs live $live and the live state file was not read. This short read will not be uploaded."
+                    echo "$st shape source $got vs live $live; short read not uploaded" >> /tmp/shape-guard-fail
+                  fi
+                done < "$src"
+              fi
+            elif [ "$sc" != 0 ]; then
+              echo "::error title=Shape guard::stopped (exit $sc)"
+              echo "shape guard stopped (exit $sc)" >> /tmp/shape-guard-fail
+            fi
+          else
+            echo "::error title=Shape guard::KPC-Data live US key index was not read, so a short shape source cannot be judged"
+            echo "live US key index not read" >> /tmp/shape-guard-fail
+          fi
+          rm -rf .livekey
+          mkdir -p part
+          for st in $STATES; do [ -f data/us-key/US-$st.json ] && cp data/us-key/US-$st.json part/; done
+          mkdir -p part/tracts; for st in $STATES; do [ -f data/us-key/tracts/US-$st.json ] && cp data/us-key/tracts/US-$st.json part/tracts/; done   # Nov 6: tract side files
+          cp data/us-key/index.json part/index.json; cp data/us-key/layers.json part/layers.json 2>/dev/null || true   # ok: nothing to do is fine
+          # Nov 11: only the zip copies THIS build wrote (a stale checkout copy sent by a later group replaced a new one); the join checks the owner
+          find data/us-key -maxdepth 1 -name 'zip-*.json' -newer "$RUNNER_TEMP/key-t0" -exec cp {} part/ \;
+          echo "$STATES" > part/states.txt; cp us-key-${{ matrix.g.i }}.log part/
+          # Nov 12 (KPC owner, 2026-11-12; part B): this job's own checkout and its states' input hashes (the plan job's checkout can be older:
+          # BOT A saves in the plan job), so a saved state is stamped with the hash of what it was built from. Shadow: nothing is decided here.
+          git rev-parse HEAD > part/built-sha.txt
+          rm -rf .pi; GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pi 2>/dev/null \
+            && git -C .pi sparse-checkout set --no-cone data/parkinfo data/trails data/access-leads data/park-facts.json.gz 2>/dev/null && git -C .pi checkout -q 2>/dev/null || rm -rf .pi
+          python3 .github/scripts/kpc_area_hash.py plan us --list "$STATES" --mode shadow $([ -d .pi ] && echo --data .pi) --out part/area-plan.json > /dev/null || { kpc_rc=$?; echo "::warning title=Area hashes::not computed for this job's states (they are planned again) (exit $kpc_rc)"; echo "Area hashes - not computed for this job's states (they are planned again) (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          rm -rf .pi
+          if [ -s /tmp/shape-guard-fail ]; then cp /tmp/shape-guard-fail part/shape-guard-fail; fi
+          { cat /tmp/shape-guard-failed-states 2>/dev/null; cat /tmp/not-built-states.txt 2>/dev/null; true; } | sort -u | grep . > part/failed-states.txt || rm -f part/failed-states.txt   # ok: none failed = no file
+          [ -s part-ready.json ] && cp part-ready.json part/master-ready.json   # S3: the gate's baseline findings + ready check, for the reviewer
+          if [ -s "$RUNNER_TEMP/master-short.txt" ]; then cp "$RUNNER_TEMP/master-short.txt" part/master-short.txt; fi   # Nov 10: states NOT built (short saved copy); the join keeps them on the rebuild list
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}   # a red group's part (master-short, failed states) still reaches the join
+        with:
+          name: us-key-part-${{ matrix.g.i }}
+          path: part/
+          retention-days: 3
+      - name: Shape source guard (loud fail)
+        # The build step uploads the artifact first (a refilled or live-key state file, never the short read).
+        # A short source that could not be refilled fails the job here so it is not a silent pin drop.
+        run: |
+          if [ -s part/shape-guard-fail ]; then
+            echo "::error title=US key shape source::$(tr '\n' ' ' < part/shape-guard-fail)"
+            cat part/shape-guard-fail
+            exit 1
+          fi
+          echo "shape source guard: every state in this job is at least half the last live key"
+      - name: Save this job's new live reads to the saved outlines (Nov 9 evening, Brandon t909u)
+        # only after a good build and a passed shape guard; only the state copies this job wrote (newer than the download)
+        # Nov 10: the master step's checked copies are saved even when the build after it failed (they passed its count check and the
+        # keep-bigger merge); a failed build's own first copies are not.
+        if: ${{ (!cancelled() && vars.KPC_KEY_LIVE != '1' && (success() || steps.master_fill.outcome == 'success')) && vars.KPC_KEY_SOURCE != 'store' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KPC_ARCHIVE_TOKEN: ${{ secrets.KPC_ARCHIVE_TOKEN }}   # Nov 9 evening: KPC-Archive = the store (outlines as release assets + a small git index); the KPC-Links release stays as the mirror the readers use
+          BUILD_OK: ${{ job.status == 'success' && '1' || '0' }}   # success() is not allowed in env (invalid workflow file); job.status is the same check here
+        run: |
+          if [ "$BUILD_OK" = 1 ]; then F=$(find cache/us -maxdepth 1 -name 'US-*.json.gz' -newer "$RUNNER_TEMP/cache-t0" 2>/dev/null | sort | tr '\n' ' ')
+          else F=$(for f in $(cat "$RUNNER_TEMP/master-changed.txt" 2>/dev/null); do [ -f "$f" ] && echo "$f"; done | tr '\n' ' '); echo "::notice title=US key saved outlines::the build failed: saving only the master step's checked copies"; fi
+          if [ -z "$F" ]; then echo "no new live reads to save"; exit 0; fi
+          # Owner rule, 2026-11-10: only copies that pass the gate baseline and hold at least the release copy's records, per layer
+          refused=0; python3 .github/scripts/kpc_master_cli.py save-check --against .against --assets .against/ASSETS.txt --first-ok --ok-list "$RUNNER_TEMP/save-ok.txt" $F || refused=1
+          F=$(cat "$RUNNER_TEMP/save-ok.txt" 2>/dev/null | tr '\n' ' ')
+          if [ -z "${F// /}" ]; then echo "::error title=US key saved outlines::no copy passed save-check: nothing uploaded"; exit 1; fi
+          echo "::notice title=US key saved outlines::saving $F"
+          bash .github/scripts/kpc_archive.sh put saved-outlines "US key saved outlines: $F(run $GITHUB_RUN_ID)" $F || { kpc_rc=$?; echo "::warning title=KPC-Archive::not saved to KPC-Archive this run (exit $kpc_rc, see above); the release copy is current"; echo "KPC-Archive - not saved this run (exit $kpc_rc); the release copy is current" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          gh release upload boundary-cache $F -R "$GITHUB_REPOSITORY" --clobber
+          if [ "$refused" = 1 ]; then echo "::error title=US key saved outlines::save-check refused a copy (named above): it was not uploaded"; exit 1; fi
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY
+      - name: Master gate verdict (Nov 10, fail closed) - a short saved copy was moved aside and its area not built; say so and go red
+        if: ${{ always() }}
+        run: |
+          if [ -s "$RUNNER_TEMP/master-short.txt" ]; then
+            echo "::error title=Master gate::short saved copy, area NOT built this run (the old key file is kept): $(tr '\n' ' ' < "$RUNNER_TEMP/master-short.txt")"
+            exit 1
+          fi
+  join:
+    needs: [plan, build]
+    # Nov 12 (KPC owner, 2026-11-11; the world join saved a6c493c on a cancelled run): never on a cancelled run (!cancelled(), not always())
+    # Nov 12 (KPC owner, 2026-11-12; each state stands alone): a shard that ended 'cancelled' on its own (its job time limit) while the
+    # run was not cancelled no longer stops the join: its states keep main's files (no part = named failed), the others are saved
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # Nov 2 review: see the overrides BOT A pushed in the plan job (github.sha predates them)
+      - name: Park facts from KPC-Data (read only; the official sizes for the size readers; the owner, 20 Nov 2:51 PM)
+        continue-on-error: true
+        run: |
+          rm -rf .pf; GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pf 2>/dev/null \
+            && git -C .pf sparse-checkout set --no-cone data/park-facts.json.gz 2>/dev/null && git -C .pf checkout -q 2>/dev/null \
+            && echo "PARK_FACTS=$PWD/.pf/data/park-facts.json.gz" >> "$GITHUB_ENV" \
+            && PARK_FACTS="$PWD/.pf/data/park-facts.json.gz" python3 .github/scripts/kpc_park_facts_read.py acres --out data/acres.json \
+            || { kpc_rc=$?; echo "::warning title=Park facts::KPC-Data's park facts file was not read (exit $kpc_rc); the size readers go on without official sizes"; echo "Park facts - KPC-Data's park facts file was not read (exit $kpc_rc); the size readers go on without official sizes" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Read the moved data from KPC-Data (Step B, read only)
+        run: bash .github/scripts/kpc_overlay.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: us-key-part-*
+          path: parts
+      - name: Put the parts together + the all-state steps
+        env:
+          KPC_KEY_OFFLINE: ${{ vars.KPC_KEY_SOURCE == 'store' && '1' || '' }}   # KPC owner, 2026-11-15: store mode = the key opens no connection (kpc_key_offline.py via kpc_host_pace; a refusal = exit 89, the area keeps its key)
+        run: |
+          # Nov 11 (KPC owner, 2026-11-11): per state from its owning part, fail closed (kpc_us_key_join.py): one state in two parts, a file
+          # for a state a part does not own, one layers.json prefix written differently by two parts, a zip from a part that does not own
+          # its states (or two different copies) = exit 1, nothing written, and this run saves nothing (the Save step checks the mark)
+          python3 .github/scripts/kpc_us_key_join.py parts/us-key-part-* --out data/us-key \
+            || { touch /tmp/kpc-key-join-bad; git checkout -q HEAD -- data/us-key && git clean -fdq data/us-key; echo "::error title=US key join::the parts did not join per state: nothing from this run is saved"; exit 1; }
+          for d in parts/us-key-part-*; do cp "$d"/us-key-*.log . 2>/dev/null || true; done   # ok: a red group may have no log
+          FINISH_ONLY=1 python3 .github/scripts/kpc_us_key.py 2>&1 | tee us-key-join.log
+          # Oct 28 (HQ 2:58 PM): parks whose joined outline changed -> the 2-fer small batches (KPC-Data kpc-fers-pending.yml reads it)
+          python3 - <<'PY'
+          import glob, json, subprocess, time
+          ch = []
+          for f in sorted(glob.glob('data/us-key/US-??.json')):
+              try: old = json.loads(subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, text=True).stdout or '{}').get('parks') or {}
+              except Exception: old = {}
+              new = json.load(open(f)).get('parks') or {}
+              for r, p in new.items():
+                  a = sorted(str(x[0]) for x in (old.get(r) or {}).get('m') or []); b = sorted(str(x[0]) for x in p.get('m') or [])
+                  if a != b and b: ch.append(r)
+          json.dump({'about': 'Parks whose joined outline changed in the last US key rebuild (for the 2-fer small batches).', 'date': time.strftime('%Y-%m-%d'), 'refs': sorted(set(ch))}, open('data/us-key/changed-parks.json', 'w'), indent=1)
+          print(f'::notice title=US key::{len(set(ch))} parks with a changed outline -> the 2-fer waiting list')
+          PY
+          cat us-key-*.log > us-key.log 2>/dev/null || true   # ok: nothing to do is fine
+      - name: Master step - put the parts' master records + the needs-download rows together (Nov 10)
+        # data/outlines/ (master records, layer counts, raw-manifest; saved with the key below) and the ONE needs-download list:
+        # KPC-Links cannot push to KPC-Data, so this build's rows go up as the release asset needs-download.json (same schema);
+        # KPC-Data's hourly kpc-copy-from-links merges it into data/needs-download.json (pushes only on a change).
+        id: kept_green_master_collect
+        if: ${{ vars.KPC_KEY_SOURCE != 'store' }}   # KPC owner, 2026-11-15: store mode = no master records, no download-source check, no upload
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf .mneeds && mkdir -p .mneeds
+          gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p needs-download.json -D .mneeds 2>/dev/null || echo "no needs-download.json asset yet"
+          # Nov 11: per state from its owning part; a conflict (two parts, one state / one layer row) fails and data/outlines is not saved
+          python3 .github/scripts/kpc_master_cli.py collect parts/us-key-part-*/outlines --root data/outlines --us-key data/us-key --needs-in .mneeds/needs-download.json --needs-out .mneeds/new.json \
+            || { kpc_rc=$?; touch /tmp/kpc-outlines-bad; git checkout -q HEAD -- data/outlines && git clean -fdq data/outlines; echo "::error title=Master collect::the parts did not join per state (exit $kpc_rc): this run's data/outlines changes are dropped, not saved"; }
+          # The change check (Nov 10): a HEAD / catalog fingerprint per official download source (data/outlines/download-sources.json,
+          # saved with the key below). Allowed requests only (kpc_master.live_ok, then robots.txt; never a services*.arcgis.com host).
+          # A changed source reopens its rows in the needs list; a person is asked only then (or for a new / never-downloaded row).
+          [ -f .mneeds/new.json ] || cp .mneeds/needs-download.json .mneeds/new.json 2>/dev/null || true   # ok: no list yet = the watch starts one
+          python3 .github/scripts/kpc_master_cli.py watch --sources data/outlines/download-sources.json --needs .mneeds/new.json || { kpc_rc=$?; echo "::error title=Download sources::the change check stopped (exit $kpc_rc); the fingerprints stay as they were"; echo "Download sources change check - stopped (exit $kpc_rc); the fingerprints stay as they were" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          if [ -f .mneeds/new.json ] && ! cmp -s .mneeds/new.json .mneeds/needs-download.json; then
+            cp .mneeds/new.json .mneeds/needs-download.json && gh release upload boundary-cache .mneeds/needs-download.json -R "$GITHUB_REPOSITORY" --clobber
+          fi
+          rm -rf .mneeds
+      - name: Lost finds check (chat 2, Nov 1; Brandon 'we are finding stuff but it never makes it in')
+        id: kept_green_2
+        continue-on-error: true
+        run: |
+          # Nov 6: the plain names do not match the .gz copies. List both. A missing external-results file stays an empty read; a .gz file that is there is read.
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .lf 2>/dev/null \
+            && git -C .lf sparse-checkout set --no-cone data/intake/external-results.json data/intake/external-results.json.gz 'data/waiting/questions/*.json' 'data/waiting/questions/*.json.gz' 2>/dev/null && git -C .lf checkout -q 2>/dev/null || true   # ok: optional git step; the next step reports
+          DATA=.lf python3 .github/scripts/kpc_lost_finds.py || { kpc_rc=$?; echo "::error title=kpc_lost_finds.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_lost_finds.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          rm -rf .lf
+      - name: Review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/kpc_us_key_issue.py
+      - name: Join check (Nov 6 improvements 4, v2) - HOLD joins whose nearest outline part is over 15 km from the pin (not person-approved, not a trail) before the stamp; mark acres outside 0.5x-2x 'suspect'
+        id: kept_green_joincheck
+        continue-on-error: true
+        env:
+          KEY: us
+          ANSWER_SHEET: .as/data/answer-sheet
+        run: |
+          # v2 (Quality L04 NO, 5:28 PM CST Nov 5): held joins -> data/us-key/review/held-joins.csv + held-joins-ledger.csv (pile-enter
+          # proposals); the answer sheet (KPC-Data, read only, sparse) exempts joins a person signed off. KPC_JOIN_HOLD=mark = v1.
+          # v2.1 (Quality): READ-ONLY, PUBLIC, NO TOKEN: an anonymous https clone (no credential helper, no auth header, no prompt),
+          # never pushed, removed after the check; a failed read is LOUD (answer-sheet exemptions empty = more joins held, fail-safe)
+          GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .as 2>/dev/null && git -C .as sparse-checkout set --no-cone data/answer-sheet 2>/dev/null && git -C .as checkout -q 2>/dev/null || { kpc_rc=$?; echo "::error title=Join check::KPC-Data answer sheet (public, read-only) not read (exit $kpc_rc): its exemptions are empty this build (more joins held)"; echo "Join check - KPC-Data answer sheet not read (exit $kpc_rc): its exemptions are empty this build (more joins held)" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          python3 .github/scripts/kpc_join_check.py || { kpc_rc=$?; echo "::warning title=Join check::stopped (exit $kpc_rc); the key build is not affected"; }
+          rm -rf .as
+      - name: Outlines from the key (KPC owner, 2026-11-11) - the automatic last step - every joined park of the states built this run gets its outline, then main is re-read so no outline file is saved older than main's
+        if: ${{ vars.KPC_KEY_SOURCE != 'store' }}   # KPC owner, 2026-11-15: store mode = outlines come from the outline store, not from a key run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Reads the key this run just joined and each state's saved copy (US-XX.json.gz on the boundary-cache release, this repo's own
+          # release: no map server is contacted). An outline already in the file is never replaced; a park whose joined records are not
+          # all in the saved copy is skipped and listed (no partial outline). One state at a time, so the disk holds one saved copy.
+          if [ -f /tmp/kpc-outlines-bad ]; then echo "::notice title=Outlines from the key::skipped: the master collect failed, data/outlines is not saved this run"; exit 0; fi
+          said() { echo "::error title=Outlines from the key::$1"; echo "Outlines from the key - $1" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          pip install --quiet --break-system-packages shapely || said "shapely did not install: no outline is built this run (the next run builds them)"
+          STATES=$(cat parts/us-key-part-*/states.txt 2>/dev/null | tr -s ' \n' '\n' | sort -u | tr '\n' ' ')
+          mkdir -p .okcache
+          for st in $STATES; do
+            if ! gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D .okcache --clobber 2>/dev/null; then
+              echo "::notice title=Outlines from the key $st::no saved copy on the release: its outlines wait for the next run"; continue
+            fi
+            python3 .github/scripts/kpc_outlines_from_key.py --cache .okcache --states "$st" || said "US-$st stopped with an error (exit $?): its outline file is as it was"
+            rm -f ".okcache/US-$st.json.gz"
+          done
+          rm -rf .okcache
+          # This morning's problem (run of Nov 11 15:13 UTC: started before #129 merged, saved its older US-FL file, 97 outlines lost):
+          # re-read main NOW and put every changed outline file together with main's copy; the master check below sees the result.
+          # The Save step does the same again on the newest main, at the moment of the save.
+          python3 .github/scripts/kpc_outlines_keep_main.py --fetch --ref origin/main || said "an outline file could not be put together with main's copy (exit $?): main's copy is kept for it"
+      - name: Master check of the joined outlines before the save (owner rule, 2026-11-10) - a failed check keeps data/outlines out of the save
+        run: |
+          python3 .github/scripts/kpc_master_cli.py check --repo . || { kpc_rc=$?; touch /tmp/kpc-outlines-bad; git checkout -q HEAD -- data/outlines && git clean -fdq data/outlines; echo "::error title=Master check::the joined master outlines failed their check (exit $kpc_rc): this run's data/outlines changes are dropped, not saved"; }
+      - name: Review files - every state not rebuilt this run keeps its rows from main (Nov 12, KPC owner, 2026-11-12)
+        id: keep_rows   # Quality #161 must-fix: Save is gated on this step
+        # the join check writes held-joins.* / join-check.* whole from this run's changed state files only (the a6c493c wipe, US side):
+        # every state whose key file this run did not change keeps its rows byte for byte; a file that cannot be split is not written
+        run: |
+          # if the merge itself fails, main's review files are put back whole: a later save can never carry the partial rewrite
+          if ! python3 .github/scripts/kpc_area_join.py keep-rows --unchanged --key-dir data/us-key --review data/us-key/review; then
+            if ! git checkout -- data/us-key/review; then
+              echo "::error title=Review files::the review rows could not be merged and main's review files could not be put back: nothing is saved"
+              exit 1
+            fi
+            echo "::error title=Review files::the review rows could not be merged: main's review files were put back whole and nothing is saved"
+            exit 1   # Save is gated on this step (steps.keep_rows.outcome != 'failure')
+          fi
+      - name: Problem solver (Brandon 4:55 PM CST Nov 7) - a RECOMMENDED fix for each held park (pin wrong / land wrong / same land new ID / sliver / wrong state / needs a person); recommends only, never applies, never moves a pin
+        id: kept_green_solver
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARKINFO: .pi/data/parkinfo
+          GEO_CACHE: .solver-cache
+        run: |
+          # READ-ONLY: POTA's pins from KPC-Data (public, anonymous sparse clone, never pushed) and this repo's own boundary-cache
+          # release (only the states with a held or far park). Writes data/us-key/review/problem-solver.json + .md, nothing else.
+          GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pi 2>/dev/null && git -C .pi sparse-checkout set --no-cone data/parkinfo 2>/dev/null && git -C .pi checkout -q 2>/dev/null || { kpc_rc=$?; echo "::warning title=Problem solver::KPC-Data pins not read (exit $kpc_rc): every park goes to a person this build"; echo "Problem solver - KPC-Data pins not read (exit $kpc_rc): every park goes to a person this build" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          mkdir -p .solver-cache
+          for st in $(python3 -c "import glob,json,os,sys; sys.path.insert(0,'.github/scripts'); import kpc_problem_solver as S; import kpc_overrides as KO; ov=KO.load('data/us-key/overrides.json').get('parks',{}); print(' '.join(sorted({os.path.basename(f)[3:5] for f in glob.glob('data/us-key/US-??.json') for r,p in (json.load(open(f)).get('parks') or {}).items() if isinstance(p,dict) and (S.todo(p) or S.drift(p, ov.get(r)))})))" 2>/dev/null); do
+            gh release download boundary-cache -R "$GITHUB_REPOSITORY" -p "US-$st.json.gz" -D .solver-cache --clobber 2>/dev/null || { kpc_rc=$?; echo "::notice title=Problem solver::no saved outlines for $st (exit $kpc_rc; its parks go to a person)"; echo "Problem solver - no saved outlines for $st (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          done
+          python3 .github/scripts/kpc_problem_solver.py || { kpc_rc=$?; echo "::warning title=Problem solver::stopped (exit $kpc_rc); the key build is not affected"; echo "Problem solver - stopped (exit $kpc_rc); the key build is not affected" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          rm -rf .pi .solver-cache
+      - name: Drop guard (KPC owner, 2026-11-11) - a state that loses more than 3% of its official parks is kept from main (Nov 12) and the run ends red
+        env:
+          KPC_DROP_OK: ${{ vars.KPC_DROP_OK }}   # states whose drop a person expects, for one run ("NV" or "NV UT"); clear it after
+          KPC_DROP_PCT: ${{ vars.KPC_KEY_SOURCE == 'store' && '0' || '' }}   # KPC owner, 2026-11-15: store mode = never worse (any lost official park or outline keeps the state from main)
+          KPC_DROP_MIN: ${{ vars.KPC_KEY_SOURCE == 'store' && '0' || '' }}
+          KPC_DROP_LIMITS_OUT: /tmp/kpc-drop-limits.json   # S2: what it ran with, for the build stamp (one source of the three values)
+        run: |
+          # After the join check, so every hold of this run is counted; BEFORE the stamp, so a kept state is named failed. Compares each
+          # data/us-key/US-XX.json with the copy on main (this job's checkout). Offline. Nov 12 (KPC owner, 2026-11-12; each state stands
+          # alone): a failed state is put back to main byte for byte (key, tracts, outlines, index row) and named failed; the other states
+          # are saved; the verdict step at the end goes red. Only a state that cannot be put back leaves the mark (nothing saved).
+          : > /tmp/kpc-drop-failed.txt
+          # The would-be files are copied aside BEFORE the guard puts a held state back. The upload itself is the next step, and that
+          # step does not run in store mode (a GitHub variable cannot turn the upload on while KPC_KEY_SOURCE is store).
+          rm -rf /tmp/kpc-built-keys; mkdir -p /tmp/kpc-built-keys; cp data/us-key/US-??.json /tmp/kpc-built-keys/ 2>/dev/null || true   # ok: a state with no key file yet is fine; the copies are what the held-copies step uploads
+          python3 .github/scripts/kpc_key_drop_guard.py --ref HEAD --mark /tmp/kpc-key-drop-bad --restore --failed-out /tmp/kpc-drop-failed.txt
+          # a kept state's review rows come back from main too (its key file is main's again)
+          if [ -s /tmp/kpc-drop-failed.txt ]; then python3 .github/scripts/kpc_area_join.py keep-rows --unchanged --key-dir data/us-key --review data/us-key/review; fi
+      - name: Held copies (KPC owner, 2026-11-18) - the would-be files of the states the drop guard held
+        if: ${{ vars.KPC_KEY_SOURCE != 'store' }}   # store mode never uploads a release; the if is in the workflow, not only a variable
+        env:
+          GH_TOKEN: ${{ github.token }}   # one release asset on this repo (contents: write)
+          KPC_HELD_COPIES: ${{ vars.KPC_HELD_COPIES || '1' }}   # 0 = do not keep the held states' would-be files
+        run: |
+          # HELD COPIES. Only the states the guard
+          # holds are kept, as ONE release asset (release 'key-held', replaced each run): never in git history, never on main.
+          # (-R: the copies sit outside the checkout, so gh is told the repo; the first try on 18 Nov failed without it)
+          # This step does not run in store mode. The drop-guard step already copied the would-be files to /tmp/kpc-built-keys.
+          if [ -s /tmp/kpc-drop-failed.txt ] && [ "${KPC_HELD_COPIES:-1}" = 1 ]; then
+            cd /tmp/kpc-built-keys
+            files=$(for st in $(tr ',' ' ' < /tmp/kpc-drop-failed.txt); do st=${st#US-}; [ -f "US-$st.json" ] && echo "US-$st.json"; done)
+            if [ -n "$files" ]; then
+              tar -czf /tmp/key-held.tar.gz $files \
+                && { gh release view key-held -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create key-held -R "$GITHUB_REPOSITORY" --title 'US key: held states (would-be copies)' --notes 'The would-be key files of the states the drop guard held in the newest US key run (replaced each run). For grading only; never released.' >/dev/null 2>&1; } \
+                && gh release upload key-held /tmp/key-held.tar.gz -R "$GITHUB_REPOSITORY" --clobber >/dev/null 2>&1 \
+                && echo "::notice title=Held copies::the would-be files of the held states are on the release 'key-held' ($(echo $files | wc -w) state(s))" \
+                || { kpc_rc=$?; echo "::warning title=Held copies::could not keep the held states' would-be files (exit $kpc_rc; the run is not affected)"; echo "Held copies - could not keep the held states' would-be files (exit $kpc_rc; the run is not affected)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+            fi
+          fi
+      - name: BUILD STAMP (Brandon Nov 2) - this build's id in data/us-key/index.json, Brandon / KZ4CP sign off only this id (Nov 4 links-04 - plus the rules hash when every state built)
+        id: us_stamp   # Nov 12 (KPC owner, 2026-11-12): Save needs this step green (an unstamped key is not saved)
+        env:
+          KPC_KEY_SOURCE: ${{ vars.KPC_KEY_SOURCE == 'store' && 'store' || 'live' }}   # S2 (keys-first rev 3.1): recorded in index.json 'settings'
+          KPC_DROP_LIMITS_FILE: /tmp/kpc-drop-limits.json   # the drop limits the guard step ran with (it writes them), recorded in 'settings'
+          KPC_FULL_BUILD: ${{ (needs.plan.outputs.full == '1' && needs.build.result == 'success') && '1' || '0' }}
+          PLAN_GROUPS: ${{ needs.plan.outputs.groups }}
+          AREA_MODE: ${{ vars.KPC_AREA_HASH || 'reuse' }}   # Nov 12 (KPC owner, 2026-11-12): default reuse; KPC_AREA_HASH=shadow writes nothing; =add records hashes but does not leave states out
+          AREA_PLAN: ${{ needs.plan.outputs.area_plan }}   # Nov 12 (D4, US): the plan job's plan (empty = nothing reused)
+        run: |
+          : > /tmp/kpc-build-failed.txt
+          # Owner rule, 2026-11-10: a planned state whose group sent no part (or no states.txt) was never built: named failed
+          python3 .github/scripts/kpc_key_freeze.py missing --planned-groups "$PLAN_GROUPS" --built-file parts/us-key-part-*/states.txt >> /tmp/kpc-build-failed.txt
+          export KPC_PLANNED_AREAS="$(python3 .github/scripts/kpc_key_freeze.py missing --planned-groups "$PLAN_GROUPS")"
+          for f in parts/us-key-part-*/failed-states.txt; do
+            [ -s "$f" ] && cat "$f" >> /tmp/kpc-build-failed.txt
+          done
+          # Nov 10: a state the master gate held (short saved copy, not built, old key file kept) is named failed in the stamp too
+          for f in parts/us-key-part-*/master-short.txt; do
+            [ -s "$f" ] && sed 's/^US-//' "$f" >> /tmp/kpc-build-failed.txt
+          done
+          cat /tmp/kpc-drop-failed.txt >> /tmp/kpc-build-failed.txt 2>/dev/null || true   # ok: Nov 12, the drop guard's kept states (none = no file)
+          if [ -s /tmp/kpc-build-failed.txt ]; then
+            sort -u /tmp/kpc-build-failed.txt -o /tmp/kpc-build-failed.txt
+            export KPC_BUILD_FAILED_FILE=/tmp/kpc-build-failed.txt
+            echo "::notice title=US key stamp::parts named failed: $(tr '\n' ' ' < /tmp/kpc-build-failed.txt)"
+          fi
+          export KPC_STAMPED_SAVED="$(echo "$KPC_PLANNED_AREAS" | tr ' ' '\n' | grep -vxF -f /tmp/kpc-build-failed.txt | tr '\n' ' ')"
+          python3 .github/scripts/kpc_key_freeze.py stamp us-key | tail -1 > /tmp/build-id.txt; rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || { echo "::error title=kpc_key_freeze.py::the stamp stopped with an error (exit $rc), see the log above"; echo "kpc_key_freeze.py stamp - stopped with an error (exit $rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; exit 1; }
+          # Nov 12 (part B): each SAVED state's row records its area hash, parts, out_sha and built_sha from its own part (kept rows untouched)
+          # Nov 12 (KPC owner, 2026-11-12; Quality #163): SHADOW WRITES NOTHING: unless KPC_AREA_HASH is add / reuse, the stamp rows go to
+          # $RUNNER_TEMP/area-stamp-shadow/ (uploaded as an artifact) and the job summary; index.json is left byte for byte
+          # D4, US (KPC owner, 2026-11-12): --plan = the plan job's plan; its reused states (mode reuse, a valid proof) move to the new code hash
+          printf '%s' "$AREA_PLAN" > "$RUNNER_TEMP/area-plan-job.json"
+          python3 .github/scripts/kpc_area_hash.py stamp-rows us --mode "$AREA_MODE" --shadow-out "$RUNNER_TEMP/area-stamp-shadow/us.json" --index data/us-key/index.json --saved "$KPC_STAMPED_SAVED" $(for d in parts/us-key-part-*; do printf -- '--part %s ' "$d"; done) --plan "$RUNNER_TEMP/area-plan-job.json" \
+            || { kpc_rc=$?; echo "::warning title=Area hashes::the saved rows were not given their area hash: they are planned again next run (exit $kpc_rc)"; echo "Area hashes - the saved rows were not given their area hash: they are planned again next run (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Whole-key sanity check (Nov 12, part B; read only, reported) - rows vs files, out_sha, no key-wide claim beyond the rows
+        id: kept_green_sanity
+        continue-on-error: true
+        run: python3 .github/scripts/kpc_area_hash.py sanity us
+      - name: Area hashes, shadow record (Nov 12, KPC owner, 2026-11-12) - what the stamp WOULD record, as an artifact (never committed)
+        id: kept_green_area_shadow   # Quality #163 must-fix: an upload that fails is reported by 'Report hidden failures', never blocks the key
+        continue-on-error: true
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: area-stamp-shadow-us
+          path: ${{ runner.temp }}/area-stamp-shadow/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: BOT C line for chat 11 (HQ Oct 30) - this build vs the LIVE key, one line in its inbox
+        id: kept_green_3
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data live 2>/dev/null \
+            && git -C live sparse-checkout set --no-cone data/us-key 2>/dev/null && git -C live checkout -q 2>/dev/null || true   # ok: optional git step; the next step reports
+          python3 - <<'PY' || { kpc_rc=$?; echo "::error title=inline Python::stopped with an error (exit $kpc_rc), see the log above"; echo "inline Python - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          import glob, json, os, time
+          def parks(d):
+              o = {}
+              for f in glob.glob(f'{d}/US-??.json'):
+                  try:
+                      for r, p in json.load(open(f))['parks'].items(): o[(f[-7:-5], r)] = p
+                  except Exception: pass
+              return o
+          L, N = parks('live/data/us-key'), parks('data/us-key')
+          if not L or not N: raise SystemExit
+          ids = lambda p: {str(x[0]) for x in p.get('m') or []}
+          g = sum(1 for k, p in N.items() if ids(p) and not ids(L.get(k, {})))
+          l = sum(1 for k, p in N.items() if ids(L.get(k, {})) and not ids(p))
+          ch = sum(1 for k, p in N.items() if ids(p) and ids(L.get(k, {})) and ids(p) != ids(L.get(k, {})))
+          sts = sorted({k[0] for k, p in N.items() if ids(p) != ids(L.get(k, {}))})
+          if not (g or l or ch): raise SystemExit
+          bid = (open('/tmp/build-id.txt').read().strip() if os.path.exists('/tmp/build-id.txt') else '') or '?'
+          line = (f"- FROM THE KEY BOT ({time.strftime('%b %d %H:%M UTC')}): US key BUILD {bid} is ready for your check (frozen until you grade it): +{g} outlined / -{l} lost / "
+                  f"{ch} pieces changed vs the live key (states: {' '.join(sts[:20])}{' …' if len(sts) > 20 else ''}). The 30-park sample is in KPC-Data "
+                  f"data/waiting/preview/us-key-changes.json after the next copy (01:41 / 10:41 UTC). Write ONE item in data/waiting/approved.json: what us-key, build {bid}, chat11 KEY YES / KEY NO (a verdict without this build id releases nothing).")
+          open('/tmp/botc-line.txt', 'w').write(line)   # Oct 30: written to chat 11's inbox AFTER the key is saved (an inbox edit conflict lost two saves)
+          print('::notice title=BOT C::' + line[:200])
+          PY
+          rm -rf live
+      - name: Save
+        # Nov 12 (KPC owner, 2026-11-11): a cancel mid-join saves nothing (was always())
+        # Nov 12 (KPC owner, 2026-11-12): and only after the stamp itself was green (an earlier failed step skips the stamp, so nothing
+        # unstamped is saved); the states kept from main by the join or the drop guard are main's bytes, the others are saved
+        if: ${{ !cancelled() && steps.us_stamp.outcome == 'success' && steps.keep_rows.outcome != 'failure' }}
+        env:
+          PLAN_GROUPS: ${{ needs.plan.outputs.groups }}
+        run: |
+          # Oct 30 (chat 2): two runs' keys were LOST: 'git pull --rebase' hit a conflict in chat 11's inbox (other chats edit it all day),
+          # all 4 tries failed and the step still ended green. Now: the key alone first (a failed rebase is aborted and retried, and a
+          # save that never lands goes red = a real issue), then the BOT C line on a fresh copy of the inbox.
+          if [ -f /tmp/kpc-key-join-bad ]; then echo "::error title=Save::the US key parts did not join per state (see the join step): nothing is saved"; exit 1; fi
+          if [ -f /tmp/kpc-key-drop-bad ]; then echo "::error title=Save::the drop guard failed ($(cat /tmp/kpc-key-drop-bad)): a state lost more than 3% of its official parks, nothing is saved"; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Oct 30: the states rebuilt tonight come off the 'rebuild tonight' list (BOT A / BOT W / new parks / hand fixes add to it)
+          # Nov 3 (Brandon YES 5:29 PM): the list was NEVER cleared: GROUPS is a reserved bash variable (the user's group ids), so
+          # 'export GROUPS=...' did nothing and python read nothing. Now KPC_DONE_GROUPS. And only a FINISHED build clears it: this run's
+          # stamp (US-<run id>) must be in data/us-key/index.json; parts named 'failed' in the stamp stay on the list.
+          python3 - <<'PY' || { kpc_rc=$?; echo "::warning title=Rebuild list::the 'rebuild tonight' list was not cleared (exit $kpc_rc); the next finished build clears it"; echo "Rebuild list - the 'rebuild tonight' list was not cleared (exit $kpc_rc); the next finished build clears it" >> "$RUNNER_TEMP/kpc-hidden.txt"; }   # next round C4: was '|| true'
+          import json, os
+          try: d = json.load(open('data/us-key/index.json', encoding='utf-8'))
+          except Exception: d = {}
+          if str(d.get('build') or '') == f"US-{os.environ.get('GITHUB_RUN_ID')}":
+              open('/tmp/kpc-us-build-finished', 'w').write(' '.join(d.get('failed') or []))
+              print(f"::notice title=US key save::build {d.get('build')} finished: its states come off answers-states.txt")
+          else:
+              print(f"::warning title=US key save::no finished build stamp for this run (index says {d.get('build')!r}): answers-states.txt is kept")
+          PY
+          cat > /tmp/done-states.py <<'PY'
+          import json, os, pathlib
+          ok = pathlib.Path('/tmp/kpc-us-build-finished')
+          failed = set(ok.read_text().split()) if ok.exists() else set()
+          done = {s for g in json.loads(os.environ.get('KPC_DONE_GROUPS') or '[]') for s in g.get('states', '').split()} - failed
+          # Nov 10 (master gate): a state whose saved copy was short was NOT built; it stays on the rebuild list
+          import glob
+          done -= {x.split('-', 1)[-1] for f in glob.glob('parts/us-key-part-*/master-short.txt') for x in open(f).read().split()}
+          p = pathlib.Path('data/us-key/answers-states.txt')
+          if ok.exists() and p.exists() and done: p.write_text(' '.join(sorted(set(p.read_text().split()) - done)) + '\n')
+          PY
+          export KPC_DONE_GROUPS="$PLAN_GROUPS"
+          python3 /tmp/done-states.py || echo '::error title=US key save::could not take tonight'"'"'s states off answers-states.txt'
+          # Nov 2 review: save by overwrite. The files THIS run built (state files, index, layers, zip files, review pages, status)
+          # are copied on top of the newest main; the hand-edited files (overrides, the ledger) are never copied back, and the
+          # states list is worked out again on the newest copy. Red on failure. KPC_SAVE_MODE=rebase = the old way (still loud).
+          # Nov 11 (KPC owner): after the copy-back, on every try, the outline files are put together with the newest main's copies
+          # (HEAD here = the main just fetched), so a copy-back never saves an outline file older than main's.
+          # The two commands are joined with && and KPC_SAVE_REDO_STOP=yes: if either fails, the save stops and nothing is pushed.
+          KPC_SAVE_MODE="${{ vars.KPC_SAVE_MODE || 'overwrite' }}" KPC_SAVE_TRIES=6 KPC_SAVE_REDO_STOP=yes \
+            KPC_SAVE_SKIP="data/us-key/overrides.json data/us-key/overrides-parks-*.json data/us-key/answers-applied.json data/us-key/answers-states.txt" \
+            bash .github/scripts/kpc_save_overwrite.sh --copy 'US answer key' 'python3 /tmp/done-states.py && python3 .github/scripts/kpc_outlines_keep_main.py --ref HEAD' -- data/us-key data/status data/outlines
+          if [ -s /tmp/botc-line.txt ]; then
+            saved=0; for i in 1 2 3 4 5; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python3 -c "p='.claude/inbox/chat-11.md'; s=open(p).read(); l=open('/tmp/botc-line.txt').read(); open(p,'w').write(s.replace('## OPEN','## OPEN\n'+l,1))"
+              git commit -qam 'BOT C: key check line for chat 11' && git push -q && { saved=1; break; }
+              sleep $((i*7))
+            done; [ "$saved" = 1 ] || { kpc_rc=$?; echo "::warning title=Save::the line for the inbox was not saved after every try"; echo "Save - the line for the inbox was not saved after every try" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          fi
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY
+      - name: Run summary (Nov 12, KPC owner, 2026-11-12) - one table, every planned state - area | built? | verdict | saved or kept from main | hash stamped | why
+        # read-only (the step summary); red AFTER the save when a state was kept from main
+        if: ${{ !cancelled() }}
+        env:
+          PLAN_GROUPS: ${{ needs.plan.outputs.groups }}
+        run: |
+          python3 .github/scripts/kpc_us_key_join.py record parts/us-key-part-* --planned-groups "$PLAN_GROUPS" --failed /tmp/kpc-build-failed.txt --drop /tmp/kpc-drop-failed.txt --out /tmp/us-join.json
+          python3 .github/scripts/kpc_area_join.py summary --record /tmp/us-join.json --index data/us-key/index.json --title 'US key join'
+          # S2 (keys-first rev 3.1, F21; Opus 19 Nov): a held state is a warning (no failure email); a part that never came back is red
+          python3 -c "import json,sys; r=json.load(open('/tmp/us-join.json')); sys.exit(1 if r.get('faults', r.get('red')) else 0)" || { echo "::error title=US key run::RED: a state's build failed (see the table above); the others were saved"; exit 1; }
+          python3 -c "import json,sys; r=json.load(open('/tmp/us-join.json')); sys.exit(1 if r.get('held') else 0)" || { echo "::warning title=US key run::HELD: the states above were kept from main (not saved this run); the others were saved"; echo "US key run - HELD: the states above were kept from main (not saved this run); the others were saved" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Master check verdict (owner rule, 2026-11-10) - data/outlines was kept out of the save; go red
+        if: ${{ always() }}
+        run: |
+          if [ -f /tmp/kpc-outlines-bad ]; then echo "::error title=Master check::the joined master outlines failed their check: data/outlines was not saved"; exit 1; fi
+  postcheck:
+    # owner rule, 2026-11-10: dispatch is the ONLY path to the post-key check (a GITHUB_TOKEN run fires no workflow_run, so a
+    # workflow_run trigger would start it for some runs and not others). Not for a cancelled or skipped build.
+    needs: [plan, join]
+    if: ${{ (!cancelled() && needs.join.result != 'cancelled' && needs.join.result != 'skipped') && vars.KPC_KEY_SOURCE != 'store' }}   # KPC owner, 2026-11-15: store mode starts no other workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start the post-key check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run kpc-key-postcheck.yml -R "$GITHUB_REPOSITORY" --ref main -f key=us && echo "::notice title=US key::post-key check started" || { kpc_rc=$?; echo "::warning title=US key::could not start the post-key check (exit $kpc_rc): start 'KPC key check (after a key build)' by hand with key=us"; echo "US key - could not start the post-key check (exit $kpc_rc): start 'KPC key check (after a key build)' by hand with key=us" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+  chain:
+    # owner rule, 2026-11-10: the ONE start of the next key. The Canada key follows the US key (and the world key follows Canada,
+    # from its own chain job), by dispatch only, so each key is started once per run of the key before it. chained=us-key makes it
+    # a catch-up start (kpc_key_order.py: a duplicate or an up-to-date key skips cleanly). Not for a cancelled run.
+    needs: [plan, join]
+    if: ${{ (!cancelled()) && vars.KPC_KEY_SOURCE != 'store' }}   # KPC owner, 2026-11-15: store mode starts no other workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start the Canada key
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run kpc-ca-key.yml -R "$GITHUB_REPOSITORY" --ref main -f chained=us-key && echo "::notice title=US key::Canada key started as a chained start" || { kpc_rc=$?; echo "::warning title=US key::could not start the Canada key (exit $kpc_rc): start it by hand if a new-rules build is waiting"; echo "US key - could not start the Canada key (exit $kpc_rc): start it by hand if a new-rules build is waiting" >> "$RUNNER_TEMP/kpc-hidden.txt"; }

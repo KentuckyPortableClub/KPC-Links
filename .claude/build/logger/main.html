@@ -1,0 +1,218 @@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="kpc-logger.css?v=20261018z"><link rel="stylesheet" href="kpc-ft8.css?v=20261118b">
+<link rel="manifest" href="kpc-logger.webmanifest?v=2">
+<meta name="theme-color" content="#050b0f">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+@@HEADER@@
+<main id="lg" data-keep-light data-tab="log" data-rt="spots">
+<section class="lg-hero"><div class="lg-pic" role="img" aria-label="The four KPC founders operating at a campsite over the lake"></div><div class="lg-in">
+<p class="lg-eyebrow">KPC MEMBERS ROOM • BETA</p>
+<h1>KPC <span>Logger</span></h1>
+<p class="lg-copy">Log your activation from the park: tap a POTA spot to fill it in, look up every call, watch your contacts land on the map, keep an eye on your rate, spot yourself, and send POTA the right file when you're done.</p>
+<div class="lg-stats" id="lgStats">
+ <div class="clk"><b id="sUtc">--:--:--</b><span>UTC</span></div>
+ <div><b id="sTot">0</b><span>TOTAL QSOs IN MY LOG</span></div>
+ <div class="g"><b id="sAct">0</b><span>THIS ACTIVATION</span></div>
+ <div><b id="sRate">0</b><span>RATE (LAST 10, PER HOUR)</span></div>
+ <div><b id="sHr">0</b><span>LAST 60 MIN</span></div>
+</div>
+<div class="lg-goal"><div class="bar"><i id="sGoalBar"></i></div><span id="sGoal">10 contacts makes a valid POTA activation</span></div>
+<div class="lg-ops-goal" id="sOps"></div>
+<div class="lg-ops-goal" id="sProg"></div>
+<div class="lg-hacts"><a class="lg-btn line sm" href="#cApp">📲 INSTALL / USE WITH NO SIGNAL</a><a class="lg-btn line sm" href="#cOp">📝 NOTES</a><button type="button" class="lg-btn line sm" id="hShare">📸 SHARE MY ACTIVATION</button></div>
+<div class="lg-looks" role="group" aria-label="Look"><span>LOOK:</span><button type="button" data-look="classic">🏕 CLASSIC</button><button type="button" data-look="lodge">🔥 CABIN LODGE</button><button type="button" data-look="night">🌌 NIGHT SKY</button><button type="button" data-look="dark">🌑 DARK</button></div>
+</div></section>
+
+<div class="lg-wrap">
+
+
+
+<!-- phones and tablets: one part at a time, like Ham2K PoLo -->
+<nav class="lg-tabs" id="lgTabs" aria-label="Logger parts">
+ <a class="lg-home" href="members.html" aria-label="Back to the Members Room"><img src="KPC-logo.png" alt=""></a> <button type="button" data-tab="log" class="on"><b id="tN">0</b> QSOs</button><button type="button" data-tab="spots">SPOTS</button><button type="button" class="lg-f8t" data-ft8open>DIGI</button><button type="button" data-tab="map">MAP</button><button type="button" data-tab="info">INFO</button><button type="button" data-tab="more">MORE</button>
+</nav>
+
+<div class="lg-main">
+<div class="lg-left">
+<section class="lg-card lg-logc" id="cLog" data-tabp="log"><div class="lg-mini" id="lMini"></div><h2><span id="lTitle">My log</span> <small id="lCount"></small></h2>
+<div class="lg-row">
+ <button type="button" class="lg-chip on" data-lv="act" id="lvAct">THIS ACTIVATION</button>
+ <button type="button" class="lg-chip" data-lv="all">EVERYTHING</button>
+ <input type="search" id="lSearch" placeholder="Search call, park, state…">
+</div>
+<div class="lg-list" id="lList"></div>
+</section>
+
+<!-- the log entry, docked under the log (phones: always at the bottom of the screen) -->
+<section class="lg-dock" id="cEntry" aria-label="Log a contact">
+<div class="dk-fx" aria-hidden="true"><i style="--x:6%;--d:0s;--s:1"></i><i style="--x:18%;--d:1.3s;--s:1.3"></i><i style="--x:31%;--d:.6s;--s:.9"></i><i style="--x:44%;--d:2.1s;--s:1.2"></i><i style="--x:57%;--d:.2s;--s:1.4"></i><i style="--x:69%;--d:1.7s;--s:1"></i><i style="--x:81%;--d:.9s;--s:1.25"></i><i style="--x:93%;--d:2.5s;--s:.95"></i></div>
+<!-- ⚙ station menu: who, where, hunting or activating, notes; folds open above the entry -->
+<div class="lg-stpanel" id="cOp" hidden>
+<div class="lg-opbar">
+ <div class="lg-opwho"><b id="oCall">YOUR CALL</b> <span id="oAt">@</span> <b id="oPark" class="pk">PARK</b><div class="lg-opsub" id="oSub">Tap ⚙ STATION to set your call and park</div></div>
+ <div class="lg-opn"><b id="oN">0</b><span>QSOs</span></div>
+ <div class="lg-opb"><button type="button" class="lg-btn gold sm" id="oEdit" aria-expanded="false">✓ DONE</button><button type="button" class="lg-btn line sm" id="oLook" title="Page look">🏕 CLASSIC</button><button type="button" class="lg-btn line sm" id="oFx" title="Look of the log box: flames, fireworks, shooting stars or plain">🔥 FLAMES</button><button type="button" class="lg-btn line sm" id="oNight">🌙 NIGHT</button></div>
+</div>
+<div class="lg-oprow">
+ <div class="lg-role" role="group" aria-label="What are you doing?"><button type="button" data-role="act" class="on">🏕 ACTIVATING</button><button type="button" data-role="hunt">🎯 HUNTING</button></div>
+ <div class="lg-notes">
+  <input id="nText" placeholder="Notes for this outing: rig, antenna, weather, where you set up…" autocomplete="off">
+  <label class="lg-chk"><input type="checkbox" id="nCarry"> Add to all new QSOs</label>
+  <label class="lg-chk"><input type="checkbox" id="nPrev"> Add to QSOs already logged</label>
+ </div>
+</div>
+<div class="lg-station" id="cStation">
+<div class="lg-f">
+ <label>My call<input id="myCall" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your call"></label>
+ <label class="wide2" id="myParkL">My park numbers<input id="myPark" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="US-1234 · for a 2-fer add a comma: US-1234, US-5678 · KFF-0000 · W4K/EC-001"></label>
+ <label>My grid<input id="myGrid" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EM78"></label>
+ <label>Power (W)<input id="myPwr" inputmode="decimal" placeholder="100"></label>
+ <label class="wide">Other operators logging with you (optional)<input id="myOps" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their calls, like K4TEST, W4KIDS"></label>
+</div>
+<label class="lg-chk" id="myShareL" hidden><input type="checkbox" id="myShare"> We all use ONE station call (my call above). Leave this off when everyone uses their own call, so each operator gets their own POTA file and credit.</label>
+<div class="lg-sug" id="myParkSug" hidden></div>
+<p class="lg-park" id="myParkInfo"></p>
+<div class="lg-row"><button type="button" class="lg-btn gold sm" id="myNearB">📍 PARKS NEAR ME (GPS)</button><button type="button" class="lg-btn line sm" id="myGps">GRID FROM MY GPS</button><span class="lg-mu" id="myGpsMsg"></span></div>
+<div class="lg-near" id="myNear" hidden></div>
+<div class="lg-cat" id="myCat">
+ <h3>📻 RADIO CONTROL (CAT) <small id="catSt">off</small></h3>
+ <div class="lg-f">
+  <label>My radio<select id="catRadio"><option value="">Pick your radio…</option></select></label>
+ </div>
+ <div class="lg-row">
+  <button type="button" class="lg-btn gold sm" id="catGo">🔌 CONNECT MY RADIO</button>
+    <label>FT8 &amp; digital modes<select id="catData"><option value="data">Radio's DATA mode (DATA-U / USB-D)</option><option value="usb">Plain USB</option></select></label>
+<label class="lg-chk"><input type="checkbox" id="catTune" checked> Tune the radio when I tap a spot or change band, mode or frequency</label>
+  <label class="lg-chk"><input type="checkbox" id="catFollow" checked> Fill in the frequency and mode from my radio's dial</label>
+ </div>
+ <p class="lg-mu" id="catMsg">Works in Chrome or Edge on a computer, or Chrome on a newer Android phone (USB-C cable), with the radio plugged in by USB. Not on iPhone yet. Other radio types and the speed / CI-V settings are on the VIP Hunters Lounge CAT &amp; QRZ tab (same settings).</p>
+</div>
+</div>
+<div class="lg-opsel" id="eOps" hidden></div>
+</div>
+<form id="eForm" autocomplete="off">
+<div class="lg-radio" id="eRadio">
+ <div class="lg-pophd"><b>📻 RADIO &amp; THEIR PARK</b><button type="button" class="lg-popx" data-popx="radio">✓ DONE</button></div>
+ <label>Frequency<input id="eFreq" inputmode="decimal" placeholder="14.285"></label>
+ <label>Band<select id="eBand"><option value="">pick</option><option>160m</option><option>80m</option><option>60m</option><option>40m</option><option>30m</option><option>20m</option><option>17m</option><option>15m</option><option>12m</option><option>10m</option><option>6m</option><option>2m</option><option>1.25m</option><option>70cm</option></select></label>
+ <label>Mode<select id="eMode"><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>FT2</option><option>FM</option><option>AM</option><option>RTTY</option><option>PSK31</option><option>JS8</option><option>OTHER</option></select></label>
+ <label class="ref">Their park / ref<input id="eRef" autocapitalize="characters" spellcheck="false" placeholder="US-0000, KFF-0000…"></label>
+ <label>Name<input id="eName"></label>
+</div>
+<div class="lg-drawer" id="eMore" hidden>
+ <div class="lg-pophd"><b>✏️ NOTE · SPOT · TIME</b><button type="button" class="lg-popx" data-popx="more">✓ DONE</button></div>
+ <div class="lg-f">
+  <label class="wide">Note for this contact<input id="eNote"></label>
+  <label class="wide">Spot comment<input id="sCm" maxlength="60" placeholder="QRV · 2-fer · QRT 22z"></label>
+ </div>
+ <div class="lg-row"><button type="button" class="lg-btn gold sm" id="sSend">📣 SPOT ME</button><button type="button" class="lg-btn line sm" id="sQsy">↪ I MOVED: SPOT MY NEW FREQ</button><button type="button" class="lg-btn line red sm" id="sQrt">🔴 QRT SPOT</button><button type="button" class="lg-btn line sm" id="sAp" title="APSPOT: a text message spots you when the internet will not work">📵 NO SIGNAL? TEXT MY SPOT</button>
+  <label class="lg-chk"><input type="checkbox" id="eManual"> Set the time by hand (UTC)</label><input id="eWhen" type="datetime-local" step="60" hidden><span class="lg-mu" id="eTime" style="margin:0">Time: now (UTC)</span></div>
+ <p class="lg-msg" id="sMsg"></p>
+</div>
+<div class="lg-dchips">
+ <span class="dc clk" id="dClk">🕒 --:--:--z</span>
+ <button type="button" class="dc" id="dRadio" aria-expanded="false">📻 <span id="dRadioT">Band??? · SSB</span></button>
+ <button type="button" class="dc" id="dRole" title="Activating or hunting (tap to switch)">🏕 ACTIVATING</button>
+ <button type="button" class="dc" id="dSpot">📣 <span id="dSpotT">Spot me</span></button>
+ <button type="button" class="dc" id="dCat" hidden title="Radio control">📻 <span class="tx">CAT</span></button>
+ <button type="button" class="dc" id="dVk" data-vk-open title="Voice keyer: play recorded CQ / calls through the radio">🎙 <span class="tx">Voice</span></button>
+ <button type="button" class="dc" id="dMoreB">✏️ <span class="tx">More</span></button>
+ <button type="button" class="dc" id="dSta" aria-label="Station">⚙ <span class="tx">Station</span></button>
+</div>
+<div class="lg-who" id="eWho" aria-live="polite"></div>
+<div class="lg-dstat"><span class="dk-goal" id="dGoal" title="Contacts toward a valid POTA activation"><i><b id="dGoalBar"></b></i><em id="dGoalT">0/10</em></span><button type="button" class="dk-wrap" id="dWrap">🏁 WRAP UP</button><button type="button" class="dk-qz" id="dQz" hidden title="Contacts sent to QRZ / not sent yet (tap for the QRZ box)">☁ QRZ</button><span>⏱ <b id="dN">0</b> QSOs in <b id="dSpan">0m</b></span><span><b id="dRate">0</b> Q/h for last 10</span><span class="ed" id="dEdit" hidden>✏️ EDITING A SAVED CONTACT</span></div>
+<div class="lg-drow">
+ <div class="lg-f e main">
+  <label class="call">Their Call<input id="eCall" enterkeyhint="go" autocapitalize="characters" spellcheck="false" placeholder="K4TEST" required></label>
+  <label>Sent<input id="eRs" enterkeyhint="go" inputmode="numeric" placeholder="59"></label>
+  <label>Rcvd<input id="eRr" enterkeyhint="go" inputmode="numeric" placeholder="59"></label>
+  <label>State<input id="eSt" enterkeyhint="go" autocapitalize="characters" maxlength="3"></label>
+ </div>
+ <div class="lg-dbtns"><button type="button" class="lg-clr" id="eClear" aria-label="Clear">⌫</button><button type="button" class="lg-clr del" id="eDel" aria-label="Delete this contact" hidden>🗑</button><button type="submit" class="lg-go" id="eLog" aria-label="Log it">⬆</button></div>
+</div>
+</form>
+</section>
+</div>
+
+<div class="lg-right">
+<nav class="lg-rtabs" id="lgRt" aria-label="Right side"><button type="button" data-rt="spots" class="on">SPOTS</button><button type="button" class="lg-f8t" data-ft8open>📡 FT8 · CW</button><button type="button" data-rt="map">MAP</button><button type="button" data-rt="info">INFO</button></nav>
+<section class="lg-card" id="cSpots" data-tabp="spots" data-rp="spots"><h2>Spots: POTA · WWFF · SOTA · DX <small id="pAge"></small></h2>
+<details class="lg-spf" id="pFilt"><summary>⚙ FILTERS <i id="pfN"></i><span class="tip">Tap a spot to fill in the log</span></summary>
+<div class="lg-row lg-progs"><label class="lg-chk"><input type="checkbox" id="pPota" checked> 🌲 POTA</label><label class="lg-chk"><input type="checkbox" id="pWwff" checked> 🌳 WWFF / KFF</label><label class="lg-chk"><input type="checkbox" id="pSota" checked> ⛰ SOTA</label><label class="lg-chk"><input type="checkbox" id="pDx"> 🌐 DX CLUSTER</label></div>
+<div class="lg-row">
+ <select id="pBand"><option value="">All bands</option></select>
+ <select id="pMode"><option value="">All modes</option><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>DATA</option></select>
+ <label class="lg-chk"><input type="checkbox" id="pNoRbn" checked> Hide robot (RBN) spots</label>
+ <label class="lg-chk"><input type="checkbox" id="pNoWk"> Hide stations I've already logged</label>
+ <label class="lg-chk"><input type="checkbox" id="pNew"> 🆕 Only parks I've never hunted</label>
+ <label class="lg-chk"><input type="checkbox" id="pQrt"> Hide QRT</label>
+ <input type="search" id="pSearch" placeholder="Call, park, state…">
+</div>
+</details>
+<p class="lg-plust" id="pPlusT"></p>
+<div class="lg-spots" id="pList"><div class="lg-empty">Loading spots…</div></div>
+</section>
+
+<section class="lg-card" id="cMap" data-tabp="map" data-rp="map"><h2>QSO map <small id="mInfo"></small></h2>
+<div id="mMap" role="region" aria-label="Map of contacts"></div>
+<div class="lg-row"><button type="button" class="lg-chip on" data-mv="act">THIS ACTIVATION</button><button type="button" class="lg-chip" data-mv="all">EVERYTHING</button><button type="button" class="lg-chip" data-mb="sat">SATELLITE</button><button type="button" class="lg-chip" data-mb="street">STREET (WORKS WITH NO SIGNAL)</button><span class="lg-mu">Gold star = you · dots colored by band · lines show the path.</span></div>
+<div class="lg-key" id="mKey"></div>
+</section>
+
+<section class="lg-card" id="cRate" data-tabp="info" data-rp="info"><h2>Info: rates &amp; hours</h2>
+<div class="lg-tiles" id="rTiles"></div>
+<h3 class="lg-h3">Contacts each hour (UTC)</h3>
+<div class="lg-hours" id="rHours"></div>
+<h3 class="lg-h3">Bands &amp; modes</h3>
+<div class="lg-bm" id="rBm"></div>
+<div class="lg-row"><button type="button" class="lg-btn gold" id="rShare">📸 SHARE MY ACTIVATION (PICTURE)</button></div>
+<div class="lg-shareout" id="rShareOut"></div>
+</section>
+</div>
+</div>
+
+<section class="lg-card" id="cFiles" data-tabp="more"><h2>💾 SAVE MY LOG (ADIF) · ☁ QRZ</h2>
+<div class="lg-qz" id="xQz">
+ <h3>☁ SEND TO MY QRZ LOGBOOK</h3>
+ <p class="lg-mu">When you're done, send your contacts straight to your QRZ logbook (works on phones too). It needs the <b>logbook API key</b> of the QRZ logbook for the call you were on (qrz.com → Logbook → that book → Settings → API key; QRZ's logbook API is part of a QRZ subscription). The key is kept only on this device.</p>
+ <div class="lg-row"><input type="password" id="xQzKey" autocomplete="off" placeholder="QRZ logbook API key (XXXX-XXXX-XXXX-XXXX)" style="flex:1;min-width:220px"><button type="button" class="lg-btn line" id="xQzSave">💾 SAVE KEY</button><button type="button" class="lg-btn line" id="xQzForget">🗑 FORGET</button></div>
+ <div class="lg-row lg-qzm" role="group" aria-label="How contacts go to QRZ"><button type="button" class="lg-btn line" data-qzm="auto">☁ AUTO: SEND EACH CONTACT AS I LOG IT</button><button type="button" class="lg-btn line" data-qzm="man">✋ MANUAL: I'LL SEND THEM</button></div>
+ <p class="lg-msg" id="xQzCnt"></p>
+ <div class="lg-row"><button type="button" class="lg-btn gold" id="xQzAct">☁ SEND THIS ACTIVATION TO QRZ</button><button type="button" class="lg-btn line" id="xQzNew">☁ SEND ALL NOT SENT YET</button><button type="button" class="lg-btn line" id="xQzSee">🔎 SEE QRZ'S ANSWER</button></div>
+ <p class="lg-msg" id="xQzMsg"></p>
+</div>
+<div class="lg-row lg-exp">
+ <button type="button" class="lg-btn gold" id="xPota">⬇ FILES FOR THIS ACTIVATION (POTA · WWFF · SOTA)</button>
+ <button type="button" class="lg-btn line" id="xMail">✉️ EMAIL MY FILES</button>
+ <button type="button" class="lg-btn line" id="xAll">⬇ EVERYTHING (ADIF)</button>
+ <button type="button" class="lg-btn line" id="xCsv">⬇ CSV</button>
+ <label class="lg-btn line" for="xLoad">⬆ RESTORE FROM FILE<input type="file" id="xLoad" accept=".adi,.adif,.txt" hidden></label>
+ <button type="button" class="lg-btn line" id="xNew">🏁 START A NEW ACTIVATION</button>
+</div>
+<div data-kpc-drive="logger"></div>
+<p class="lg-safe" id="lSafe"></p>
+<p class="lg-mu">POTA wants one file per park (CALL@PARK-DATE.adi): upload at <a href="https://pota.app/#/user/logs" target="_blank" rel="noopener">pota.app → My Logs</a>. WWFF / KFF gets one ADIF file (CALL@KFF-0000 DATE.adi) for your WWFF log manager. SOTA gets the sotadata CSV: upload at <a href="https://www.sotadata.org.uk" target="_blank" rel="noopener">sotadata.org.uk</a>.</p>
+</section>
+
+<section class="lg-card" id="cSite" data-tabp="more"><h2>KPC website</h2>
+<p class="lg-note">Open the rest of the club website (Members Room, Hunters Lounge, maps, guides). In the installed app it opens in your browser, and the logger stays open here.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="lg-btn" href="members.html" target="_blank" rel="noopener">🏠 MEMBERS ROOM</a><a class="lg-btn" href="kpc-hunt.html" target="_blank" rel="noopener">🎯 HUNTERS LOUNGE</a><a class="lg-btn" href="index.html" target="_blank" rel="noopener">🌐 KPC WEBSITE</a></div></section>
+<section class="lg-card" id="cApp" data-tabp="more"><h2>Install it · use it with no signal</h2>
+<div class="lg-row"><button type="button" class="lg-btn gold" id="aInstall" hidden>📲 INSTALL THE LOGGER</button><button type="button" class="lg-btn gold" id="aSave">💾 SAVE FOR NO SIGNAL</button><span class="lg-msg" id="aMsg"></span></div>
+<div class="lg-how">
+ <p><b>On a computer (Chrome or Edge):</b> tap 📲 INSTALL THE LOGGER above, or the install icon at the right end of the address bar. It opens in its own window like a program.</p>
+ <p><b>On an iPhone or iPad (Safari):</b> tap Share (on newer iPhones •••, then Share) → <b>Add to Home Screen</b> → Add.</p>
+ <p><b>On Android (Chrome):</b> tap 📲 INSTALL THE LOGGER above, or ⋮ → <b>Add to Home screen</b> / <b>Install app</b>.</p>
+ <p><b>No signal at the park?</b> Tap 💾 SAVE FOR NO SIGNAL first, with your park set (it also saves the park list for PARKS NEAR ME and the street map around your park). With no signal you can still log, see your rate and notes, find nearby parks by GPS and download your POTA files. Spots, call look-ups, self-spotting and the map pictures need signal; calls you've looked up before are remembered.</p>
+</div>
+</section>
+
+<p class="lg-mu lg-foot">Call sign details come from public FCC data (callook.info, HamDB). Your log stays on this device (two copies) until you download it. KPC is an independent ham radio club, not part of Parks on the Air®.</p>
+</div>
+<section class="f8" id="cFt8" data-keep-light hidden aria-label="FT8 and FT4"></section>
+<div class="lg-toast" id="lgToast" role="status" hidden></div>
+</main>
+@@FOOTER@@
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="kpc-fx.js?v=20261017a"></script>
+<script src="kpc-cat.js?v=20261107a"></script><script src="kpc-logger.js?v=20261111s"></script><script src="kpc-ft8-wasm.js?v=20261118a"></script><script src="kpc-ft8.js?v=20261118a"></script><script src="kpc-logger-ft8.js?v=20261119b"></script><script src="kpc-digi.js?v=20261118a"></script><script src="kpc-digi-ui.js?v=20261118a"></script><script src="kpc-voicekeyer.js?v=20261018a"></script><script src="kpc-gdrive.js?v=20261018a"></script>

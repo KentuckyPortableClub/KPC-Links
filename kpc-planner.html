@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kentucky Trip Planner | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kentucky Trip Planner | KPC">
+<meta property="og:description" content="Find Kentucky POTA parks, SOTA summits and KFF references near any town and build a route.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-planner.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="Find Kentucky POTA parks, SOTA summits and KFF references near any town and build a route.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="kpc-card-polish.js?v=20261108a"></script>
+<link rel="stylesheet" href="kpc-tools.css?v=20261015a">
+<script src="kpc-tools.js?v=20261027a"></script>
+<style id="pl-css">
+.pl-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pl-bar .btn{width:auto}
+.pl-bar .btn[aria-pressed=true]{background:#151515;color:#f0c96b}
+.pl-hint{flex:1 1 260px;font-size:13px;color:var(--muted)}
+.pl-mapwrap{position:relative}
+.pl-mapwrap .map{height:min(72vh,640px)}
+.pl-banner{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:1200;background:#151515;color:#fff;border:1px solid #d5a63a;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.pl-banner button{margin-left:8px;border:0;border-radius:999px;padding:6px 12px;background:#d5a63a;color:#111;font-weight:900;cursor:pointer}
+.pl-adding .pl-banner{display:block}
+.pl-adding .leaflet-container,.pl-adding .leaflet-interactive{cursor:crosshair!important}
+.pl-full{position:fixed!important;inset:0;z-index:4000;background:#111}
+.pl-full .map{height:100%!important;height:100dvh!important;border:0}
+html.pl-noscroll,html.pl-noscroll body{overflow:hidden}
+.pl-ctl a{font-size:17px;line-height:30px!important;text-decoration:none}
+.pl-ctl a.on{background:#d5a63a!important;color:#111}
+.pl-lyr{background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.35);font:13px/1.35 Arial,Helvetica,sans-serif;max-width:250px}
+.pl-lyrbtn{border:0;background:#fff;border-radius:8px;padding:8px 11px;font-weight:900;font-size:12px;letter-spacing:.5px;cursor:pointer;width:100%;text-align:left}
+.pl-lyrbox{padding:2px 11px 10px;max-height:min(60vh,420px);overflow:auto}
+.pl-lyrbox label{display:flex;align-items:center;gap:7px;padding:4px 0;cursor:pointer}
+.pl-lyrbox i{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.pl-lyrh{font-size:11px;font-weight:900;letter-spacing:.5px;color:#555;margin:8px 0 2px}
+.pl-mapwrap>.kx-docked{position:absolute;top:10px;left:54px;z-index:1001}
+.pl-pin{background:none;border:0}
+.pl-pin span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1d5a3a;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.pl-pin b{transform:rotate(45deg);color:#fff;font:900 13px/1 Arial,Helvetica,sans-serif}
+.pl-pin.spot span{background:#d5a63a}.pl-pin.spot b{color:#111}
+.pl-pop{font:13px/1.4 Arial,Helvetica,sans-serif}
+.pl-f{display:block;font-size:11px;font-weight:900;letter-spacing:.5px;color:#555;margin-bottom:8px}
+.pl-f input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px 9px;border:1px solid #bbb;border-radius:6px;font:15px Arial}
+.pl-where{margin:6px 0;padding:8px 10px;background:#f6f2e7;border-radius:6px}
+.pw-in{color:#1d5a3a;margin:2px 0}.pw-out{color:#8a3a1a;margin:2px 0}.pw-note{font-size:12px;color:#7a5a12;margin:2px 0 4px}.pw-muted{font-size:11px;color:#777;margin-top:4px}
+.pl-ll{font-size:11px;color:#777}
+.pl-pacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pl-pacts .btn{width:auto}
+.pl-trip{margin-bottom:12px}
+.pl-thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:1px;font-size:13px}.pl-thead span{color:#f0c96b;font-weight:900}
+.pl-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.pl-list li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#1f1f1f;border:1px solid #333;border-radius:8px;padding:8px 10px}
+.pl-list li.pl-empty{display:block;color:#cfc9bb;font-size:13px;background:none;border:1px dashed #444}
+.pl-num{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1d5a3a;color:#fff;font-weight:900;font-size:13px}.pl-num.spot{background:#d5a63a;color:#111}
+.pl-go{background:none;border:0;padding:0;color:#fff;font:700 15px/1.25 Georgia,serif;text-align:left;cursor:pointer}.pl-go:hover{color:#f0c96b;text-decoration:underline}
+.pl-sub{font-size:12px;color:#bdb7aa;margin-top:2px}.pl-sub .tag{margin:0 4px 0 0}
+.pl-mv{display:flex;gap:4px}.pl-mv button{width:32px;height:32px;border:1px solid #444;border-radius:6px;background:#151515;color:#f0c96b;cursor:pointer;font-size:13px}.pl-mv button:disabled{opacity:.3;cursor:default}
+.pl-tacts{display:flex;gap:8px;flex-wrap:wrap}.pl-tacts .btn{width:auto}
+.pl-msg{margin:8px 0;padding:8px 10px;background:#24331f;border-left:4px solid #3ecf6e;font-size:13px}
+.pl-small{margin:8px 0 0;font-size:12px;color:#9c968a}
+@media(max-width:760px){.pl-popopen .leaflet-top{visibility:hidden}.pl-mapwrap .map{height:68vh}.pl-tacts .btn{flex:1 1 45%}.pl-banner{font-size:12px;white-space:normal;width:max-content;max-width:90%}}
+.pl-info{margin:0 0 16px;padding:16px 18px}
+.pl-ihead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;margin-bottom:8px}
+.pl-ihead span{font-weight:900;color:#1d5a3a}
+.pl-imuted{color:#666;font-size:14px;margin:0}
+.pl-info .pi-tag{display:inline-block;font:900 11px Arial,sans-serif;letter-spacing:.5px;border-radius:999px;padding:4px 10px;color:#fff;background:#1d5a3a}
+.pl-info .pi-tag.sota{background:#b5452b}.pl-info .pi-tag.kff{background:#2b5f8a}
+.pl-info h3{margin:8px 0 4px;font-size:20px;line-height:1.2}
+.pl-info .pi-m{font-size:13.5px;color:#333;margin:5px 0;line-height:1.45}
+.pl-info .pi-two{background:#fff6d6;border-left:4px solid #d5a63a;padding:6px 9px;border-radius:6px}
+.pl-info .pi-m a{color:#1d5a3a;font-weight:700}
+.pl-info .pi-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.pl-info .pi-links a{font:900 11px Arial,sans-serif;letter-spacing:.3px;border:1px solid #1d5a3a;color:#1d5a3a;background:#fff;border-radius:6px;padding:6px 9px;text-decoration:none}
+.pl-info .pi-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+</style>
+<link rel="stylesheet" href="kpc-dress.css?v=20261017c">
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a"><link rel="stylesheet" href="kpc-card-polish.css?v=20261108a">
+<style>#plModes .chip[aria-pressed=true]{background:#171717;color:#f0c96b;border-color:#171717}.rt-end{width:26px;height:26px;border-radius:50%;background:#171717;color:#f0c96b;font:900 13px/26px sans-serif;text-align:center;border:2px solid #f0c96b;box-shadow:0 1px 4px rgba(0,0,0,.5)}.controls[hidden]{display:none}.pl-sug{margin-top:8px;background:#fff;border:1px solid #cbbf9f;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.14);max-height:300px;overflow:auto}.pl-sug[hidden]{display:none}.pl-sug button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #eee5cf;background:#fff;color:#171717;font:inherit;font-size:15px;cursor:pointer;min-height:44px}.pl-sug button:hover,.pl-sug button:focus{background:#fffaf0}.pl-sug small{display:block;color:#68635a;font-size:12px;margin-top:2px}.pl-sug button.addr{background:#f3f8fd}</style>
+</head>
+<body class="kd kd-wrap" style="--kd-bg:url('bg-lake-camp.jpg');--kd-bgm:url('bg-lake-camp-mobile.jpg')">
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tool-head th-river"><div class="wrap">
+<p class="eyebrow">KENTUCKY TRIP PLANNER</p>
+<h1>PLAN A <span>RADIO TRIP</span></h1>
+<p class="sub">Pick a starting point and a distance. See every Kentucky POTA park, SOTA summit and KFF reference in range — with possible 2-fers flagged — then build a trip. Zoom right in, drop a pin on the exact pull-off you want, and send the whole trip to Google Maps. <a href="kpc-planner-us.html" style="color:#f0c96b;font-weight:700">Outside Kentucky? Use the US Trip Planner &rarr;</a></p>
+<div class="th-chips"><span>📍 Drop a pin on the pull-off</span><span>🧭 2-fers flagged</span><span>🗺️ Official boundaries & trails</span><span>🚗 Send the trip to Google Maps</span></div><a class="kd-go" href="#plan">START PLANNING ↓</a></div></section>
+<nav class="toolnav" aria-label="KPC tools"><div class="wrap"><a href="kpc-spots.html">On The Air</a><a href="kpc-tracker.html">Park Tracker</a><a href="kpc-sota.html">SOTA</a><a href="kpc-rare.html">Rare Parks</a><a href="kpc-planner.html" aria-current=page>Kentucky Trip Planner</a><a href="kpc-planner-us.html">US Trip Planner</a><a href="kpc-lookup.html">Grid & County</a><a href="kpc-park-sheet.html">Park Sheet</a><a href="kpc-battery.html">Battery</a><a href="kpc-antenna.html">Antenna</a><a href="parks.html">← Parks</a></div></nav>
+
+
+<section class="section"><div class="wrap">
+<div class="panel" id="plan">
+<div class="kd-h"><span class="n">1</span><div><h2>Where are you starting?</h2><small>A town, a park or your GPS, then how far you want to drive. Or plan along a route.</small></div></div>
+<div class="chips" id="plModes" role="group" aria-label="Search type" style="margin-bottom:12px"><button type="button" class="chip" data-m="town" aria-pressed="true">&#128205; FROM A TOWN</button><button type="button" class="chip" data-m="route" aria-pressed="false">&#128663; ALONG A ROUTE</button></div>
+<div class="controls" id="routeCtl" hidden>
+<label class="field" style="flex:2 1 220px">START (TOWN, PARK, ADDRESS OR GPS)<input id="rtFrom" placeholder="Town, park #, address or GPS" autocomplete="off" spellcheck="false"></label>
+<label class="field" style="flex:2 1 220px">FINISH<input id="rtTo" placeholder="Town, park #, address or GPS" autocomplete="off" spellcheck="false"></label>
+<label class="field" style="flex:0 1 140px">WITHIN<select id="rtW" style="min-height:44px"><option value="5">5 miles</option><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option></select></label>
+<button class="btn" id="rtGo" type="button" style="align-self:flex-end">FIND SPOTS ALONG THE WAY</button>
+<button class="btn alt" id="rtClear" type="button" style="align-self:flex-end">&#10005; CLEAR</button>
+</div>
+<div class="pl-sug" id="routeSug" role="listbox" hidden></div>
+<div class="controls" id="townCtl">
+<label class="field" style="flex:2 1 220px">START FROM (TOWN, PARK, #, ADDRESS OR GPS)<input id="town" placeholder="Hazard, US-1286, 123 Main St Berea KY…" autocomplete="off" spellcheck="false"></label>
+<button class="btn" id="townGo" type="button" style="align-self:flex-end">GO</button>
+<button class="btn alt" id="gps" type="button" style="align-self:flex-end">📍 USE MY LOCATION</button>
+<button class="btn alt" id="newSearch" type="button" style="align-self:flex-end">✕ CLEAR SEARCH</button>
+<label class="field" style="flex:1 1 160px">WITHIN <span id="rLbl">40 MILES</span><input type="range" id="rad" min="10" max="150" step="5" value="40" style="min-height:44px;padding:0"></label>
+</div>
+<div class="pl-sug" id="townSug" role="listbox" hidden></div>
+<div class="controls" style="margin-top:12px">
+<div class="chips" id="prog_"><button class="chip" aria-pressed="true" data-k="pota">POTA PARKS</button><button class="chip" aria-pressed="true" data-k="sota">SOTA SUMMITS</button><button class="chip" aria-pressed="true" data-k="kff">KFF</button><button class="chip" aria-pressed="false" data-k="two" title="Highlight places where programs or references overlap, and list only those">PARK OVERLAPS</button></div><aside class="notice kpc-overlap-notice" role="note" style="max-width:1100px;margin:14px auto;padding:12px 16px;border:1px solid #e0a21a;border-left:6px solid #e0a21a;border-radius:12px;font-size:14px;line-height:1.5">Please read: this is a research aid, not a ruling. The Park Overlap Finder shows places where our maps suggest the boundaries of two or more POTA parks may overlap. It is a starting point for your own research only. The Kentucky Portable Club cannot confirm or deny that any location listed here is a valid multi-park activation site. Park boundaries change, maps can be out of date or imprecise, and private land, closures and local rules may apply even inside a boundary. Before you count an activation, check each park&#39;s official boundary map from the managing agency, make sure you are on public land that is open to the public, and follow POTA&#39;s activation rules. POTA sets the rules, and activations run on the honor system: it&#39;s up to each activator to follow them. You are responsible for confirming your own location. KPC is an independent ham radio club, not part of Parks on the Air®.</aside>
+</div>
+<p class="muted" id="where" style="margin:12px 0 0;font-size:14px">Choose a town or use your location to start.</p>
+<div id="km-bar" style="margin-top:12px"></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="kd-card" style="margin:0"><div class="kd-brand"><img src="KPC-logo.png" alt="" width="34" height="34"><div><b>KY TRIP PLANNER</b>KENTUCKY PORTABLE CLUB</div></div><div class="pl-bar"><button class="btn" id="addSpot" type="button" aria-pressed="false">📍 ADD A SPOT</button><span class="pl-hint">Zoom in, then tap the exact spot. On a phone you can also press and hold the map. <b>Satellite + Roads</b> (top right) is best for spotting pull-offs. <b>🗂️ Map layers</b> (above) turns boundaries, trails, parking, entrances and Park Overlaps on or off.</span></div><div id="mapwrap" class="pl-mapwrap"><div class="pl-banner">Tap the map where you want your stop <button type="button" onclick="document.getElementById('addSpot').click()">Cancel</button></div><div class="map" id="map"></div></div>
+<div class="legend"><span><i style="background:#1d5a3a"></i>POTA park</span><span><i style="background:#b5452b"></i>SOTA summit</span><span><i style="background:#2b5f8a"></i>KFF only</span><span><i style="background:#d5a63a"></i>Possible POTA 2-fer</span><span><i style="background:#fff;border:2.5px solid #7b3fa0;box-sizing:border-box"></i>Other multi-program overlap</span></div></div>
+<div>
+<div class="panel dark pl-trip" id="tripPanel"><div class="pl-thead"><b>YOUR TRIP</b><span id="tripN">0 stops</span></div>
+<ol id="trip" class="pl-list"></ol>
+<p class="pl-msg" id="tripMsg" hidden role="status"></p>
+<div class="pl-tacts"><button class="btn sm" id="route" type="button" disabled>OPEN TRIP IN GOOGLE MAPS →</button><button class="btn sm alt" id="share" type="button" disabled>SHARE TRIP</button><button class="btn sm alt" id="gpx" type="button" disabled>GPX FILE ↓</button><button class="btn sm alt" id="sortd" type="button" disabled>NEAREST-NEXT ORDER</button><button class="btn sm alt" id="clear" type="button" disabled>CLEAR TRIP</button><button class="btn sm" id="offsave" type="button" disabled>📴 SAVE TRIP FOR NO SIGNAL</button></div><p class="pl-small" id="offmsg"></p>
+<p class="pl-small">Your trip is saved on this device. Use ▲ ▼ to change the order. Up to 10 stops.</p></div>
+<div class="panel pl-info" id="parkInfo" aria-live="polite"><div class="pl-ihead"><b>PARK DETAILS</b><span id="parkInfoRef"></span></div><div id="parkInfoBody"><p class="pl-imuted">Tap a park, summit or trip stop on the map, or <b>SHOW ON MAP</b> in the list, to see its details here.</p></div></div>
+<div class="kd-card" style="margin:18px 0 0;padding:12px"><div class="card-list" id="list" style="max-height:620px;overflow:auto"><div class="empty">Results show here.</div></div></div>
+</div></div>
+<div class="note">Distances are straight-line miles from your starting point; drive time depends on roads. Park stops go to an official parking or access point when the KPC guide has one. Map boundaries come from Kentucky and federal GIS and usually match POTA, but not always, so check the POTA map before you activate from a spot. Always check access, posted rules and hunting seasons.</div>
+<aside class="kpc-disclaim" role="note" style="max-width:1160px;margin:18px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:12px 16px;color:#1c1c1c;font:14px/1.55 Arial,Helvetica,sans-serif"><b>We’re volunteers working from public maps, and we make mistakes.</b> Before you activate, check the official park map, make sure the land is public and open, and follow each program’s rules. Your activation is your responsibility. See something wrong? <a href="contact.html" style="color:#1d5a3a;font-weight:700">Let us know</a>.</div></aside>
+</div></section>
+<script src="kpc-map-extras.js?v=20261204a"></script>
+<script src="kpc-my-parks.js?v=20261024a"></script>
+<script src="kpc-place-suggest.js?v=20261019g"></script><script src="kpc-trip-offline.js?v=20261111s"></script><script src="kpc-gps.js?v=20261114a"></script><script src="kpc-gps-wire.js?v=20261111zr"></script><script src="kpc-answer-key.js?v=20261111zr"></script><script src="kpc-planner.js?v=20261111zr"></script>
+
+<div id="kpc-rules"></div><script src="kpc-rules-card.js?v=20261018a"></script>
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+</body></html>

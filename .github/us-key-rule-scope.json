@@ -1,0 +1,1091 @@
+{
+ "about": "US answer key rule changes and what each one touches (Brandon t915u, Nov 9 2026 4:40 PM CST; KZ4CP 5:12 PM CST). This file is part of the US rules hash. A rules change rebuilds ONLY the declared states; a park with saved record ids keeps its result through it (kpc_us_key.py) unless the change sets saved_ids: true. One entry per change, newest last: id, when, why, from (the US rules hash it moves FROM: the hash of the last build), scope = {states: ['US-TN', ...], saved_ids: false} or 'all' (every state: only when the change really touches every state). An undeclared change rebuilds the whole key (safe default). Emergency full rebuild by hand: the 'states' input 'all'. Nov 9 evening (KZ4CP 5:41 PM CST): a scope may also list park refs, 'parks': ['US-1234', ...]: only those parks are re-matched (their states are read again, every other park there keeps its result). A scope that lists nothing means ALL; a change that touches no park says scope 'none'.",
+ "changes": [
+  {
+   "id": "2026-11-09-padus-load",
+   "when": "2026-11-09",
+   "from": "a066624520b4",
+   "why": "PAD-US load fix (Brandon 11:24 AM CST): saved ids always loaded by id, the state layer before the PAD-US name exception. It changes what every state reads, so every state is rebuilt once; parks with saved ids keep their result.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-09-blocked-ids-keep-ids",
+   "when": "2026-11-09",
+   "from": "464d2ce92eda",
+   "why": "Bad-ID block list (Brandon t919u; the list is empty) + parks with saved ids keep their result through rule changes (Brandon t915u) + this scope file. Changes no current result.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-10-state-layer-page-cap",
+   "when": "2026-11-10",
+   "from": "f489a836894f",
+   "why": "State GIS paging honors the layer maxRecordCount so a silent server page cap is not treated as the last page, and a short layer already in the saved copy is re-read. It changes what every state may read from a state layer.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-10-saved-copy-refill-arcgis-hosts",
+   "when": "2026-11-10",
+   "from": "bbdcc89f8120",
+   "why": "A saved copy the master gate holds is refilled first (KPC_REFILL_ONLY: saved PAD-US ids by id and the newer or short state layers, then the same gate again); a re-read that comes back with fewer records than the saved layer no longer replaces it; and every services*.arcgis.com host (services2 to services9 too) is saved-copy only on every path. What a state may read live changes, so every state is rebuilt once.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-master-step-owner",
+   "when": "2026-11-10",
+   "from": "da660f0d5ae7",
+   "why": "The master step (before the gate) is now the one writer of the saved copies: the key reads short or new layers into layer files for it (KPC_LAYER_OUT), reads a person's checked download instead of the live layer (KPC_LAYER_IN), and the build only reads the saved copies (KPC_MASTER_OWNS). services-<region>.arcgis.com hosts (services-eu1 and the like) count as services*.arcgis.com, and ncnhde.natureserve.org is never contacted (saved copy only). What a state may read live changes, so every state is rebuilt once.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10",
+   "restamped": "2026-11-10: comment wording only in kpc_us_key.py (neutral owner-rule notes); no rule change, same scope. APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-layer-count-window",
+   "when": "2026-11-10",
+   "from": "6395b561d4c8",
+   "why": "Fresh-start run 42891101784 held FL, UT and DE. The live layer count is now a plain returnCountOnly query: with page and outline parameters, one server counted a single page window (FL DEP state-owned lands 188 of 77,144), one capped the count at the page (NRHP 200), and one refused it (DE state lands). The layer file counts with this state's own entry of a prefix (its where), not the first one. When a short page without exceededTransferLimit leaves records in the state box unread (a server that cuts the row window before the box), the read steps through the layer window by window. What a state reads changes, so every state is rebuilt once.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10",
+   "restamped": "2026-11-10: the layer count and the layer read now follow redirects only through the master step's checked opener (every hop: saved-copy-only and never-contact hosts, the host rule, then robots.txt); same scope. APPROVED, decided_by KPC owner, 2026-11-10. Re-stamped again 2026-11-10: every live read of the US key (PAD-US get and fields, resolve, zip_state, the layer count and read) goes through that checked opener, and the first address, each hop and each hop's robots.txt are paced 2 s per host (kpc_host_pace); same scope. APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-review-fixes",
+   "when": "2026-11-10",
+   "from": "2c7f4be3dc36",
+   "why": "Review fixes to the readers. Every layer read is whole or it fails: the read asks the layer's own count and record ids with the same where and box, reads by id, and never keeps a partial layer (the window paging assumed the server's window size and could stop short). PAD-US has the same count check and the same per-layer time limit. One Vermont layer was listed twice and read twice; a layer listed under two prefixes is read once. A park left with no record is graded pin, not official. Host rules come from the one shared guard. Any state layer or PAD-US read could have been cut, so the scope is all.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-11-fl-box-keys",
+   "when": "2026-11-11",
+   "from": "9e06aa4b4783",
+   "why": "Florida's state box now takes in the Keys and the Dry Tortugas (kpc-us-states.json draws Florida without them, south edge 25.12): FL DEP state-owned lands sent 77,144 of 79,689 records, the 2,545 left out all in Monroe County. Every live layer of one state also writes the layer's own total (no box) into its layer file as count_layer, so the master step can refuse a box read that leaves records of the layer out (layer files only, no join changes outside Florida). Only Florida's box changes.",
+   "scope": {
+    "states": [
+     "US-FL"
+    ],
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10",
+   "restamped": "2026-11-11 r2 (Quality NO on #126): count_layer is written only for a layer whose every key entry is this one state's (NRHP and the USACE layer are listed once per state, and their unboxed total is the whole country), and it is always written for such a layer, None when the count fails, so the master step holds that read; same scope (US-FL). APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-11-fl-box-east",
+   "when": "2026-11-11",
+   "from": "ad47ee2ff99a",
+   "why": "Florida's state box east edge moves from -80.0 to -79.8. Run 43037613117 refused the checked FL DEP state-owned lands hand file (hand-US-FL.sgflf, 79,689 records) because 45 parcels off Miami (lon -79.875 to -79.858) lay east of the box: 79,644 of 79,689, SHORT, not merged, so the saved copy kept its old 77,144. No Bahamas land is inside the new edge (Bimini is at -79.3). Only Florida's box changes.",
+   "scope": {
+    "states": [
+     "US-FL"
+    ],
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-12-d6-tables-out",
+   "when": "2026-11-12",
+   "from": "46ef34a04ab0",
+   "why": "D6, tables out of the rule scripts (KPC owner, 2026-11-12): BOX_ADD and the agency layers read for listed states only (the state-limited XS entries) move, unchanged, from kpc_us_key.py into data/us-key/area-tables.json, read at start (fail closed on a missing or malformed file); a park's read date falls back to one run date (KPC_BUILD_DATE, else today read once) instead of a per-park clock call. No result changes: the loaded tables equal the old ones (XS in the same order), and the builder gives byte-identical key files before and after on the same saved copy (tests/test_area_tables_nov12.py). So no state is rebuilt for it; an area-hash add run rebuilds every state once (the code hash moved: the D7 switch-over run).",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-12-overrides-split-readers",
+   "when": "2026-11-12",
+   "from": "c141c2201481",
+   "why": "KPC-Links #151 on today's data: data/us-key/overrides.json (1,527,615 bytes, over the 1 MB cap) becomes a manifest (parks with a 'no' list, blocked_ids, the parts list) plus data/us-key/overrides-parks-01.json and -02.json. kpc_us_key.py loads them through kpc_overrides.load, which stops the build on a missing or bad part instead of reading an empty set. The loaded parks and blocked_ids are identical to the single file (5,038 parks, canonical sha256 0dc041b8dc76984b740edab31ca093cad6400c1704284f0e4002a7321c8ac93a). No join rule changes and no key rebuild is required.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-16-easement-not-by-name",
+   "when": "2026-11-16",
+   "from": "d4ebfafce438",
+   "why": "Handoff item 5 (key checks at join time; v4 answer 1): a record whose own type field says conservation easement (PAD-US Category/Des_Tp, a state layer's CATEGORY/TYPE/CLASS/INTEREST field, or its source fields): a NEW join by name alone is refused in every state (the piece goes to CHECK with the reason). An EXISTING one (saved record ids kept through a rules change) is not removed; it is listed in data/us-key/review/easement-name-joins.csv (ref, record, state). New York re-checks its existing ones too. A person's join (overrides, reviewed) still stands. Seen in NY: a Conservation Easement record joined to Storm King US-2146 by its name.",
+   "scope": {
+    "all": true,
+    "saved_ids": false
+   },
+   "scope_note": "The US key hash moves, so every US state needs a fresh key build before its next 2-fer run; the owner times this PR. saved_ids false: parks with saved record ids keep them (existing easement joins are listed, not removed), except in New York, which re-checks them in kpc_us_key.py (EASEMENT_RECHECK_STATES).",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-17"
+  },
+  {
+   "id": "2026-11-17-d11-layer-list",
+   "when": "2026-11-17",
+   "from": "3b70e43f4200",
+   "why": "D11 (owner ruling, 17 Nov 2026): data/state-gis.json, the US key's list of state layers, joins the US rules hash (kpc_key_freeze RULE_FILES['us-key']), and every layer in it gets one more field, 'what': owned, designation, water, register or compilation (340 layers; the 131 filed as kind 'land' first: 64 owned, 28 designation, 17 register, 3 water, 19 compilation). Labels and hash in one change, so the hash moves once. No join changes: kpc_us_key.py does not read 'what' (it reads url, nm, kind, water, where, nm2, ag), and the key builder gives the same layer table before and after (tests/test_d11_layer_list_nov17.py). The labels change a join only when a later rule reads them (T5 / D3 / D4), and that rule comes with its own park list.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d1-saved-id-land",
+   "when": "2026-11-17",
+   "from": "f9c4c0992add",
+   "why": "D1 (owner ruling, 17 Nov 2026): a saved record id is the LAND, not the number. Behind the rule switch KPC_SAVED_ID_LAND (OFF): a park whose saved ids are carried through a rules change keeps a row only while its record still carries the saved name and acres within 10% (20 acres at least); a renumbered row is found again by name + acres in the same layer near the pin; if that fails the old row is not carried and the record goes to check. Switch OFF = no result changes anywhere. Measured offline on Florida's saved copy with the switch ON: 32 parks / 197 rows pointed at other land (one state layer renumbered: Big Shoals State Park 13 of 19 rows, Big Shoals State Forest 12, Andrews WMA 15 ...); all 197 were found again in the same layer, 0 sent to check.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d9-one-record-one-park",
+   "when": "2026-11-17",
+   "from": "77b70447553a",
+   "why": "D9 (owner ruling, 17 Nov 2026): one record, one park. Behind the rule switch KPC_ONE_RECORD_ONE_PARK (OFF): a record still joined by name to two or more parks goes to the ONE park whose full name is the record's own name (kpc_key_rules.d9_winner); the others give it back to check. Parks given their own parts of the record (rule B12) and hand joins are never moved; no single winner = left for the tripwire list. Switch OFF = no result changes. Measured on the live US key: 169 shared records would settle, 167 parks give one back, 1 ends as a pin; 911 shared records have no single winner. (The drawn outline now honours the key's B12 part boxes, kpc_outlines_from_key.py, not a rule file.)",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d4-d5-lakes-leases",
+   "when": "2026-11-17",
+   "from": "f35202856bbc",
+   "why": "D4 + D5 (owner rulings, 17 Nov 2026), each behind its own rule switch (OFF). D4 KPC_LAKE_ONLY_IF_LAKE: a park with land of its own never takes a lake surface by name (only a park whose own type says it is the lake keeps one; a park with no land record keeps its lake for a person). D5 KPC_NO_LEASE_BY_NAME: a leased / agreement / cooperative-area record is never joined by name alone (the easement family). Both act on a park's fresh match, like the easement rule; rows carried through a rules change stay until a park-scoped re-match. Live key (as published): D4 87 parks carry a lake surface beside land of their own (17 water-only parks left for a person); D5 21 name-only joins to a lease / agreement record. Switches OFF = no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d4-owner-of-water",
+   "when": "2026-11-17",
+   "from": "2f1fd12234eb",
+   "why": "D4 rewritten (owner, 17 Nov 2026 9:17 AM, after the research in d4-research.md: the first D4 decided by the park's KIND and was wrong both ways). Now WHO OWNS THE WATER decides: a lake surface joined by name stays only when the park has land of its own and the lake sits inside that land (kpc_key_rules.lake_inside_land: inside the land's box, no bigger than the land; over 3 times the land never), or the park has no land record and its own type says it is the water (state fishing lake, reservoir). Everything else goes to CHECK for a person (a park on the Corps', Reclamation's or a utility's lake never takes it). Still behind KPC_LAKE_ONLY_IF_LAKE (OFF) = no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d4-lake-type-keeps",
+   "when": "2026-11-17",
+   "from": "cb719b523ae0",
+   "why": "D4 precheck (offline AR / ID / WA build, switches on): a park whose own TYPE is the water (a state fishing lake, a reservoir area) keeps its lake even when it also has a small land record (Liberty Lake, Chambers Lake, Lake Desire State Fishing Lakes in WA had been sent to CHECK). Other parks unchanged: lake inside their land, else CHECK. Switch KPC_LAKE_ONLY_IF_LAKE still OFF.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d4-reservoir-name",
+   "when": "2026-11-17",
+   "from": "2ac66f53c4e8",
+   "why": "D4 precheck (AR / ID / WA, saved ids re-matched): a park whose NAME says it is a reservoir's area ('Magic Reservoir BLM Recreation Management Area', 'Anderson Ranch Reservoir Management Area', 'Scooteney Reservoir State Park') keeps its reservoir surface; the research found these areas manage the water. A park named only 'Lake X State Park' is not covered (the lake is often another owner's). Switch KPC_LAKE_ONLY_IF_LAKE still OFF.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d3-designations",
+   "when": "2026-11-17",
+   "from": "8e540cdc818b",
+   "why": "D3 (owner ruling 17 Nov 2026, built 10:00 AM), switch KPC_DESIGNATION_SPLIT (OFF): (1) a national heritage area / corridor (a line around mostly other people's land) gets no outline: pin + 'sits on' (the key's new 'on' list names its records); (2) a federal designation line (Forest Service designated areas, BLM monuments / NCAs, FS + BLM wilderness, BLM study areas, a PAD-US Designation record) joined by name is kept only on the park that IS that designation (its name, its name without type words, or the same kind of place); on another kind of park it goes to CHECK. State layers labelled 'designation' wait for D7 (reading D11's labels moves every area's hash). Ownership share (approximate / herd areas on checkerboard) is a report first. Offline precheck UT / AK / GA: 3 heritage areas become pin + sits on; UT 1 park loses 2 neighbouring study-area pieces (Black Ridge Canyons West).",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-switch-file",
+   "when": "2026-11-17",
+   "from": "1e29847a4f20",
+   "why": "Reviewer B #7 (owner 17 Nov: stick to Fable's plan; step 0): the rule switches are read from .github/key-switches.json per state (an environment variable still wins), the file is a US rule file sliced per state in the area hash (a state with no switch on gets no part), and a key rules / switch file that cannot load stops the build instead of turning every rule off. Every switch is OFF in the file: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-contest",
+   "when": "2026-11-17",
+   "from": "d720bf16f745",
+   "why": "THE CONTEST (matching plan section 1, Fable; owner YES 17 Nov 12:25 PM), behind KPC_ONE_RECORD_ONE_PARK with D9 (OFF): a record joined by name to two or more parks goes to the park it fits best (full name, then the record's own type words incl. short forms SP / SF / WA / WMA / SB / SHP / SRA / SNA / DNP / NWR / NF, then the layer's kind, then place words); a record naming both kinds stays on both; a tie or a bare name leaves every park for a person; and exact name wins: a record whose full name is another park of the state goes back from the park that took it. Hand joins and B12 parts are never moved. Offline proof OH / WI / MD / NE: 37 / 1 / 11 / 15 parks change, none becomes a pin (two same-name POTA numbers keep a shared record); the bare-name records sent to a person are Ohio's basemap copies ('CAESAR CREEK'), the parks keep their division layers' records.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-h8-fixes",
+   "when": "2026-11-17",
+   "from": "10e192233218",
+   "why": "Handoff 8 part 2 (US fixes 1-4: Park Service unit codes, Forest Service river names + second name, R-G8 other kinds of place, measured acres) + D1 on a person's own rows in overrides.json (KPC_SAVED_ID_LAND: a join or NO whose record now holds other land moves to the same name + acres in the same layer; a join not found again stays and goes to check). Every switch OFF: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-rec-names",
+   "when": "2026-11-17",
+   "from": "1c23e80c9068",
+   "why": "Scorecard finding: the id-join name test (KPC_ID_JOIN_NAME) and the D1 saved-row test (KPC_SAVED_ID_LAND) read only a record's first name; Ohio's first name is a code ('CaesarCrkSP'), so 164 Ohio hand joins failed with KPC_ID_JOIN_NAME on. Both now accept any of the record's names (second name, and the key's shown 'second (first)'). Both switches OFF: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-hq-batch2",
+   "when": "2026-11-17",
+   "from": "16bee7908b26",
+   "why": "HQ key batch 2 (Fable's matching plan): KPC_AGENCY_TIE (the contest asks the agency of each park's POTA website, from .github/key-agency-table.json learned from the person-reviewed joins, before a 'person' answer), KPC_STATE_COPY (D7: a record from a layer D11 labels 'compilation' goes to check beside the agency's own record, or grades the park approximate alone), D3 also reads D11's 'designation' label (under KPC_DESIGNATION_SPLIT). 'what' is now read by the US key, so a US state's state-gis.json slice keeps its labels (Canada's still leaves them out). Every switch OFF: no join changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-d7-federal-only",
+   "when": "2026-11-17",
+   "from": "4b02e4750729",
+   "why": "Scorecard finding: KPC_STATE_COPY (D7) took 56 hand-picked Tennessee state parks off their TDEC 'compilation' layer (TDEC's public lands hold TDEC's own parks). D7 now acts only on a park whose POTA website is a federal agency's (its ruling's case, a state copy of a federal unit): the copy goes to check beside a federal record, or grades the park approximate alone. Switch OFF: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-switch-on-8",
+   "when": "2026-11-17",
+   "from": "8e5a564eff4f",
+   "why": "The owner's go (17 Nov 7:10 PM, 'go for what you want'): the eleven key rules built today are switched ON for the eight states the scorecard tested (AR, DE, GA, MD, MI, OH, RI, TN): KPC_NPS_UNIT_CODE, KPC_FS_RIVER_NAMES, KPC_G8_OTHER_PLACE, KPC_MEASURED_ACRES, KPC_SAVED_ID_LAND, KPC_ONE_RECORD_ONE_PARK, KPC_DESIGNATION_SPLIT, KPC_LAKE_ONLY_IF_LAKE, KPC_ID_JOIN_NAME, KPC_AGENCY_TIE, KPC_STATE_COPY. Offline grade, all on vs all off, people's answers hidden: FOUND 658 -> 665, WRONG 66 -> 51; one record lost (DE McGinnis Pond, a bare name shared by two parks, now a person's question). Builds stay by hand.",
+   "scope": {
+    "states": [
+     "US-AR",
+     "US-DE",
+     "US-GA",
+     "US-MD",
+     "US-MI",
+     "US-OH",
+     "US-RI",
+     "US-TN"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-17 7:10 PM"
+  },
+  {
+   "id": "2026-11-17-sonnet-grade-fixes",
+   "when": "2026-11-17",
+   "from": "b1ee8bb63a89",
+   "why": "Sonnet's grade of the first new-rule build (MD MI OH TN): (1) KPC_FS_RIVER_NAMES's second-name-field join took Ohio's STATE PARK records into 12 wildlife areas, nature preserves and state forests (Ohio keeps a code first, 'CaesarCrkSP', and the readable name second): a STATE LAYER record's own layer kind must now agree with the park (PAD-US records are not affected, so Ozone Falls SNA keeps its join). (2) KPC_NPS_UNIT_CODE replaced the North Country Trail's official trail line with an 81-acre NPS piece: a trail park keeps its line. Switches on only in the 8 states; offline OH / MI: FOUND unchanged, the 13 wrong joins gone, the trail line back.",
+   "scope": {
+    "states": [
+     "US-OH",
+     "US-MI"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-17 (owner: Sonnet grades the new keys)"
+  },
+  {
+   "id": "2026-11-17-switch-on-us",
+   "when": "2026-11-17",
+   "from": "946a23b1c920",
+   "why": "The owner, 17 Nov 9:12 PM: 'Wanna just run rest of us? We check it tomorrow?': the eleven new key rules (with tonight's two fixes from Sonnet's grade) are ON for every US state the US key builds (Kentucky has its own key). Builds by hand; the new keys go to the working copy and wait for the owner's sign-off; the drop guard still holds any state that loses an official park.",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-AR",
+     "US-AZ",
+     "US-CA",
+     "US-CO",
+     "US-CT",
+     "US-DC",
+     "US-DE",
+     "US-FL",
+     "US-GA",
+     "US-HI",
+     "US-IA",
+     "US-ID",
+     "US-IL",
+     "US-IN",
+     "US-KS",
+     "US-LA",
+     "US-MA",
+     "US-MD",
+     "US-ME",
+     "US-MI",
+     "US-MN",
+     "US-MO",
+     "US-MS",
+     "US-MT",
+     "US-NC",
+     "US-ND",
+     "US-NE",
+     "US-NH",
+     "US-NJ",
+     "US-NM",
+     "US-NV",
+     "US-NY",
+     "US-OH",
+     "US-OK",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-SC",
+     "US-SD",
+     "US-TN",
+     "US-TX",
+     "US-UT",
+     "US-VA",
+     "US-VT",
+     "US-WA",
+     "US-WI",
+     "US-WV",
+     "US-WY"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-17 9:12 PM"
+  },
+  {
+   "id": "2026-11-18-sonnet-grade2",
+   "when": "2026-11-18",
+   "from": "ddce87207dff",
+   "why": "Sonnet's grade of the whole-US rebuild (1,044 changed parks: 981 right, 60 unsure, 3 wrong). The 3 wrong, fixed: (1) the contest read 'State Reservation' as no type word (MA Mount Tom State Reserve lost its pieces): 'reservation' / 'state reserve' are one kind now; (2) R-G8 read 'Autauga County' inside 'Charles D. Kelley Autauga County Wildlife Management Area' as a county: a record holding every word of the park's name and the same kind is that park; (3) a trail park with an official line on file keeps the line, name-joined pieces go to check (MN Browns Creek State Trail).",
+   "scope": {
+    "states": [
+     "US-AL",
+     "US-MA",
+     "US-MN"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-18 (owner: get US and Canada to excellent grades)"
+  },
+  {
+   "id": "2026-11-18-size-pick",
+   "when": "2026-11-18",
+   "from": "e4872e914f08",
+   "why": "Sonnet's grade, the open rows: (1) the contest asks first whether ONE of the parks already holds the same land (a record within 10% of this one's acres): Ohio's bare 'CAESAR CREEK' / 'DELAWARE' / 'SHAWNEE' basemap copies go to the park that holds the same tract instead of a person; offline OH: FOUND 170 -> 171, extras 887 -> 744. (2) a park's union acreage is never shown bigger than its records' own acres added up (Savoy Mountain SF showed 49,593 for about 13,000).",
+   "scope": {
+    "states": [
+     "US-OH",
+     "US-MA"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-18 4:16 AM (\"put your fixes in you think it needs\")"
+  },
+  {
+   "id": "2026-11-18-q1-approx-pin",
+   "when": "2026-11-18",
+   "from": "b85537a27b87",
+   "why": "Q1 (KPC owner 18 Nov 5:48 AM, 'Yes to 1-3'; reading ruled 1:45 PM, 'Go with what you think is best'; key-quality.md sections 11 step 1 and 14): the rows of an approximate saved answer ('reviewed-approx', the closest official land, bigger or another shape) go to check until a person verifies an outline with evidence; rows the rules joined alone stay; a park left with nothing is pin only and its last outline is never kept. Switch KPC_APPROX_PIN, default ON. Parks with an approximate answer are always re-matched, so saved ids need no re-match. The states are every state whose key holds such a park (a park in two states counts in both: Natchez Trace in AL, MS and TN). Fable's round 2: keep-last-good (kept, refound, transferred) takes an approximate park's old reviewed-approx rows out first, so a run whose read misses their land does not bring them back (Split Rock, Jordan Craters, Lake Abert, Devil's Rock Garden).",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-CA",
+     "US-CO",
+     "US-FL",
+     "US-GA",
+     "US-HI",
+     "US-IA",
+     "US-ID",
+     "US-IL",
+     "US-IN",
+     "US-KS",
+     "US-MD",
+     "US-MI",
+     "US-MO",
+     "US-MS",
+     "US-MT",
+     "US-NC",
+     "US-NE",
+     "US-NH",
+     "US-NJ",
+     "US-NM",
+     "US-NV",
+     "US-NY",
+     "US-OH",
+     "US-OK",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-TN",
+     "US-UT",
+     "US-VA",
+     "US-VT",
+     "US-WA",
+     "US-WI",
+     "US-WV",
+     "US-WY"
+    ],
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-18 (Q1, 5:48 AM: 'Yes to 1-3'; the rows-only reading 1:45 PM: 'Go with what you think is best right now you see more information then I can'); waiting for Fable's review (key-quality.md section 13)"
+  },
+  {
+   "id": "2026-11-18-held-states-contest-d3",
+   "when": "2026-11-18",
+   "from": "60cdb17f180e",
+   "why": "Held states (key-quality.md sections 10 and 11 step 2; causes B + C): (a) a record whose name has no type word takes its kind from its LAYER's title (contest + D3; Gold Butte NM, Red Cliffs NCA; Mount Irish Wilderness no longer takes the ACEC record), a compilation or register layer gives none; (c) a record carrying one sharing park's exact full name in any of its names stays with that park (Lieber SRA); (d) the heritage line is for NATIONAL heritage areas only (Old Ruby State Park State Heritage Area); (e) the designation core name is compared without spaces and 'reserve' is a designation word (Pat's Cabin, Beech Creek); and 'Coastal Reserve' is a reserve type word (Buxton Woods). The contest and D3 run in every state, so every state is rebuilt and saved ids are re-matched. After Fable's review (18 Nov 1:50 PM): a bracket word that differs between sharing parks is part of the name (never same name or same place; a record carrying one park's bracket word goes to it: Horseshoe Canyon (North) / (South)); the US kind tag 'wild' is wilderness, not wildlife; a layer kind that fits none of the parks falls back to the bare-name path (size, agency, then a person). Second round (18 Nov evening): a layer's '(<kind>, state GIS table)' tail is not its title (Kenai River); the contest's size step counts a held record only when its box covers the shared record's box (60%: Big Lake's neighbour 47%, Caddo Lake WMA's own copy 70%), so two neighbours of about the same size are not one piece of land (Big Lake NWR / the state's Big Lake). Last look (Fable, 19 Nov): (b) 'same land' by place name TAKEN OUT (Seven Sisters US-12918 is a 7.8-acre fishing access site beside the WMA); a pair is the same land only when a person recorded it with evidence; the label stays only for the same full name with the same bracket words.",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-AR",
+     "US-AZ",
+     "US-CA",
+     "US-CO",
+     "US-CT",
+     "US-DC",
+     "US-DE",
+     "US-FL",
+     "US-GA",
+     "US-HI",
+     "US-IA",
+     "US-ID",
+     "US-IL",
+     "US-IN",
+     "US-KS",
+     "US-LA",
+     "US-MA",
+     "US-MD",
+     "US-ME",
+     "US-MI",
+     "US-MN",
+     "US-MO",
+     "US-MS",
+     "US-MT",
+     "US-NC",
+     "US-ND",
+     "US-NE",
+     "US-NH",
+     "US-NJ",
+     "US-NM",
+     "US-NV",
+     "US-NY",
+     "US-OH",
+     "US-OK",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-SC",
+     "US-SD",
+     "US-TN",
+     "US-TX",
+     "US-UT",
+     "US-VA",
+     "US-VT",
+     "US-WA",
+     "US-WI",
+     "US-WV",
+     "US-WY"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-18 (7:06 AM: 'do section 11 in order starting with steps 1 and 2. Every rule change is a draft PR'); waiting for Fable's review (key-quality.md section 13)"
+  },
+  {
+   "id": "2026-11-19-nps-park-preserve",
+   "when": "2026-11-19",
+   "from": "99e1aa58edd9",
+   "why": "Fable's last look (19 Nov; key-quality.md section 15; the outside agent's second look): the NPS unit-code join never puts a Preserve record on a park that is not a preserve, nor the other way round (Denali National Park US-0022 took the 1,311,169-acre Denali National Preserve by the shared code DENA); a combined 'Park & Preserve' park takes both. Under switch KPC_NPS_UNIT_CODE. The states are those whose shapes hold an NPS record named Preserve.",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-CA",
+     "US-CO",
+     "US-FL",
+     "US-ID",
+     "US-KS",
+     "US-LA",
+     "US-NM",
+     "US-NV",
+     "US-OR",
+     "US-TX",
+     "US-WV"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-19 (4:20 AM: 'Do section 15: #271 without (b), the Denali PR, and prep outside-agent kits A, B and C'); waiting for Fable's review (key-quality.md section 13)"
+  },
+  {
+   "id": "2026-11-19-r-pp1-park-preserve",
+   "when": "2026-11-19",
+   "from": "7c6e01e1bc2b",
+   "why": "R-PP1 (Fable 19 Nov; key-quality.md section 19 items 4 and 10; Brandon 6:04 AM 'use your judgment or maybe outside agent confirm'): a park number does NOT cover the national preserve beside it unless POTA's own name for that number says so. POTA numbers park and preserve apart where it wants them (Glacier Bay US-12607 + US-0029, Aniakchak US-0902 + US-0003, Great Sand Dunes US-0033 + US-8295). A Park Service record named Preserve that the NAME rules joined to a park-only number (Wrangell-St. Elias US-0069, Katmai US-0044, Lake Clark US-0048, Gates of the Arctic US-0026, Craters of the Moon NM US-0665), or a park / monument record joined to a preserve-only number, goes to check. A person's join stands. A combined 'Park and Preserve' or 'Monument and Preserve' name is both (Oregon Caves US-0953 keeps its one record). R-PP1a (Fable 19 Nov, owner 8:13 AM '1 yes for now'): a row whose record holds POTA's OWN PIN for that number stays where it is and is named once in the run's notice as a person's question (Wrangell-St. Elias US-0069 and Craters of the Moon US-0665 keep the preserve until POTA answers; Katmai, Lake Clark and Gates of the Arctic move). R-PP1a as amended (round 3; Fable sitting 3, owner 10:12 AM): the pin keeps a row only when POTA has NO number of its own for that part (KR.d9_winner of the record name over the state's other parks is None). Colorado: Great Sand Dunes Preserve US-8295's pin is inside the National Park record, but POTA numbers the park US-0033, so that record moves and nothing is asked; US-0033 / US-8295 each keep their own record (0 of 276 parks differ). Switch KPC_PRESERVE_APART, default ON. The states are those whose shapes hold an NPS record named Preserve.",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-CA",
+     "US-CO",
+     "US-FL",
+     "US-ID",
+     "US-KS",
+     "US-LA",
+     "US-NM",
+     "US-NV",
+     "US-OR",
+     "US-TX",
+     "US-WV"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-19 (10:12 AM: \"1-4 I agree with your thoughts for now maybe revist later if new rules or info changes\" to R-PP1a as amended; 8:13 AM: \"1 yes for now\"; for now until POTA answers); stamp agreed ahead by Fable (key-quality.md section 19 item 20)"
+  },
+  {
+   "id": "2026-11-19-r-fj1-far-join",
+   "when": "2026-11-19",
+   "from": "ee2b6f1e9673",
+   "why": "R-FJ1 (Fable's sheet, key-quality.md section 19 item 26; KPC owner 19 Nov 11:49 AM: 'yes pins are only references they are not always right'): a person's saved join may reach a record far from POTA's pin (past the 0.6 degree box) when the answer names that exact record id in both 'join' and 'far', carries decided_by and evidence (who, source, saw, date), and the record read today still fits its saved fingerprint (same name, acres within 10% or 20 ac). Never by name, never for a re-found id, never for an 'approx' answer, never past a NO. A far id that no longer fits goes to check; 'far' with no evidence is ignored. Switch KPC_FAR_JOIN, default ON. Only one answer carries 'far' today: Custer Gallatin NF US-4501 + PAD-US 2660 'Gallatin National Forest' (Montana).",
+   "scope": {
+    "states": [
+     "US-MT"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-19 (11:49 AM: \"2 yes pins are only references they are not always right\"); stamp agreed ahead by Fable (key-quality.md section 19 item 26)"
+  },
+  {
+   "id": "2026-11-19-r-pp1b-preserve-with-park",
+   "when": "2026-11-19",
+   "from": "c82bdade8675",
+   "why": "R-PP1b (KPC owner 19 Nov 1:32 PM: 'I looked the website up from pota and each one says national park+preserve or etc...no need to email them'; 1:36 PM: 'The Alaska parks was easy clicked on link at pota and read the hero'): a park number KEEPS the national preserve of its own unit unless POTA numbers that preserve itself. Park and preserve stay apart (R-PP1 and the NPS unit-code step) only where another POTA park of the state carries the record's own full name: Glacier Bay US-12607 / US-0029, Aniakchak US-0902 / US-0003, Great Sand Dunes US-0033 / US-8295. Denali US-0022, Gates of the Arctic US-0026, Katmai US-0044, Lake Clark US-0048 get their preserve back; Wrangell-St. Elias US-0069 and Craters of the Moon US-0665 keep it with no question for POTA. Switch KPC_PRESERVE_WITH_PARK, default ON. The states are R-PP1's.",
+   "scope": {
+    "states": [
+     "US-AK",
+     "US-AL",
+     "US-CA",
+     "US-CO",
+     "US-FL",
+     "US-ID",
+     "US-KS",
+     "US-LA",
+     "US-NM",
+     "US-NV",
+     "US-OR",
+     "US-TX",
+     "US-WV"
+    ],
+    "saved_ids": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-19 (1:32 PM: \"no I looked the website up from pota and each one says national park+preserve or etc...no need to email them\"); waiting for Fable's review (key-quality.md section 13)"
+  },
+  {
+   "id": "2026-11-19-f10-hold-on-pass-error",
+   "when": "2026-11-19",
+   "from": "c64b8ace0411",
+   "why": "F10 (outside review, confirmed by a second checker; reviewer's go 19 Nov): an error inside the US key's one-record-two-parks pass (the kind pass, D9 and the contest) printed 'one-record-two-parks pass skipped' and the state was saved with its shared records in place. Behind the new switch KPC_HOLD_ON_PASS_ERROR (OFF): such an error holds the state the way any other error of a state does (run() fails, the builder names it FAILED, no key file is written and the state keeps its saved copy on main). No error = no change, switch on or off; merged OFF = the notice reads word for word as before. No result changes, nothing is rebuilt.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-19-saved-answers-say",
+   "when": "2026-11-19",
+   "from": "a34f224459cc",
+   "why": "KPC_SAVED_ANSWERS_SAY (outside review finding F5; reviewer's first slice, step S6b; the owner's word of 19 Nov 2026): the US key's saved joins failed in silence. A saved join whose record is not in the read and whose fingerprint finds nothing joined nothing and said nothing; a fingerprint that fit two or more records took the first; one record under both 'join' and 'no' of a park (Arkansas US-1080, sgarb44) was not reported. Behind the switch (OFF): each is said in the build's notice (park, saved id, fingerprint or the fitting ids) and counted in the state's counts (saved_join_not_found, saved_join_two_fits, saved_join_join_and_no), never as a check row (kpc_join_check.py takes a joined id off a signed park when the previous key had it in 'c'); a fingerprint that fits two or more records still joins the first one, as before the switch, and the park is named for a grader (kpc_key_rules.refind_saved; Fable + owner, 20 Nov 2026: no join is taken away and nothing new waits on a person); which of join and no wins is not changed (kpc_key_rules.join_and_no); bare-name joins are not changed. Switch OFF = no result changes. Predicted from the saved keys (not a build): 280 saved join ids in no row of their park whose fingerprint fits no row either (276 parks, 25 of them pins), 15 parks with one id under join and no, at least 64 saved fingerprints that fit two or more rows of their park while the saved id is in no row (Wisconsin US-4352 and US-9855; a lower bound: the read is not in the key).",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (4:31 AM, to Fable: \"Just do what you think\"); restacked onto F10 without the holder table (#296, parked) by Fable"
+  },
+  {
+   "id": "2026-11-20-d6-easement-recheck-table",
+   "when": "2026-11-20",
+   "from": "7e4883bfbb45",
+   "why": "D6 leftover: EASEMENT_RECHECK_STATES leaves kpc_us_key.py for data/us-key/area-tables.json, stored as a per-state map (New York re-checks existing name-alone conservation-easement joins; they go to CHECK). The loaded set is unchanged ({NY}). No join change is predicted; today's saved keys would stay byte-identical. The US rules hash moves because the table file and this scope file are in RULE_FILES. Every US area hash also moves because the loader line and this scope entry are shared; the new table row itself is attributed only to NY. Scope none: nothing is rebuilt until the owner approves and says GO. DRAFT PR, not merged.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-20-job9-hold-on-error",
+   "when": "2026-11-20",
+   "from": "21eac02b8d69",
+   "why": "Job 9 (R6; outside review findings F10 and F14): #295 made an error in the one-record-two-parks pass hold the state behind KPC_HOLD_ON_PASS_ERROR (OFF). The same switch now also holds the state at the review's four other places where the US key builder carried on: a zipped-shapefile layer that cannot be read or a map layer that cannot be found (each was only a notice), a failed layer read the state would be built from anyway (no saved copy, or under 3% short of it), a saved-copy-only layer under 97% of its baseline in data/outlines/layers.json (it was never short-checked), and the shape guard (kpc_shape_guard.py; under 97% of the live key's shapes instead of under half). A rule data file that is missing or unreadable (overrides.json, retired-refs.json, park-transfers.json, state-gis.json, data/us-key/layers.json, data/outlines/layers.json, and the agency table when KPC_AGENCY_TIE is on) holds the state instead of reading as 'no rule'. Held = run() fails for that state (FAILED, no key file written, its saved copy on main kept). The switch is on for no area: switch OFF = every place reads and saves exactly as before. No result changes, nothing is rebuilt.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-20-no-follows-fp",
+   "when": "2026-11-20",
+   "from": "9ea867b357f4",
+   "why": "KPC_NO_FOLLOWS_FP (job 10 of Fable's 20 Nov jobs list; outside review R4 / finding F7, Arkansas US-1080): a person's saved NO named a record id, and after a layer refresh renumbered that record the NO no longer applied and the land could join again. Behind the new switch (OFF, on for no area): a 'no' id that is gone from the read follows its saved fingerprint ('nofp': name + acres within 10%, the SAME layer, near the pin), as a saved join already does (the Oct 27 re-find); every fit is ruled out, a fit the same park joins by id is left alone; all of it is said in the build's notice. Merged OFF = no result changes, nothing is rebuilt. On the saved reads of 11-12 Nov (no pin test, so an upper bound): 409 saved NO ids carry a fingerprint, 41 of them are gone from the read; ON, 6 follow their record (16 new ids on 4 parks, 1 of them joined in today's key) and 35 are not found again.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-20-more-than-name",
+   "when": "2026-11-20",
+   "from": "7e4883bfbb45",
+   "why": "Match by more than name (kpc_match_checks.py, switch KPC_MATCH_CHECKS on in every built state): a same-kind id from POTA's own link confirms a record; any other name-joined record keeps the outline only when it passes agency (when known), pin 3c, another park's name, the national-layer rule and a tagged size (none today); kind is a note only. Records that fail go to check and a park left with none shows its pin. It reads every state's parks, so every state is rebuilt once.",
+   "scope": "all",
+   "approved": "APPROVED by owner Nov 20, decided_by KPC owner, 2026-11-20"
+  },
+  {
+   "id": "2026-11-21-link-name",
+   "when": "2026-11-21",
+   "from": "fb5d8d5a3a2d",
+   "why": "Confirm a name join by more than the name: a park whose own agency page in the park's state names it in full in the address, and whose pin 3c and size or place pass, is confirmed by link (a part name in the address is a note only). Minnesota DNR unit ids on sgmnb sft and sgmnc pgrm_project confirm like a Park Service code; a joined record whose same-kind id differs from POTA's link goes to check. Reads POTA's saved park list (no fetch). It reads every state's parks, so every state is rebuilt once.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-21-keep-id-fields",
+   "when": "2026-11-21",
+   "from": "134c2e0abe67",
+   "why": "Saved state-layer records keep the agency id field of each layer the ID finder marked 'ID found' or 'ID on part of the layer' (the keep-list .github/keep-record-fields.json, never WDPA), so the id match can see it. It changes what every state's records carry, so every state is rebuilt once.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-21-link-id-ties",
+   "when": "2026-11-21",
+   "from": "4a9629d2fab7",
+   "why": "A web id the map record carries inside its own web address field (.github/link-id-ties.json: NY DEC, CA State Parks, MT FWP, MN DNR state forests, some Park Service layers), or that the agency's own park list maps to a map id (KPC-Data park facts link.map_tie, from the keeper's agency-crosswalk files), ties the record to the park like a direct id tie. Agree-only for the address: another address id never drops a record. PAD-US and the state layers keep those address fields on save. It changes what every state's records carry, so every state is rebuilt once.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-21-hand-copy-source",
+   "when": "2026-11-21",
+   "from": "3ff834ba1e1a",
+   "why": "A hand-copied official size (park facts witness hand_copy) counts in the size check only when it names its source page (source_url is a web address). A hand copy with no page never casts a size vote. It can change any state's size votes, so every state is rebuilt once.",
+   "scope": "all"
+  },
+  {
+   "id": "2026-11-21-confirm-stack",
+   "when": "2026-11-21",
+   "from": "a257a3276829",
+   "why": "Confirm stack rebased onto current main: match checks so a name alone never draws an outline (#327 layer table, #328 confirm by the park's own page address, jobs A/B/C). A same-kind id from the park's own page can confirm; other name-joins keep the outline only if they pass agency, pin 3c, another park's name, the national-layer rule, and an independently witnessed size. Job B: saved records can keep the agency id fields named in keep-record-fields.json, and never a WDPA field. Job A: tie by the web address on the record and by the agency's own park list. Job C: a hand-copied size counts only when it names its source. It reads every state's parks, so every state is rebuilt once.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-21"
+  },
+  {
+   "id": "2026-11-20-d5-lease-by-name-on",
+   "when": "2026-11-20",
+   "from": "1e5d876824bc",
+   "why": "D5 (KPC owner, 2026-11-17) switched ON in all 50 US key areas (49 states and DC; Kentucky has its own key) (KPC_NO_LEASE_BY_NAME): a record whose name says leased / lease / agreement / cooperative area is never joined by name alone; it goes to check and a person may say yes for one park. Predicted from the saved keys of 20 Nov with the builder's own LEASE_RX and name_only (not a build): 18 parks in 4 states (NC 14, MI 2, CT 1, OH 1); 17 keep other land, 1 becomes a pin. States only in this entry; no park is named.",
+   "scope": {
+    "states": [
+     "US-CT",
+     "US-MI",
+     "US-NC",
+     "US-OH"
+    ],
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-20-piece-name-on",
+   "when": "2026-11-20",
+   "from": "1e5d876824bc",
+   "why": "The piece rule (rule 18, Nov 2; KPC_PIECE_NAME) switched ON in all 50 US key areas (49 states and DC; Kentucky has its own key): a POTA park that names a piece (unit / tract / parcel / zone) joins only a record carrying that piece's own word; the whole area or a sibling unit goes to check. Predicted from the saved keys and copies of 20 Nov with kpc_key_rules.piece_ok (not a build): 9 parks in 6 states (MN 3, GA 2, NM 1, OK 1, TX 1, WI 1); 6 keep other land, 3 become pins. States only in this entry; no park is named.",
+   "scope": {
+    "states": [
+     "US-GA",
+     "US-MN",
+     "US-NM",
+     "US-OK",
+     "US-TX",
+     "US-WI"
+    ],
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-20-size-check-hold",
+   "when": "2026-11-20",
+   "from": "0cfe178f9281",
+   "why": "Size check (KPC owner, 20 Nov 2026): hold parks that do not pass. The size line compares the measured outline (the ac field) with the official size at 0.33 to 3 times; the sum of joined rows is not used. Hold is a per-state hold list on KPC_SELF_CHECKS; the builder passes the state. Layer kind and a pin outside the state are noted and do not hold. A park with no official size is not held. The hold list is empty and the on list is empty, so no park changes. The official sizes stay in the waiting room until a person releases them. The builder reads the acres file the same way the key health report does, and does not read the waiting-room copy.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20"
+  },
+  {
+   "id": "2026-11-22-answer-holders",
+   "when": "2026-11-22",
+   "from": "1e21e2f70075",
+   "why": "Holder table (outside review F2; decided 22 Nov 2026): a record a person joined to one park and the name joined to another is decided by the D9 full-name winner test. Ties hold. A short form is not a full name, so nothing moves. A name-only join never takes the record. A person's row is never moved. Switch KPC_ANSWER_HOLDERS stays off for every area, so no park changes until it is turned on.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-review-fixes",
+   "when": "2026-11-22",
+   "from": "849ebbe772e9",
+   "why": "Review fixes (22 Nov 2026). M1: the match checks treat any join tagged reviewed (reviewed-approx, reviewed-sheet) as a person's join, as the builder already does. M2: the holder table counts a person's row by the builder's own rule (tag starts with reviewed), so an unchecked answer-sheet row is a name row; its switch KPC_ANSWER_HOLDERS stays off. F4: a switch listed in the switch file is off everywhere it is not listed, so an empty list turns a default-on rule off; the switch file is not changed and lists none of the four default-on rules (KPC_APPROX_PIN, KPC_PRESERVE_APART, KPC_FAR_JOIN, KPC_PRESERVE_WITH_PARK), so they stay on and no result changes. F9: one notice when no official sizes file is found. M1 takes effect at the full US build #334 already needs; nothing else changes a park.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-review-on-and-names",
+   "when": "2026-11-22",
+   "from": "2161e243ce05",
+   "why": "Review F2, F3, F5 and F10 (22 Nov 2026). KPC_ANSWER_HOLDERS, KPC_SAVED_ANSWERS_SAY and KPC_HOLD_ON_PASS_ERROR are on in the same 50 areas as KPC_MATCH_CHECKS (including DC, not Kentucky). F3: a last type word is kept when the two names carry different type kinds, so a park and a lake of the same words stay apart; a park name that already carries the other type word (Taylorsville Lake State Park / Taylorsville Lake) still matches. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-f3-water-and-land",
+   "when": "2026-11-22",
+   "from": "764a670fa99d",
+   "why": "Review F3, owner-approved form (22 Nov 2026). A name join is dropped only when (1) the record's last type word is a water body or beach (lake/pond/ponds/reservoir/beach) and the park does not already carry that water kind (lake/pond/reservoir are one kind, so a park name that already carries the word still matches), or (2) one name is a park (state park / SP / SRA / recreation area) and the other is a wildlife area (WMA / wildlife area / game land / refuge / NWR) or a state forest. Reserve, preserve, CA/conservation area, complex, memorial and area are not different kinds. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-f3-same-place",
+   "when": "2026-11-22",
+   "from": "e1842a12b532",
+   "why": "Review F3, same-place keeps (22 Nov 2026). A name join is still dropped only for a water/beach record the park does not already carry, or a park versus a wildlife area or a state forest, but the join is kept when the record's name contains the park's full name, when the park's name contains the record's whole name and the only extra is State Park / SP / Park, or when the record's last type word sits only inside brackets. Only State Forest, National Forest and Forest Preserve count as a state-forest record; a bare Forest that is part of the park's own name does not. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-f3-short-forms",
+   "when": "2026-11-22",
+   "from": "9f7922a0e7e5",
+   "why": "Review F3 short-form tweak (22 Nov 2026, owner-approved). A record that uses the short form of the park's type word and then a water word is still the same place: WMA, NWR, SRA, Park and Fish Hatchery count as the same name as Wildlife Management Area, National Wildlife Refuge, State Recreation Area, State Park and State Fish Hatchery. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22"
+  },
+  {
+   "id": "2026-11-22-pin3c-and-compilation-agency",
+   "when": "2026-11-22",
+   "from": "89c8814d9d0c",
+   "why": "Match checks, place 3c and agency only (owner's go 22 Nov 2026 after the PC test, where every pulled piece went to check). 3c: a record that does not hold POTA's pin stays when its name, with the kind words of KINDS left out after full(), is the bare name of a record holding the pin or of the park's own POTA name, or differs only by a piece word (Addition, Unit, Tract, Parcel, Annex, Extension, North/South/East/West, a number); one name holding the other, a different name or a different kind stays a check. Agency: a layer the layer table marks a compilation (D11 'what', the layers D7 reads) gives no agency vote unless the record carries its own manager field; never from the record's name; on such a layer a record naming another kind of place than the park (park, wildlife area, refuge, forest) goes to check by kind. Florida (owner's yes 22 Nov 2026 8:28 PM): the three FL layers that list several agencies' land (two water-district layers and the state-owned-lands layer) carry the D11 label 'compilation' in data/state-gis.json (also read by D7 and the layer-type rule). Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-22-page-reader-matching",
+   "when": "2026-11-22",
+   "from": "d1db993b0647",
+   "why": "The park's own agency page helps the match (owner 22 Nov 2026 3:47 PM 'Yes' and 3:55 PM 'go for all'; notes/mapping.md plan P1-P7, rule sheet PN): P1 the page's clean total acres witness the size; P2 the page's own name joins the one record of exactly that name that holds POTA's pin (never a site heading, never another park's name); P4 the tracts the page names join their records on the park's own layer within 5 km; P5 a bigger unit the page says the park lies inside never stays as its outline; P6 nothing from a page that is not the park's own; P7 a record two parks claim by name stays with the park whose name and kind fit it (equal fits keep both); and check 4 leaves 'State' out on both sides. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-22-witnesses-page-point-store-ids-grid",
+   "when": "2026-11-22",
+   "from": "7e2040a74d06",
+   "why": "More witnesses than the name (owner 22 Nov 7:52-8:01 PM). (1) A point on the park's own official page (not an office or mailing point) inside a record keeps a piece the pin rule 3c would send to check, and with a link name that agrees (strong or part) it confirms the park ('page point'). (2) In store mode the outline store's id fields (kpc_store_attrs.py, KPC_RECORD_ATTRS) are added to a copy of each record the match checks read, so the id kinds and link-id ties (NPS unit code, MN DNR, NY DEC page number, CA State Parks page id, MT FWP lands id) can vote; the drawn record is never changed. (3) POTA's grid square is compared with its pin: a note for a person, nothing moves. All counted in the match-checks line. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "DRAFT: NOT REVIEWED"
+  },
+  {
+   "id": "2026-11-22-key-speed",
+   "when": "2026-11-22",
+   "from": "84adeabdaed6",
+   "why": "Speed only, same answers (owner 22 Nov 7:52 PM: 'fix the mapping so it is quicker building so it dont search every piece'). (1) The name cleaner norm() works a name out once and remembers it (Texas called it 8.2 million times: 90% of the build). (2) The park-by-record join loop looks only at the records in the park's pin square (0.5-degree squares, each record in every square its box padded by the 0.6-degree reach touches) plus the records of the park's own cleaned name, in the same order; the records it skips could never pass near() or the far same-name rule. (3) The id->record lookup for a joined park's pin check is built once per record list instead of once per park. (4) Round 2: the US key's own copy of the name clusters (name_clusters_swept; kpc_match.py and the world key are untouched) sweeps west to east (each box compared only with boxes that can touch it; the same pairs touch, so the same places are counted), and the match checks' pin test (and the page-point test) is really remembered per record and the pin test's held rows are worked out once per park; main's match-check logic is unchanged. Proof: Texas and Florida keys byte-for-byte the same before and after on the same saved copies. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22 (9:02 PM: \"You merge\")"
+  },
+  {
+   "id": "2026-11-22-page-point-check-row",
+   "when": "2026-11-22",
+   "from": "af301533d61b",
+   "why": "Owner ruling W-G3 (22 Nov 2026 8:55 PM, 'Check list'): a park with no outline (pin only) whose own official page gives a point (not an office or mailing point) inside a piece of land gets that piece on its check list for a person; it is never drawn. A piece a person said no to, or one already listed, is not added. Counted in the match-checks line. Rulings recorded with it: W-G1 a page point confirms a park only with a name that agrees (as built); ID disagreement moves the piece to check (as built); grid square vs pin is a note only (as built). Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-22 (8:55 PM ruling \"Check list\"; 9:02 PM: \"You merge\")"
+  },
+  {
+   "id": "2026-11-23-page-name-witness",
+   "when": "2026-11-23",
+   "from": "73b68951e0b8",
+   "why": "Owner rulings W-G4 and W-G5 (23 Nov 2026 12:51 AM: 'Yes I think so', 'Yes'): the park's own page on an official site that carries the park's own name (the page reader's name check: the same name, the same core, or the same words calling the place another kind) confirms a joined park when POTA's pin lies in the joined record ('page name'), or when the page's own point does ('page name and point', ruling W-G1 with the page's name as the name that agrees). It confirms only: no piece is joined, moved to check or dropped by it. A list, a shared page, an unofficial site or a page that names another place gives nothing. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (12:51 AM rulings 'Yes I think so' and 'Yes'); the merge waits for the owner's own review"
+  },
+  {
+   "id": "2026-11-23-map-link-name",
+   "when": "2026-11-23",
+   "from": "cd669e137e53",
+   "why": "Owner rulings (23 Nov 2026 12:51 AM 'Yes' to the map-link tie; 4:28 AM 'yes for both', W-G7 the check list): when the park's own page on an official site links the agency's own map viewer under a name (KPC-Data park facts page.map_names) and exactly one record of the state carries that name, a joined park whose joined record it is is confirmed ('map link name'), and a pin-only park gets that record on its check list for a person (the row says why); it is never drawn. Two records of one name: nothing. Nothing is joined, moved or dropped by it. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (12:51 AM 'Yes'; 4:28 AM 'yes for both'); the merge waits for the owner's own review"
+  },
+  {
+   "id": "2026-11-23-map-link-other-record",
+   "when": "2026-11-23",
+   "from": "d9ca59d3f124",
+   "why": "Owner ruling W-G10 (23 Nov 2026 5:01 AM, 'yes'): when the park's own page links the agency's own map under a name that another record of the state carries and none of the park's joined records does, and neither an id nor the agency's own size speaks for the joined records, the joined pieces go to the check list for a person (the row says why), as when an id disagrees; the park is pin only until a person decides, and the record the map names goes on its check list. When no record of the state carries the map's name (a spelling, a cut-off value), it stays a note and nothing moves. On the saved US keys this is at most 11 parks. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (5:01 AM 'yes'); the merge waits for the owner's own review"
+  },
+  {
+   "id": "2026-11-23-county-check",
+   "when": "2026-11-23",
+   "from": "6841ffc96a46",
+   "why": "Owner rulings (23 Nov 2026: 12:51 AM 'Yes' to the county check; 4:28 AM 'yes for both', W-G8 the check list; 5:24 AM 'I dont want key bots to do internet stuff'): when the park's own page on an official site names its county, a joined record whose box lies well outside every named county (farther from the county's middle than 2 county radii and 25 km) goes to the check list for a person, the row saying why; not when an id or the agency's own size speaks for the joined records. The county's middle point and size are looked up on the PC by the converter and carried by KPC-Data park facts (page.county_areas); the key fetches nothing. The county never confirms a match. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (12:51 AM 'Yes'; 4:28 AM 'yes for both'; 5:08 AM 'once your done merge all your PRs')"
+  },
+  {
+   "id": "2026-11-23-w7-same-land-once",
+   "when": "2026-11-23",
+   "from": "bdb245566558",
+   "why": "Owner's yes (23 Nov 2026, 5:53 AM: 'Yes and yes'; rule W7). The PC test of 22 Nov showed Wisconsin's check rows jump from 5,903 to 10,658. The cause: a park with no union acreage got a measured 'ac' (KPC_MEASURED_ACRES) that added up every joined row, so a property saved in a managed-lands layer, a parcel layer and the national list was counted three or four times; the size check then read about 4 times the agency's own figure and sent every row to the check list. Now the rows are totalled one layer at a time: the biggest layer counts in full, a smaller layer is added only when it lies on other ground (under 80% of its box in a counted layer's box), and a twin row is left out. A park with no 0-acre row whose rows come from two or more layers is measured the same way (before: no 'ac', and every reader added the layers up). One layer, or a layer with no saved shape: as before. On the saved US keys with the 23 Nov park facts (count only): check rows 6,961 -> 3,033, all of it Wisconsin (4,670 -> 742); 5 parks stop failing the size check and the agency's figure confirms them; 88 parks' measured acreage comes down (60 to under half), 341 stay the same, 63 parks with none get one; the parks called too small stay at 35. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's yes, KPC owner, 2026-11-23 (5:53 AM 'Yes and yes'); merged only on his word after his own review"
+  },
+  {
+   "id": "2026-11-23-agency-labels",
+   "when": "2026-11-23",
+   "from": "e8b9c526e1f6",
+   "why": "Owner's rulings (23 Nov 2026, 6:42 AM 'Yes on all but 5', after he asked for them in plain words at 6:37 AM). W-G11: the agency check read one label of a land record, its manager; a state link now agrees with a national-list record the STATE owns (Own_Type STAT), whatever its manager label says (Oregon: 111 rows of state park land labelled CITY; state-owned land run by a private operator or a local body). Only national-list records: a layer with its own table row is read by the table. W-G12: a state link against a record of the Corps of Engineers, Reclamation or TVA gives no agency vote when the record carries the park's own name (the same full name, or the same bare name and the same kind of place); the national-list level rule follows the same exception, or the same rows would reach the check list under another reason. The lake project's own record, another kind of place and 'one name holds the other' still go to the check list. Counted on the saved US keys with the 23 Nov park facts: check rows 6,961 -> 6,679; parks with an agency row 481 -> 257; 6 parks keep their outline instead of dropping to a pin; nothing is newly confirmed. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's rulings, KPC owner, 2026-11-23 (6:42 AM 'Yes on all but 5'); merged only on his word after his own review"
+  },
+  {
+   "id": "2026-11-23-w8-own-pieces-w9-no-acres",
+   "when": "2026-11-23",
+   "from": "c6f3a95b1018",
+   "why": "Owner's go (23 Nov 2026, 8:45 AM: 'Go'; rules W8 and W9, from the outside agent's jobs 4 and 6). W8: the place test (pin 3c) sent the park's own pieces to the check list when a piece is named the park's name plus a short label ('X WMA - Y Tract', 'X Fishery Area-Polk', 'X State Park - Y Unit') or carries one part of a two-part park name of the same kind; they stay now, and a river, lake or road named like the park, another kind of place and a longer name that holds the park's still go to the check list. W9: the cap after the union counted a record with no acres on file as 0 acres (the two Maryland DNR layers), so 10 Maryland parks shrank to a few small pieces and dropped to a pin; such a record now adds its own measured area. On the saved US keys with the 23 Nov park facts (count only): place rows 1,798 -> 1,042; all check rows 6,679 -> 5,904; pin-only 96 -> 86 (Maryland 10); confirmed 6,308 -> 6,318 (W9 estimated without shapely). Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's go, KPC owner, 2026-11-23 (8:45 AM 'Go'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-w10-saved-answers",
+   "when": "2026-11-23",
+   "from": "80554d0c21b6",
+   "why": "Owner's answers (23 Nov 2026, 9:20 AM; rule W10, the outside agent's job 7). Saved answers that no longer found their record: a changed record number is re-pointed once to the same name and acres (one piece of ground), a split record joins its pieces when they add up, a bare-name answer becomes its record's id, a record only the bordering state's saved copy holds is read from there (KPC_SAVED_NEXT_STATE), look-alike parcels that all carry the park's name all join (KPC_SAVED_ALL_PARCELS), the rest is retired with its reason so the normal matching decides. On the saved keys (count only): not found 291 -> 56, fit two 64 -> 0; 123 re-pointed, 5 bare names, 1 split, 10 next door, 64 parcel answers, 98 retired; 56 kept as they are (32 wait for their layer in that state, 14 wired layers waiting for their saved copy, 7 pinned trail / river parks, 3 signed or decided). A not-found answer joined nothing, so no outline is lost. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's answers, KPC owner, 2026-11-23 (9:20 AM); merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-w11-cross-state-wiring",
+   "when": "2026-11-23",
+   "from": "479d0c7cbbc8",
+   "why": "Owner's word (23 Nov 2026, 11:03 AM: 'Fix it'; rule W11). 41 records of saved answers sit on layers saved only for another state (parks across a state line: Park Service legal boundaries, national forests, refuges, BLM recreation sites, a heritage area, the National Register, Idaho's ownership layer, the Corps' recreation areas). data/state-gis.json now lists each for the park's own state too, for exactly those records (OBJECTID IN), with the same address so the prefix and the saved ids stay the same: 24 entries in 17 states. The master step asks the keeper for them; the answers join once the saved copies hold them. Nothing fetched here. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's word, KPC owner, 2026-11-23 (11:03 AM 'Fix it'); merged only on his own review"
+  },
+  {
+    "id": "2026-11-23-wg6-near-a-town",
+    "when": "2026-11-23",
+    "from": "69100a58d956",
+    "why": "Owner's ruling W-G6 (23 Nov 2026, 6:37 AM: '4 I say yes'): a 'near a town' point the park's own official page gives in words (park facts page.near, made on the PC from the town lists, with how far off it may be) is a place witness. Land reaching its circle with a name that agrees confirms ('near a town'); when ALL the joined land lies far from there (over 3 times the circle and 25 km), it goes to the check list, never a record holding POTA's pin, never when an id or the agency's own size speaks for it. Measured on the saved US keys with the 23 Nov 12:32 PM park facts: 21 parks confirmed near a town, 1 park's joined land to the check list. Scope none: no park is rebuilt until the owner starts a build.",
+    "scope": "none",
+    "approved": "owner's ruling, KPC owner, 2026-11-23 (6:37 AM '4 I say yes'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-w8b-safe-own-pieces",
+   "when": "2026-11-23",
+   "from": "5f9d4e8f6450",
+   "why": "Owner's ruling W8b (23 Nov 2026, 2:55 PM: 'Go ahead with the safer version'), after the outside agent's accuracy test of W8 (756 place rows cleared on name alone, 19 of them another place: a water body, road or business named like the park, a same-name area of another county, another owner's piece). The place test (pin 3c) now leaves a same-name record alone only when (1) its name is the park's (or a pin record's) exact name or another spelling / short form, plus at most a unit / county / section ending, and it names no road, water body, business, HOA, cemetery, school or utility the park's name does not carry; (2) it has the same agency or owner type as the park; (3) it touches or lies within 500 m of the park's other joined land. Plus one narrow case: a POTA name covering two units, a record named exactly the one half, same kind and agency, while a pin record is named the other half. The 22 Nov rule (the same bare name) is unchanged. Measured on the saved US keys (23 Nov park facts, morning and 12:31 PM): place rows 1,798 -> 1,138 (W8: 1,042); 660 rows cleared, 1 of them risky by the agent's evidence. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's ruling, KPC owner, 2026-11-23 (2:55 PM 'Go ahead with the safer version'); merged only on his own review"
+  },
+  {
+    "id": "2026-11-23-wg6-town-guard",
+    "when": "2026-11-23",
+    "from": "c0c8aa0ddd7b",
+    "why": "W-G6 tightened (the owner's 'did you make it worse' check, 23 Nov 2026 ~3 PM): a 'near a town' point is approximate; it never moves land POTA's pin lies in or by, nor land inside a county the same page names. Measured on the saved US keys with the 23 Nov park facts against the code as of the owner's 7:12 AM merges: 0 parks worse (was 1: a trail park confirmed by its link lost its land to a town line 36 km off), 22 better (21 confirmed near a town, 1 pin to outline). Scope none: no park is rebuilt until the owner starts a build.",
+    "scope": "none",
+    "approved": "owner's ruling W-G6 (6:37 AM); the guard is narrower than the rule merged at 1:55 PM; merged only on his own review"
+  },
+  {
+    "id": "2026-11-23-w12-wetland-districts",
+    "when": "2026-11-23",
+    "from": "d57b94088135",
+    "why": "Owner's approval (23 Nov 2026 2:12 PM, the outside agent's job 9; 4:43 PM 'Do it'): a Wetland Management District the FWS realty copy gives no tract joins the Fish and Wildlife Service's own Waterfowl Production Area records that hold POTA's pin or carry the district's place name; a pin inside a separate refuge, a production area only near the pin, a state tag at the end of a name or another agency's record joins nothing. Measured on the saved copies: 4 of the 6 pin-only districts get an outline (Idaho, Maine, Nebraska, South Dakota); Iowa (pin inside a refuge) and Minnesota Valley (no production area holds the pin or carries the name) stay a pin. Scope none: no park is rebuilt until the owner starts a build.",
+    "scope": "none",
+    "approved": "KPC owner, 2026-11-23 2:12 PM (job 9) and 4:43 PM 'Do it'; merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-job8-canada-pass-shared",
+   "when": "2026-11-23",
+   "from": "a17edd6a6080",
+   "why": "kpc_match_checks.py (a US rule file) gains canada_pass for the Canada key (job 8). The US pass is untouched: no US join result changes.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (job 8); merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-audit1-must-fixes",
+   "when": "2026-11-23",
+   "from": "a293424fef79",
+   "why": "Audit 1 must-fixes (owner 23 Nov 2026 5:43 PM 'Yes'): (1) importing kpc_us_key.py stops with ImportError instead of running a 50-state build (no join result changes); (2) the map-link (W-G10), county (W6) and town (W-G6) rules move only plain name joins no id backs up: a row a person joined or checked, or one an official id ties, stays. Fewer rows to the check list, never more. Also kpc_match_checks.py gains size_once for the Canada key (US pass untouched). Correction to the W12 entry above (review of #361, 23 Nov 5:45 PM): W12 gives 2 of the 6 pin-only districts an outline (ME, SD), not 4: ID and NE stay a pin because a person's saved NO (Nov 1-2) rules out the production area that would join (the code keeps it, as it should); IA and MN stay a pin. Owner's decision (5:50 PM, through the review): the SD district keeps its W12 outline (an FWS realty record holds its pin), replacing the Nov 2 'PIN' answer. Scope none: no park is rebuilt until the owner starts a build. Audit 3 (owner 6:02 PM 'Yes'): S5 the size vote uses the measured 'ac' or a single row's own acres, never several rows added up (no vote then: two layers holding the same land were counted twice); S6 the union 'ac' has a fixed work budget per state (3,000,000 points), not 90 seconds, so the same input gives the same key; S7 an unreadable park facts file is said in the log, not skipped silently (an unreadable official sizes file already gets its one notice). Counted on every US park (saved keys, 23 Nov park facts), this branch vs main: 12,862 the same, 6 keep more land, 0 worse.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (5:43 PM 'Yes'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-24-store-id-fields-by-name",
+   "when": "2026-11-24",
+   "from": "5b55c6fad54a",
+   "why": "Park-id fix (owner 24 Nov 2026 4:19 AM 'fix your part'): in store mode, a saved record whose number the outline store does not know (the agency renumbered its layer after our early-November saved copy: New York DEC) takes the store's agency id fields when exactly ONE store record of the same layer has the same name and a size within 1% (kpc_us_key.record_attrs_by_name). The fields feed only the id checks, which agree or say nothing. With kpc_store_attrs.py's '@' fix (the store spells sgnya@68990), New York goes from 143 to 635 confirmed parks (491 outlined -> confirmed by id, 1 keeps more land, 0 worse; counted on a NY build from the saved copy + 24 Nov park facts + the store's NY file). Scope none: no park is rebuilt until the owner starts a build. Same PR, second part (owner 24 Nov 2026 4:19 AM 'fix your part'): the Michigan DNR tie in link-id-ties.json: the DNR parks layer (sgmia) carries the park's own DNR id in its LinkID field, written without the link's ':' (SPRK433 = link SPRK:433); a tie may now name a 'glue' that joins the address id's parts (kpc_match_checks.ids_from). Agree-only like every address tie. Counted on a MI build from the saved copy + park facts + the store's MI file: 55 -> 149 confirmed (94 outlined -> confirmed by id, 2 parks gain the DNR's own record of the same land, 0 worse). Exchange check (24 Nov ~5:30 AM): name + size hit another piece of a many-piece park once in 1,101 New York bridges (same park, same park-level id, no result changed); the bridge now also needs the store record's map box to overlap the saved record's (kpc_store_attrs format 3 keeps each record's box). NY rebuilt: still 635 confirmed, 0 joins changed.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (4:19 AM 'Just fix your part'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-24-county-safety-belt",
+   "when": "2026-11-24",
+   "from": "3aabd63147fd",
+   "why": "County safety belt (owner 24 Nov 2026 5:39 AM CT approved E): if POTA's pin sits inside the joined land, the county rule does not remove that land. The distance test is unchanged (max(25 km, 2 x county radius)). Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (5:39 AM CT approved E)"
+ },
+ {
+   "id": "2026-11-24-auto-confirm-held-name-pin",
+   "when": "2026-11-24",
+   "from": "d525bb370fec",
+   "why": "Auto-confirm rule (owner 24 Nov 2026 7:06 AM CT, with both review additions): status only, never changes land. Confirms a joined park when the held record's own name matches the park (Opus spelling table when that file is present, otherwise the shared letters-and-digits name key) and the pin sits inside that held record or within 100 m, measured on the saved outline, not the key's working copy. Stops: person-NO, the bad-ID list, land-wrong, pin-wrong, and the pile calls list. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (7:06 AM CT)"
+  },
+  {
+   "id": "2026-11-24-saved-records-kept",
+   "when": "2026-11-24",
+   "from": "bac372a94136",
+   "why": "S4 (owner 24 Nov 2026 5:00 AM ruled the settled-joins sheet: records a saved answer names are REQUIRED, never trimmed): the state-layer reader's copy check (a state record with the same name, kind and ground as a PAD-US record is a copy and is skipped) no longer skips a record a person's saved answer names (overrides join / fp / nofp). Found on the owner's PC cross-state run of 24 Nov 05:56: 6 New York State Parks and 6 Utah river records were fetched and then thrown away as copies, so their saved answers stay 'not found'. It only changes what the refill step keeps in a saved copy; matching rules are unchanged. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (5:00 AM S4 ruling; 7:32 AM 'finish your to dos')"
+  },
+  {
+   "id": "2026-11-24-auto-confirm-held-pass",
+   "when": "2026-11-24",
+   "from": "59125e9b6357",
+   "why": "Repair of the merged 7:06 AM auto-confirm rule (owner approved that rule 24 Nov 2026 7:06 AM CT; repair go 9:03 AM CST): the held record is found during pass_state, when held and bk are not on the park yet. Held = the record the builder holds; else the saved outline that contains the pin; else the only joined saved outline within 100 m. If none of those apply, or two or more outlines are within 100 m and none contain the pin, do not confirm (no nearest-record fallback). Inside the saved outline counts as 0 m (not the distance to the edge). The IDs-only stop list ships at .github/auto-confirm-stops.json (1,278 calls-list IDs). A missing or unreadable stop list means confirm nothing (fail closed). Status only, never changes land. Stops: person-NO, the bad-ID list, land-wrong, pin-wrong, and the pile calls list. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (7:06 AM CT yes; repair go 9:03 AM CST)"
+  },
+  {
+   "id": "2026-11-24-page-names-the-land",
+   "when": "2026-11-24",
+   "from": "4ed32ac795e7",
+   "why": "Page names the land + spelling table (owner 24 Nov 2026 6:41 AM '1 name i been screaming this!', 6:57 AM 'Page reader whole reason is to read names!!'), on top of the #369 repair (#373): (1) a joined park is CONFIRMED (status only, no land moves) when the park's own official html page calls it by the HELD record's own name (heading or one part; never a site heading, never another POTA park's name in the state), through the auto-confirm gate (#373's held record, 100 m on the saved outline, person-NO, bad ids, the stop list); (2) RULE WIDENING: the auto-confirm held-name test also accepts the spelling table (same_place_name: SWA/SNA/FWA/WPA/SRMA/HMA... spelled out, CA/WA/GA only as a last word, sulphur = sulfur, trails = trail; every place kind has a family, so a trail, access or memorial is never a park), and (3) a park whose kind clashes with the held record's layer kind is never confirmed (kinds_clash, the claim_fit test; a bare record name takes its layer's kind). The nearest-by-edge fallback of the earlier draft is removed. Measured on local builds of NV and OR (saved copies + 24 Nov park facts) against main with #373: 94 more parks outlined -> confirmed (78 held name and pin, 16 page names the land), 0 worse, 0 land changed, 0 parks of the stop list. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "owner's word, KPC owner, 2026-11-24 (6:57 AM 'Page reader whole reason is to read names!!'; distance and stops = the 7:06 AM auto-confirm, #373); merged only after the other agent's review"
+  },
+  {
+   "id": "2026-11-24-confirm-report",
+   "when": "2026-11-24",
+   "from": "ae8e40264dda",
+   "why": "Report only (plan B, 24 Nov 2026): the match-checks line counts auto-confirms by rule and by state (held name and pin, split into exact / spelling table / looser name; page names the land; county belt kept; store-id fields and the name-and-size bridge). Each confirm records which rule made it and its evidence (agency id, official and outline acres, pin distance in feet, page link). A confirm whose outline acres are far off the official acres (the same 3x band) is listed for a person; actually withholding that confirm is switch KPC_CONFIRM_SIZE_HOLD, which defaults OFF, and is an owner call. Report header stamps: park-facts hash, page-reader-facts version, per-state restock stamp, and a 'rule changes since the last test' line. Status only: never changes land. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (report-only counters, evidence, stamps, and a size flag; the size-hold switch stays off)"
+  },
+  {
+   "id": "2026-11-24-loose-name-guards",
+   "when": "2026-11-24",
+   "from": "84d0fb46a68d",
+   "why": "The four guards from the check of 787 loose-name confirms (kpc_match_checks.py). A1: auto-confirm only on a record still in the park's outline. A2: no auto-confirm when two parks hold the same record. A3: a park named with words in brackets (the NY state forests) needs them in the record's name, or a record that is one place; and bracket twins on one shared multi-part record each keep only the tracts nearest their own pin (parts), POTA's bracket county kept. A4: the agency / level-of-government check (a state forest on county land is not auto-confirmed). A1, A2 and A4 change status only; A3 changes the NY twins' outlines. Expected: 18 wrong confirms stopped, 19 NY outlines fixed, about 5 to 8 correct confirms back to outlined. Every state may change status, so all states; saved ids are not re-matched (the pass runs on carried parks too). Nothing is rebuilt until the owner starts a build.",
+   "scope": {
+    "all": true,
+    "saved_ids": false
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (t2067u 8:32 PM CT 'I agree work on it': the fixes from the check of 787 loose-name confirms)"
+  },
+  {
+   "id": "2026-11-24-b1-refound-ids",
+   "when": "2026-11-24",
+   "from": "cb29b7ad1fd7",
+   "why": "B1 (second reviewer, PC test 24 Nov 6:06 PM): the outline store spells a re-found record 'sgmnb@20': the map server handed out new row numbers (OBJECTID) when the agency republished its layer; the land, its name and the agency's own id (SFT00015) did not change. Dropping the '@' (needed for New York) put the store's id fields on whatever record of the key's older saved copy has row number 20, another forest in Minnesota, and the id checks moved 11 good joins to the check list. Now kpc_store_attrs (format 5) keeps every re-found record apart with its name, size and key_record_id (the key record it was re-found for), and the key (store_fields) uses its fields only for a saved record of that number, or the one key_record_id names, that is provably the same record (saved_row_ok: same name, size within 10%; no name = refused). The match-checks line counts the refused ones (a row number that now belongs to another record). PC tests 25 Nov: the 4:08 AM run reused the earlier test file of the same format number (format 4), so it showed the old result; the 4:28 AM run (format 5): 9 MN parks get their own right agency id (first written as 10; corrected 25 Nov, the owner's count), 0 records lost; in the PC store 3,161 of 3,163 re-found MN records carry the key's own name under key_record_id. Status only (which id fields the match checks read); never adds land.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-25 (4:51 AM CT 'it is approved', after the 4:28 AM PC test of MN and NY)"
+  },
+  {
+   "id": "2026-11-25-better-matcher",
+   "when": "2026-11-25",
+   "from": "deb61cc4084c",
+   "why": "The better matcher (KPC owner, 25 Nov 6:20 AM 'THE NEW JOB: a better matcher (APPROVED, one PR)', 6:28 AM 'Accuracy first. Settle every park in code with real proof from fresh data ... If it can't be proven, show the POTA pin only (no guessed outline) and mark it for the code to fix. No hand-offs to the reps for matching.'). Two reads of one layer can number the same land differently (MN 25 Nov: state forests, natural areas and state land renumbered between the key's 12 Nov saved copy and the store's 14 Nov read; same names, sizes and outlines). New rule file kpc_same_land.py: a key record is the same land as a fresh store record only by proof, best first: the agency id field (keep-record-fields.json), shared ground on the outlines (80% of the smaller, 50% of the larger), a piece (90% inside, not two different specific names), the same non-generic name and size within 10% (never when the outlines show different ground); never the row number. Switch KPC_SAME_LAND: the store's id fields reach a key record only from its proven twin (kpc_store_attrs format 6 carries each record's name, size, box and light outline). Switch KPC_PROVEN_ONLY: after the match checks a row draws only when the park is confirmed, the row is a code row, or a person's join whose fingerprint still fits, and never when a fresh record with another agency id holds its ground; every other row becomes 'check (code to fix: why)' and the park shows its pin. Saved answers with no fingerprint are listed for the owner (KPC_FP_PROPOSALS); nothing is written to data/. Both switches on for MN and NY only (the owner's test order); Kentucky later. Also corrects the B1 entry: 9 MN parks, not 10. Round 2 (the other builder's grade 25 Nov, and the owner 7:18 AM 'Use today's store records as the FRESH source for both matching and drawing outlines, not the Nov 11-12 saved copies. Old copies are hints only.'): switch KPC_STORE_FRESH: the outline store's own records (kpc_store_attrs format 7: name, size, box, a 5 m outline, agency id fields, read date, PAD-US words) stand in for the old saved copy; an old record proven to a fresh one gives it only its layer's kind and owner words; an old record with no proven fresh twin is a hint that never draws (renamed '<id>~old' when a fresh record carries its number); saved answers follow their land to the fresh record by proof and every move or miss is listed. Grade fixes: only UNIT id fields (and the id inside a web address) prove or refuse, never a record-id field (M3); leading zeros never make two ids different; the row number breaks a tie only between two records proven on one ground (id, overlap), never at name + size (M2); a piece needs a real name in common (S1); an outline too rough for its size is 'can't tell', not 'different ground' (M4); the gate counts the owner's proof 3 at park level (the park's own name and its official size within 10%) (M4) and keeps but LISTS a confirmed park's row that a fresh record with another agency id holds (M3); D1 does not re-point under KPC_PROVEN_ONLY (S3); the PC test lists every pin-only park with its reason, every moved saved answer and every listed row. Round 5 (grade of round 4): a layer the outline store holds NO record of for the state (MN fws: the wetland management districts' 911 tracts) is not 'missing records': its records keep their ids and are never hints; read this run they count as fresh, read only from the old saved copy the park shows its pin with the reason 'layer not in store' (pin-only list column layer_in_store, and a list of every such layer). The park-level name + official size proof is counted only for a park that keeps a row, and the report says why parks were not kept (no tagged size, generic name, no record with the park's name, size off). The outline cutter with no store file changes nothing (exit 3: the area HELD); an old outline is dropped only when the store file is there. Round 6 (grade of round 5; owner 8:21 AM 'save EVERY record of every layer the keys join'): a layer counts as in the store only when the store's own per-layer manifest (KPC-Store kpc_layer_records.py: every record of the layer, linked to a park or not; source count, store count, complete) says COMPLETE; a partial layer or one with no manifest is handled like a layer not in the store (proven old records give way to their fresh twin, the others are kept, never hints; an old id a fresh record carries is renamed). Records read live this run are never listed as store records, so the cutter cuts them from the saved copy (N1). Round 8 (owner 8:48 AM 'simplest path'; world on hold): the FULL LAYER FILES the PC downloads (every record of every layer the keys join) are the only fresh source; the park-by-park store is no longer read as a source (records tagged _src park never stand in). A fresh-only state STOPS (held, no key written) and lists the gap (layer, source/saved counts) when any layer its key joins (the website key's joins and the saved answers) is missing or not complete in those files: no pins from a store gap. The outline cutter reads only the full layer file and HOLDS the area (exit 3) when it is missing, broken, or does not hold a joined fresh layer complete.",
+   "scope": {"states": ["MN", "NY"], "parks": []},
+   "approved": ""
+  },
+  {
+   "id": "2026-11-25-batch16",
+   "when": "2026-11-25",
+   "from": "3438197bf50b",
+   "why": "Batch 16 (grade of #380 round 15 + the owner's 25v PC tests, 25 Nov; PR #381): published record ids are the agency's own id (MN DNR su_id / uniqueid, never OBJECTID); store sizes checked against the record's outline (_sane_ac / sane_acres); the key-only keep path through fresh_old_parks; the APA polygon keeps prefix sgnyc (US-2001); a fresh record carries its layer's second name (nm2: US-2077 Honeoye); W-G13: a national unit (its own kind, e.g. '... National Forest') agrees with a FEDERAL record of its own name whatever non-federal agency POTA's link names (US-4518 Finger Lakes National Forest, USDA Forest Service). The PC test's website-copy guard is not a rule.",
+   "scope": {
+    "states": [
+     "MN",
+     "NY",
+     "AR",
+     "CO",
+     "IL",
+     "IN",
+     "MI"
+    ],
+    "parks": [
+     "US-2001",
+     "US-2077",
+     "US-4518",
+     "US-0164",
+     "US-0169",
+     "US-12086",
+     "US-13310",
+     "US-3308",
+     "US-4163",
+     "US-7367",
+     "US-9599"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-25-batch17",
+   "when": "2026-11-25",
+   "from": "daf204f039f0",
+   "why": "Batch 17 (the owner's 5:43 PM NY test): a shape on average narrower than 200 m is too thin to measure against another read ('can't tell': name + size decides; US-10040 Old Croton Aqueduct, ~20 m wide, showed 25% shared with its own fresh record); R3b: two name + size fits proven to each other on 80% of one box are one land, the closest size taken, never the number, never when a's ground is elsewhere (US-0481 Wertheim NWR, PAD-US holds it twice); the two-sources sum counts one source's records on the same ground once (US-2071 Helen L. McNitt SP, PAD-US 143 + 135 on one box).",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": [
+     "US-0481",
+     "US-2071",
+     "US-10040"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'; 9:08 PM 'Do all you can to help.'"
+  },
+  {
+   "id": "2026-11-25-batch18",
+   "when": "2026-11-25",
+   "from": "3b4a7d2fa8fb",
+   "why": "Batch 18: Minnesota DNR's own ids for state forests (sft) and state parks (pgrm_project) prove and spell records like su_id / uniqueid; publish_keys undoes every clash and keeps a clashing layer's row spelling whole; the field name in any case.",
+   "scope": {
+    "states": [
+     "MN"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'; 9:45 PM 'ALL OF THEM'"
+  },
+  {
+   "id": "2026-11-26-speed",
+   "when": "2026-11-26",
+   "from": "2b181efdb282",
+   "why": "Speed only: an outline of many rings files its rings by box on a grid, and an old record's own grid points are worked out once per record. The same tests on the same points: on 300 random old MN PAD-US records the same-land step went from 148 s to 9 s with every answer, note and best try the same (sgmne and sgmna samples too).",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'; grade 26 Nov 1:09 AM: the speed work may be built once a side-by-side test shows the same answers"
+  },
+  {
+   "id": "2026-11-26-old-number-never-alone",
+   "when": "2026-11-26",
+   "from": "5b6caa7b7e90",
+   "why": "Fable's review finding 1 (26 Nov): 16 MN state forests drew another forest's land in the PC test (US-4815 Northwest Angle on Big Fork's record sgmnb6). Old key rows (the website key, read on another day) carry row numbers; since batch 18 the fresh MN forest records are spelled with the agency number (SFT00006 -> sgmnb6), so an old number could name another forest. Now an old number never crosses alone, in every state and layer: (1) fresh_old_parks: an old row lands on a fresh record only when the row's own name is one of the record's names (unnamed: size within 10%); else it names its old hint or leaves; an old number with no proven twin that a fresh record now carries never names it (the same test as repoint_saved); a saved answer with a fingerprint follows its proven fresh record only when that record fits the fingerprint's name; a saved JOIN with no fingerprint never follows its number to another record (a NO still follows: it can only take land away); (2) the proven-only gate checks EVERY drawn fresh row the same way, whatever proved the park (before: only parks proven by name); (3) the same-land view cache is keyed by the record too. Refused rows are listed (KPC_CARRY_LIST) and counted. Proof or the pin: a refused row leaves the map, the key's own matching still finds the right record.",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 2:54 PM: 'do you want to fix it or just talk about it??' and 'Fix as in this will not happen anywhere else either...'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-26-key-batch",
+   "when": "2026-11-26",
+   "from": "09b88495b01a",
+   "why": "Owner 4:18 PM: 'your only job is to find and fix problems with keys ... accuracy more matches more confirmed matches'. From Fable's review of 26 Nov: (1) the Minnesota state forest statutory line (sgmnb) never draws: Minnesota DNR says 'these data do not represent public ownership ... State Forest boundaries often include private land', so by rule 1b of the 2-fer rules for the whole world (an agency-land designation covers only the agency's own land) the forest is drawn from the state's own land (PAD-US, DNR management units) or stays a pin; the proven-only gate removes it from every park first (Northwest Angle drew 144,415 acres of line around 14,158 acres of state land); (2) finding 3: a 'thin' shape must also be long (half its outline 6 times its width), or narrower than the saved copy's 90 m step: a compact square parcel under 40 acres is measurable again, so two different side-by-side parcels of one name and size are told apart; (3) a possessive written as one word is a second try in the exact-name test (DEVIL'S = DEVILS; US-12389), the first try unchanged (Knox's Headquarters still ties 'Knox Headquarters'); (4) finding 6: a park's held id from the website key counts only while it is one of the park's joined records, else this run's best try (the evidence block and the auto-confirm read the right record); (5) the refused-rows list says which rows would have named other land and which are the same record matched again. (6) switch KPC_NO_WEBSITE_CARRY (on for MN and NY; grade 4:22 PM): the website key's rows are never carried into a new key (no keep-last-good, no saved-id carry, no park-scoped keep); the website key stays a comparison in the PC report. (7) The PC test reads only the test's areas and their neighbours from the store (kpc_store_attrs --areas). (8) Fable finding 4: with today's FWS realty layer file, every Wetland Management District is drawn from the agency's own fee tracts, also one that already has rows (US-0356 Big Stone came in with old rows and missed its other tracts).",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 4:18 PM: 'your only job is to find and fix problems with keys...we want accuracy more matches more confirmed matches and efficiency in all aspects....why would you drag out repairs you needed to fix?'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-26-fresh-only",
+   "when": "2026-11-26",
+   "from": "631a33116480",
+   "why": "Grade of #388 (26 Nov): with no website-key carry tested clean on MN and NY (PC test test-2026-11-26-1654), switch KPC_FRESH_ONLY (MN, NY) builds the key strictly from today's layer files: the old-to-fresh same-land proof loop is skipped and every old record of a complete layer is a hint (never drawn). An outer line (the MN state forest statutory line) is now taken off after the match checks too, so it never draws even with KPC_PROVEN_ONLY off. kpc_store_attrs --selftest covers --areas.",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 4:18 PM: 'we want accuracy more matches more confirmed matches and efficiency in all aspects'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-26-agency-spelling",
+   "when": "2026-11-26",
+   "from": "f1021178821d",
+   "why": "A record the agency numbers itself (Minnesota state forests, parks, state lands, wildlife areas) is now spelled with a leading zero: agency forest 6 is 'sgmnb06', row 6 stays 'sgmnb6', so the two can never be the same id (before, 16 Minnesota forests took another forest's land). The layer prefix and the [a-z]+digits shape do not change; PAD-US ids do not change. The 26 waiting layers (AGENCY_ID_LATER) are spelled and proved by their agency id only for a state switched to the fresh store (KPC_STORE_FRESH: MN and NY today), one state at a time; a national layer (wilderness, wild and scenic rivers) follows the area of each file.",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 5:17 PM: 'did you make the agency code spelling fixes? have sonnet look at them and make it for you'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-26-name-gaps",
+   "when": "2026-11-26",
+   "from": "f1021178821d",
+   "why": "Owner 5:18 PM 'no more putting stuff off': the outline-to-pin parks of the 1654 PC test that were name gaps. (1) A record whose own name, alone or + the park's POTA type, IS the park's full name (MC.exact_name) and that holds POTA's pin joins ('Inspiration Peak State Wayside' + 'State Natural Site'; 'Toad River AMA (Becker/Otter Tail)' + 'State Conservation Area'); never water, an office or a NO; a bare name needs the park's kind; the proven-only gate still decides. (2) FWS 'National Wildlife and Fish Refuge' = POTA's 'National Wildlife Refuge' in the exact-name test (US-4236 Upper Mississippi). (3) NY DEC's class names 'Wild Forest' and 'Multiple Use Area' swap with POTA's 'State Forest' (US-12060 Crystal Lake; Burt Hill), only with a real place word left. (4) Owner 5:25 PM 'stop holding fixes back': the same place under a longer or shorter name joins when the record holds POTA's pin and the kinds agree: the same core name once kind words and an 'and ...' tail are set aside (US-11861 Nick's Lake, US-5270 Reinstein Woods, US-13545 Horseshoe Bay), the park's core name beginning the record's (US-2506 Lake Vermilion), or 3+ core words, 75% shared (US-7148 Lake Vermilion Soudan); the proven-only gate still decides. (5) The PC test lists the old engine's SURE/STRONG leads of each tested state: outlined now or still a pin. (6) Owner 5:30 PM, switch KPC_ID_LOCK (MN, NY): a park confirmed BY a stable agency id (Park Service unit code, MN DNR unit id; never a row number, a name rule, a page, a size or a person) is saved in data/us-key/locks/US-<st>.json; the next run checks it in its own layer files (the id there, names unchanged, size within 5%, no second park holding it) and the park takes all of today's records with that id and skips the matching, the match checks and the gate; a broken lock is listed (KPC_LOCK_LIST) and the park is matched as usual. (7) The owner's 1716 PC test of fresh only (US-7145 Minnesota Valley kept all 340 pieces): with KPC_FRESH_ONLY an old record of a complete layer is no longer offered to the matcher at all (8,304 MN rows were joined to old hints only for the gate to take them off, and a hint beside today's record of the same land sent US-8070 Catskill Park, US-0456 Wallkill River, US-9069 Owasco Flats, US-11790 Steuben Memorial and US-10720 Forest Lake to a pin). (8) Owner 5:55 PM: 'page names the land' also reads every name the page reader found on the whole page (park facts page.names), under the same guards; another POTA park's name is never one.",
+   "scope": {
+    "states": [
+     "MN",
+     "NY"
+    ],
+    "parks": []
+   },
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 5:18 PM: 'yeah no more putting stuff off so it does not get dropped'; 4:18 PM: 'we want accuracy more matches more confirmed matches'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  }
+ ]
+}

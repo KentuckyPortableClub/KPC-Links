@@ -1,0 +1,185 @@
+name: Deploy Pages (Actions)
+# HQ (Oct 28 4:48 AM): a notes/inbox-only push shouldn't rebuild the whole site. This workflow only runs when
+# something outside .claude/** changes. Brandon switched Settings -> Pages -> Source to "GitHub Actions"
+# Oct 28 ~5:05 AM; this is now the real deploy (CLAUDE.md's old `gh run list -w 372361621` pipeline is
+# retired - update that note to this workflow's run list instead). Confirmed live Oct 28 5:06 AM
+# (deployment API: state success, sha matched HEAD) and confirmed a .claude/**-only push does NOT
+# trigger a run (chat 10's notes-only commit landed with no new workflow_dispatch/push run).
+# Nov 3 (Brandon YES 5:29 PM): THE PUBLISHING GAP. Bot saves are pushed with the job's own GitHub token, and GitHub never starts
+# another workflow from such a push, so NOTHING a bot saved here went live until a person pushed. Now a timer (every 2 hours,
+# like KPC-Data's kpc-pages-sync) publishes when something the site reads changed since the last live copy, and skips
+# otherwise. Bookkeeping (bot notes, status, the watchdog, workflow files) never counts as a site change, for the timer or a push.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.claude/**'
+      - '.github/**'   # PR2 (Nov 2): a bot or workflow change is not a site change (Nov 2: 160 such commits in a day each rebuilt the site)
+      - 'data/status/**'   # Nov 3: bot bookkeeping
+      # Nov 11 (fewer runs: 476 push deploys in two weeks): tests and review notes. Jekyll still copies both folders into the site
+      # (_config.yml does not exclude them) but no page fetches them, so a push that changes ONLY these waits for the next real site
+      # change (push or the 2-hour timer) instead of a full deploy of its own.
+      - 'tests/**'
+      - 'docs/**'
+  schedule:
+    - cron: '41 */2 * * *'   # Nov 3: every 2 hours; publishes only when the site's files changed since the live copy (Nov 10: kept at 2 h, it is the only publisher of bot saves)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read        # Nov 3: the timer looks up the last deploy
+  deployments: read    # Nov 3: the timer looks up the live copy's commit
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  changed:
+    # Nov 3: the timer's 'anything new for the site?' look. A push or a by-hand run always publishes (as before).
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          EV: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EV" != schedule ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Nov 10 (quiet runs): NOT skipped after a push deploy: bot saves never start a push deploy, so this timer is what publishes them;
+          # a timer run with nothing new for the site already stops right here (go=no) and builds / deploys nothing.
+          # the commit that is live now: the newest github-pages deployment, else the newest successful run of this workflow
+          LIVE=$(gh api "repos/$R/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // empty' 2>/dev/null || true)   # ok: an optional lookup (empty: the next line tries the last good run)
+          [ -n "$LIVE" ] || LIVE=$(gh api "repos/$R/actions/workflows/pages-deploy.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)   # ok: an optional lookup (empty: the next line publishes, with a notice)
+          if [ -z "$LIVE" ]; then echo "::notice title=Pages timer::could not find the live copy's commit: publishing"; echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$LIVE" = "$HEAD_SHA" ]; then echo "::notice title=Pages timer::the live copy is main (${HEAD_SHA:0:8}): nothing to publish"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api "repos/$R/compare/$LIVE...$HEAD_SHA?per_page=300" --jq '.files[].filename' > /tmp/files.txt 2>/dev/null || { echo "::notice title=Pages timer::could not compare ${LIVE:0:8}...${HEAD_SHA:0:8}: publishing"; echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; }
+          N=$(wc -l < /tmp/files.txt)
+          # bookkeeping = not a site change (same list as the push filter above; Nov 11: + tests/, docs/)
+          SITE=$(grep -v -E '^(\.claude/|\.github/|data/status/|tests/|docs/)' /tmp/files.txt | wc -l)
+          if [ "$N" -ge 300 ] || [ "$SITE" -gt 0 ]; then
+            echo "::notice title=Pages timer::$SITE site file(s) changed since the live copy (${LIVE:0:8}): publishing ${HEAD_SHA:0:8}"
+            grep -v -E '^(\.claude/|\.github/|data/status/|tests/|docs/)' /tmp/files.txt | head -20
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Pages timer::only bookkeeping changed since the live copy (${LIVE:0:8}; $N file(s)): nothing to publish"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: changed
+    if: ${{ needs.changed.outputs.go == 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Display copy from the map-display branch (only when it exists; never fails the deploy)
+        # Nov 15 (map store hook, docs/map-from-store.md): kpc-outline-display.js reads data/display/<AREA>/ (drawn only for a
+        # visitor who asks, ?outlines=store, until the owner fills its LIVE_AREAS list). Pages deploys main only, so the display
+        # copy published on the map-display branch (tools/kpc_display_publish.sh) is copied in here. Each area folder must hold
+        # ONLY plain files and folders with plain names (no link, no other kind of entry) and pass tools/kpc_display_copy.py
+        # check --public again; an area that fails is left out (the map draws today's outline there). Over the size cap
+        # (KPC_DISPLAY_MAX_MB, 300 MB) = nothing added. No branch yet, or it cannot be read = no display copy: the site deploys
+        # exactly as before. Only counts and checked area codes are printed (never a name read from the branch).
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          KPC_DISPLAY_MAX_MB: '300'
+        run: |
+          say() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
+          # R11 / F17 (20 Nov). Switched off in this file. KPC_DISPLAY_PUSH is not read.
+          # The lines below stay for the day this path goes through the same gate as a Release.
+          say "Display copy: switched off in code. A GitHub switch cannot add it. Nothing added (the map draws today's outlines)."
+          exit 0
+          AREA_RX='^((US|CA)-[A-Z]{2,3}|W-[A-Z]{2})$'
+          CAP=$(( KPC_DISPLAY_MAX_MB * 1000000 ))
+          W=$(mktemp -d); mkdir "$W/tree" "$W/ok"
+          set +e; git ls-remote --exit-code origin refs/heads/map-display > "$W/ls.txt" 2> "$W/ls.err"; RC=$?; set -e
+          if [ "$RC" -eq 2 ]; then say "Display copy: no map-display branch yet, nothing added (the map draws today's outlines)."; exit 0; fi
+          if [ "$RC" -ne 0 ]; then echo "::warning title=Display copy::could not read map-display (git ls-remote exit $RC): nothing added"; say "Display copy: map-display could not be read, nothing added."; exit 0; fi
+          if ! git fetch -q --no-tags --depth 1 origin refs/heads/map-display 2> "$W/fetch.err"; then echo "::warning title=Display copy::could not fetch map-display: nothing added"; exit 0; fi
+          # the size BEFORE anything is unpacked: blobs only (links and other kinds are refused below anyway)
+          SIZE=$(git ls-tree -r -l FETCH_HEAD | awk '$2 == "blob" { s += $4 } END { print s + 0 }')
+          if [ "$SIZE" -gt "$CAP" ]; then echo "::warning title=Display copy::map-display holds $SIZE bytes, over the ${KPC_DISPLAY_MAX_MB} MB cap: nothing added"; say "Display copy: over the size cap, nothing added."; exit 0; fi
+          # no absolute path and no '..' anywhere in the tree (git never writes them; refused all the same)
+          if git ls-tree -r -z --name-only FETCH_HEAD | tr '\0' '\n' | grep -q -E '^/|(^|/)\.\.(/|$)'; then echo "::warning title=Display copy::map-display holds an odd path: nothing added"; exit 0; fi
+          git archive FETCH_HEAD | tar -x --no-same-owner --no-same-permissions -C "$W/tree"
+          NGOOD=0; NBAD=0; GOOD=""; BADA=""
+          for D in "$W"/tree/* "$W"/tree/.[!.]*; do
+            [ -e "$D" ] || [ -L "$D" ] || continue
+            N=$(basename "$D")
+            if [ -L "$D" ] || [ ! -d "$D" ] || ! [[ "$N" =~ $AREA_RX ]]; then NBAD=$((NBAD + 1)); continue; fi   # not an area folder: left out, not named
+            # only plain files and folders, with plain names (printable, no backslash): anything else = the area is left out
+            if [ -n "$(find "$D" ! -type f ! -type d -print -quit)" ] || [ -n "$(LC_ALL=C find "$D" -name '*[! -~]*' -print -quit)" ] \
+               || [ -n "$(find "$D" -name '*\\*' -print -quit)" ]; then
+              NBAD=$((NBAD + 1)); BADA="$BADA $N"; continue
+            fi
+            if python3 -B tools/kpc_display_copy.py check --out "$W/tree" --area "$N" --public > "$W/check.txt" 2>&1; then
+              mkdir "$W/ok/$N"
+              (cd "$D" && find . -type d -print0 | (cd "$W/ok/$N" && xargs -0 -r mkdir -p))
+              (cd "$D" && find . -type f -print0 | xargs -0 -r cp --parents --no-dereference -t "$W/ok/$N")   # plain files only
+              NGOOD=$((NGOOD + 1)); GOOD="$GOOD $N"
+            else
+              NBAD=$((NBAD + 1)); BADA="$BADA $N"   # the check's own lines are not printed (they can hold names read from the branch)
+            fi
+          done
+          if [ "$NGOOD" -eq 0 ]; then say "Display copy: no area passed its checks, nothing added ($NBAD left out${BADA:+:$BADA})."; exit 0; fi
+          if [ -n "$(find "$W/ok" ! -type f ! -type d -print -quit)" ]; then echo "::warning title=Display copy::not plain files: nothing added"; exit 0; fi
+          TOTAL=$(du -sb "$W/ok" | cut -f1)
+          if [ "$TOTAL" -gt "$CAP" ]; then echo "::warning title=Display copy::$TOTAL bytes, over the ${KPC_DISPLAY_MAX_MB} MB cap: nothing added"; say "Display copy: over the size cap, nothing added."; exit 0; fi
+          SUDO=""; T=_site; [ -d _site/data ] && T=_site/data
+          if ! ( : > "$T/.kpc-w" ) 2>/dev/null; then SUDO=sudo; else rm -f "$T/.kpc-w"; fi   # the Jekyll step may leave _site owned by root
+          trap '$SUDO rm -rf _site/data/display' ERR   # never half a copy: any failure below removes it all
+          $SUDO rm -rf _site/data/display
+          $SUDO mkdir -p _site/data/display
+          $SUDO cp -R "$W/ok/." _site/data/display/
+          trap - ERR
+          say "Display copy: added $NGOOD area(s):$GOOD ($TOTAL bytes) from map-display $(git rev-parse --short FETCH_HEAD); $NBAD left out${BADA:+:$BADA}."
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        # Nov 10 (quiet runs): failed 3x here when another deploy was already running or main had moved on. That is not a stale site:
+        # the next step looks at what is live and only then decides (red only if the site would stay stale).
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Settle a deploy that did not finish
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          say() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
+          D=$(gh api "repos/$R/deployments?environment=github-pages&per_page=1" --jq '.[0] | "\(.id) \(.sha)"' 2>/dev/null || true)   # ok: an optional lookup (empty: judged stale below)
+          LIVE_ID=${D% *}; LIVE=${D#* }
+          if [ -n "$LIVE_ID" ]; then
+            STATE=$(gh api "repos/$R/deployments/$LIVE_ID/statuses?per_page=1" --jq '.[0].state // "none"' 2>/dev/null || echo none)   # ok: an optional lookup
+          else STATE=none; fi
+          if [ "$LIVE" = "$SHA" ] && [ "$STATE" = success ]; then say "Deploy said no, but main ${SHA:0:8} is already live: nothing to do."; exit 0; fi
+          if [ "$STATE" = in_progress ] || [ "$STATE" = queued ] || [ "$STATE" = pending ]; then say "A deploy is already in progress (${LIVE:0:8}, $STATE): it carries the site; this run ends green."; exit 0; fi
+          if [ -n "$LIVE" ] && [ "$STATE" = success ]; then
+            REL=$(gh api "repos/$R/compare/$SHA...$LIVE" --jq .status 2>/dev/null || echo unknown)   # ok: an optional lookup
+            if [ "$REL" = ahead ] || [ "$REL" = identical ]; then say "The live copy (${LIVE:0:8}) is newer than this run's commit (${SHA:0:8}): nothing to do."; exit 0; fi
+          fi
+          echo "::error title=Pages deploy::the deploy failed and the live copy (${LIVE:0:8}, state $STATE) is not main ${SHA:0:8} or newer: the site would stay stale"
+          say "FAILED: the live copy is ${LIVE:-unknown} ($STATE), this run built ${SHA:0:8}. The site is stale until a deploy goes through."
+          exit 1

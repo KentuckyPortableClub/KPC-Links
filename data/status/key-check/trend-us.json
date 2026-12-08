@@ -1,0 +1,211 @@
+{
+ "key": "us",
+ "about": "Key trend file, build to build (Nov 6, big key / 2-fer patch; Brandon [pt437u]). Read-only on the keys; REPORT ONLY.",
+ "rows": [
+  {
+   "build": "US-41876470145",
+   "checked": "2026-11-04 18:38",
+   "far_pins": 101,
+   "pins_outside": 101,
+   "outline_to_pin": 4,
+   "flat_outlines": 398,
+   "overrides_missed": 118,
+   "backfill": true
+  },
+  {
+   "build": "US-42016221491",
+   "checked": "2026-11-05 12:30",
+   "far_pins": 101,
+   "pins_outside": 101,
+   "outline_to_pin": 0,
+   "flat_outlines": 399,
+   "overrides_missed": 113,
+   "backfill": true
+  },
+  {
+   "build": "US-42138063969",
+   "checked": "2026-11-06 01:52",
+   "far_pins": 82,
+   "pins_outside": 82,
+   "outline_to_pin": 17,
+   "flat_outlines": 393,
+   "overrides_missed": 101,
+   "backfill": true
+  },
+  {
+   "build": "US-42230313177",
+   "checked": "2026-11-06 16:26",
+   "far_pins": 83,
+   "pins_outside": 83,
+   "outline_to_pin": 18,
+   "flat_outlines": 392,
+   "overrides_missed": 123,
+   "held_joins": 16,
+   "acres_off": 173,
+   "acres_checked": 7333
+  },
+  {
+   "build": "US-42421328570",
+   "checked": "2026-11-07 22:37",
+   "far_pins": 83,
+   "pins_outside": 83,
+   "outline_to_pin": 0,
+   "flat_outlines": 392,
+   "overrides_missed": 124,
+   "held_joins": 0,
+   "acres_off": 173,
+   "acres_checked": 7333
+  },
+  {
+   "build": "US-42446831487",
+   "checked": "2026-11-08 04:58",
+   "far_pins": 82,
+   "pins_outside": 82,
+   "outline_to_pin": 0,
+   "flat_outlines": 392,
+   "overrides_missed": 115,
+   "held_joins": 0,
+   "acres_off": 173,
+   "acres_checked": 7104
+  },
+  {
+   "build": "US-42487204632",
+   "checked": "2026-11-08 15:45",
+   "far_pins": 101,
+   "pins_outside": 101,
+   "outline_to_pin": 0,
+   "flat_outlines": 391,
+   "overrides_missed": 99,
+   "held_joins": 2,
+   "acres_off": 173,
+   "acres_checked": 7093
+  },
+  {
+   "build": "US-42504172086",
+   "checked": "2026-11-08 19:03",
+   "far_pins": 90,
+   "pins_outside": 90,
+   "outline_to_pin": 29,
+   "flat_outlines": 391,
+   "overrides_missed": 99,
+   "held_joins": 32,
+   "acres_off": 173,
+   "acres_checked": 7066
+  },
+  {
+   "build": "US-42797939226",
+   "checked": "2026-11-10 11:28",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 24,
+   "flat_outlines": 386,
+   "overrides_missed": 66,
+   "held_joins": 33,
+   "acres_off": 4,
+   "acres_checked": 7053
+  },
+  {
+   "build": "US-42821613637",
+   "checked": "2026-11-10 15:31",
+   "far_pins": 85,
+   "pins_outside": 85,
+   "outline_to_pin": 14,
+   "flat_outlines": 383,
+   "overrides_missed": 87,
+   "held_joins": 27,
+   "acres_off": 3,
+   "acres_checked": 7427
+  },
+  {
+   "build": "US-42891101784",
+   "checked": "2026-11-10 21:41",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 2,
+   "flat_outlines": 387,
+   "overrides_missed": 66,
+   "held_joins": 31,
+   "acres_off": 2,
+   "acres_checked": 7292
+  },
+  {
+   "build": "US-42956018092",
+   "checked": "2026-11-11 05:59",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 5,
+   "flat_outlines": 386,
+   "overrides_missed": 66,
+   "held_joins": 31,
+   "acres_off": 2,
+   "acres_checked": 7290
+  },
+  {
+   "build": "US-42996829343",
+   "checked": "2026-11-11 10:29",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 1,
+   "flat_outlines": 385,
+   "overrides_missed": 66,
+   "held_joins": 1,
+   "acres_off": 2,
+   "acres_checked": 7273
+  },
+  {
+   "build": "US-43021462438",
+   "checked": "2026-11-11 13:37",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 0,
+   "flat_outlines": 396,
+   "overrides_missed": 60,
+   "held_joins": 27,
+   "acres_off": 2,
+   "acres_checked": 7170
+  },
+  {
+   "build": "US-43056604383",
+   "checked": "2026-11-11 16:51",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 0,
+   "flat_outlines": 396,
+   "overrides_missed": 60,
+   "held_joins": 0,
+   "acres_off": 2,
+   "acres_checked": 7167
+  },
+  {
+   "build": "US-43293787778",
+   "checked": "2026-11-13 10:20",
+   "far_pins": 86,
+   "pins_outside": 86,
+   "outline_to_pin": 0,
+   "flat_outlines": 396,
+   "overrides_missed": 60,
+   "held_joins": 31,
+   "acres_off": 2,
+   "acres_checked": 7167
+  }
+ ],
+ "acres_off_latest": [
+  {
+   "area": "US-NM",
+   "park": "US-11813",
+   "key_acres": 263,
+   "official_acres": 980,
+   "from": "tract side file"
+  },
+  {
+   "area": "US-NM",
+   "park": "US-11814",
+   "key_acres": 85,
+   "official_acres": 980,
+   "from": "tract side file"
+  }
+ ],
+ "last_jumps": [
+  "held_joins 0 -> 31"
+ ]
+}

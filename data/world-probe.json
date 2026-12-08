@@ -1,0 +1,123 @@
+{
+ "QC": {
+  "direct": [
+   {
+    "url": "https://servicescarto.mern.gouv.qc.ca/pes/rest/services/Territoire?f=json",
+    "status": 200,
+    "info": "layers: "
+   },
+   {
+    "url": "https://geo.environnement.gouv.qc.ca/donnees/rest/services?f=json",
+    "status": 200,
+    "info": "layers: "
+   }
+  ],
+  "search": [
+   {
+    "q": "territoires fauniques structures",
+    "title": "Territoire faunique structure_2017",
+    "owner": "MRNreg02",
+    "url": "https://tiles.arcgis.com/tiles/QUMtIjQGQHkd83b0/arcgis/rest/services/Territoire_faunique_structure_2017/MapServer",
+    "views": 54783
+   },
+   {
+    "q": "territoires fauniques structures",
+    "title": "Territoires_structurés",
+    "owner": "rihab.saadouni_cpnie",
+    "url": "https://services3.arcgis.com/nQ813Wc14IRR9k4K/arcgis/rest/services/Territoires_structurés/FeatureServer",
+    "views": 25807
+   },
+   {
+    "q": "territoires fauniques structures",
+    "title": "Territoires_Fauniques_Structures_gasp",
+    "owner": "CREGaspesie1",
+    "url": "https://services6.arcgis.com/w3liE2atSBJo4rbN/arcgis/rest/services/Territoires_Fauniques_Structures_gasp/FeatureServer",
+    "views": 1616
+   },
+   {
+    "q": "territoires fauniques structures",
+    "title": "Territoires fauniques récréatifs",
+    "owner": "Region_de_la_biosphere_de_Charlevoix",
+    "url": "https://services5.arcgis.com/8vJdxIDFeGpPiHt7/arcgis/rest/services/Territoires_fauniques_récréatifs/FeatureServer",
+    "views": 1007
+   },
+   {
+    "q": "territoires fauniques structures",
+    "title": "Projet_MN",
+    "owner": "amlapointe777",
+    "url": "https://services7.arcgis.com/51FKJeyw4LHSTQeV/arcgis/rest/services/Projet_MN/FeatureServer",
+    "views": 760
+   },
+   {
+    "q": "territoires fauniques structures",
+    "title": "Territoires_Fauniques_Structures_SHP",
+    "owner": "GestRQ04",
+    "url": "https://services5.arcgis.com/UEVVe2rnDgA8yO8d/arcgis/rest/services/Territoires_Fauniques_Structures_SHP/FeatureServer",
+    "views": 47
+   },
+   {
+    "q": "reserves fauniques Quebec",
+    "title": "Aires protégées autres",
+    "owner": "rihab.saadouni_cpnie",
+    "url": "https://services3.arcgis.com/nQ813Wc14IRR9k4K/arcgis/rest/services/Aires_protégées_autres/FeatureServer",
+    "views": 7113
+   },
+   {
+    "q": "reserves fauniques Quebec",
+    "title": "TRQ_100k_gdb",
+    "owner": "KZA_NRWO",
+    "url": "https://services7.arcgis.com/3b88yRqnApAazx5a/arcgis/rest/services/TRQ_100k_gdb/FeatureServer",
+    "views": 915
+   },
+   {
+    "q": "reserves fauniques Quebec",
+    "title": "AP_nit",
+    "owner": "kgoulet_CPNIE",
+    "url": "https://services3.arcgis.com/nQ813Wc14IRR9k4K/arcgis/rest/services/AP_nit/FeatureServer",
+    "views": 600
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "Territoire récréatifs et protégés",
+    "owner": "Nathalie4205",
+    "url": "https://services8.arcgis.com/yvy06yJ2ktvgwNxC/arcgis/rest/services/Territoire_récréatifs_et_protégés/FeatureServer",
+    "views": 283576
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "Pourv_excl",
+    "owner": "nthibeault_MRC_DDR",
+    "url": "https://services.arcgis.com/u17rFbPcC1ozsiJ0/arcgis/rest/services/Pourv_excl/FeatureServer",
+    "views": 43149
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "Pourvoiries à droits exclusifs",
+    "owner": "TLGIRT_Admin_04",
+    "url": "https://services3.arcgis.com/xTkG7yfC1MB1TZDs/arcgis/rest/services/pourvoiries_a_droits_exclusifs_03_04/FeatureServer",
+    "views": 11024
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "POURVOIRIE_600m",
+    "owner": "FredMinelli",
+    "url": "https://services5.arcgis.com/UEVVe2rnDgA8yO8d/arcgis/rest/services/POURVOIRIE_600m/FeatureServer",
+    "views": 3638
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "Pourvoirie à droits exclusifs",
+    "owner": "pierre.tremblay_dgr09",
+    "url": "https://serviceswebcarto.mern.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/8",
+    "views": 2814
+   },
+   {
+    "q": "pourvoiries droits exclusifs",
+    "title": "Unités territoriales",
+    "owner": "phuart",
+    "url": "https://services3.arcgis.com/xTkG7yfC1MB1TZDs/arcgis/rest/services/Unités_territoriales/FeatureServer",
+    "views": 2643
+   }
+  ]
+ }
+}

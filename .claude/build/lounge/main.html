@@ -1,0 +1,203 @@
+<link rel="stylesheet" href="kpc-tools.css?v=20261017p">
+<style>
+/* ACTIVATORS LOUNGE look (Oct 24, Brandon: 'the page needs to be dressed up and look fancy') */
+.lg{--lg-ink:#f3ebd8;--lg-card:rgba(22,16,9,.74);--lg-line:rgba(240,201,107,.32);--lg-sub:#cdbf9f;--lg-gold:#d5a63a;--lg-gold2:#f0c96b;--lg-pota:#2f8a5a;--lg-wwff:#2a8a96;--lg-sota:#a0662b;--lg-bg:#0b0805}
+/* Oct 24 (Brandon: 'a more polished theme style like the hunters lounge … nice back ground image'): the photo, blurred,
+   behind everything; glass cards with gold edges; always this look (data-keep-light keeps the dark-mode script off it) */
+.lg{position:relative;padding-bottom:30px;color:var(--lg-ink);background:linear-gradient(180deg,rgba(8,6,4,.55),rgba(8,6,4,.88) 40%,rgba(8,6,4,.94)),#0b0805 url('bg-activators.webp') center top/cover fixed}
+.lg-hero{position:relative;background:#0b0805 url('hero-activators.webp') center/cover no-repeat;aspect-ratio:2154/730;max-height:560px;width:100%;border-bottom:2px solid var(--lg-gold)}
+.lg-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lg-hero .lg-sub{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 18px 14px;text-align:center;font:600 clamp(14px,1.6vw,17px)/1.45 Arial,sans-serif;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.lg-hero .lg-eye{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(240,201,107,.4);text-align:center;font:900 11px Arial,sans-serif;letter-spacing:3px;color:#ffe2a6;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+@media(max-width:700px){.lg-hero{background-image:url('hero-activators-mobile.webp?v=20261024b');background-position:center 30%;aspect-ratio:940/1100;max-height:none}}
+.lg-tool,.lg-sun,.lg-mine{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lg-tool:hover{background:rgba(36,26,14,.86)}
+.lg-tag.where{background:rgba(255,255,255,.12)!important;color:#f3ebd8!important}
+.lg a{color:var(--lg-gold2)}.lg-tool{color:var(--lg-ink)!important}.lg-tool .go,.lg-sun a,#lgMineSt a{color:var(--lg-gold2)!important}
+.lg-sh h3,.lg-mine h3{color:#fff}.lg-ic{box-shadow:0 0 0 3px rgba(240,201,107,.25),0 6px 16px rgba(0,0,0,.4)}
+
+.lg-wrap{max-width:1080px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+/* stats band */
+.lg-band{background:linear-gradient(180deg,#0b0b0b,#15120b);border-top:1px solid rgba(240,201,107,.35);border-bottom:1px solid rgba(240,201,107,.35)}
+.lg-band .lg-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:16px;padding-bottom:16px}
+.lg-st{text-align:center;padding:4px 6px;min-width:0}.lg-st b{display:block;font:700 clamp(20px,4.2vw,30px)/1.1 Georgia,serif;color:var(--lg-gold2);letter-spacing:.5px}
+.lg-st span{display:block;margin-top:4px;font:800 10px/1.3 Arial,sans-serif;letter-spacing:1.4px;color:#cfc6b0;text-transform:uppercase}
+/* search card */
+.lg-find{position:relative;margin-top:20px;z-index:2;background:radial-gradient(120% 140% at 0% 0%,#2a2112 0%,#0f0d09 60%);color:#fff;border:1px solid rgba(240,201,107,.55);border-radius:18px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.28),0 0 0 4px rgba(240,201,107,.08)}
+.lg-find h2{margin:0 0 4px;font:700 clamp(22px,4.5vw,30px)/1.15 Georgia,serif;color:#fff}.lg-find h2 span{color:var(--lg-gold2)}
+.lg-find>p{margin:0 0 14px;color:#d8cfbb;font-size:15px}
+.lg-progs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.lg-form{display:flex;gap:10px;flex-wrap:wrap}.lg-form input{flex:1 1 240px;min-height:54px;border:1.5px solid rgba(240,201,107,.6);border-radius:12px;padding:10px 16px;font:17px Arial,sans-serif;min-width:0;box-sizing:border-box;background:#fffdf7;color:#111}
+.lg-form input:focus{outline:3px solid rgba(240,201,107,.45);outline-offset:1px}
+.lg-form>button{min-height:54px;padding:10px 22px;border:0;border-radius:12px;background:linear-gradient(#f6d58a,#d5a63a);color:#1b1305;font:900 14px Arial,sans-serif;letter-spacing:1.4px;cursor:pointer;box-shadow:0 6px 16px rgba(213,166,58,.35)}
+#lgNear{margin-top:10px;width:100%;min-height:48px;border-radius:12px;background:transparent;color:var(--lg-gold2);border:1.5px solid rgba(240,201,107,.6);font:900 13px Arial,sans-serif;letter-spacing:1.3px;cursor:pointer}
+#lgLast{margin-top:10px;font-size:13.5px;color:#cfc6b0}.lg-link{border:0;background:none;color:var(--lg-gold2);font:700 13.5px Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+#lgPick{display:grid;gap:8px;margin-top:12px}
+.lg-pk{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 13px;border:1px solid rgba(240,201,107,.3);border-radius:12px;background:rgba(255,255,255,.05);cursor:pointer;font:15px Arial,sans-serif;color:#fff;width:100%;min-width:0}
+.lg-pk:hover{background:rgba(240,201,107,.12)}.lg-pk b{font-family:Georgia,serif;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.lg-pk .lg-r{color:var(--lg-gold2);font-weight:900;font-size:12px;letter-spacing:.6px;white-space:nowrap}
+.lg-msg,.lg-help{color:#d8cfbb;margin:4px 0 0}
+/* tags: they wrap, so nothing hangs off a card */
+.lg-tag{display:inline-block;border-radius:6px;padding:3px 8px;font:900 10.5px/1.35 Arial,sans-serif;letter-spacing:.9px;color:#fff;background:var(--lg-pota);flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.lg-tag.wwff{background:var(--lg-wwff)}.lg-tag.sota{background:var(--lg-sota)}.lg-tag.all{background:#171717;color:var(--lg-gold2)}.lg-tag.where{background:#efe7d3;color:#3b372d;font-weight:800}
+html[data-theme="dark"] .lg-tag.where{background:#30363d;color:#e6edf3}html[data-theme="dark"] .lg-tag.all{background:#0b0b0b}
+/* the place card */
+.lg-card{margin-top:16px;background:linear-gradient(160deg,#101010,#1c160c);color:#fff;border:1px solid rgba(240,201,107,.45);border-radius:16px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.lg-card h2{margin:6px 0 2px;font:700 clamp(22px,4.6vw,30px)/1.15 Georgia,serif;color:#fff;overflow-wrap:anywhere}.lg-ref{font:900 12px Arial,sans-serif;letter-spacing:1.6px;color:var(--lg-gold2)}
+.lg-where{margin:2px 0 0;color:#cfcabf}.lg-ap{margin:12px 0 0;padding:10px 12px;border:1px solid rgba(240,201,107,.35);border-radius:10px;background:rgba(0,0,0,.25)}.lg-ap b{display:block;font:900 11px Arial,sans-serif;letter-spacing:1.2px;color:#f0c96b;margin-bottom:4px}.lg-ap a{display:block;padding:5px 0;color:#f3ebd8;font-size:14px;text-decoration:none;border-top:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere}.lg-ap a:first-of-type{border-top:0}.lg-ap span{display:block;padding:3px 0;color:#f3ebd8;font-size:14px;overflow-wrap:anywhere}.lg-small{margin:14px 0 0;font-size:13px;color:#cfcabf;line-height:1.45}
+.lg-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:16px}
+.lg-btns a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--lg-gold2);border:1px solid rgba(240,201,107,.35);font:900 11.5px Arial,sans-serif;letter-spacing:.9px;text-decoration:none}
+.lg-btns a:hover{background:rgba(240,201,107,.14)}.lg-btns a.gold{background:linear-gradient(#f6d58a,#d5a63a);color:#1b1305;border-color:transparent}
+/* today on the bands */
+.lg-sun{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;background:var(--lg-card);border:1px solid var(--lg-line);border-left:5px solid var(--lg-gold);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:var(--lg-ink);box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.lg-sun::before{content:'📡 TODAY ON THE BANDS';flex:1 0 100%;font:900 11px Arial,sans-serif;letter-spacing:1.8px;color:var(--lg-sub)}
+.lg-sun a{color:var(--lg-pota);font-weight:700}html[data-theme="dark"] .lg-sun a{color:#7fd1a3}
+.lg-sb{display:inline-block;border-radius:10px;padding:8px 14px;font:900 14px Arial,sans-serif;letter-spacing:1.2px;background:#ece6d6;color:#3b372d;white-space:nowrap}
+.lg-sb.good{background:var(--lg-pota);color:#fff}.lg-sb.ok{background:var(--lg-gold);color:#111}.lg-sb.bad{background:#a32d2d;color:#fff}
+/* sections + tool cards */
+.lg-sec{margin-top:34px}
+.lg-sh{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.lg-ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 30% 30%,#fbe3a6,#d5a63a);box-shadow:0 4px 12px rgba(213,166,58,.35)}
+.lg-sh h3{margin:0;font:700 22px/1.15 Georgia,serif;color:var(--lg-ink)}.lg-sh p{margin:2px 0 0;color:var(--lg-sub);font-size:14px}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.lg-tool{position:relative;display:flex;flex-direction:column;background:var(--lg-card);border:1px solid var(--lg-line);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:var(--lg-ink);box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0;overflow:hidden}
+.lg-tool::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc,var(--lg-gold))}
+.lg-tool:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.12);border-color:var(--lg-gold)}
+.lg-tool i{font-style:normal;font-size:24px;line-height:1;margin-bottom:8px}
+.lg-tool b{display:block;font:700 18px/1.25 Georgia,serif;margin:0 0 5px}.lg-tool span.d{display:block;font-size:13.8px;color:var(--lg-sub);line-height:1.45;flex:1 1 auto}
+.lg-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.lg-tool .go{margin-top:12px;font:900 11px Arial,sans-serif;letter-spacing:1.4px;color:var(--lg-pota);align-self:flex-end}html[data-theme="dark"] .lg-tool .go{color:#7fd1a3}
+.lg-s1{--acc:#1d5a3a}.lg-s2{--acc:#2b5f8a}.lg-s3{--acc:#b5452b}.lg-s4{--acc:#d5a63a}.lg-s5{--acc:#1f6e78}.lg-s6{--acc:#7a4b1e}
+.lg-key{font-size:13px;color:var(--lg-sub);margin:18px 0 0;line-height:1.9}
+.lg-mine{margin-top:18px;background:var(--lg-card);border:1px solid var(--lg-line);border-left:5px solid var(--lg-pota);border-radius:14px;padding:16px;color:var(--lg-ink);box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.lg-mine h3{margin:0 0 4px;font:700 19px/1.2 Georgia,serif}.lg-mine p{margin:0 0 8px;color:var(--lg-sub);font-size:14px;line-height:1.5}.lg-mine ol{margin:0 0 10px 20px;padding:0;font-size:14px;line-height:1.6;color:var(--lg-ink)}
+.lg-mfile{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:12px;border:2px dashed var(--lg-gold);font:900 13px Arial,sans-serif;letter-spacing:1px;cursor:pointer;color:var(--lg-ink)}
+#lgMineSt{margin-top:8px;font-size:14px;line-height:1.5}#lgMineSt a{color:var(--lg-pota);font-weight:700}html[data-theme="dark"] #lgMineSt a{color:#7fd1a3}
+.lg-you{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;background:rgba(61,220,132,.15);color:#a8f0c6;font:800 12px Arial,sans-serif;letter-spacing:.6px}
+main.lg .lg-sb{background:rgba(255,255,255,.12);color:#fff}main.lg .lg-sb.good{background:#1d5a3a}main.lg .lg-sb.ok{background:#d5a63a;color:#111}main.lg .lg-sb.bad{background:#a32d2d}
+.lg-qw{position:relative;flex:1 1 240px;min-width:0;display:flex}.lg-qw input{flex:1 1 auto;width:100%}
+.lg-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#120d07;border:1px solid rgba(240,201,107,.6);border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.55);max-height:min(60vh,430px);overflow:auto;padding:4px}
+.lg-form .lg-sg{min-height:0;box-shadow:none;letter-spacing:0;display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:10px 10px;border:0;border-radius:9px;background:transparent;color:#f3ebd8;font:15px Arial,sans-serif;cursor:pointer;min-width:0}
+.lg-sg b{flex:1 1 auto;min-width:0;font-family:Georgia,serif;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-sg i{font-style:normal;font:800 11.5px Arial,sans-serif;letter-spacing:.5px;color:#f0c96b;white-space:nowrap}
+.lg-form .lg-sg:hover,.lg-form .lg-sg.on{background:rgba(240,201,107,.16)}
+@media(max-width:700px){.lg-hero .lg-eye{font-size:9.5px;letter-spacing:2px}}
+@media(max-width:620px){.lg-band .lg-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 4px}.lg-find{margin-top:16px;padding:18px 14px}.lg-pk{flex-wrap:wrap}.lg-pk .lg-r{white-space:normal}.lg-btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#0b0805;border-bottom:1px solid rgba(240,201,107,.35)}
+.lg-tabs a{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:999px;border:1px solid rgba(240,201,107,.6);background:transparent;color:#f0c96b;font:900 12px Arial,sans-serif;letter-spacing:1.2px;text-decoration:none;box-sizing:border-box}.lg-tabs button{min-height:38px;padding:7px 16px;border-radius:999px;border:1px solid rgba(240,201,107,.6);background:transparent;color:#f0c96b;font:900 12px Arial,sans-serif;letter-spacing:1.2px;cursor:pointer}
+.lg-tabs button[aria-pressed=true]{background:linear-gradient(#f6d58a,#d5a63a);color:#2a1a05;border-color:#d5a63a}
+.kpc-lback{padding:8px 4px}.kpc-lback button{min-height:36px;padding:6px 16px;border-radius:999px;border:0;background:linear-gradient(#f6d58a,#d5a63a);color:#2a1a05;font:900 12px Arial,sans-serif;letter-spacing:1.2px;cursor:pointer}#lgLive{max-width:1240px;margin:0 auto;padding:0 8px 20px}#lgLive iframe{display:block;width:100%;min-height:80vh;border:0;border-radius:12px;background:#111}
+.lg-feat{display:flex;gap:14px;align-items:center;margin:16px 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(240,201,107,.7);background:linear-gradient(90deg,rgba(213,166,58,.22),rgba(0,0,0,.35));color:#f3ebd8;text-decoration:none;box-shadow:0 0 22px rgba(240,201,107,.18)}
+.lg-feat.lg-ky{border-color:rgba(120,190,140,.7);background:linear-gradient(90deg,rgba(40,110,70,.3),rgba(0,0,0,.35))}.lg-feat i{font-style:normal;font-size:34px}.lg-feat b{display:block;color:#fff;font:700 21px Georgia,serif}.lg-feat small{display:block;color:#f0c96b;font:900 10.5px Arial,sans-serif;letter-spacing:1.6px;margin-bottom:2px}.lg-feat span{font-size:14.5px}
+.lg-tool.lg-soon{cursor:default;opacity:.95;border-style:dashed}.lg-tool .lg-warn{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#ffd7a8}
+.kpc-info-line{margin:14px 0 0;font-size:13px;color:#cfcabf}.kpc-info-line a{color:#f0c96b;font-weight:700}
+.lg-feat.lg-note{border-color:rgba(130,170,230,.7);background:linear-gradient(90deg,rgba(50,80,140,.32),rgba(0,0,0,.35))}.lg-nbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.lg-nadd{min-height:42px;padding:8px 18px;border:0;border-radius:999px;background:linear-gradient(#f6d58a,#d5a63a);color:#2a1a05!important;font:900 12.5px Arial,sans-serif;letter-spacing:1px;cursor:pointer}.lg-nread{color:#f0c96b!important;font:900 12px Arial,sans-serif;letter-spacing:1px;text-decoration:underline}.lg-nwhich{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.lg-nwhich[hidden]{display:none}.lg-nwhich span{font:700 13px Arial,sans-serif;color:#e6dfcf}.lg-nwhich a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #f0c96b;color:#f0c96b!important;font:900 12px Arial,sans-serif;letter-spacing:1px;text-decoration:none}
+@media(max-width:600px){.lg-feat{flex-direction:column;align-items:flex-start}}
+</style>
+@@HEADER@@
+<main id="main" class="lg" data-keep-light>
+<section class="lg-hero" role="img" aria-label="Activator's Lounge: a portable radio station on a rock ledge above a lake at sunrise">
+<h1>Activators Lounge</h1>
+<p class="lg-sub">Every tool an activator needs, in one room: find any park, WWFF area or summit in the world, open the right tool in one tap, and see how the bands look today.</p>
+</section>
+<section id="lgLive" hidden></section><script src="kpc-lounge-tabs.js?v=20261026b"></script>
+<div id="lgTools">
+<div id="kpc-cx"></div>
+<div class="lg-band"><div class="lg-wrap">
+<div class="lg-st"><b>92,000+</b><span>POTA parks</span></div>
+<div class="lg-st"><b>67,000+</b><span>WWFF areas</span></div>
+<div class="lg-st"><b>172,000+</b><span>SOTA summits</span></div>
+<div class="lg-st"><b>3 → 1</b><span>programs, one room</span></div>
+</div></div>
+<div class="lg-wrap">
+<section class="lg-find">
+<h2>Where are you <span>headed?</span></h2>
+<p>Type a name or a number: US-1277, FR-0098, GFF-0004, W4K/EC-001. Any country, any program.</p>
+<div class="lg-progs"><span class="lg-tag">POTA</span><span class="lg-tag wwff">WWFF</span><span class="lg-tag sota">SOTA</span></div>
+<form class="lg-form" id="lgForm"><div class="lg-qw"><input id="lgQ" autocomplete="off" placeholder="Start typing a park, area or summit…" aria-label="Park, WWFF area or summit"><div class="lg-sug" id="lgSug" role="listbox" hidden></div></div><button type="submit" data-keep-light>FIND IT</button></form>
+<button type="button" id="lgNear">📍 WHAT'S NEAR ME</button>
+<div id="lgLast"></div>
+<div id="lgPick"></div>
+</section>
+<div id="lgOut"></div>
+<a class="lg-feat" href="kpc-planner-us.html"><i>🧭</i><div><small>⭐ FEATURED</small><b>US Trip Planner</b><span>Plan a trip in any US state: parks along your route, official boundaries, places to stay and directions, saved for no signal.</span></div></a>
+<a class="lg-feat lg-ky" href="parks.html"><i>🐎</i><div><small>KENTUCKY?</small><b>Kentucky Parks</b><span>Every Kentucky park on one page, with the Kentucky map tools: Park Commander, the Kentucky Trip Planner, Grid &amp; County Lookup and the Park Checker.</span></div></a>
+<div class="lg-feat lg-note" id="lgNote"><i>📝</i><div><small>SHARE WHAT YOU KNOW</small><b>Been there? Share a park note.</b><span>Parking, the best operating spot, signal, bugs, gates and hours: your note helps the next activator. Any park, any state.</span>
+<div class="lg-nbtn"><button type="button" class="lg-nadd" id="lgNoteAdd" aria-expanded="false">✎ ADD A PARK NOTE</button><a class="lg-nread" href="kpc-park-notes-us.html">READ PARK NOTES ›</a></div>
+<div class="lg-nwhich" id="lgNoteWhich" hidden><span>Which park?</span><a href="kpc-park-notes.html#write">🐎 A KENTUCKY PARK</a><a href="kpc-park-notes-us.html#write">🗺 ANOTHER STATE</a></div></div></div>
+<script>/* Oct 26: ADD A PARK NOTE asks Kentucky or another state, then opens that Park Notes page ready to write (#write) */(function(){var b=document.getElementById("lgNoteAdd"),w=document.getElementById("lgNoteWhich");if(b&&w)b.onclick=function(){w.hidden=!w.hidden;b.setAttribute("aria-expanded",String(!w.hidden))}})();</script>
+<section class="lg-mine" id="lgMine">
+<h3>📄 My POTA file: load it once, every tool knows</h3>
+<p>Which parks have you already activated? Load your file from POTA here and the Park Tracker, Rarely Activated (hide mine), the Top 25 and the trip planners (NEW TO ME) all use it, for every state and country. It stays on this phone or computer.</p>
+<ol><li>Sign in at <a href="https://pota.app" target="_blank" rel="noopener">pota.app</a> and open <b>My Stats</b>.</li><li>In your <b>activated parks</b> list tap <b>⬇ EXPORT CSV</b> (you get activator_parks.csv).</li><li>Tap the button below and pick that file. Do it again every month or so.</li></ol>
+<label class="lg-mfile">📄 LOAD MY POTA FILE<input type="file" id="lgMineF" accept=".csv,text/csv" hidden></label>
+<div id="lgMineSt"></div>
+</section>
+<div class="lg-sun" id="lgSun"><span class="lg-sb">HF …</span><span>Loading today's conditions…</span></div>
+
+<section class="lg-sec" id="lgFind"><div class="lg-sh"><span class="lg-ic">🎯</span><div><h3>Find a place to activate</h3><p>Somewhere hunters will be glad to hear.</p></div></div><div class="lg-grid">
+<a class="lg-tool lg-s1" href="kpc-rare.html"><i>🔴</i><b>Rarely Activated Parks</b><span class="d">Parks that have hardly been on the air, and the ones never activated, on a map. Near me, and hide the ones I did.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s1" href="kpc-guide-top25.html"><i>🏆</i><b>Top 25 Low-Activity Parks</b><span class="d">The 25 parks with the fewest contacts and the 25 with the fewest activations, for any place.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s1" href="kpc-tracker.html"><i>🗺</i><b>Park Tracker</b><span class="d">Load your POTA My Stats file: every park you have activated and the ones still to go, by state, province or country.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s1" href="kpc-sota.html"><i>⛰</i><b>SOTA Summit Checker</b><span class="d">Find summits on a map, see if each one is on public or private land and who to ask for permission, and keep track of the ones you have activated or chased.</span><span class="lg-tags"><span class="lg-tag sota">SOTA</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s1" href="kpc-activations.html"><i>📋</i><b>Activation Board</b><span class="d">Who is heading out and when, and the parks hunters are asking for.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<div class="lg-tool lg-s1 lg-soon" role="note"><i>🧩</i><b>Park Overlap Finder</b><span class="d">Two or more parks whose boundaries may overlap. Coming soon.</span><span class="lg-warn">⚠️ Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">COMING SOON</span></div>
+<a class="lg-tool lg-s1" href="kpc-park-info.html"><i>🔎</i><b>Official Info Finder</b><span class="d">The official website and boundary for a park, WWFF area or summit, where one has been published.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+</div></section>
+
+<section class="lg-sec"><div class="lg-sh"><span class="lg-ic">🚗</span><div><h3>Plan the trip</h3><p>Where to go, where to sleep, what others found there.</p></div></div><div class="lg-grid">
+<a class="lg-tool lg-s2" href="kpc-planner-us.html"><i>🧭</i><b>US Trip Planner</b><span class="d">Plan a route through several parks and summits with the boundaries on the map.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s2" href="kpc-park-notes-us.html"><i>📝</i><b>Park Notes</b><span class="d">Tips from operators who have been there: where to park, where to set up, cell signal. Look up any park or summit (Kentucky ones open the Kentucky page).</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s2" href="kpc-park-sheet.html"><i>🖨</i><b>Printable Park Sheet</b><span class="d">One page to take along: QR codes, GPS, grid, activations and a log sheet. US parks add weather radio and places to stay.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s2" href="kpc-campgrounds.html"><i>⛺</i><b>Campgrounds &amp; Cabins</b><span class="d">Campgrounds and cabins in and around Kentucky’s parks. Rate the ones you stayed at, or add one we are missing.</span><span class="lg-tags"><span class="lg-tag">POTA</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
+</div></section>
+
+<section class="lg-sec"><div class="lg-sh"><span class="lg-ic">📍</span><div><h3>At the park</h3><p>Open these before you lose signal.</p></div></div><div class="lg-grid">
+<a class="lg-tool lg-s3" href="kpc-kit.html"><i>🧰</i><b>Activation Kit</b><span class="d">Weather, boundary map, other references at the spot and places to stay, on one screen. Saves for no signal.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s3" href="kpc-in-park.html"><i>✅</i><b>Am I in the Park?</b><span class="d">Your GPS against the park line, and which other parks you are in.</span><span class="lg-tags"><span class="lg-tag">POTA</span><span class="lg-tag wwff">WWFF</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s3" href="kpc-access-finder.html"><i>🅿️</i><b>Parking &amp; Access Finder</b><span class="d">Official parking, entrances, gates, boat ramps and trailheads, with directions to each.</span><span class="lg-tags"><span class="lg-tag">POTA</span><span class="lg-tag where">US + CANADA · KENTUCKY MOST COMPLETE</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s3" href="kpc-lookup.html"><i>🔢</i><b>Grid &amp; County Lookup</b><span class="d">Grid square, county and state (or province or country) for your spot, any park number or a tap on the map, with the nearest parks.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s3" href="kpc-spot-me.html"><i>📣</i><b>Spot Me</b><span class="d">Post your own spot, with a warning if someone is already close to your frequency.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s3" href="kpc-sota-az.html"><i>🏔</i><b>SOTA Activation Zone</b><span class="d">Are you within 82 ft (25 m) of the top? Saves the zone for no signal.</span><span class="lg-tags"><span class="lg-tag sota">SOTA</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
+</div></section>
+
+<section class="lg-sec"><div class="lg-sh"><span class="lg-ic">⛅</span><div><h3>Weather &amp; bands</h3><p>Is it a good day to go, and which band?</p></div></div><div class="lg-grid">
+<a class="lg-tool lg-s4" href="kpc-weather.html"><i>🌦</i><b>Field Weather</b><span class="d">Forecast, radar and lightning, plus warnings and the weather radio station.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s4" href="kpc-space-weather.html"><i>☀️</i><b>Radio Conditions &amp; Propagation</b><span class="d">Solar flux, Kp, band maps and what is open right now.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s4" href="kpc-band-plan.html"><i>📻</i><b>Band Plan</b><span class="d">Where each license class may operate, and where the modes live.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span><span class="lg-tag where">US ONLY</span></span><span class="go">OPEN ›</span></a>
+</div></section>
+<section class="lg-sec lg-bands"><div class="lg-sh"><span class="lg-ic">📡</span><div><h3>Which bands are open right now?</h3><p>Real signal reports, the day / night gray line and the solar numbers, so you can pick a band before you leave the truck. (Around where this device says you are; tap USE MY LOCATION inside.)</p></div></div><div id="kpc-bands" data-where="me"></div></section>
+
+<section class="lg-sec"><div class="lg-sh"><span class="lg-ic">🏛</span><div><h3>The program rooms</h3><p>Everything about one program: how it works, news, links and our guides.</p></div></div><div class="lg-grid">
+<a class="lg-tool" style="--acc:var(--lg-pota)" href="kpc-pota-room.html"><i>🌲</i><b>POTA Room</b><span class="d">Parks on the Air: parks, rules, awards and our Kentucky guide.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool" style="--acc:var(--lg-wwff)" href="kpc-wwff-room.html"><i>🦋</i><b>WWFF / KFF Room</b><span class="d">World Wide Flora &amp; Fauna and its US program, KFF.</span><span class="lg-tags"><span class="lg-tag wwff">WWFF</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool" style="--acc:var(--lg-sota)" href="kpc-sota-room.html"><i>⛰</i><b>SOTA Room</b><span class="d">Summits on the Air: summits, points and the activation zone.</span><span class="lg-tags"><span class="lg-tag sota">SOTA</span></span><span class="go">OPEN ›</span></a>
+</div></section>
+
+<section class="lg-sec"><div class="lg-sh"><span class="lg-ic">📋</span><div><h3>Rules &amp; getting started</h3><p>What counts, for each program.</p></div></div><div class="lg-grid">
+<a class="lg-tool lg-s6" href="kpc-rules-you-should-know.html"><i>⚖️</i><b>Rules You Should Know</b><span class="d">The rules that trip people up, in plain words.</span><span class="lg-tags"><span class="lg-tag all">ALL PROGRAMS</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s6" href="kpc-new-to-pota.html"><i>🌱</i><b>New to POTA? Start Here</b><span class="d">Your first activation, step by step.</span><span class="lg-tags"><span class="lg-tag">POTA</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s6" href="kpc-new-to-wwff.html"><i>🌱</i><b>New to WWFF / KFF? Start Here</b><span class="d">How WWFF differs from POTA.</span><span class="lg-tags"><span class="lg-tag wwff">WWFF</span></span><span class="go">OPEN ›</span></a>
+<a class="lg-tool lg-s6" href="kpc-new-to-sota.html"><i>🌱</i><b>New to SOTA? Start Here</b><span class="d">Summits, points and the activation zone.</span><span class="lg-tags"><span class="lg-tag sota">SOTA</span></span><span class="go">OPEN ›</span></a>
+</div>
+<p class="kpc-info-line">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+<p class="lg-key">Tags: <span class="lg-tag">POTA</span> <span class="lg-tag wwff">WWFF</span> <span class="lg-tag sota">SOTA</span> = the programs a tool works for · <span class="lg-tag all">ALL PROGRAMS</span> = all three · <span class="lg-tag where">US ONLY</span> / <span class="lg-tag where">US + CANADA</span> = where the tool works. No tag = it works everywhere.</p>
+</section>
+</div>
+</div>
+<div id="kpc-rules"></div><script src="kpc-rules-card.js?v=20261018a"></script>
+<script>
+/* Oct 26: Happening Now = the shared Happening Now page (kpc-live.html?embed=1) under the Lounge tab strip (kpc-lounge-tabs.js);
+   #live shows it, no hash shows the TOOLS. It follows the viewer's location (Kentucky until a location is set). */
+(function(){var L=document.getElementById('lgLive'),O=document.getElementById('lgTools');
+ function go(){var live=location.hash==='#live';L.hidden=!live;O.hidden=live;
+  if(live&&!L.firstChild)L.innerHTML='<iframe src="kpc-live.html?embed=1" title="Happening Now" loading="lazy"></iframe>';}
+ addEventListener('hashchange',go);
+ window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(+d.kpcLiveH>0&&L.querySelector('iframe'))L.querySelector('iframe').style.height=Math.max(600,+d.kpcLiveH)+'px'});
+ go();})();
+</script>
+</main>
+@@FOOTER@@
+<script src="kpc-bounds.js?v=20261205a" defer></script>
+<script src="kpc-my-parks.js?v=20261024a" defer></script>
+<script src="kpc-closures.js?v=20261027b6" defer></script>
+<script src="kpc-facilities.js?v=20261025b" defer></script>
+<script src="kpc-lounge.js?v=20261027v" defer></script><script src="kpc-cx.js?v=20261017c" defer></script><link rel="stylesheet" href="kpc-band-maps.css"><script src="kpc-band-maps.js?v=20261111a" defer></script>

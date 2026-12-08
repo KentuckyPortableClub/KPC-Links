@@ -1,0 +1,20 @@
+# Known failures of KPC-Links main, read by .github/scripts/kpc_full_suite.py (the handoff gate).
+# A failure listed here does not fail the gate; anything else does. A listed test that now PASSES fails the gate (stale baseline): remove its line.
+# One entry per line: a test path (tests/test_x.py) or selftest:<script path>.
+# Rebuilt 2026-11-16 on main 63217e7c (two full runs, identical): these 6 fail there; nothing else does.
+# Taken out 2026-11-16: test_ky_brandon_slash_nov6, test_map_alias_join_nov10, test_planner_answer_key_nov10, test_us_planner_ky_outlines_nov10,
+# test_weekly_batch_nov9 (they read data/ky-answer-key.json, which the KY key bot rebuilt correctly on Nov 15; they pass on main now, and a
+# future fail there is a real KY key regression, not noise) and test_maprep_state_search_fast_nov8 (fixed on 2026-11-16).
+# Moved 2026-11-16 (handoff item 6) to the data-check group (tests/data-check.txt, run with --group data): test_mystery_joins_nov11,
+# test_world_fr_patrinat_overrides_nov11, test_world_fr_patrinat_layers_nov11, test_trail_join_guard_nov11, test_tracts_nov7.
+# Do not list a test here only because it fails on an older base or without DATA: compare the INPUTS line of the two reports first.
+tests/test_loaders_released_ca_ky_nov11.py       # 2026-11-16: released ky-usace parts / ky-overlaps / trail line differ from the working files until the next KY release (owner's)
+# 2026-11-20 (Fable, merge of #308 over #309): the 25 lines #309 added for tests that fail only where a package is missing (cv2, openpyxl, pyshp) or that #308 repaired are taken out;
+# all of them pass on a machine with those packages (run 20 Nov, Python 3.13). Install the packages before the gate; never list a test here for a missing package.
+# Added 2026-11-20 (job 7, gate on main f3e6636dc, python3.12 and 3.13, DATA and KPC_DATA set): these fail because the code or data is wrong, not the test.
+tests/test_area_tables_nov12.py                  # 2026-11-20: D6 leftovers moved to area-tables.json; remaining FAIL is pre-existing drift vs OLD 2cd7aa0 (US XS list and OLD vs NEW builders), not a table still in a rule file
+# Taken out 2026-11-20 (job 11): test_keys_store_mode_nov16 and test_nextround_hidden_failures_nov5. The held-copies upload
+# is its own step and does not run in store mode, the bare warning echo records the line, and the || true on the copy is marked # ok.
+tests/test_pota_door_nov16.py                    # 2026-11-20: code wrong: the logger-beta copy of app 0.9.15 (#282) brought 2 direct api.pota.app calls into logger-beta/kpc-log.js
+tests/test_pin_outlines_parts_nov11.py           # 2026-11-20: data wrong: working outline files and the keys disagree on pin / approximate grades; wants the next outline save, not a test change
+tests/test_us_outlines_vs_live_nov13.py          # 2026-11-20: data wrong: working US outlines still hold parks the Nov 13 check says are gone, and AK's count moved; wants the next outline save

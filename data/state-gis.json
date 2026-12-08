@@ -1,0 +1,3743 @@
+{
+ "when": "2026-10-24",
+ "note": "Curated from data/state-gis-found.json (State GIS layer scan). agency = on the state's own server; agol = the agency's account on ArcGIS Online. KY uses its own KYL list in kpc-maprep.js.",
+ "what_note": "D11 (owner, 17 Nov 2026): 'what' says what each layer is: owned = land the agency owns or manages; designation = a line drawn by a law or a plan (monument, ACEC, heritage area, legal / approved boundary), which may hold other people's land; water = lake / reservoir surfaces; register = a list of places (NRHP, historic places); compilation = many owners' lands gathered by one office. This file is a US key rule file (kpc_key_freeze RULE_FILES['us-key']); the labels change no join until a rule reads them (T5 / D3 / D4).",
+ "states": {
+  "AK": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Alaska State Parks (DNR)",
+    "nm": "PARKNAME",
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/MapServer/2",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "designation",
+    "ag": "Alaska Department of Natural Resources",
+    "nm": "LDA_NAME_1",
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/SurfaceClassification_LegislativelyDesignatedAreas/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Alaska DNR Division of Forestry (Alaska DNR AGOL org)",
+    "nm": "forestname",
+    "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/State_Forest_Boundary_Public_View_2/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 1 of 13"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Alaska DNR State Parks (park boundaries)",
+    "nm": "PARKNAME",
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/FeatureServer/2",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Alaska DNR, Division of Parks & Outdoor Recreation (credit: Alaska Department of Natural Resources)",
+    "host": "agency",
+    "nm": "PARKNAME",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "157 state park units incl. State Recreation Sites (HT-19)",
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/DPOR/Park_Boundary_Facility/MapServer/2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-12679"
+   }
+  ],
+  "AR": [
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Arkansas Natural Heritage Commission",
+    "nm": "maname",
+    "url": "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Boundaries/FeatureServer/21",
+    "ds": "Natural Area",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Arkansas State Parks",
+    "nm": "name",
+    "url": "https://gis.ardot.gov/hosting/rest/services/Hosted/StateParks/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "water",
+    "ag": "Arkansas Game and Fish Commission (AGOL org 5bMc8SlGDYGINZr5)",
+    "nm": "fisheries_name",
+    "url": "https://services.arcgis.com/5bMc8SlGDYGINZr5/arcgis/rest/services/lakes/FeatureServer/11",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 6 of 9",
+    "water": 1
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1122)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for AR."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (113)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgidd; the keeper saves them for AR."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (94)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NV (a park across the state line). Same address, so the prefix stays sgnvg; the keeper saves them for AR."
+   }
+  ],
+  "CA": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "California Department of Fish & Wildlife",
+    "nm": "PROP_NAME",
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds3077_fpu/FeatureServer/0",
+    "web": "LINK",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "California State Parks",
+    "nm": "UNITNAME",
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/ParkBoundaries/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "designation",
+    "ag": "US Fish and Wildlife Service (approved boundary)",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWSApproved_Authoritative/FeatureServer/0",
+    "host": "agency",
+    "where": "ORGCODE IN (41570,22560)",
+    "note": "FWS approved acquisition boundary, only Merritt Island + Imperial (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "California Department of Fish and Wildlife (credit: CDFW, BIOS ds3092)",
+    "host": "agol",
+    "nm": "Name",
+    "where": "Name NOT LIKE '%Easement%'",
+    "lic": "not-a-survey disclaimer, no use limits",
+    "read": "2026-10-28",
+    "note": "1,862 CDFW owned + operated lands (ecological reserves, wildlife areas); conservation easements left out (private land)",
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds3092_fpu/FeatureServer/0"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "BLM CA Recreation Polygons",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/caarcgis/rest/services/Recreation/BLM_CA_RECS/FeatureServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-10402"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('RORI', 'CECH')",
+    "note": "2026-11-11 (KPC owner, 2026-11-11): saved copy only (no live read). Wires the NPS admin boundary hand file for US-0754 (RORI) and US-0915 (CECH); the existing overrides (sgakd1159, sgakd1220) never took effect because this layer was listed only for AK CO HI MA NE NY OH PA RI SD. Takes effect when hand-US-CA.sgakd.geojson.gz is merged into the saved copy. Owner answer: keep this wiring (saved copies only) and add CECH; owner chat 2026-11-11 21:16 CT, OWNER-ANSWERS-nov11.md item 4."
+   }
+  ],
+  "CO": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Colorado Parks & Wildlife",
+    "nm": "PropName",
+    "url": "https://gis.colorado.gov/public/rest/services/OIT/Colorado_State_Basemap/MapServer/30",
+    "ds": "State Wildlife Area",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Colorado Parks & Wildlife",
+    "nm": "PropName",
+    "url": "https://gis.colorado.gov/public/rest/services/OIT/Colorado_State_Basemap/MapServer/41",
+    "ds": "State Park",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Colorado Parks & Wildlife (CPW AGOL org ttNGmDvKQA7oeDQ3)",
+    "nm": "PropName",
+    "url": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWAdminData/FeatureServer/5",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 2 of 3"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Colorado Parks and Wildlife (credit: CPW GIS Unit, CPW Real Estate Unit)",
+    "host": "agency",
+    "nm": "PropName",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "386 State Wildlife Areas + State Parks, 2026 (HT-26); names carry SWA / SP",
+    "url": "https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Bureau of Land Management, Colorado (recreation sites)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/coarcgis/rest/services/recreation/BLM_Colorado_Recreation_for_HUB/FeatureServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 3 sheet parks"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (65)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgidd; the keeper saves them for CO."
+   }
+  ],
+  "DE": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Delaware DNREC",
+    "nm": "NAME",
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Society/DE_State_Lands/FeatureServer/0",
+    "web": "WEBSITE",
+    "host": "agency"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Delaware Forest Service",
+    "nm": "LABEL",
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Biota/DE_Forestry/FeatureServer/0",
+    "ds": "State Forest",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Delaware Fish & Wildlife (DNREC)",
+    "nm": "AREA_NAME",
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/17",
+    "ds": "Wildlife Area",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Delaware nature preserves (DNREC)",
+    "nm": "NAME",
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/8",
+    "host": "agency",
+    "note": "lead Oct 24 (tested on DE's test server, same service as layer 17 here)"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Delaware public protected lands (DNREC)",
+    "nm": "NAME",
+    "web": "WEB_ADDRESSES",
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/11",
+    "host": "agency",
+    "note": "lead Oct 24 (tested on DE's test server, same service as layer 17 here)"
+   }
+  ],
+  "FL": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Florida State Parks (DEP)",
+    "nm": "SITE_NAME",
+    "url": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0",
+    "web": "URL",
+    "host": "agency"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Florida Forest Service",
+    "nm": "DOF_NAME",
+    "url": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/Florida_State_Forests/FeatureServer/0",
+    "web": "WEBSITE",
+    "ds": "State Forest",
+    "host": "agol",
+    "note": "Nov 11 (KPC owner, 2026-11-11): name field DOF_NAME (LABEL is a number); OUT PARCEL rows dropped and parcels dissolved by forest in the checked hand file"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Suwannee River Water Management District",
+    "nm": "TRACT_NAME",
+    "url": "https://services1.arcgis.com/59dBAbzYnRk8johU/arcgis/rest/services/SRWMD_LM_Ownership/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "St. Johns River Water Management District",
+    "nm": "CONSERVATION_AREA",
+    "url": "https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/SJRWMD_Management_Area_viewLayer/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Florida DEP Division of State Lands",
+    "nm": "PROJECT_NAME",
+    "url": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "FWC",
+    "nm": "NAME",
+    "url": "https://gis.myfwc.com/mapping/rest/services/Open_Data/Wildlife_Management_Areas_Florida/MapServer/1",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 2 of 2"
+   },
+   {
+    "kind": "wild",
+    "what": "designation",
+    "ag": "US Fish and Wildlife Service (approved boundary)",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWSApproved_Authoritative/FeatureServer/0",
+    "host": "agency",
+    "where": "ORGCODE IN (41570,22560)",
+    "note": "FWS approved acquisition boundary, only Merritt Island + Imperial (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (894)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for FL."
+   }
+  ],
+  "GA": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Georgia DNR Wildlife Resources Division",
+    "nm": "PropName",
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/Georgia_Licenses_by_District/FeatureServer/9",
+    "web": "Website",
+    "ds": "WMA",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Georgia State Parks (DNR)",
+    "nm": "PropName",
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/ArcGIS/rest/services/State_Parks_Boundary/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Georgia DNR Wildlife Resources Division (GA DNR AGOL org)",
+    "nm": "PropName",
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/WRD_WMA_Public/FeatureServer/14",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 2 of 3"
+   },
+   {
+    "kind": "forest",
+    "what": "designation",
+    "ag": "BdyDesg_LSRS_SpecialInterestManagementArea",
+    "nm": "areaname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SpecialInterestManagementArea_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-4649"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "National_Heritage_Areas_Updated2023",
+    "nm": "RESNAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Heritage_Areas_Updated2023/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-7139"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Georgia DNR Lands (UGA ITOS conservation framework)",
+    "nm": "NAME",
+    "url": "https://maps.itos.uga.edu/arcgis/rest/services/FrameWork/Conservation/FeatureServer/0",
+    "host": "agency",
+    "note": "KPC owner, 2026-11-11: allowed host (robots.txt 404), read by the bot"
+   }
+  ],
+  "HI": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Hawaii Division of State Parks (DLNR)",
+    "nm": "name",
+    "url": "https://geodata.hawaii.gov/arcgis/rest/services/Infrastructure/MapServer/16",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Hawaii DLNR reserves (DOFAW)",
+    "nm": "name",
+    "url": "https://geodata.hawaii.gov/arcgis/rest/services/Terrestrial/MapServer/1",
+    "web": "linktowebpage",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Hawaii State Parks (DLNR)",
+    "nm": "NAME",
+    "url": "https://services.arcgis.com/HQ0xoN0EzDPBOEci/ArcGIS/rest/services/State_Park_Boundaries/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (395518,400944)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in HI were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-10921, US-10922. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   }
+  ],
+  "IA": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Iowa DNR",
+    "nm": "AREA_NAME",
+    "url": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks/MapServer/9",
+    "web": "Atlas_Link",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Iowa DNR",
+    "nm": "NAME",
+    "url": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks_Trails/MapServer/2",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Iowa DNR",
+    "nm": "NAME",
+    "url": "https://programs.iowadnr.gov/geospatial/rest/services/Boundaries/Public_Lands/MapServer/0",
+    "host": "agency",
+    "note": "Public Lands Used for Conservation and Recreation in Iowa (5,439 areas; on Iowa Geodata). Reachable from GitHub Oct 25 2026 (earlier 403 was temporary). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Iowa DNR (credit: Iowa Department of Natural Resources)",
+    "host": "agency",
+    "nm": "NameUnit",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "326 public area boundaries (state parks, forests, wildlife and access areas; names carry the type word)",
+    "url": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks/MapServer/10"
+   }
+  ],
+  "ID": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Idaho Fish & Game",
+    "nm": "Name",
+    "url": "https://services.arcgis.com/FjJI5xHF2dUPVrgK/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/0",
+    "ds": "WMA",
+    "host": "agol"
+   },
+   {
+    "kind": "land",
+    "what": "water",
+    "ag": "Idaho Department of Fish and Game (Hydrography Public, Lakes and Reservoirs; owner idahofishandgame)",
+    "nm": "NAME",
+    "url": "https://services.arcgis.com/FjJI5xHF2dUPVrgK/arcgis/rest/services/Hydrography_Public/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 51 of 52",
+    "water": 1
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Idaho recreation area polygons (76)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/idarcgis/rest/services/recreation/BLM_ID_Recreation_Area_Poly/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Nov 1, by layer)); park US-4477"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-2236"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1186)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for ID."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (41,45,81)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NV (a park across the state line). Same address, so the prefix stays sgnvg; the keeper saves them for ID."
+   }
+  ],
+  "IN": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Indiana DNR",
+    "nm": "unitname",
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Indiana DNR Nature Preserves (credit: IN DNR, IN Natural Heritage Data Center, IN State Land Office)",
+    "host": "agency",
+    "nm": "unitname",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "196 managed nature preserves (HT-10); access_ CLOSED/RESTRICTED kept as a note for rule 10",
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_NaturePreserves/FeatureServer/0"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Indiana DNR + INHD (all managed lands)",
+    "nm": "unitname",
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLandsAll_DNR_INHD_IN_SP/FeatureServer/0",
+    "host": "agency",
+    "lic": "Indiana open data",
+    "note": "Oct 30 9:00 AM chat 2: put BACK. The traced build (run 41065824040) proved the 5 state recreation areas are NOT in ManagedLands_DNR_Open; only this service has them (chat 8 + look-up 2-in-managedlandsall). 9:35 AM: unitname alone does not carry the SRA names (trace run 41067678846, 1986 records, none named so): read subunit as the second name.",
+    "nm2": "subunit"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-IN.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "KS": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Kansas Wildlife & Parks (state park areas, KDOT GIS)",
+    "nm": "Description",
+    "url": "https://kanplan.ksdot.gov/arcgis_web_adaptor/rest/services/Boundaries/State_Park_Area/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "KDWPT (owner jjones_KDWPT)",
+    "nm": "Label_Name",
+    "url": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/KDWPT_Wildlife_Areas/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 14 of 38"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "KDWPT (owner jjones_KDWPT; KS Natural Heritage Inventory compilation)",
+    "nm": "Unit_Name",
+    "url": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/protected_areas/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 3 of 24",
+    "where": "Owner LIKE 'Kansas Department of Wildlife%' OR Manager LIKE 'Kansas Department of Wildlife%'"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (400284)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in KS were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-9190. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-KS.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "LA": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Louisiana Department of Wildlife & Fisheries",
+    "nm": "NAME",
+    "url": "https://services1.arcgis.com/6euNCaGPCgCzgAVF/arcgis/rest/services/LDWF_WMA_Refuge/FeatureServer/0",
+    "web": "Link",
+    "ds": "WMA",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "LDWF (owner LDWF_ArcGIS1), Sep 2025 edition",
+    "nm": "Name_Short",
+    "url": "https://services1.arcgis.com/6euNCaGPCgCzgAVF/arcgis/rest/services/LOE_LDWF_WMAs_09262025_WGS84_WMAS/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 7 of 13"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Louisiana Dept. of Wildlife and Fisheries (WMAs, refuges, conservation areas 2024)",
+    "nm": "NAME",
+    "url": "https://services1.arcgis.com/6euNCaGPCgCzgAVF/arcgis/rest/services/LDWF_WMAs_Refuges_Conservation_Areas_04262024/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 3 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1143)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for LA."
+   }
+  ],
+  "MI": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Michigan DNR Parks & Recreation",
+    "nm": "Facility",
+    "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRManagementBoundariesOPENDATA/FeatureServer/8",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Michigan Department of Natural Resources (AGOL owner MichiganDNR)",
+    "nm": "OfficialWLDProjectAreaName",
+    "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRWILDLandsOPENDATA/FeatureServer/2",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 23 of 52"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Michigan State Park Boundaries",
+    "nm": "FACILITY",
+    "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-1519"
+   }
+  ],
+  "MN": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Minnesota DNR",
+    "nm": "name",
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_wildlife_mgmt_areas_pub/FeatureServer/0",
+    "ds": "WMA",
+    "host": "agency"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Minnesota DNR",
+    "nm": "name",
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_state_forest/FeatureServer/4",
+    "ds": "State Forest",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Minnesota DNR",
+    "nm": "unit_name",
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_scientific_and_nat_areas/FeatureServer/4",
+    "ds": "Scientific and Natural Area",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Minnesota State Parks (DNR)",
+    "nm": "AREA_NAME",
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/ArcGIS/rest/services/MN_State_Parks_and_Recreation_Areas/FeatureServer/2",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Minnesota DNR (state land admin: parks and trails)",
+    "nm": "mgtprjname",
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/plan_stateland_dnr/FeatureServer/10",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 17 outline-less parks"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "DNR Management Units",
+    "nm": "UNIT_NAME",
+    "url": "https://apps.bwsr.state.mn.us/arcgis/rest/services/DNR_Management_Units/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-10720"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "FWSBoundaries",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-0367"
+   }
+  ],
+  "MS": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-MS.sgide (person download, saved copies only host); plus per-project dissolves (Arkabutla, Grenada, Sardis, Enid, Okatibbee) as approximate lake-project outlines; MS had no state GIS rows before"
+   }
+  ],
+  "MT": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Montana Fish, Wildlife & Parks",
+    "nm": "NAME",
+    "url": "https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services/FWPLND_STATEPARKS/FeatureServer/0",
+    "web": "WEB_PAGE",
+    "ds": "State Park",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Montana Fish, Wildlife & Parks",
+    "nm": "NAME",
+    "url": "https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services/FWPLND_WMA/FeatureServer/0",
+    "web": "WEB_PAGE",
+    "ds": "Wildlife Management Area",
+    "host": "agol"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Montana Fish, Wildlife & Parks",
+    "nm": "NAME",
+    "url": "https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services/FWPLND_FAS/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 2 of 3"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Managed Areas",
+    "nm": "MANAME",
+    "url": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_administrative_boundaries_map_v1/MapServer/70",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-03: chat 11 YES (auto (T1 map-match STRONG)); park US-11215"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Montana Fish, Wildlife & Parks (state park boundaries)",
+    "nm": "NAME",
+    "url": "https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd/fwpLands/MapServer/5",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks sheet: fwpLands service"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Montana Fish, Wildlife & Parks (fishing access site boundaries)",
+    "nm": "NAME",
+    "url": "https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd/fwpLands/MapServer/2",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 2 sheet parks"
+   }
+  ],
+  "ND": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "North Dakota Game & Fish",
+    "nm": "Unit_Name",
+    "url": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_Wildlife_Management_Areas/FeatureServer/0",
+    "ds": "WMA",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "North Dakota Parks & Recreation",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_State_Parks/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "North Dakota Parks and Recreation Department (credit)",
+    "host": "agol",
+    "nm": "Name",
+    "lic": "item credit line only",
+    "read": "2026-10-28",
+    "note": "39 NDPRD properties (the NDGISHUB copy has 21)",
+    "url": "https://services3.arcgis.com/G9FKQ0xH9VagrUos/arcgis/rest/services/NDPRD_Boundaries/FeatureServer/0"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "North Dakota Forest Service (via ND Dept of Mineral Resources server)",
+    "nm": "DESCRIPTION",
+    "url": "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/State_Forest/MapServer/0",
+    "host": "agency",
+    "lic": "none stated (HQ Oct 29 11:27 AM: use, credit the agency)",
+    "note": "chat 9 probe Oct 29 (27 records, name in DESCRIPTION); added by chat 2 for the 5 ND state forests"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (379041,379181,383579,400132,400204)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in ND were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-8532, US-8559, US-8555, US-8536, US-8544. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-ND.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "NJ": [
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "New Jersey DEP (Natural Lands Trust preserves)",
+    "nm": "FACILITY",
+    "url": "https://mapsdep.nj.gov/arcgis/rest/services/Applications/DEP_NLT/MapServer/1",
+    "web": "AGENCY_URL",
+    "ds": "Preserve",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "New Jersey DEP (state-owned open space)",
+    "nm": "FEATURE_NAME",
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/ArcGIS/rest/services/Open_Space__State_Owned__Generalized_h/FeatureServer/67",
+    "host": "agency"
+   }
+  ],
+  "NM": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "New Mexico Department of Game & Fish",
+    "nm": "NAME",
+    "url": "https://services2.arcgis.com/CjbW1bVhK4dB3WOa/arcgis/rest/services/State_Game_Commission_Lands_view/FeatureServer/6",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "NM EMNRD State Parks data, hosted in the State of New Mexico Mapping Community AGOL org",
+    "nm": "Name",
+    "url": "https://services7.arcgis.com/fdxAYNZ9OCyQZXdN/arcgis/rest/services/NM_State_Parks/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 3 of 3; uploaded by a contractor account inside the state of New Mexico ArcGIS org"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "BLM Natl Recreation Site Polygons",
+    "nm": "FET_NAME",
+    "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_Recreation_Site_Polygons/FeatureServer/2",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-12593"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (20)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgidd; the keeper saves them for NM."
+   }
+  ],
+  "NV": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Nevada Department of Wildlife",
+    "nm": "LandName",
+    "url": "https://services.arcgis.com/RyxlXSfFi87rAosq/arcgis/rest/services/Wildlife_Management_Areas/FeatureServer/0",
+    "ds": "WMA",
+    "host": "agol"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Nevada outdoor recreation areas (NV Division of State Parks SCORP, DCNR server)",
+    "nm": "name",
+    "url": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
+    "host": "agency",
+    "own": "ownership",
+    "note": "lead Oct 24, tested from GitHub Oct 25 (Berlin-Ichthyosaur SP found)"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Nevada Division of State Parks (AGOL org owner NDSP_1PARK; copyright Nevada Division of State Lands; UsingAgenc NDSP)",
+    "nm": "LandName",
+    "url": "https://services7.arcgis.com/5hLFVlePaucIMGhw/arcgis/rest/services/VS_Boundary_Map_2_WFL1/FeatureServer/2",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 1 of 9"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Nevada (SCORP recreation areas)",
+    "nm": "name",
+    "url": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 4 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Nevada Division of State Parks (credit: State of Nevada, DCNR, Nevada Division of State Lands, Nevada Division of State Parks)",
+    "host": "agency",
+    "nm": "landname",
+    "lic": "item terms: illustrative only, not a survey, no liability (no use limits); updated through 2026-01-23",
+    "read": "2026-10-28",
+    "note": "30 state parks, historic state monuments + rec areas (HT-11)",
+    "url": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Nevada national monuments + NCAs",
+    "nm": "NLCS_NAME",
+    "url": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_National_Landscape_Conservation_System/BLM_NV_National_Monument_National_Conservation_Area/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-4391"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "ACEC Designated Polygons",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/natl/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-07: chat 11 YES (chat 11 (Oct 31)); park US-13178"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Bureau of Land Management, Nevada (wild horse and burro herd management areas)",
+    "nm": "HMA_NAME",
+    "url": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_Wild_Horse_Burro/BLM_NV_Wild_Horse_and_Burro_Herd_Management_Areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 25 sheet parks (BLM Herd Management Areas)"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (397680)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in NV were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-13251. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Nevada Department of Wildlife wildlife management areas (NDOWWMAs)",
+    "nm": "WMA_NAME",
+    "url": "https://services.arcgis.com/RyxlXSfFi87rAosq/ArcGIS/rest/services/NDOWWMAs/FeatureServer/0",
+    "host": "agol",
+    "note": "Nov 10: saved-copy only host (no live read); the records come from a checked hand file on the boundary-cache release"
+   },
+   {
+    "kind": "points",
+    "what": "owned",
+    "geom": "point",
+    "ag": "Nevada Department of Wildlife fish hatchery locations",
+    "pnm": "name",
+    "url": "https://services.arcgis.com/RyxlXSfFi87rAosq/arcgis/rest/services/Nevada_Department_of_Wildlife_Fish_Hatchery_Locations/FeatureServer/0",
+    "host": "agol",
+    "note": "Nov 10: POINTS (no outline): no \"nm\", so the outline key skips it; kept in the table for the point tier. Saved-copy only host; the records are a checked hand file"
+   }
+  ],
+  "NY": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "New York State DEC",
+    "nm": "FACILITY",
+    "url": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/ArcGIS/rest/services/NYS_DEC_Lands/FeatureServer/0",
+    "web": "URL",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "New York State Parks",
+    "nm": "Name",
+    "url": "https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/NYS_Park_Polygons/FeatureServer/0",
+    "host": "agol",
+    "nm2": "Label",
+    "note": "Oct 28 chat 9: Label = the full name with its type word ('Thompsons Lake State Park'); Name drops it."
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "NYS Adirondack Park Agency (Adirondack Park boundary polygon)",
+    "name": "Adirondack Park",
+    "prefix": "sgnyc",
+    "url": "https://services2.arcgis.com/8krRUWgifzA4cgL3/ArcGIS/rest/services/BluelinePolygon/FeatureServer/0",
+    "host": "agol",
+    "note": "KPC owner, 2026-11-25 (round 14): the APA's own POLYGON layer 'Adirondack Park Boundary Polygon' (1 record, no name field: the fixed name above). Was the Blue Line LINE layer (AdirondackParkBoundary, 107 segments, no ids), which joined as 'sgnycNone'"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "NYS DEC (Catskill Park boundary)",
+    "nm": "NAME",
+    "url": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Catskill_Park_Boundary/FeatureServer/0",
+    "host": "agol",
+    "note": "KPC owner, 2026-11-11: checked hand file (person download, saved copies only host); one polygon, NAME set to Catskill Park (the layer has no name field)"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "National_Heritage_Areas_Updated2023",
+    "nm": "RESNAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Heritage_Areas_Updated2023/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (34)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for GA (a park across the state line). Same address, so the prefix stays sggae; the keeper saves them for NY."
+   }
+  ],
+  "OK": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Oklahoma State Parks (ODOT GIS)",
+    "nm": "PARK_NAME",
+    "url": "https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services/OklahomaRecreationalAreas/FeatureServer/3",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Oklahoma Department of Wildlife Conservation (ODOT GIS)",
+    "nm": "NAME",
+    "url": "https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services/OklahomaRecreationalAreas/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "ODWC (owner ODWC_GIS)",
+    "nm": "SHORTNAME",
+    "url": "https://services1.arcgis.com/jRf8jjFwxedITdFe/arcgis/rest/services/Public_WMA_Boundaries/FeatureServer/1",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 1 of 12"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (386929,387660,400282,400286)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in OK were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-11778, US-0822, US-6336, US-6335. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-OK.sgide (person download, saved copies only host); its matches to National Wildlife Refuges are left out of the master outlines"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "FWSBoundaries",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (979)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for MN (a park across the state line). Same address, so the prefix stays sgmng; the keeper saves them for OK."
+   }
+  ],
+  "OR": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Oregon Parks & Recreation Department",
+    "nm": "NAME",
+    "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Oregon Parks and Recreation Department (AGOL owner orstateparks)",
+    "nm": "FULL_NAME",
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OPRD_Rec_Parks_view/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 1 of 5"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Oregon Department of Fish and Wildlife (AGOL owner ODFW_AGO)",
+    "nm": "AreaName",
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/ODFW_Wildlife_Areas/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 1 of 25"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "State of Oregon (all state owned and managed lands)",
+    "nm": "NAME",
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/All_State_Owned_and_Managed_Lands/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 8 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "State of Oregon (Oregon parklands)",
+    "nm": "PARK_NAME",
+    "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 3 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Oregon/Washington recreation management areas (2,188)",
+    "nm": "RMA_NAME",
+    "url": "https://gis.blm.gov/orarcgis/rest/services/Recreation/BLM_OR_Recreation_Management_Areas/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "wild",
+    "what": "designation",
+    "ag": "Bureau of Land Management, Oregon State Office (wild and scenic river corridors)",
+    "nm": "WSR_NAME",
+    "url": "https://gis.blm.gov/orarcgis/rest/services/Administrative/BLM_OR_Wild_and_Scenic_River_Corridor/MapServer/3",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 3 sheet parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-OR.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1189)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for OR."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (148)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgidd; the keeper saves them for OR."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (69)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NV (a park across the state line). Same address, so the prefix stays sgnvg; the keeper saves them for OR."
+   }
+  ],
+  "PA": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Pennsylvania DCNR Bureau of State Parks",
+    "nm": "PARK_NAME",
+    "url": "https://www.gis.dcnr.pa.gov/agsprod/rest/services/Parks/State_Parks/MapServer/9",
+    "web": "WEBLINK",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Pennsylvania State Parks (DCNR)",
+    "nm": "StParkName",
+    "url": "https://conservationexplorer.dcnr.pa.gov/arcgis/rest/services/PA_Public/State_Parks/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Pennsylvania Game Commission (PGC AGOL org k8yxvICm95iIFicb)",
+    "nm": "sgl_name",
+    "url": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/State_Game_Lands_Boundaries/FeatureServer/300",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 1 of 1"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "PA DCNR Bureau of State Parks (credit)",
+    "host": "agency",
+    "nm": "NAME",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "23 natural areas inside state parks (HT-24; layered on state park land)",
+    "url": "https://gis.dcnr.pa.gov/agsprod/rest/services/StateParks/BSP_StateParksNaturalAreas/MapServer/0"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "State Forests",
+    "nm": "SF_Name",
+    "url": "https://www.gis.dcnr.pa.gov/agsprod/rest/services/BOF/State_Forests/MapServer/4",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-5472"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "FWSBoundaries",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (732)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for MN (a park across the state line). Same address, so the prefix stays sgmng; the keeper saves them for PA."
+   }
+  ],
+  "RI": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Rhode Island DEM",
+    "nm": "NAME",
+    "url": "https://risegis.ri.gov/hosting/rest/services/RIDEM/State_Conservation_Land/MapServer/0",
+    "web": "SurvURL",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Rhode Island DEM",
+    "nm": "NAME",
+    "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/ArcGIS/rest/services/ENV_Conservation_Lands_State_spf/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Rhode Island DEM (state conservation land)",
+    "nm": "NAME",
+    "url": "https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   }
+  ],
+  "TN": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Tennessee State Parks (TDEC)",
+    "nm": "PARK_NAME",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TN_State_Parks_Boundaries/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Tennessee State Natural Areas (TDEC)",
+    "nm": "SITE_NAME",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TN_State_Natural_Area_Boundaries_(Public_View)/FeatureServer/0",
+    "ds": "State Natural Area",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Tennessee Wildlife Resources Agency",
+    "nm": "NAME",
+    "url": "https://services3.arcgis.com/PWXNAH2YKmZY7lBq/arcgis/rest/services/Hunting_Allowed/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Tennessee Department of Agriculture, Division of Forestry",
+    "nm": "StateForestName",
+    "url": "https://services.arcgis.com/lvPBAGXeSupVUvx2/arcgis/rest/services/Tennessee_State_Forest_Boundaries/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Tennessee Wildlife Resources Agency lands, published by TN Dept of Environment and Conservation (TDEC AGOL org) in Tennessee State and Federal Lands map",
+    "nm": "NAME",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Tennessee_State_and_Federal_Lands_WFL1/FeatureServer/49",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 4 of 11"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Tennessee Department of Environment and Conservation (TDEC public lands)",
+    "nm": "NAME_1",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TDEC_Public_Lands/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 11 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Tennessee State Parks (TDEC state park boundaries)",
+    "nm": "PRIMARY_NAME__LONG_",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TNStatePark_boundaries/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 5 outline-less parks"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Tennessee Natural Areas (TDEC, non-state-park natural areas)",
+    "nm": "NaturalAreaName",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Non_State_Park_Natural_Areas_June_2023/FeatureServer/10",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 5 outline-less parks"
+   },
+   {
+    "ag": "Tennessee Wildlife Resources Agency (credit: TWRA)",
+    "host": "agency",
+    "kind": "wild",
+    "what": "owned",
+    "nm": "NAME",
+    "own": "OWNERSHIP",
+    "lic": "credit only, no use limits (HQ Oct 27 ruling): TWRA",
+    "read": "2026-10-27",
+    "note": "228 areas; OWNERSHIP + OWNCODE = rule 14 (federal-owned WMAs are SE-1: NOT SURE)",
+    "url": "https://tnmap.tn.gov/arcgis/rest/services/ENVIRONMENTAL/TWRA/MapServer/3"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Tennessee Department of Environment and Conservation (State Park Boundaries, Public View; multi-site parks dissolved)",
+    "nm": "PRIMARY_NAME__LONG_",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/State_Park_Boundaries_Primary_March_2024_view2/FeatureServer/331",
+    "host": "agol",
+    "note": "chat 3 find + look-up 2-tn-parks-b, Oct 29: 70 parks, edited 2026-10-29"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-TN.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "TX": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Texas Parks & Wildlife Department (state parks)",
+    "nm": "ParkName",
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Texas_State_Parks_Boundaries/FeatureServer/0",
+    "ds": "State Park",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Texas Parks & Wildlife Department (public hunting lands)",
+    "nm": "Name",
+    "url": "https://tpwd.texas.gov/arcgis/rest/services/Wildlife/TPWD_PublicHuntLocatorMap/MapServer/9",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "TPWD Wildlife Division (owner nancy.heger@tpwd.texas.gov_TPWD)",
+    "nm": "LoName",
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/WMA_Boundaries_4PublicDistribution/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 2 of 2"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Texas Parks and Wildlife (public conservation lands)",
+    "nm": "P_Loc_Nm",
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Public_ConservationLands/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 6 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-TX.sgide (person download, saved copies only host); its matches to National Wildlife Refuges are left out of the master outlines"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('BLSC')",
+    "note": "2026-11-11 (KPC owner, 2026-11-11): saved copy only (no live read). Wires the NPS admin boundary hand file for US-11900 (BLSC); its overrides join sgakd1245 (Nov 9) never took effect because this layer was listed only for AK CO HI MA NE NY OH PA RI SD. Takes effect when hand-US-TX.sgakd.geojson.gz is merged into the saved copy. Owner answer: keep this wiring (saved copies only); owner chat 2026-11-11 21:16 CT, OWNER-ANSWERS-nov11.md item 4."
+   }
+  ],
+  "UT": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Utah State Parks",
+    "nm": "name",
+    "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Utah_State_Park_Management_Areas/FeatureServer/0",
+    "web": "weblink1",
+    "ds": "State Park",
+    "host": "agol"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Utah Division of Wildlife Resources (AGOL owner dwrutah, Utah DNR org)",
+    "nm": "Property_N",
+    "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/WMAs_WFL1/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 7 of 12"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Utah (National Historic Landmarks)",
+    "nm": "L_Name",
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Utah_National_Historic_Landmarks/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Utah State Office (congressionally designated recreation areas)",
+    "nm": "RECS_NAME",
+    "url": "https://gis.blm.gov/utarcgis/rest/services/Recreation/BLM_UT_RecAreas/MapServer/1",
+    "host": "agency",
+    "lic": "credit line",
+    "note": "chat 9 probe Oct 29 (PASS, 26 NCAs / recreation areas); added by chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "NLCS Wild and Scenic Rivers",
+    "nm": "NLCS_NAME",
+    "url": "https://gis.blm.gov/natl/rest/services/lands/BLM_Natl_NLCS_WSR/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-10976"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "state_park_boundaries_dissolved",
+    "nm": "truncated_name",
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/state_park_boundaries_dissolved/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-5950"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (401149)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in UT were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-13000. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "BLM Natl Recreation Site Polygons",
+    "nm": "FET_NAME",
+    "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_Recreation_Site_Polygons/FeatureServer/2",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (9412,9413,9570,9609,9893,9903,10016)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NM (a park across the state line). Same address, so the prefix stays sgnmc; the keeper saves them for UT."
+   }
+  ],
+  "VA": [
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Virginia Department of Forestry",
+    "nm": "Name",
+    "url": "https://services1.arcgis.com/zdPnl7ASQIo6PX54/arcgis/rest/services/VDOF_State_Forests/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Virginia DCR Natural Heritage",
+    "nm": "MANAME",
+    "url": "https://services1.arcgis.com/PxUNqSbaWFvFgHnJ/arcgis/rest/services/VSP_Natural_Area_Preserves/FeatureServer/1",
+    "ds": "Natural Area Preserve",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Virginia State Parks (DCR)",
+    "nm": "LABEL",
+    "url": "https://services1.arcgis.com/PxUNqSbaWFvFgHnJ/arcgis/rest/services/bclsp_State_Parks/FeatureServer/0",
+    "web": "LANDLINK",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Virginia DCR State Parks (tracts)",
+    "nm": "MANAME",
+    "url": "https://services1.arcgis.com/PxUNqSbaWFvFgHnJ/arcgis/rest/services/SP_Boundary_-_Tracts/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Virginia DCR (Virginia's conservation lands)",
+    "nm": "LABEL",
+    "url": "https://services1.arcgis.com/PxUNqSbaWFvFgHnJ/arcgis/rest/services/VAConservationLands/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 4 outline-less parks"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Virginia DCR (local parks 2023)",
+    "nm": "NAME",
+    "url": "https://services1.arcgis.com/PxUNqSbaWFvFgHnJ/arcgis/rest/services/Local_Parks_2023/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "ag": "Virginia Department of Wildlife Resources",
+    "host": "agency",
+    "kind": "wild",
+    "what": "owned",
+    "nm": "WMA_NAME",
+    "note": "242 WMAs; Owner field = rule 14 (WMAs on USFS / Corps / power-company land are SE-1: NOT SURE until Brandon rules)",
+    "own": "Owner",
+    "read": "2026-10-27",
+    "url": "https://services.dwr.virginia.gov/arcgis/rest/services/HUB_Layers/DWR_WMA_Boundaries/FeatureServer/0",
+    "lic": "item terms: 'Data may be used as is … reference purposes only' (no use limits)"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Virginia Dept. of Historic Resources (credit)",
+    "host": "agency",
+    "nm": "PropertyNames",
+    "lic": "credit line only; licence field 'Public'",
+    "read": "2026-10-28",
+    "note": "3,168 VLR/NRHP/NHL listed property polygons (historic sites join only on a sure match; HT-18)",
+    "url": "https://vcris.dhr.virginia.gov/arcgis/rest/services/dhr/dhr_public/MapServer/3"
+   }
+  ],
+  "WA": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Washington State Parks",
+    "nm": "ParkName",
+    "url": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2",
+    "web": "WebPage",
+    "ds": "State Park",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Washington Department of Fish and Wildlife",
+    "nm": "ManagedPlaceName",
+    "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/ManagedPlaces/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Washington State Department of Natural Resources",
+    "nm": "PARCEL_LABEL_NM",
+    "url": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/6",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Washington State Department of Natural Resources (Non-DNR Major Public Lands parcels; MANAGER field gives WDFW / State Parks)",
+    "nm": "NAME",
+    "url": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Major_Public_Lands_NonDNR/MapServer/1",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 7 of 54 · Oct 29 chat 2: plus the 3 federal parcels POTA numbers by these names (BLM Rock Creek + Telford recreation areas, Hanford Reach McGee Ranch/Riverlands unit), which the state-owned filter hid",
+    "where": "OWNER='State Government' OR (OWNER='Federal Government' AND NAME IN ('Rock Creek Recreation Area','Telford Recreation Area','Hanford Reach National Monument, McGee Ranch/Riverlands Unit'))"
+   },
+   {
+    "kind": "land",
+    "what": "water",
+    "ag": "Washington State Department of Ecology (NHD Waterbodies, owner WAECY_Geoservices)",
+    "nm": "GNIS_Name",
+    "url": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/NHD/FeatureServer/6",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 71 of 73",
+    "where": "GNIS_Name IS NOT NULL AND FType IN (390,436)",
+    "water": 1
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Washington Dept. of Fish and Wildlife (credit: WDFW)",
+    "host": "agency",
+    "nm": "WildlifeAreaUnitName",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "218 wildlife area UNITS on WDFW's own server (HT-20)",
+    "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/FeatureServer/0"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Washington Dept. of Fish and Wildlife (credit: WDFW)",
+    "host": "agency",
+    "nm": "WildlifeAreaName",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "33 wildlife areas on WDFW's own server (HT-20)",
+    "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/FeatureServer/1"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Oregon/Washington recreation management areas (2,188)",
+    "nm": "RMA_NAME",
+    "url": "https://gis.blm.gov/orarcgis/rest/services/Recreation/BLM_OR_Recreation_Management_Areas/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Hanford Reach",
+    "nm": "NAME",
+    "url": "https://services9.arcgis.com/EGheeB0VDT6EarZv/ArcGIS/rest/services/MonumentParks1_WFL1/FeatureServer/29",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-4555"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-WA.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "WI": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Wisconsin DNR",
+    "nm": "PROP_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_AGOL_STAGING_WTM_Ext/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Wisconsin State Parks (DNR)",
+    "nm": "PROP_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis2/rest/services/PR_Recreation/PR_WSPS_Property_Info_WTM_Ext/MapServer/0",
+    "web": "INFO_URL",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Wisconsin DNR Natural Heritage Conservation",
+    "nm": "SNA_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/ER_Biotics/ER_Biotics_WGS84_Managed_Lands/MapServer/1",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Wisconsin DNR Bureau of Facilities and Lands",
+    "nm": "PROP_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_AGOL_STAGING_WTM_Ext/MapServer/1",
+    "host": "agency"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Wisconsin DNR (county forests, from the counties)",
+    "nm": "FR_PROP_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_DNR_PUBLIC_LAND_WTM_Ext/MapServer/0",
+    "host": "agency",
+    "lic": "public, no use constraints",
+    "note": "Oct 30 9:40 PM chat 2: HQ 9:12 PM Oct 29 (Brandon found the Public Access Lands viewer) + chat 9 probe 8:45 AM: county forests, polygons, FR_PROP_NAME. Rule G as always."
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Natural Area Parcel Ownership",
+    "nm": "SNA_NAME",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/ER_DNR_NA_StateNaturalAreas_WTM/MapServer/2",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-07: chat 11 YES (chat 11 (Oct 31)); park US-4244"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (107)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NV (a park across the state line). Same address, so the prefix stays sgnvg; the keeper saves them for WI."
+   }
+  ],
+  "WV": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "West Virginia DNR",
+    "nm": "NAME",
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
+    "web": "HighResMapURL",
+    "host": "agol"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "West Virginia State Forests (DNR)",
+    "nm": "Name",
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_State_Forests/FeatureServer/16",
+    "web": "MapURL",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "West Virginia State Parks (WVDOT boundaries server)",
+    "nm": "Loc_Nm",
+    "url": "https://gis.transportation.wv.gov/arcgis/rest/services/Boundaries/MapServer/10",
+    "host": "agency",
+    "acc": "Pub_Access",
+    "note": "lead Oct 24, tested Oct 25 (36 parks)"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-WV.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "WY": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Wyoming State Parks",
+    "nm": "Park_Name",
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/WyomingStateParks/FeatureServer/0",
+    "web": "Hyperlink",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Wyoming State Parks, Historic Sites & Trails",
+    "nm": "site_name",
+    "url": "https://services1.arcgis.com/WOPmQY9FJsLgGOzw/arcgis/rest/services/SiteBoundaries/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Wyoming Game and Fish Department (AGOL org cWzdqIyxbijuhPLw)",
+    "nm": "WHMA_Name",
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/WHMA_Boundaries/FeatureServer/4",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 2 of 6"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Wyoming Game and Fish Department (AGOL org cWzdqIyxbijuhPLw)",
+    "nm": "PAA_Name",
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/PAA_Boundaries/FeatureServer/1",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 5 of 16"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "points",
+    "what": "owned",
+    "geom": "point",
+    "ag": "Wyoming Game and Fish Department hatchery locations",
+    "pnm": "NAME",
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/Hatchery_Locations/FeatureServer/0",
+    "host": "agency",
+    "note": "Nov 10: POINTS (no outline): no \"nm\", so the outline key skips it; kept in the table for the point tier. Saved-copy only host; the records are a checked hand file"
+   },
+   {
+    "kind": "points",
+    "what": "owned",
+    "geom": "point",
+    "ag": "Wyoming Game and Fish Department river access points",
+    "pnm": "StreamName",
+    "pnm2": "LaunchLocation",
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/All_River_Access_Points/FeatureServer/0",
+    "host": "agency",
+    "note": "Nov 10: POINTS (no outline): no \"nm\", so the outline key skips it; kept in the table for the point tier. Saved-copy only host; the records are a checked hand file"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Administrative Forest Boundaries - National Extent",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (36)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for NV (a park across the state line). Same address, so the prefix stays sgnvg; the keeper saves them for WY."
+   }
+  ],
+  "OH": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Ohio DNR Division of Parks and Watercraft",
+    "nm": "LANDS_NAME",
+    "url": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_Public_nolakes/FeatureServer/5",
+    "host": "agency",
+    "nm2": "ALT_NAME"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Ohio DNR Division of Wildlife",
+    "nm": "LANDS_NAME",
+    "url": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_Public_nolakes/FeatureServer/7",
+    "host": "agency",
+    "nm2": "ALT_NAME"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "Ohio DNR Division of Forestry",
+    "nm": "LANDS_NAME",
+    "ds": "State Forest",
+    "url": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_Public_nolakes/FeatureServer/6",
+    "host": "agency",
+    "nm2": "ALT_NAME"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Ohio DNR Division of Natural Areas and Preserves",
+    "nm": "LANDS_NAME",
+    "url": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_Public_nolakes/FeatureServer/8",
+    "host": "agency",
+    "nm2": "ALT_NAME"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Ohio DNR",
+    "nm": "NAME",
+    "url": "https://gis.ohiodnr.gov/image/rest/services/OIT_Services/ODNR_Basemap_Streets_2018_WM/MapServer/134",
+    "host": "agency"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Ohio DNR, Office of Information Technology (credit)",
+    "host": "agency",
+    "nm": "Name_Label",
+    "lic": "item credit line only (iteminfo, round 19)",
+    "read": "2026-10-28",
+    "note": "865 ODNR lands with readable names ('A W Marion SP')",
+    "url": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_External/MapServer/0"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "Ohio DNR (credit): city, county + NGO lands",
+    "host": "agency",
+    "nm": "FIRST_NAME",
+    "lic": "item credit line only (iteminfo, round 19)",
+    "read": "2026-10-28",
+    "note": "623 city / county / NGO lands: outline only on a SURE match (WORK STYLE Oct 28)",
+    "url": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/Ohio_Conservation_Lands/MapServer/0"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-OH.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "SC": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "South Carolina DNR (WMAs, heritage preserves)",
+    "nm": "PropertyName",
+    "web": "prop_page_url",
+    "acc": "PublicAccess",
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/DEV_-_SCDNR_Public_Lands_Viewer/FeatureServer/4",
+    "host": "agol"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "South Carolina State Parks (PRT)",
+    "nm": "NAME",
+    "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/ArcGIS/rest/services/South_Carolina_State_Parks/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "South Carolina DNR (heritage preserves)",
+    "nm": "PropertyName",
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/HeritagePreserve_Map2_WFL1/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 3 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "South Carolina Department of Natural Resources (credit: SCDNR)",
+    "host": "agol",
+    "nm": "PropertyName",
+    "own": "PropertyOwner",
+    "where": "PropertyType <> 'Easem'",
+    "lic": "no-warranty terms only (SCDNR own account)",
+    "read": "2026-10-28",
+    "note": "576 SCDNR public properties (WMAs, heritage preserves, others); conservation easements left out; PropertyType Own/Leas = rule 14. Layer is labelled DEV by SCDNR: if PropertyName turns out empty, HQ's rule = name each polygon from the ONE named point (layer 6) inside it",
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/DEV_-_SCDNR_Public_Lands_Viewer/FeatureServer/3"
+   }
+  ],
+  "ME": [
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "State of Maine conserved lands (Bureau of Parks and Lands / IFW)",
+    "nm": "PARCEL_NAME",
+    "own": "HOLD1_NAME",
+    "acc": "PUB_ACCESS",
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_Fee/FeatureServer/0",
+    "host": "agol"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "WMA_Boundaries",
+    "nm": "PROJECT",
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MDIFWWildlifeManagementAreas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-8458"
+   },
+   {
+    "kind": "preserve",
+    "what": "designation",
+    "ag": "Maine Conserved Lands, Ecological Reserves (Bureau of Parks and Lands)",
+    "nm": "PROJECT",
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_Eco_Reserves/FeatureServer/0",
+    "host": "agol",
+    "note": "KPC owner, 2026-11-11: checked hand file (person download, saved copies only host)"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (400845)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgaki; the keeper saves them for ME."
+   }
+  ],
+  "MD": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Maryland DNR (state parks, WMAs, forests, natural resource areas)",
+    "nm": "DNRName",
+    "web": "WebLink",
+    "own": "ManagedBy",
+    "ds": "",
+    "url": "https://mdgeodata.md.gov/imap/rest/services/Environment/MD_ProtectedLands/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Maryland DNR (Maryland Natural Areas)",
+    "nm": "AREA_NAME",
+    "web": "weblink",
+    "url": "https://dnr.geodata.md.gov/dnrdata/rest/services/Environment/MDNaturalAreasGuide/MapServer/0",
+    "host": "agency",
+    "note": "gap hunt (chat 8 desk + chat 2 probe, 2026-10-26): 34 areas; lead test: 14 of our parks with no outline have the same name near their pin"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (382060)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in MD were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-7974. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   }
+  ],
+  "AL": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Alabama State Parks (ADCNR)",
+    "nm": "NAME",
+    "url": "https://conservationgis.alabama.gov/adcnrweb/rest/services/StateParks/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Alabama Dept of Conservation and Natural Resources, State La",
+    "nm": "DCNR_Name",
+    "url": "https://conservationgis.alabama.gov/adcnrweb/rest/services/ForeverWildTracts/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "ADCNR Wildlife and Freshwater Fisheries",
+    "nm": "Name",
+    "url": "https://conservationgis.alabama.gov/adcnrweb/rest/services/WildlifeManagementAreas/MapServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 11 of 15"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "ADCNR Wildlife and Freshwater Fisheries",
+    "nm": "Name",
+    "url": "https://conservationgis.alabama.gov/adcnrweb/rest/services/PublicFishingLakes/MapServer/1",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 1 of 1"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (379681,383567)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in AL were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-0042, US-0025. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1062)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for AL."
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (611)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgide; the keeper saves them for AL."
+   }
+  ],
+  "AZ": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Arizona State Parks & Trails",
+    "nm": "NAME",
+    "url": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/AZ_State_Parks_Boundary/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Arizona Game and Fish Department (AZGFD_GIS org)",
+    "nm": "MasterName",
+    "url": "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Wildlife_Areas/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 2 of 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Arizona Game and Fish Department (AZGFD_GIS org)",
+    "nm": "Prop_name",
+    "url": "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Hatchery_Polys/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 1 of 1"
+   },
+   {
+    "kind": "wild",
+    "what": "designation",
+    "ag": "US Fish and Wildlife Service (approved boundary)",
+    "nm": "ORGNAME",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWSApproved_Authoritative/FeatureServer/0",
+    "host": "agency",
+    "where": "ORGCODE IN (41570,22560)",
+    "note": "FWS approved acquisition boundary, only Merritt Island + Imperial (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Arizona State Parks and Trails (park boundaries)",
+    "nm": "NAME",
+    "url": "https://services2.arcgis.com/gdcQ6sUWKP8qwBmV/arcgis/rest/services/Arizona_State_Park_Boundaries/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "preserve",
+    "what": "designation",
+    "ag": "BLM Natl NLCS National Monuments National Conservation Areas Polygons",
+    "nm": "NCA_NAME",
+    "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_NLCS_National_Monuments_National_Conservation_Areas_Polygons/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-7381"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Bureau of Land Management, Arizona (recreation sites, polygons)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/azarcgis/rest/services/recreation/BLM_AZ_RECS/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 8 sheet parks"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1125)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for AZ."
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "BdyOwn_LSRS_BasicOwnership",
+    "nm": "forestname",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (189)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for ID (a park across the state line). Same address, so the prefix stays sgidd; the keeper saves them for AZ."
+   }
+  ],
+  "MO": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Missouri State Parks (DNR)",
+    "nm": "LOC_NAME",
+    "url": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Missouri Natural Areas (DNR)",
+    "nm": "NAME",
+    "url": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/3",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Missouri Department of Conservation (gisblue.mdc.mo.gov)",
+    "nm": "Area_Name",
+    "url": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/FeatureServer/5",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 1 of 6"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Missouri Department of Conservation (credit)",
+    "host": "agency",
+    "nm": "Area_Name",
+    "lic": "credit line only",
+    "read": "2026-10-28",
+    "note": "192 MDC natural areas (polygons)",
+    "url": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/FeatureServer/3"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Missouri DNR, Division of State Parks (credit)",
+    "host": "agency",
+    "nm": "WA_NAME",
+    "lic": "item credit line only (iteminfo, round 19)",
+    "read": "2026-10-28",
+    "note": "13 wild areas inside state parks (layered, rule 3)",
+    "url": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/2"
+   },
+   {
+    "kind": "forest",
+    "what": "owned",
+    "ag": "MDC Lands",
+    "nm": "Area_Name",
+    "url": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Boundaries/MDC_Administrative_Boundaries/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-4838"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Natural Areas",
+    "nm": "Name",
+    "url": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Boundaries/MDC_Administrative_Boundaries/FeatureServer/3",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-07: chat 11 YES (chat 11); park US-13161"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Missouri Department of Conservation (conservation area boundaries)",
+    "nm": "Area_Name",
+    "url": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/MapServer/5",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 2 sheet parks"
+   }
+  ],
+  "CT": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Connecticut DEEP",
+    "nm": "PROPERTY",
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/ArcGIS/rest/services/Connecticut_DEEP_Property/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "CT DEEP (deepgis account)",
+    "nm": "OFFIC_NAME",
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/2011_Protected_Open_Space_Mapping/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 1 of 5; a 2011 open-space set"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "CT DEEP (credit: Department of Energy & Environmental Protection)",
+    "host": "agol",
+    "nm": "HuntAName",
+    "where": "HuntAName NOT LIKE '%Private%'",
+    "lic": "planning-use disclaimer, no use limits",
+    "read": "2026-10-28",
+    "note": "178 areas open for hunting (state forests, WMAs, parks); private-land areas left out",
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Connecticut_Open_for_Hunting_New_Schema/FeatureServer/0"
+   }
+  ],
+  "IL": [
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Illinois Department of Natural Resources",
+    "nm": "Site_Name",
+    "url": "https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/IllinoisProtectedLandsDH_1_22/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Illinois Department of Natural Resources",
+    "nm": "Site_Name",
+    "url": "https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/IllinoisProtectedLandsDH_1_22/FeatureServer/3",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "IDNR Properties",
+    "nm": "SITE_NAME",
+    "url": "https://maps.dnr.illinois.gov/geoservices/rest/services/BaseLayers/MapServer/11",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park US-4118"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Illinois Nature Preserves Commission / IDNR protected lands (Chicago Wilderness, Holman)",
+    "nm": "site_name",
+    "url": "https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/HolmanConservationPropertiesUpdate_7_18/FeatureServer/2",
+    "host": "agol",
+    "note": "KPC owner, 2026-11-11: checked hand file (person download, saved copies only host); keeps prefix sgilc"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-IL.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "VT": [
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Vermont Agency of Natural Resources",
+    "nm": "NAME",
+    "url": "https://anrmaps.vermont.gov/arcgis/rest/services/Open_Data/OPENDATA_ANR_CADASTRAL_SP_NOCACHE_v2/MapServer/38",
+    "host": "agency"
+   }
+  ],
+  "MA": [
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "MassGIS / Executive Office of Energy and Environmental Affai",
+    "nm": "SITE_NAME",
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/openspace/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Massachusetts DCR (DCRStateParks account, mass-eoeea org)",
+    "nm": "SITE_NAME",
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Search_DCRownManOS_SitenameDiss/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 9 of 14"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "National Park Service (property boundaries)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Park_Property_Boundaries/FeatureServer/0",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "MassGIS / Massachusetts EEA (Protected and Recreational OpenSpace)",
+    "nm": "SITE_NAME",
+    "url": "https://gis.eea.mass.gov/server/rest/services/Protected_and_Recreational_OpenSpace_Polygons/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 8 sheet parks"
+   }
+  ],
+  "NE": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Nebraska Game and Parks Commission",
+    "nm": "AreaName",
+    "url": "https://services5.arcgis.com/IOshH1zLrIieqrNk/arcgis/rest/services/Conservation_Partner_Lands/FeatureServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "NGPC (owner NGPC.GISAdmin)",
+    "nm": "AreaName",
+    "url": "https://services5.arcgis.com/IOshH1zLrIieqrNk/arcgis/rest/services/NPGCProperties2023_2024/FeatureServer/268",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 11 of 27"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Nebraska Game and Parks Commission",
+    "host": "agol",
+    "nm": "AreaName",
+    "lic": "'There are no restrictions on the use and distribution'",
+    "read": "2026-10-28",
+    "note": "74 park areas: SP, SRA and SHP (historical parks join when the match is sure, HQ/Brandon Oct 28)",
+    "url": "https://services5.arcgis.com/IOshH1zLrIieqrNk/arcgis/rest/services/Park_Areas/FeatureServer/0"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "National Register of Historic Places Polygons",
+    "nm": "RESNAME",
+    "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
+    "host": "agency",
+    "lic": "see layer",
+    "where": "OBJECTID IN (400205)",
+    "note": "2026-11-09 weekly batch: the NRHP layer was listed only under AK, so these hand joins in NE were never read (problem solver: 'the key names no held record'). Only the hand-joined records: US-3492. Each OBJECTID checked live Nov 9 (mapservices.nps.gov, robots.txt 404 = allowed): the name matches the saved fp and the POTA pin is inside."
+   }
+  ],
+  "NC": [
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "NC Natural Heritage Program, NC Dept of Natural and Cultural",
+    "nm": "MA_NAME",
+    "url": "https://ncnhde.natureserve.org/arcgis/rest/services/NC_Public/Managed_Areas/MapServer/0",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "NCWRC (owner ncwildlife.gov)",
+    "nm": "GML_HAB",
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/gamelands_general/FeatureServer/21",
+    "host": "agency",
+    "note": "outside research bot round 2, tested 2026-10-25; matched 2 of 15"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Game Lands - detail",
+    "nm": "GML_HAB",
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/gamelands_detail/FeatureServer/22",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-6944"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "ParkBoundaries",
+    "nm": "PK_NAME",
+    "url": "https://services6.arcgis.com/nRIB86xC7kq6wavB/arcgis/rest/services/NC_State_Parks_System/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11); park US-2726"
+   }
+  ],
+  "NH": [
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "NH GRANIT",
+    "nm": "name",
+    "url": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/EC_Conservation/FeatureServer/6",
+    "host": "agency"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "New Hampshire Fish and Game Department (NHFG AGOL org)",
+    "nm": "NAME",
+    "url": "https://services8.arcgis.com/hg1B9Egwk1I5p300/arcgis/rest/services/NHFG_WMA_online/FeatureServer/2",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 3 of 3"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "NH GRANIT (recreation inventory areas)",
+    "nm": "site",
+    "url": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CSD_RecreationResources/FeatureServer/3",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks"
+   },
+   {
+    "kind": "land",
+    "what": "compilation",
+    "ag": "NH GRANIT conservation lands (UNH / NH OSI)",
+    "nm": "NAME",
+    "url": "https://nhgeodata.unh.edu/nhgeodata/rest/services/EC/Conservation/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 11 sheet parks"
+   }
+  ],
+  "NU": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Crown-Indigenous Relations and Northern Affairs Canada (Nunavut Map Viewer); SOURCE=GN-ENV (Government of Nunavut Environment)",
+    "nm": "NAME_E",
+    "url": "https://services.aadnc-aandc.gc.ca/arcgis/rest/services/nms20/nms/MapServer/21",
+    "host": "agency",
+    "code": "NU-TP",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 6 of 7 (NU Territorial Park)"
+   }
+  ],
+  "NS": [
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Nova Scotia Department of Natural Resources and Renewables (NovaRoc)",
+    "nm": "NAME1",
+    "url": "https://novarocmaps.novascotia.ca/arcgis/rest/services/NovaRoc/MapServer/29",
+    "host": "agency",
+    "code": "NS-NHS",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 17 of 118 (NS National Heritage Site, National Historic Site)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Nova Scotia Department of Natural Resources and Renewables (NovaRoc)",
+    "nm": "NAME1",
+    "url": "https://novarocmaps.novascotia.ca/arcgis/rest/services/NovaRoc/MapServer/52",
+    "host": "agency",
+    "code": "NS-F111",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 2 of 39 (NS Provincial Park)"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Nova Scotia Environment (Parks and Protected Areas System)",
+    "nm": "PROT_NAME",
+    "url": "https://services1.arcgis.com/qpxtVXh93G601MmT/arcgis/rest/services/Nova_Scotia_Parks_and_Protected_Areas_System/FeatureServer/1",
+    "host": "agol",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks",
+    "code": "NS-PPA"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "NS_Lands_Proposed_or_Pending_Protection",
+    "nm": "INT_NAME",
+    "url": "https://services1.arcgis.com/qpxtVXh93G601MmT/arcgis/rest/services/Nova_Scotia_Parks_and_Protected_Areas_System/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-1799"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "NS_Lands_Proposed_or_Pending_Protection",
+    "nm": "INT_NAME",
+    "url": "https://services1.arcgis.com/qpxtVXh93G601MmT/arcgis/rest/services/Nova_Scotia_Parks_and_Protected_Areas_System_V1/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-6563"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "HRM Parks",
+    "nm": "PARK_NAME",
+    "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/HRM_Parks_2/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-5796"
+   }
+  ],
+  "QC": [
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Ministère de la Culture et des Communications du Québec (Répertoire du patrimoine culturel du Québec), via Données Québec",
+    "nm": "nom_bien",
+    "url": "https://www.donneesquebec.ca/recherche/dataset/578d182d-4897-4c11-aa7f-ee0cfed222a0/resource/5abd7e57-bfeb-49ba-a76c-93d961ae0633/download/sites_classes_pg.geojson",
+    "host": "agency",
+    "code": "QC-SPC",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 8 of 250 (QC Historic Site, National Historic Site, Provincial Park, Regional Park)",
+    "fmt": "geojson"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Ministère de la Culture et des Communications du Québec (Répertoire du patrimoine culturel du Québec), via Données Québec",
+    "nm": "nom_bien",
+    "url": "https://www.donneesquebec.ca/recherche/dataset/b35078ae-f1a6-4f9a-a9d2-b00244ae1e84/resource/059897d4-f927-4c30-b345-bf6810f2d00f/download/sites_declares_pg.geojson",
+    "host": "agency",
+    "code": "QC-SPD",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 1 of 82 (QC National Historic Site)",
+    "fmt": "geojson"
+   },
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Ministère de la Culture et des Communications du Québec (Répertoire du patrimoine culturel du Québec), via Données Québec",
+    "nm": "nom_bien",
+    "url": "https://www.donneesquebec.ca/recherche/dataset/33a72ee0-4af3-4d76-8a13-0338e10cdaeb/resource/a82a8015-d06a-45bc-bedc-7e03399f71a8/download/terrains_protege_pg.geojson",
+    "host": "agency",
+    "code": "QC-IPC",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 5 of 104 (QC Historic Site, National Historic Site)",
+    "fmt": "geojson"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Ministère des Ressources naturelles et des Forêts du Québec (Territoires récréatifs du Québec)",
+    "nm": "NOM_OFFICIEL",
+    "url": "https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11",
+    "host": "agency",
+    "code": "QC-RF",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 1 of 44 (QC Nature Reserve)"
+   },
+   {
+    "kind": "park",
+    "what": "compilation",
+    "ag": "PoleConnectivite_CIMA_2025",
+    "nm": "TOPONYME",
+    "url": "https://services5.arcgis.com/wxzmuDTkTCuXv90n/arcgis/rest/services/Parcs_naturels_int%C3%A9r%C3%AAt_m%C3%A9tropolitain/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-4945"
+   }
+  ],
+  "ON": [
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Niagara Peninsula Conservation Authority",
+    "nm": "CA_Name",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Conservation_Areas/FeatureServer/2",
+    "host": "agency",
+    "code": "ON-NPCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 17 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Ausable Bayfield Conservation Authority",
+    "nm": "prop_nam",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-ABCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 8 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Essex Region Conservation Authority",
+    "nm": "table_LandInformation_LMUName",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ERCA_Property/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-ERCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 8 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Lower Thames Valley Conservation Authority",
+    "nm": "Site_Name",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Conservation_Areas_(Public)/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-LTVCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 2 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Kawartha Region Conservation Authority (Kawartha Conservation)",
+    "nm": "Name",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/KRCA_Conservation_Areas/FeatureServer/6",
+    "host": "agency",
+    "code": "ON-KRCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 1 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Credit Valley Conservation",
+    "nm": "propname",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Properties_CVC_2023_NAD/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-CVC",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 2 of 182 (ON Conservation Area, Natural Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Toronto and Region Conservation Authority",
+    "nm": "PROP_NAME",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Property_TRCA/FeatureServer/250",
+    "host": "agency",
+    "code": "ON-TRCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 2 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Lake Simcoe Region Conservation Authority",
+    "nm": "PROPERTY_NAME",
+    "url": "https://gis.lsrca.on.ca/gis/rest/services/OpenData/MapServer/46",
+    "host": "agency",
+    "code": "ON-LSRCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 1 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Conservation Halton (Halton Region Conservation Authority)",
+    "nm": "Park_Name",
+    "url": "https://utility.arcgis.com/usrsvcs/servers/f5ef7d87ccef45f4a0de9c0e4548c39f/rest/services/ms-opendata/CH_Parks/MapServer/0",
+    "host": "agency",
+    "code": "ON-CH",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 7 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Grey County GIS (upper-tier municipal government) publishing Grey Sauble Conservation Authority property data",
+    "nm": "PROP_NAME",
+    "url": "https://gis.grey.ca/server/rest/services/Public/Service_ConservationAuthorities/MapServer/3",
+    "host": "county",
+    "code": "ON-GSCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 15 of 180 (ON Conservation Area); published by Grey County for the conservation authority"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Grey County GIS publishing Saugeen Valley Conservation Authority property data",
+    "nm": "PROPERTY_N",
+    "url": "https://gis.grey.ca/server/rest/services/Public/Service_ConservationAuthorities/MapServer/4",
+    "host": "county",
+    "code": "ON-SVCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 12 of 180 (ON Conservation Area); published by Grey County for the conservation authority"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Ganaraska Region Conservation Authority (maps2.grca.on.ca)",
+    "nm": "name",
+    "url": "https://maps2.grca.on.ca/server/rest/services/Hosted/LANDMGNT_CA_Lands/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-GANA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 11 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Otonabee Region Conservation Authority (hosted on the Ganaraska server maps2.grca.on.ca, ORCA_Public folder)",
+    "nm": "CANAME",
+    "url": "https://maps2.grca.on.ca/server/rest/services/ORCA_Public/ORCA_Annual_Report_CAs/MapServer/2",
+    "host": "agency",
+    "code": "ON-ORCA",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 4 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Lower Trent Conservation",
+    "nm": "AREA_NAME",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/LTC_Conservation_Areas/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-LTC",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 5 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Mississippi Valley Conservation Authority",
+    "nm": "PROP_NAME",
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/MVC_Conservation_Areas/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-MVC",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 1 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Rideau Valley Conservation Authority",
+    "nm": "Property_Name",
+    "url": "https://gis.rvca.ca/arcgis/rest/services/RVCA_ConservationArea_Service/MapServer/8",
+    "host": "agency",
+    "code": "ON-RVCA",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 1 of 180 (ON Conservation Area)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Grand River Conservation Authority (GRCA Open Data Licence)",
+    "nm": "CA_NAME",
+    "url": "https://data.grandriver.ca/downloads/gis/GRCA_Parks.zip",
+    "host": "agency",
+    "code": "ON-GRCA",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 12 of 183 (ON Conservation Area, Wildlife Management Area)",
+    "fmt": "shpzip",
+    "epsg": 26917,
+    "licence": "GRCA Open Data Licence v2 (attribution required)"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "Cataraqui Conservation",
+    "nm": "Property_Name",
+    "url": "https://services3.arcgis.com/DkDI7U7oNtqFwb5V/arcgis/rest/services/Conservation_Areas_Dissolved/FeatureServer/0",
+    "host": "agency",
+    "code": "ON-CRCA",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 1 of 180 (ON Conservation Area); built for a 2021 report by a CRCA staff account: check it is still kept up"
+   }
+  ],
+  "NB": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Government of New Brunswick, Dept of Natural Resources and Energy Development (GeoNB)",
+    "nm": "NAME",
+    "url": "https://geonb.snb.ca/arcgis/rest/services/GeoNB_DNR_ProvincialParks/MapServer/0",
+    "host": "agency",
+    "code": "NB-PP",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 14 of 193 (NB Historic Site, National Historic Site, Natural Area, Provincial Park, Recreation Park, Recreation Site)"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Parks",
+    "nm": "Park_Name",
+    "url": "https://services.arcgis.com/DLk7hgTJeJILuEBg/arcgis/rest/services/Parks3/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-4810"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "Parks",
+    "nm": "Park_Name",
+    "url": "https://services2.arcgis.com/iLWAxhpxafhOza2U/arcgis/rest/services/Parks_Public_View/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-1240"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "New Brunswick Natural Resources and Energy Development (Nature Legacy protected areas)",
+    "nm": "NAME",
+    "url": "https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by hand Nov 7 2026 from the outside agent's outline-source sheet (reviewed; ?f=json read Nov 7: polygon layer, name field checked); parks 12 sheet parks"
+   }
+  ],
+  "SK": [
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "Government of Saskatchewan, Ministry of Parks, Culture and Sport (gis.saskatchewan.ca)",
+    "nm": "PARKNM",
+    "url": "https://gis.saskatchewan.ca/arcgis/rest/services/ParksAsLegislated/FeatureServer/4",
+    "host": "agency",
+    "code": "SK-ALL",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 6 of 88 (SK Historic Site, National Historic Site, Recreation Site)"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Government of Saskatchewan (Parks as titled)",
+    "nm": "PARKNM",
+    "url": "https://gis.saskatchewan.ca/arcgis/rest/services/ParksAsTitled/MapServer/0",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 4 outline-less parks",
+    "code": "SK-PT"
+   }
+  ],
+  "PE": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Government of Prince Edward Island, Dept of Environment, Energy and Climate Action (GeoLinc, gis.princeedwardisland.ca)",
+    "nm": "PARK",
+    "url": "https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
+    "host": "agency",
+    "code": "PE-PP",
+    "note": "outside research bot Canada round 2, tested 2026-10-25; matched 4 of 18 (PE Provincial Park)"
+   },
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Province of PEI, Department of Land & Environment (credit; updated Dec 2025)",
+    "host": "agency",
+    "nm": "NAME_E",
+    "lic": "credit line only, no use limits",
+    "read": "2026-10-28",
+    "note": "49 wildlife management + natural areas (TYPE_E: provincial, provincially owned natural area, privately owned WMA)",
+    "url": "https://gis.princeedwardisland.ca/server/rest/services/GeoLincData/GeoLinc_Wildlife_Management_Area/MapServer/0"
+   },
+   {
+    "kind": "preserve",
+    "what": "owned",
+    "ag": "NCC_AT_Nature_Reserves_Public_Map",
+    "nm": "Descriptio",
+    "url": "https://services.arcgis.com/etzrVYxPRxn7Nirj/arcgis/rest/services/NCC_AT_Nature_Reserves_20220908/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-6439"
+   }
+  ],
+  "AB": [
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Government of Alberta - Forestry and Parks / Public Lands",
+    "nm": "PLUZ_NAME",
+    "url": "https://geospatial.alberta.ca/titan/rest/services/boundary/land_use_management/MapServer/11",
+    "host": "agency",
+    "code": "AB-PLUZ",
+    "note": "outside research bot Canada round 2b, tested 2026-10-25; matched 1 of 2 (AB Recreation Park)"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "Public Land Use Zone",
+    "nm": "PLUZ_NAME",
+    "url": "https://geospatial.alberta.ca/titan/rest/services/ags_apps/ags_apps_land_use_management/MapServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-6134"
+   }
+  ],
+  "SD": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "South Dakota Game, Fish and Parks (gfp.gis.coord, SD GFP open data)",
+    "nm": "AreaName",
+    "url": "https://utility.arcgis.com/usrsvcs/servers/4787d99dcb1f4728b33f89a9eb9ae03e/rest/services/OpenData/SouthDakota_ParksAndRecreationAreas/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 3 of 6"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "South Dakota Game, Fish and Parks (gfp.gis.coord, SD GFP open data)",
+    "nm": "AreaName",
+    "url": "https://utility.arcgis.com/usrsvcs/servers/0a01764b6c3b4d13b9af23df1610214b/rest/services/OpenData/SouthDakota_GFPManagedLands/FeatureServer/0",
+    "host": "agency",
+    "note": "outside research bot round 2 (all states), tested 2026-10-25; matched 2 of 6",
+    "where": "Division='Parks and Rec'"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "UNIT_CODE IN ('CURE','KALA','UPDE','MNRR','DAAV','BLRV','CAKR')",
+    "note": "NPS Land Resources Division legislated boundary, only the 7 round-5 parks whose PAD-US piece is a sliver (good bot, tested Oct 25 2026). chat 2"
+   },
+   {
+    "kind": "land",
+    "what": "owned",
+    "ag": "BLM recreation SITE polygons (national, 3,478)",
+    "nm": "FET_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "BLM Areas of Critical Environmental Concern (national, 1,120)",
+    "nm": "ACEC_NAME",
+    "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0",
+    "host": "agency",
+    "lic": "US federal data",
+    "note": "chat 2 more-layers probe2 Oct 29 8:05 PM (polygons + names confirmed); staged for the rebuild after the release"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Recreation Area",
+    "nm": "RECPROJECTSITEAREANAME",
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "KPC owner, 2026-11-11: checked hand file hand-US-SD.sgide (person download, saved copies only host); Corps recreation-area polygons"
+   }
+  ],
+  "BC": [
+   {
+    "kind": "land",
+    "what": "register",
+    "ag": "Government of British Columbia (Historic Places)",
+    "nm": "COMMON_SITE_NAME",
+    "url": "https://maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_human_cultural_economic/MapServer/82",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 18 outline-less parks",
+    "code": "BC-HP"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Government of British Columbia (Heritage Conservation Areas)",
+    "nm": "DESIGNATED_AREA_NAME",
+    "url": "https://maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_human_cultural_economic/MapServer/46",
+    "host": "agency",
+    "note": "outline layer explorer + lead tester, chat 2, 2026-10-26; would give 2 outline-less parks",
+    "code": "BC-HCA"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "Park Inventory",
+    "nm": "NAME",
+    "url": "https://gis.burnaby.ca/arcgis/rest/services/OpenData/OpenData1/MapServer/6",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-4025"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "RegionalParksBoundaries_OpenData",
+    "nm": "parkname",
+    "url": "https://services6.arcgis.com/56eqCzQ5SZhBaDST/arcgis/rest/services/RegionalParksBoundaries_OpenData/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-3359"
+   },
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "BC Parks EcoRes and PAs",
+    "nm": "PROTECTED_LANDS_NAME",
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/British_Columbia_Parks_Ecological_Reserves_and_Protected_Areas/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-3298"
+   }
+  ],
+  "NT": [
+   {
+    "kind": "park",
+    "what": "owned",
+    "ag": "GNWT Environment and Natural Resources (credit: Conservation Planning and Implementation Unit, ENR; Open Government Licence - NWT)",
+    "host": "agency",
+    "nm": "Name",
+    "lic": "credit only, no use limits; GNWT publishes under the Open Government Licence - NWT",
+    "read": "2026-10-27",
+    "note": "Federal/Territorial Conservation Areas: 4 polygons incl. Gwich'in + Hidden Lake Territorial Parks (BigHoles R2-6)",
+    "url": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/195"
+   },
+   {
+    "kind": "land",
+    "what": "designation",
+    "ag": "Nagwichoonjik National Historic Site",
+    "nm": "Name",
+    "url": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-5478"
+   },
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "Regulated Areas",
+    "nm": "Name",
+    "url": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-07: chat 11 YES (chat 11 (Oct 31)); park CA-4316"
+   }
+  ],
+  "NL": [
+   {
+    "kind": "wild",
+    "what": "owned",
+    "ag": "Provincial_Protected_Areas_NL",
+    "nm": "NAME_E",
+    "url": "https://services5.arcgis.com/khIMcsNnPXZQg2Ef/arcgis/rest/services/Provincial_Protected_Areas_NL/FeatureServer/0",
+    "host": "agency",
+    "lic": "see layer",
+    "note": "wired by kpc_key_layers.py 2026-11-02: chat 11 YES (chat 11 (Oct 31)); park CA-4558"
+   }
+  ],
+  "DC": [
+   {
+    "kind": "park",
+    "what": "designation",
+    "ag": "National Park Service (legal boundary)",
+    "nm": "UNIT_NAME",
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2",
+    "host": "agency",
+    "where": "OBJECTID IN (1288)",
+    "note": "23 Nov 2026 (owner 11:03 AM 'Fix it'; rule W11): the records this state's saved answers need from a layer saved only for AK (a park across the state line). Same address, so the prefix stays sgakd; the keeper saves them for DC."
+   }
+  ]
+ },
+ "portals": {
+  "FL": [
+   [
+    "Florida DEP GIS open data (geodata.dep.state.fl.us)",
+    "https://geodata.dep.state.fl.us/"
+   ],
+   [
+    "Florida DEP Map Direct",
+    "https://ca.dep.state.fl.us/mapdirect/"
+   ]
+  ],
+  "KY": [
+   [
+    "Kentucky Geography Network (KyGovMaps)",
+    "https://kygeonet.ky.gov/"
+   ]
+  ],
+  "PA": [
+   [
+    "Pennsylvania DCNR maps",
+    "https://www.dcnr.pa.gov/Maps/"
+   ]
+  ],
+  "MN": [
+   [
+    "Minnesota Geospatial Commons",
+    "https://gisdata.mn.gov/"
+   ]
+  ],
+  "IA": [
+   [
+    "Iowa DNR GIS",
+    "https://geodata.iowa.gov/"
+   ]
+  ],
+  "IN": [
+   [
+    "IndianaMap (gisdata.in.gov)",
+    "https://www.indianamap.org/"
+   ]
+  ],
+  "WI": [
+   [
+    "Wisconsin DNR open data",
+    "https://data-wi-dnr.opendata.arcgis.com/"
+   ]
+  ],
+  "MT": [
+   [
+    "Montana FWP GIS data",
+    "https://fwp.mt.gov/conservation/gis"
+   ]
+  ],
+  "TX": [
+   [
+    "TPWD GIS data",
+    "https://tpwd.texas.gov/gis/"
+   ]
+  ],
+  "NY": [
+   [
+    "NYS DEC GIS data",
+    "https://gis.ny.gov/"
+   ]
+  ],
+  "CO": [
+   [
+    "Colorado Parks & Wildlife GIS",
+    "https://cpw.state.co.us/learn/Pages/GIS.aspx"
+   ]
+  ],
+  "OH": [
+   [
+    "Ohio DNR GIS (gis.ohiodnr.gov)",
+    "https://gis.ohiodnr.gov/"
+   ]
+  ],
+  "SC": [
+   [
+    "SCDNR public lands hub",
+    "https://public-lands-scdnr.hub.arcgis.com/"
+   ]
+  ],
+  "ME": [
+   [
+    "Maine GeoLibrary",
+    "https://www.maine.gov/geolib/"
+   ]
+  ],
+  "MD": [
+   [
+    "Maryland iMAP",
+    "https://imap.maryland.gov/"
+   ]
+  ]
+ }
+}

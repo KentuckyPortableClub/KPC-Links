@@ -1,0 +1,570 @@
+{
+ "updated": "2026-12-07T14:09:46Z",
+ "recurring": [
+  {
+   "name": "POTA Support Your Parks Weekend",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "where": "Any Kentucky park. Get out and activate!",
+   "by": "Parks on the Air",
+   "url": "https://pota.app/",
+   "rule": "Third full weekend of Jan, Apr, Jul and Oct"
+  },
+  {
+   "name": "POTA Support Your Parks Weekend",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "where": "Any Kentucky park. Get out and activate!",
+   "by": "Parks on the Air",
+   "url": "https://pota.app/",
+   "rule": "Third full weekend of Jan, Apr, Jul and Oct"
+  },
+  {
+   "name": "POTA Support Your Parks Weekend",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2027-07-17",
+   "end": "2027-07-18",
+   "where": "Any Kentucky park. Get out and activate!",
+   "by": "Parks on the Air",
+   "url": "https://pota.app/",
+   "rule": "Third full weekend of Jan, Apr, Jul and Oct"
+  },
+  {
+   "name": "POTA Support Your Parks Weekend",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "where": "Any Kentucky park. Get out and activate!",
+   "by": "Parks on the Air",
+   "url": "https://pota.app/",
+   "rule": "Third full weekend of Jan, Apr, Jul and Oct"
+  },
+  {
+   "name": "POTA New Year’s Week",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2027-01-01",
+   "end": "2027-01-07",
+   "time": "Runs on UTC days: 7 PM Eastern Dec. 31 to 6:59 PM Eastern Jan. 7",
+   "where": "Any Kentucky park. A week of casual activations to start the year.",
+   "by": "Parks on the Air",
+   "url": "https://docs.pota.app/docs/events.html",
+   "rule": "January 1-7"
+  },
+  {
+   "name": "ARRL Field Day",
+   "tags": [
+    "ONAIR"
+   ],
+   "start": "2027-06-26",
+   "end": "2027-06-27",
+   "time": "Starts 1800 UTC Saturday (2 PM Eastern)",
+   "where": "Clubs and portable stations everywhere. A great weekend to operate from a park.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/field-day",
+   "rule": "Fourth full weekend of June"
+  },
+  {
+   "name": "Winter Field Day",
+   "tags": [
+    "ONAIR"
+   ],
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "where": "Portable and home stations. Cold-weather field operating.",
+   "by": "Winter Field Day Association",
+   "url": "https://winterfieldday.org/",
+   "rule": "Last full weekend of January"
+  },
+  {
+   "name": "POTA Support Your Parks Weekend",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2028-01-15",
+   "end": "2028-01-16",
+   "where": "Any Kentucky park. Get out and activate!",
+   "by": "Parks on the Air",
+   "url": "https://pota.app/",
+   "rule": "Third full weekend of Jan, Apr, Jul and Oct"
+  },
+  {
+   "name": "POTA New Year’s Week",
+   "tags": [
+    "POTA"
+   ],
+   "start": "2028-01-01",
+   "end": "2028-01-07",
+   "time": "Runs on UTC days: 7 PM Eastern Dec. 31 to 6:59 PM Eastern Jan. 7",
+   "where": "Any Kentucky park. A week of casual activations to start the year.",
+   "by": "Parks on the Air",
+   "url": "https://docs.pota.app/docs/events.html",
+   "rule": "January 1-7"
+  },
+  {
+   "name": "Winter Field Day",
+   "tags": [
+    "ONAIR"
+   ],
+   "start": "2028-01-29",
+   "end": "2028-01-30",
+   "where": "Portable and home stations. Cold-weather field operating.",
+   "by": "Winter Field Day Association",
+   "url": "https://winterfieldday.org/",
+   "rule": "Last full weekend of January"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
+   "where": "Contest (CW, SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/10-meter",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "time": "Starts 1800 UTC Sat (Sat 12 PM Central)",
+   "where": "Contest (DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/rtty-roundup",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "North American QSO Party (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "time": "Starts 1800 UTC Sat (Sat 12 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your name + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "NCJ",
+   "url": "https://ncjweb.com/naqp/",
+   "rule": "Usual dates (NCJ); check the rules"
+  },
+  {
+   "name": "North American QSO Party (SSB)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "time": "Starts 1800 UTC Sat (Sat 12 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your name + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "NCJ",
+   "url": "https://ncjweb.com/naqp/",
+   "rule": "Usual dates (NCJ); check the rules"
+  },
+  {
+   "name": "CQ 160-Meter Contest (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "time": "Starts 2200 UTC Fri (Fri 4 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cq160.com/rules/",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "ARRL International DX Contest (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY); work DX stations only, they send RS(T) + power. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/arrl-dx",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "CQ 160-Meter Contest (SSB)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "time": "Starts 2200 UTC Fri (Fri 4 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cq160.com/rules/",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "North American QSO Party (RTTY)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "time": "Starts 1800 UTC Sat (Sat 12 PM Central)",
+   "where": "Contest (DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your name + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "NCJ",
+   "url": "https://ncjweb.com/naqp/",
+   "rule": "Usual dates (NCJ); check the rules"
+  },
+  {
+   "name": "ARRL International DX Contest (Phone)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY); work DX stations only, they send RS(T) + power. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/arrl-dx",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "Virginia QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "time": "Starts 1400 UTC Sat (Sat 9 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Sterling Park ARC",
+   "url": "https://www.qsl.net/sterling/home.htm",
+   "rule": "Usual dates (Sterling Park ARC); check the rules"
+  },
+  {
+   "name": "CQ WPX Contest (SSB)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "time": "Starts 0000 UTC Sat (Fri 7 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + serial number (001, 002...). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cqwpx.com/rules/",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "Missouri QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-04-03",
+   "end": "2027-04-04",
+   "time": "Starts 1400 UTC Sat (Sat 9 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Missouri QSO Party",
+   "url": "https://www.moqp.org/",
+   "rule": "Usual dates (Missouri QSO Party); check the rules"
+  },
+  {
+   "name": "Indiana QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-05-01",
+   "end": "2027-05-02",
+   "time": "Starts 1500 UTC Sat (Sat 10 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Hoosier DX and Contest Club",
+   "url": "http://www.hdxcc.org/inqp/rules.html",
+   "rule": "Usual dates (Hoosier DX and Contest Club); check the rules"
+  },
+  {
+   "name": "CQ WPX Contest (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "time": "Starts 0000 UTC Sat (Fri 7 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + serial number (001, 002...). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cqwpx.com/rules/",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "Kentucky QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "time": "Starts 1300 UTC Sat (Sat 8 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + your Kentucky county (out of state: RS(T) + state). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Kentucky QSO Party",
+   "url": "https://kyqsoparty.org/rules/",
+   "rule": "Usual dates (Kentucky QSO Party); the 2027 rules are still marked DRAFT and the start time may change"
+  },
+  {
+   "name": "ARRL International Digital Contest",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "time": "Starts 1800 UTC Sat (Sat 1 PM Central)",
+   "where": "Contest (DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your 4-character grid square. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/arrl-digital-contest",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "West Virginia QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "time": "Starts 1600 UTC Sat (Sat 11 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "West Virginia State ARC",
+   "url": "https://contestcalendar.com/stateparties.php",
+   "rule": "Usual dates (West Virginia State ARC); check the rules"
+  },
+  {
+   "name": "IARU HF World Championship",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "time": "Starts 1200 UTC Sat (Sat 7 AM Central)",
+   "where": "Contest (CW, SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + ITU zone 8. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL / IARU",
+   "url": "https://www.arrl.org/iaru-hf-world-championship",
+   "rule": "Usual dates (ARRL / IARU); check the rules"
+  },
+  {
+   "name": "North American QSO Party (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-08-07",
+   "end": "2027-08-08",
+   "time": "Starts 1800 UTC Sat (Sat 1 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your name + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "NCJ",
+   "url": "https://ncjweb.com/naqp/",
+   "rule": "Usual dates (NCJ); check the rules"
+  },
+  {
+   "name": "North American QSO Party (SSB)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-08-21",
+   "end": "2027-08-22",
+   "time": "Starts 1800 UTC Sat (Sat 1 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: your name + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "NCJ",
+   "url": "https://ncjweb.com/naqp/",
+   "rule": "Usual dates (NCJ); check the rules"
+  },
+  {
+   "name": "Ohio QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-08-28",
+   "end": "2027-08-29",
+   "time": "Starts 1600 UTC Sat (Sat 11 AM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Ohio Contest Club",
+   "url": "https://www.ohqp.org/index.php/rules/",
+   "rule": "Usual dates (Ohio Contest Club); check the rules"
+  },
+  {
+   "name": "Tennessee QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-09-05",
+   "end": "2027-09-06",
+   "time": "Starts 1700 UTC Sun (Sun 12 PM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Tennessee Contest Group",
+   "url": "https://tnqp.org/",
+   "rule": "Usual dates (Tennessee Contest Group); check the rules"
+  },
+  {
+   "name": "Illinois QSO Party",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-10-17",
+   "end": "2027-10-18",
+   "time": "Starts 1700 UTC Sun (Sun 12 PM Central)",
+   "where": "Contest (CW, SSB, DIGITAL). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "Western Illinois ARC",
+   "url": "https://w9awe.org/ilqp/",
+   "rule": "Usual dates (Western Illinois ARC); check the rules"
+  },
+  {
+   "name": "CQ World Wide DX Contest (SSB)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-10-30",
+   "end": "2027-10-31",
+   "time": "Starts 0000 UTC Sat (Fri 7 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + CQ zone 4. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cqww.com/rules.htm",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "ARRL November Sweepstakes (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-11-06",
+   "end": "2027-11-08",
+   "time": "Starts 2100 UTC Sat (Sat 4 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: number, precedence (Q/A/B/U/M/S), your call, check (last 2 digits of the year you were first licensed), section (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/sweepstakes",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "ARRL November Sweepstakes (Phone)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-11-20",
+   "end": "2027-11-22",
+   "time": "Starts 2100 UTC Sat (Sat 3 PM Central)",
+   "where": "Contest (SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: number, precedence (Q/A/B/U/M/S), your call, check (last 2 digits of the year you were first licensed), section (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/sweepstakes",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "CQ World Wide DX Contest (CW)",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-11-27",
+   "end": "2027-11-28",
+   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + CQ zone 4. The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "CQ",
+   "url": "https://cqww.com/rules.htm",
+   "rule": "Usual dates (CQ); check the rules"
+  },
+  {
+   "name": "ARRL 160-Meter Contest",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-12-03",
+   "end": "2027-12-05",
+   "time": "Starts 2200 UTC Fri (Fri 4 PM Central)",
+   "where": "Contest (CW). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + ARRL section (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/160-meter",
+   "rule": "Usual dates (ARRL); check the rules"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "tags": [
+    "ONAIR",
+    "CONTEST"
+   ],
+   "start": "2027-12-11",
+   "end": "2027-12-12",
+   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
+   "where": "Contest (CW, SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
+   "by": "ARRL",
+   "url": "https://www.arrl.org/10-meter",
+   "rule": "Usual dates (ARRL); check the rules"
+  }
+ ],
+ "found": [
+  {
+   "name": "Cave City Hamfest",
+   "tags": [
+    "HAMFEST",
+    "AUTO"
+   ],
+   "start": "2027-03-06",
+   "where": "Cave City Convention Center, 502 Mammoth Cave St., Cave City, KY 42127",
+   "by": "Mammoth Cave ARC (from the ARRL hamfest database)",
+   "url": "http://www.ky4x.org",
+   "source": "ARRL",
+   "url2": "https://www.arrl.org/hamfests/cave-city-hamfest-17",
+   "url2label": "ARRL LISTING ↗",
+   "time": "Talk-in: 146.94 /114.8"
+  },
+  {
+   "name": "2027 SOTA Kentucky Campout",
+   "tags": [
+    "SOTA",
+    "AUTO"
+   ],
+   "where": "See the announcement",
+   "by": "Posted on the SOTA Reflector",
+   "url": "https://reflector.sota.org.uk/t/2027-sota-kentucky-campout/42231",
+   "source": "SOTA",
+   "posted": "2026-11-17",
+   "tba": true,
+   "when": "Posted Nov 17, 2026. See the announcement for dates."
+  }
+ ],
+ "status": {
+  "ARRL": "ok (1)",
+  "SOTA": "ok (1)",
+  "MEMBER": "ok (0)"
+ }
+}

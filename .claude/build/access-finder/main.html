@@ -1,0 +1,84 @@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style id="af2">
+#af{margin:0;background:#0e100e;color:#f2efe6;font:15px/1.5 Arial,Helvetica,sans-serif}
+#af .af-head{background:linear-gradient(90deg,rgba(7,7,7,.92),rgba(7,7,7,.55)),url("hero-boundary.jpg") center/cover #070707;border-bottom:2px solid #d5a63a}
+#af .af-hin{max-width:1180px;margin:auto;padding:46px 18px 30px}
+#af .af-eye{margin:0 0 8px;color:#f0c96b;font:900 12px Arial,sans-serif;letter-spacing:2.4px}
+#af h1{margin:0;font:900 clamp(30px,5vw,46px)/1.05 Georgia,serif;color:#fff}#af h1 span{color:#f0c96b}
+#af .af-sub{max-width:760px;margin:12px 0 0;color:#e6dfcf;font-size:16px}
+#af .af-where{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(240,201,107,.5);color:#f0c96b;font:900 11px Arial,sans-serif;letter-spacing:1.4px}
+#af .af-main{max-width:1180px;margin:auto;padding:16px}
+#af .af-box{background:#171a17;border:1px solid #3a3a33;border-radius:12px;padding:14px;margin:0 0 14px}
+#af .af-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#af label.af-l{display:block;margin:0 0 6px;color:#f0c96b;font:900 11px Arial,sans-serif;letter-spacing:1.4px}
+#af select,#af input{min-height:42px;border:1px solid #8a8270;border-radius:8px;padding:8px 12px;font:15px Arial,sans-serif;background:#fff;color:#111;min-width:0}
+#af .kta-wrap{flex:1 1 300px}
+#af select#afSt{flex:0 1 230px;font-weight:700}#af select#afPk{flex:1 1 280px}
+#af button{min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid #d5a63a;background:#d5a63a;color:#111;font:900 12px Arial,sans-serif;letter-spacing:.8px;cursor:pointer}
+#af button.ln{background:transparent;color:#f0c96b}
+#af button:disabled{opacity:.5;cursor:default}
+#af .af-cov{margin:10px 0 0;font-size:14px;color:#e6dfcf}#af .af-cov b{color:#f0c96b}
+#af .af-or{margin:10px 0 6px;color:#9d968a;font:900 11px Arial,sans-serif;letter-spacing:1.4px}
+#af .af-park h2{margin:0;font:700 24px Georgia,serif;color:#fff}#af .af-park .af-meta{color:#cfc8b8;font-size:14px;margin:2px 0 8px}
+#af .af-bnd{font-size:13.5px;color:#cfc8b8;margin:6px 0 0}
+#af .af-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px;align-items:start}
+#af #afMap{height:560px;border-radius:12px;background:#d4d9dc;isolation:isolate;z-index:0}
+#af .af-list{max-height:560px;overflow:auto}
+#af .af-pt{padding:10px 0;border-top:1px solid #33352f}#af .af-pt:first-child{border-top:0}
+#af .af-pt b{display:block;color:#fff}#af .af-pt .src{display:inline-block;margin:3px 6px 3px 0;padding:2px 7px;border-radius:4px;font:900 10px Arial,sans-serif;letter-spacing:.8px;background:#1d5a3a;color:#fff}
+#af .af-pt .src.osm{background:#5a4a1d}#af .af-pt .in{font-size:13px;color:#cfc8b8}
+#af .af-pt a{color:#f0c96b;font-weight:700;font-size:13px;margin-right:12px}
+#af .af-flt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#af .af-flt button{min-height:32px;padding:4px 10px;font-size:11px;background:transparent;color:#f0c96b}
+#af .af-flt button[aria-pressed=true]{background:#d5a63a;color:#111}
+#af .af-msg{color:#cfc8b8;font-size:14px;margin:8px 0 0}
+#af .af-near button{display:block;width:100%;text-align:left;margin:6px 0 0;background:#21251f;color:#f2efe6;border-color:#3a3a33;font:14px Arial,sans-serif;letter-spacing:0}
+#af .af-near button small{color:#f0c96b;font-weight:700}
+#af .kcl{margin:0 0 14px}
+#af .af-foot{font-size:13px;color:#9d968a}#af .af-foot a{color:#f0c96b}
+#af .pin{background:transparent;border:0}#af .pin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#1d5a3a;box-shadow:0 2px 6px #0008;font-size:15px}
+#af .pin.osm span{background:#8a6d1d;border-style:dashed}
+#af .leaflet-popup-content{color:#171717;font:14px Arial,sans-serif}#af .leaflet-popup-content a{color:#1d5a3a;font-weight:700}
+@media(max-width:820px){#af .af-grid{grid-template-columns:1fr}#af #afMap{height:420px}#af .af-list{max-height:none}#af select#afSt,#af select#afPk{flex:1 1 100%}}
+</style>
+@@HEADER@@
+<main id="af">
+<section class="af-head"><div class="af-hin">
+ <p class="af-eye">KPC FIELD TOOL • ACTIVATORS</p>
+ <h1>PARKING &amp; <span>ACCESS FINDER</span></h1>
+ <p class="af-sub">Official parking, entrances, gates, boat ramps and trailheads for a park, from the agencies’ own maps first. Each point says who it came from and whether it is inside the park line. Where the official maps have nothing, you can fill in from the volunteer map.</p>
+ <span class="af-where">US + CANADA · KENTUCKY MOST COMPLETE</span>
+</div></section>
+<div class="af-main">
+ <aside class="kpc-disclaim" role="note" style="margin:0 0 14px"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:12px 16px;color:#1c1c1c;font:14px/1.55 Arial,Helvetica,sans-serif"><b>We’re volunteers working from public maps, and we make mistakes.</b> Before you activate, check the official park map, make sure the land is public and open, and follow each program’s rules. Your activation is your responsibility. See something wrong? <a href="contact.html" style="color:#1d5a3a;font-weight:700">Let us know</a>.</div></aside>
+ <div class="af-box">
+  <label class="af-l" for="afSt">STATE OR PROVINCE, THEN PARK</label>
+  <div class="af-row"><select id="afSt" aria-label="State or province"></select><select id="afPk" aria-label="Park"><option value="">Loading parks…</option></select></div>
+  <p class="af-cov" id="afCov"></p>
+  <p class="af-or">OR SEARCH ANY PARK</p>
+  <div class="af-row"><input id="afQ" placeholder="Park name or number, e.g. US-1271 or Yellowstone"><button type="button" id="afNear">📍 NEAR ME</button></div>
+  <div class="af-near" id="afNearL"></div>
+  <p class="af-msg" id="afMsg" role="status"></p>
+ </div>
+ <div id="afOut" hidden>
+  <div class="af-box af-park"><h2 id="afName"></h2><div class="af-meta" id="afMeta"></div><div class="af-row" id="afBtns"></div><p class="af-bnd" id="afBnd"></p></div>
+  <div id="afClos"></div>
+  <div class="af-grid">
+   <div id="afMap"></div>
+   <div class="af-box af-list"><b style="color:#f0c96b;font:900 12px Arial,sans-serif;letter-spacing:1.4px" id="afCount">POINTS</b>
+    <div class="af-flt" id="afFlt"></div>
+    <div id="afList"></div>
+    <div style="margin-top:12px"><button type="button" class="ln" id="afOsm">＋ FILL IN FROM THE VOLUNTEER MAP</button><p class="af-msg" style="font-size:12.5px">OpenStreetMap, a volunteer map: good for popular parks, thin for remote ones. Its points are marked VOLUNTEER MAP.</p></div>
+   </div>
+  </div>
+ </div>
+ <p class="af-foot">Official points come from each state’s and province’s wildlife, parks and land agencies and the federal agencies (Kentucky, the most complete: KDFWR, Kentucky State Parks, NPS, Forest Service and others). Looking for the old Kentucky property picker (WMAs, preserves, trails)? <a href="kpc-access-finder-classic.html">Classic finder ›</a></p>
+</div>
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+@@FOOTER@@
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="kpc-bounds.js?v=20261205a"></script>
+<script src="kpc-map-tools.js?v=20261111zr"></script>
+<script src="kpc-closures.js?v=20261027b6"></script>
+<script src="kpc-access.js?v=20261109am2"></script>

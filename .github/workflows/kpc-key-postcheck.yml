@@ -1,0 +1,142 @@
+name: KPC key check (after a key build)
+# Nov 4 2026 (Mapping; Brandon 4:11 AM CST Nov 4, relayed by Super: "Let's have everything set up and done instead of back and
+# forth"). After the US, Canada or world answer key build FINISHES, compare the new key with the previous build and write
+# data/status/key-check/<key>-<build>.json + .md (.github/scripts/kpc_key_postcheck.py): parks gained / lost, outline <-> pin,
+# flat outlines, pins outside their outline, 0,0 pins, the answer sheet / overrides / REVIEW_PILE disagreements, RULE 18 and
+# bad-pin flags, and CA-2218 / CA-2227 / SE-0797 must be pins (Brandon 7:33 PM CST Nov 3).
+# READ-ONLY: no web request (only this repo, a read-only copy of KPC-Data's answer sheet + world outlines, and git history).
+# No schedule and no workflow_run (owner rule, 2026-11-10): each key's own postcheck job dispatches it once, or by hand.
+# The report-only steps may continue on error. The Save step must land (default KPC_SAVE_RED=yes); a failed save is red.
+# Default GITHUB_TOKEN only (contents: write, for the one status save per run). No secrets. Never posts or emails.
+# Not triggered by 'KPC Canada pins' (kpc-canada.yml): that writes POTA's pins (data/canada.json), not the Canada key.
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 'us, ca or world'
+        required: true
+        default: 'us'
+      force:
+        description: 'yes = write a report even if this build was already checked'
+        default: ''
+      health:
+        description: 'yes = also run the key health diff (Nov 6 improvements 3; by hand only)'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  # owner rule, 2026-11-10: one group PER KEY (one shared group let a pending check of one key replace another key's pending check)
+  group: kpc-key-postcheck-${{ inputs.key }}
+  cancel-in-progress: false
+jobs:
+  check:
+    # a frozen run ends 'success' with no new build commit (the script then says 'no new build' and writes nothing)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          ref: main
+          fetch-depth: 0          # the previous build commit (git show <commit>:data/...-key/...)
+          filter: blob:none       # history without the old file contents; git show fetches only the files it reads
+      - name: Park facts from KPC-Data (read only; the official sizes for the size readers; the owner, 20 Nov 2:51 PM)
+        continue-on-error: true
+        run: |
+          rm -rf .pf; GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .pf 2>/dev/null \
+            && git -C .pf sparse-checkout set --no-cone data/park-facts.json.gz 2>/dev/null && git -C .pf checkout -q 2>/dev/null \
+            && echo "PARK_FACTS=$PWD/.pf/data/park-facts.json.gz" >> "$GITHUB_ENV" \
+            && PARK_FACTS="$PWD/.pf/data/park-facts.json.gz" python3 .github/scripts/kpc_park_facts_read.py acres --out data/acres.json \
+            || echo "::warning title=Park facts::KPC-Data's park facts file was not read; the size readers go on without official sizes"
+      - name: Read-only copy of KPC-Data's answer sheet and world outlines
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          repository: KentuckyPortableClub/KPC-Data
+          path: kpcdata
+          sparse-checkout: |
+            data/answer-sheet
+            data/world-bounds
+            data/acres.json
+          persist-credentials: false
+      - name: Read-only copy of the RELEASED keys (KPC-Data; Nov 8 Quality - outline -> pin vs what shipped, not only the waiting room)
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          repository: KentuckyPortableClub/KPC-Data
+          path: released
+          sparse-checkout: |
+            data/us-key
+            data/ca-key
+            data/world-key
+          persist-credentials: false
+      - name: Pre-check (REVIEW_PILE, RULE 18, bad-pin flags) into a temp folder
+        continue-on-error: true
+        run: |
+          # Nov 12 2026 (KPC-Links #151): kpc_precheck_whole.py = kpc_precheck.py with the US overrides read whole (manifest + parts)
+          # the world keys the pre-check reads are THIS repo's new ones (kpcdata/data/world-key -> data/world-key); nothing is held here
+          mkdir -p kpcdata/data && ln -sfn "$GITHUB_WORKSPACE/data/world-key" kpcdata/data/world-key
+          OUT=/tmp/kpc-precheck DATA=kpcdata python3 .github/scripts/kpc_precheck_whole.py > /tmp/kpc-precheck.log 2>&1 || echo "::warning title=Key check::the pre-check stopped (exit $?); its flags are left out of the report"
+          grep '^::' /tmp/kpc-precheck.log | tail -n 3 || true   # ok: only shows the pre-check's own summary line
+      - name: Queued pre-check re-runs (fix bundle item 11b; the first is due now - the German build ddd815b34 counts)
+        # Nov 4 PM fix bundle item 11b (Brandon's yes relayed via Super Head Bot 4:53 PM CST): no new cron; keeps the pre-check
+        # above for each entry of data/status/key-check/precheck-queue.json once its key file was rebuilt (saved with the report)
+        continue-on-error: true
+        env:
+          PRECHECK_OUT: /tmp/kpc-precheck
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/scripts/kpc_precheck_queue.py || echo "::warning title=Pre-check queue::stopped (exit $?); the queue waits for the next key build"
+      - name: Compare the new key with the previous build
+        continue-on-error: true
+        env:
+          KEY: ${{ inputs.key }}
+          FORCE: ${{ inputs.force }}
+          ANSWER_SHEET: kpcdata/data/answer-sheet
+          PRECHECK_OUT: /tmp/kpc-precheck
+          RELEASED_DIR: released
+        run: python3 .github/scripts/kpc_key_postcheck.py
+      - name: Key health diff (Nov 6 improvements 3; OPTIONAL, workflow_dispatch with health=yes only)
+        # Brandon directly in Mapping's chat, 4:58 PM CST Nov 5. Read-only like the steps above: compares this key with the previous
+        # build commit and writes data/status/key-check/health-<key>/ (health.csv, summary.json/.md, ledger-proposals.csv). The
+        # proposals are 'pile-enter' rows for KPC-Data's agreement ledger; they are NOT written there from here (KPC-Data's
+        # kpc_ledger_flow.py import appends them; a different agent confirms). No schedule.
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.health == 'yes' }}
+        id: kept_green_health
+        continue-on-error: true
+        env:
+          KEY: ${{ inputs.key }}
+          OFFICIAL_ACRES: kpcdata/data/acres.json
+        run: python3 .github/scripts/kpc_key_health.py || { kpc_rc=$?; echo "::warning title=Key health::stopped (exit $kpc_rc); the key check above is not affected"; }
+      - name: Dropped parks, split by reason (links-07)
+        # per Brandon via Super Head Bot (relayed), 6:05 AM CST Nov 4: every park this build left with no outline, one CSV per
+        # reason + no-boundary.csv + index.json under data/status/key-check/dropped-<key>/latest/ (owner rule, 2026-11-10: no previous/ folder;
+        # nothing else is kept, and rows equal apart from build/checked stamps write nothing), and a count table in the .md.
+        # Read-only like the step above; one notice, a warning only for a system problem (a sudden jump in drops).
+        continue-on-error: true
+        env:
+          KEY: ${{ inputs.key }}
+          FORCE: ${{ inputs.force }}
+          ANSWER_SHEET: kpcdata/data/answer-sheet
+          PRECHECK_OUT: /tmp/kpc-precheck
+        run: python3 .github/scripts/kpc_key_dropped.py
+      - name: Key trend + two-name parks (Nov 6 big key / 2-fer patch; report only)
+        # Brandon [pt437u] Nov 6: a trend kept build to build (far pins, acres off, pins outside the outline, held joins) with a
+        # ::warning on a jump, and the slash / two-name park check. Read-only on the keys; writes only data/status/key-check/
+        # trend-<key>.json and two-name-<key>.json (saved with the report below).
+        continue-on-error: true
+        env:
+          KEY: ${{ inputs.key }}
+          OFFICIAL_ACRES: kpcdata/data/acres.json
+        run: |
+          python3 .github/scripts/kpc_key_trend.py || echo "::warning title=Key trend::stopped (exit $?); report only"
+          python3 .github/scripts/kpc_two_name_check.py || echo "::warning title=Two-name check::stopped (exit $?); report only"
+          # Nov 6 follow-up (Brandon [pt449u]; KY GIS Workbench FIND NEW): 0.25 mi pin coverage + 'also in' layer notes. Report only:
+          # writes data/status/key-check/pin-cover-<key>.json and also-in-<key>.json; reads the built keys, changes no join.
+          python3 .github/scripts/kpc_pin_cover.py || echo "::warning title=Pin cover::stopped (exit $?); report only"
+          python3 .github/scripts/kpc_also_in.py || echo "::warning title=Also in::stopped (exit $?); report only"
+      - name: Save the report (one save per run)
+        run: |
+          git config user.name kpc-bot; git config user.email bot@kpc.local
+          [ -d data/status/key-check ] || { echo "::notice title=Key check::nothing to save"; exit 0; }
+          KPC_SAVE_MODE="${{ vars.KPC_SAVE_MODE || 'overwrite' }}" \
+            bash .github/scripts/kpc_save_overwrite.sh --copy 'Key check after the key build' - -- data/status/key-check

@@ -1,0 +1,26 @@
+name: KPC NOAA Weather Radio list
+# Refreshes kpc-nwr.json (NOAA Weather Radio transmitters around Kentucky) for the Weather page.
+on:
+  schedule:
+    - cron: '12 9 3 * *'   # G9 Nov 2: was '17 9 3 * *' (spread the start times; now 5 min earlier)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kpc-nwr
+  cancel-in-progress: false
+jobs:
+  nwr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/kpc_nwr.py
+      - name: Save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kpc-nwr.json 2>/dev/null || true   # ok: an optional path may not exist
+          git add data/nwr 2>/dev/null || true   # ok: an optional path may not exist
+          # Nov 2 review (G7): save with the shared helper (this run's files copied on top of the newest main). A save that never lands prints ::error (no more '|| true'); red only if the repo variable KPC_SAVE_RED=yes.
+          KPC_SAVE_MODE="${{ vars.KPC_SAVE_MODE || 'overwrite' }}" KPC_SAVE_RED="${{ vars.KPC_SAVE_RED || 'no' }}" \
+            bash .github/scripts/kpc_save_overwrite.sh --copy 'Update NOAA Weather Radio list' - -- kpc-nwr.json data/nwr

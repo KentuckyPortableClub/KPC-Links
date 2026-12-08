@@ -1,0 +1,90 @@
+name: KPC KY answer key
+# The Kentucky park <-> outline answer key (data/ky-answer-key.json) + its review issue (label ky-answer-key).
+on:
+  # schedule: OFF 20 Nov 2026 6:15 AM CST (owner's stop of 19 Nov 5:53 PM: no key build of any kind; a Canada build ran at 5:41 AM today because only the US starts were off, and the watchdog restarts any cron it finds). By hand only until the owner turns it back on.
+  # was: cron '10 8 2 * *'   # owner 17 Nov 7:29 PM: once a month, the 2nd (was every Monday)   # G9 Nov 2: was '11 8 * * 1' (spread the start times; now 1 min earlier)
+  push:
+    branches: [main]
+    # Nov 11 (trigger only; the key logic is untouched): the files this run reads, not every ky-*.geojson. kpc-bounds.js loads these
+    # twelve KY layers (its KY list) and kpc_ky_tracts.py also reads ky-usace.geojson; ky-dawkins, ky-lecl-auto, ky-overlaps,
+    # ky-pine-mountain and ky-sheltowee are read by neither, so a push that changes only them no longer starts a key run.
+    paths: ['ky-state-parks.geojson', 'ky-hunting-areas.geojson', 'ky-nature-preserves.geojson', 'ky-natural-areas.geojson',
+            'ky-dbnf-owned.geojson', 'ky-dbnf.geojson', 'ky-nps.geojson', 'ky-wild-rivers.geojson', 'ky-wilderness.geojson',
+            'ky-fws.geojson', 'ky-padus-parks.geojson', 'ky-kpc-drawn.geojson', 'ky-usace.geojson',
+            'kpc-ky-data.json', 'kpc-bounds.js', '.github/scripts/kpc_ky_key*']
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: kpc-ky-key
+  cancel-in-progress: false
+jobs:
+  run:
+    # 20 Nov 2026 (owner's stop): a push of the files above no longer builds the Kentucky key; only a start by hand does.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the moved data from KPC-Data (the trail lines, Oct 31)
+        id: kept_green_1
+        continue-on-error: true
+        run: bash .github/scripts/kpc_overlay.sh || { kpc_rc=$?; echo "::error title=kpc_overlay.sh::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_overlay.sh - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Build the answer key
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=$(node .github/scripts/kpc_ky_key.js)
+          echo "$out" | head -1 | sed 's/^/::notice title=KY answer key::/'
+          python3 .github/scripts/kpc_ky_key_issue.py "$(echo "$out" | tail -1)"
+      - name: Tract records + parks inside parks (Nov 6 big key / 2-fer patch; side file data/tracts/US-KY.json, the key is unchanged)
+        # one attribute-only request per Kentucky state layer, through kpc_manners (robots.txt obeyed); KPC_TRACT_STORE=0 turns it off
+        id: kept_green_tracts
+        continue-on-error: true
+        env:
+          KPC_TRACT_STORE: ${{ vars.KPC_TRACT_STORE || '1' }}
+          KPC_MANNERS_DIR: .kpcm/.github/scripts
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/KentuckyPortableClub/KPC-Data .kpcm 2>/dev/null \
+            && git -C .kpcm sparse-checkout set --no-cone .github/scripts/kpc_manners.py 2>/dev/null && git -C .kpcm checkout -q 2>/dev/null || echo '::notice title=KY tracts::kpc_manners not read: tracts written without the live ids'
+          python3 .github/scripts/kpc_ky_tracts.py || { kpc_rc=$?; echo "::warning title=kpc_ky_tracts.py::stopped (exit $kpc_rc)"; echo "kpc_ky_tracts.py - stopped (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          rm -rf .kpcm
+      - name: Save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/ky-answer-key.json
+          [ -f data/tracts/US-KY.json ] && git add data/tracts/US-KY.json
+          # Nov 2 review (G7): save with the shared helper (this run's files copied on top of the newest main). A save that never lands prints ::error (no more '|| true'); red only if the repo variable KPC_SAVE_RED=yes.
+          KPC_SAVE_MODE="${{ vars.KPC_SAVE_MODE || 'overwrite' }}" KPC_SAVE_RED="${{ vars.KPC_SAVE_RED || 'no' }}" \
+            bash .github/scripts/kpc_save_overwrite.sh --copy 'KY answer key' - -- data/ky-answer-key.json $([ -f data/tracts/US-KY.json ] && echo data/tracts/US-KY.json)
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+          KPC_FAIL_SAFE: ${{ vars.KPC_HIDDEN_RED != 'off' && '1' || '0' }}   # next round C4: red on a caught error (safe: this job starts nothing after it)
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY

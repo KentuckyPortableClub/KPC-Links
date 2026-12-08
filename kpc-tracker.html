@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Park Tracker | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Park Tracker | KPC">
+<meta property="og:description" content="Track the POTA parks you have activated in every state, Canadian province and country, park by park, on a map.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-tracker.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="Track the POTA parks you have activated in every state, Canadian province and country, park by park, on a map.">
+<script src="kpc-members.js?v=20261111f2"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="kpc-tools.css?v=20261015a">
+<script src="kpc-padus-layer.js?v=20261205a"></script><script src="kpc-tools.js?v=20261027a"></script>
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tool-head th-op has-badge"><div class="wrap"><div class="th-text">
+<p class="eyebrow">KPC PARK TRACKER</p>
+<h1>PARK <span>TRACKER</span></h1>
+<p class="sub">Every POTA park you have activated, in any state, Canadian province or country, on a map, and the ones still to go. Load the file from POTA's My Stats page; in Kentucky your call sign is enough.</p>
+</div><img class="th-badge barrel" src="badge-barrel.jpg" alt="KPC logo burned into a barrel top" loading="lazy"></div></section>
+<nav class="toolnav" aria-label="KPC tools"><div class="wrap"><a href="kpc-activators-lounge.html">Activators Lounge</a><a href="kpc-tracker.html" aria-current=page>Park Tracker</a><a href="kpc-rare.html">Rare Parks</a><a href="kpc-kit.html">Activation Kit</a><a href="kpc-in-park.html">Am I in the Park?</a></div></nav>
+<section class="section"><div class="wrap">
+<style>
+.tr-link{border:0;background:none;color:#1d5a3a;font:700 inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+#trMap{height:420px;border-radius:10px;border:1px solid #d8cfbf}
+.tr-drop{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:2px dashed #c9a24a;border-radius:10px;background:#fffdf7;font-weight:900;letter-spacing:.8px;font-size:13px;color:#3b2a06;text-align:center;padding:8px}
+.tr-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.tr-how{margin:10px 0 0;font-size:14px;line-height:1.6;color:#3d3a33}.tr-how ol{margin:4px 0 0 20px;padding:0}
+#trPlace{font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border:1px solid #cbbf9f;border-radius:6px;background:#fff;min-height:46px;max-width:100%;color:#171717}
+html[data-theme="dark"] .tr-drop{background:#161b22;color:#e6edf3;border-color:#8a6d2a}html[data-theme="dark"] .tr-how{color:#c9d1d9}html[data-theme="dark"] .tr-link{color:#7fd1a3}
+html[data-theme="dark"] #trPlace{background:#0d1117;color:#e6edf3;border-color:#30363d}
+</style>
+<div class="panel">
+<b style="font-family:Georgia,serif;font-size:18px">1. Load your POTA file</b>
+<div class="tr-how"><ol><li>Go to <a href="https://pota.app" target="_blank" rel="noopener">pota.app</a> and sign in.</li><li>Open <b>My Stats</b>, find your <b>activated parks</b> list and tap <b>⬇ EXPORT CSV</b>. You get a file called <b>activator_parks.csv</b> (it lands in your Downloads).</li><li>Tap <b>PICK MY POTA FILE</b> below and choose that file. An ADIF activator log from your logging program works too.</li><li>Do it again every month or so, so new activations show up. The page reminds you.</li></ol></div>
+<div id="trOld" hidden style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff3d6;border:1px solid #d5a63a;font-size:14px;color:#3b2a06"></div>
+<label class="tr-drop" style="margin-top:10px"><input type="file" id="trFile" accept=".csv,.txt,.adi,.adif,text/csv">📄 PICK MY POTA FILE</label>
+<p class="muted" id="trMsg" style="margin:8px 0 0;font-size:14px"></p>
+<p class="muted" id="trSrc" style="margin:6px 0 0;font-size:13px"></p>
+<div id="trKy" hidden style="margin-top:14px;border-top:1px solid #e0d5bd;padding-top:12px">
+<b style="font-size:14px">Kentucky only, no file needed:</b>
+<form class="controls" id="trKyF" autocomplete="off" style="margin-top:6px">
+<label class="field" style="flex:1 1 200px">CALL SIGN<input id="trCall" placeholder="Your call sign" autocapitalize="characters" spellcheck="false"></label>
+<button class="btn" type="submit" style="align-self:flex-end">READ POTA'S RECORDS</button>
+</form>
+<div class="progress" id="trProg"><div class="bar"><i style="width:0"></i></div><small></small></div>
+</div>
+</div>
+<div class="panel" style="margin-top:16px">
+<label class="field" style="display:block">2. PICK A PLACE<br><select id="trPlace"></select></label>
+</div>
+<div id="trAll" hidden style="margin-top:18px"></div>
+<div id="trOne" style="margin-top:18px">
+<div class="stats" id="trStats"></div>
+<div style="margin-top:12px"><div class="bar"><i id="trBar" style="width:0"></i></div></div>
+<div class="grid2" style="margin-top:18px">
+<div><div id="trMap"></div>
+<div class="legend"><span><i style="background:#1d5a3a"></i>Activated by you</span><span><i style="background:#fff"></i>Not yet by you</span><span><i style="background:#d5a63a"></i>Never activated by anyone</span></div></div>
+<div><div class="chips" id="trTabs" style="margin-bottom:10px"><button class="chip" aria-pressed="true" data-t="done" type="button">ACTIVATED</button><button class="chip" aria-pressed="false" data-t="need" type="button">STILL TO GO</button></div>
+<div id="trList"></div></div>
+</div></div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="note">Your file stays on this phone or computer: nothing is uploaded. Park lists for every state, Canada and 64 other countries come from POTA and are refreshed every night. In Kentucky, a park counts as activated with 10 or more contacts in one activation (POTA's rule).</div>
+</div></section>
+<script src="kpc-tracker.js?v=20261027a" defer></script>
+
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+</body></html>

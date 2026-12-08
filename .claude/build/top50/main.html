@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="kpc-boards.css?v=20261017a">
+<link rel="stylesheet" href="kpc-top50.css?v=20261016a">
+@@HEADER@@
+<main class="kb" id="t50">
+<nav class="hl-ptabs" aria-label="Hunters Lounge pages" data-keep-light><a href="kpc-hunt.html">🎯 SPOTS &amp; LOG</a><a href="kpc-hunt-need.html">📋 PARKS I NEED</a><a href="kpc-top50.html" aria-current="page">🏆 TOP 50</a><a href="kpc-hunt-cat.html">📻 CAT &amp; QRZ</a></nav>
+<style id="t50-lodge">
+/* Oct 17 (Brandon): the Hunters Lounge cabin-lodge look carries over, with the page tabs at the top */
+html:has(main#t50){background:#1a100a!important}
+html:has(main#t50) body{background:transparent!important}
+main#t50{position:relative;isolation:isolate}
+main#t50::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,11,5,.35),rgba(20,11,5,.75)),#1a100a url('bg-lodge.jpg') center/cover no-repeat}
+@media(max-width:700px){main#t50::before{background-image:linear-gradient(180deg,rgba(20,11,5,.35),rgba(20,11,5,.75)),url('bg-lodge-mobile.jpg')}}
+main#t50 .kb-hero{--pic:url('hero-lodge.jpg')!important;--picm:url('hero-lodge.jpg')!important}
+main#t50 .hl-ptabs{display:flex;justify-content:center;gap:4px;width:max-content;max-width:calc(100% - 20px);margin:10px auto 8px;padding:4px;border-radius:999px;background:rgba(10,7,4,.85);border:1px solid rgba(227,162,74,.38);box-shadow:0 6px 20px rgba(0,0,0,.45);overflow-x:auto;scrollbar-width:none;position:relative;z-index:5}
+main#t50 .hl-ptabs a{flex:0 0 auto;padding:8px 14px;border-radius:999px;font:900 12px Arial;letter-spacing:1.1px;color:#c6a988;text-decoration:none;white-space:nowrap}
+main#t50 .hl-ptabs a:hover{color:#f6e9d6;background:rgba(255,255,255,.06)}
+main#t50 .hl-ptabs a[aria-current="page"]{background:linear-gradient(180deg,#f6d58a,#d5a63a);color:#2a1a05!important}
+@media(max-width:420px){main#t50 .hl-ptabs a{padding:7px 10px;font-size:11px;letter-spacing:.6px}}
+</style>
+<section class="kb-hero" style="--pic:url('hero-lake-camp.jpg');--picm:url('hero-lake-camp-mobile.jpg')"><div class="kb-hero-in">
+<p class="kb-eyebrow">KPC MEMBERS ROOM • POTA LEADERS BY STATE</p>
+<h1>TOP <span>50</span></h1>
+<p class="kb-copy">The busiest POTA activators and hunters in every state: all time or this year, with activations, parks, QSOs and when they were last out.</p>
+<div class="kb-chips"><span>🏆 Activators</span><span>🎯 Hunters</span><span>🗓 All time or this year</span></div>
+</div></section>
+
+<section class="kb-sec"><div class="kb-in">
+<div class="t5-bar">
+ <label>STATE <select id="tSt" aria-label="State"></select></label>
+ <div class="t5-seg" role="group" aria-label="When"><button type="button" class="kb-chip" data-per="all">ALL TIME</button><button type="button" class="kb-chip" data-per="year" id="tYearBtn">THIS YEAR</button></div>
+ <input type="search" id="tQ" placeholder="Find a call…" aria-label="Find a call">
+</div>
+<div class="t5-seg t5-lists" role="group" aria-label="List"><button type="button" class="kb-chip" data-l="acts">🏆 MOST ACTIVATIONS</button><button type="button" class="kb-chip" data-l="uniq">🏞 MOST PARKS</button><button type="button" class="kb-chip" data-l="qsos">📻 MOST QSOS</button><button type="button" class="kb-chip" data-l="hunt">🎯 TOP HUNTERS</button><button type="button" class="kb-chip" data-l="huntp">🎯 HUNTERS BY PARKS</button></div>
+<div class="t5-tiles" id="tTiles"></div>
+<div class="t5-podium" id="tPod"></div>
+<div class="t5-wrap"><div id="tList"><div class="kb-empty">Loading…</div></div></div>
+<p class="kb-small" id="tSrc"></p>
+</div></section>
+</main>
+@@FOOTER@@
+<script src="kpc-top50.js?v=20261027v"></script>

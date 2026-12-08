@@ -1,0 +1,187 @@
+{
+ "about": "Canada answer key rule changes and what each one touches (Brandon t915u, Nov 9 2026 4:40 PM CST; KZ4CP 5:12 PM CST). Part of the Canada rules hash. Same format as .github/us-key-rule-scope.json (states = ['CA-ON', ...]). The Canada builder reads the whole country in one job, so any declared province rebuilds the whole Canada key; a change that touches no province rebuilds nothing. Nov 9 evening (KZ4CP 5:41 PM CST): a scope may also list park refs, 'parks': ['US-1234', ...]: only those parks are re-matched (their states are read again, every other park there keeps its result). A scope that lists nothing means ALL; a change that touches no park says scope 'none'.",
+ "changes": [
+  {
+   "id": "2026-11-09-blocked-ids",
+   "when": "2026-11-09",
+   "from": "8feccbb7d9ee",
+   "why": "Bad-ID block list (Brandon t919u); the list is empty, so no current result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-10-arcgis-hosts-saved-only",
+   "when": "2026-11-10",
+   "from": "570b09c3cb52",
+   "why": "Every services*.arcgis.com host (services2 to services9 too) is saved-copy only on every path, the GeoJSON and zipped-shapefile pulls included. The Parks Canada layer on one of those hosts covers every province and territory, so the scope is all.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-arcgis-region-hosts",
+   "when": "2026-11-10",
+   "from": "b1a521708978",
+   "why": "services-<region>.arcgis.com hosts (services-eu1 and the like) count as services*.arcgis.com (saved copy only, robots.txt included), and ncnhde.natureserve.org is never contacted. The Parks Canada layer is on one of those hosts and covers every province and territory, so the scope is all.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-ca-hand-files",
+   "when": "2026-11-10",
+   "from": "d6892ad555d8",
+   "why": "The Canada key takes a CHECKED hand file (KPC_CA_HAND, hand-CA.<name>.geojson.gz on the boundary-cache release) for a layer a bot may not read, e.g. Parks Canada's own places layer on a saved-copy-only host: fail closed on a short file, keep-bigger against the saved records of that layer, then the saved copy is saved again. No join rule changes; Parks Canada places cover every province and territory, so the scope is all.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-10-review-fixes",
+   "when": "2026-11-10",
+   "from": "0ebc381a788f",
+   "why": "Review fixes to the readers. CPCAD and every provincial layer are read whole or not at all (count and ids checked; a stalled or ignored page offset is an error); a source that fails takes its records from the saved copy and nothing is saved in a run where a source failed. robots.txt is asked for the first address and every redirect hop, as the US key does. Host rules come from the one shared guard. One Canada-wide file, so the scope is all.",
+   "scope": "all",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-10"
+  },
+  {
+   "id": "2026-11-12-official-pin-fills",
+   "when": "2026-11-12",
+   "from": "4b4176190334",
+   "why": "Official pin fills (kpc_pin_fill.py; KPC-Data data/intake/official-pins-nov12.json, the pin-fill rows marked ready): a park POTA has no usable pin for (absent or 0,0) is joined by its official pin and marked pf; a POTA pin is never moved and a fill is ignored once POTA has a usable pin. The 22 ready Canada fills are all Quebec parks (CA-1974 CA-1997 CA-2056 CA-2058 CA-2064 CA-2080 CA-2082 CA-2089 CA-2092 CA-2093 CA-2097 CA-2099 CA-2103 CA-2198 CA-2223 CA-2227 CA-2228 CA-2238 CA-2241 CA-2246 CA-2261 CA-2274), so only CA-QC results change; no other province has a ready fill.",
+   "scope": {
+    "states": [
+     "CA-QC"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-12-pin-fill-in-hash",
+   "when": "2026-11-12",
+   "from": "1d68ce76c98e",
+   "why": "Quality must-fix M2: kpc_pin_fill.py is in the Canada RULE_FILES (removed from NOT_RULES). A later edit to it moves the Canada hash. No join result changes (the builders already called it); no province is rebuilt for this alone.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-13-hold-ca-2241-1974-1997",
+   "when": "2026-11-13",
+   "from": "2a4d0154d95c",
+   "why": "Owner hold (Quality, delegated by Brandon 4:43 AM CT): CA-2241, CA-1974 and CA-1997 are held like PF-0033/34. Their Ville de Montréal city-polygon pin fills are not applied, and CA-1974's 'Site patrimonial de Montréal' site note (which rested on that fill) is not applied either. The other 19 ready Canada fills still apply, and CA-2274 keeps its Tyre-Macfarlane site note. All three parks are Quebec, so only CA-QC results change.",
+   "scope": {
+    "states": [
+     "CA-QC"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-13"
+  },
+  {
+   "id": "2026-11-17-h8-fixes",
+   "when": "2026-11-17",
+   "from": "ba480fa34fb6",
+   "why": "Handoff 8 part 2 (Canada fixes 5-6: a park marked none takes no name join; a saved hand-join id keeps its land by CPCAD ZONE_ID). Both switches OFF: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-21-park-facts-read-in-hash",
+   "when": "2026-11-21",
+   "from": "dfef94b3dfd3",
+   "why": "kpc_park_facts_read.py is in the Canada RULE_FILES (it was already a US rule file; Canada key runs already called it). A later edit to it moves the Canada hash. No join result changes; no province is rebuilt for this alone.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-21"
+  },
+  {
+   "id": "2026-11-23-job8-canada-proofs",
+   "when": "2026-11-23",
+   "from": "c978f75b94fe",
+   "why": "Job 8 (KPC owner 23 Nov 2026 2:12 PM, approving the outside agent's count; 4:43 PM 'Do it'): the US proofs on the Canada key. kpc_match_checks.canada_pass confirms a joined Canadian park by the agency's own size, POTA's link naming it with the pin in or by the land, the link and a page point inside it, or the park's own page carrying its name (pin in or by the land, or a page point inside it); name-joined rows 3 times off the agency's own figure go to the check list. No other check runs on Canada. Counted on the saved Canada keys and outlines with the 23 Nov park facts: 2,892 of 4,387 joined parks confirmed (link 2,239, page name 527, page point 60, page name and point 11, size 55); 80 rows of 27 parks to the check list by size. Scope none: no park is rebuilt until the owner starts a build.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (2:12 PM; 4:43 PM 'Do it'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-23-review363-same-land-once",
+   "when": "2026-11-23",
+   "from": "3b4de92e4efb",
+   "why": "Review of #363 M3 (owner 23 Nov 2026 5:43 PM 'Yes'): the Canada size check counts the same land once. Canada often holds one piece in 2-3 layers (CPCAD plus the province's own); the sum counted it 2-3 times and sent correct joins to check (reviewer's count: 3 parks, 14 rows). MC.size_once: largest row first, a row whose box lies 80%+ inside a counted row's box of another layer is not added (the US W7 twin test). Scope none: no province is rebuilt for this alone. Also audit 3 S7: an unreadable park facts file is said in the log (kpc_park_facts_read.py, a Canada rule file).",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (5:43 PM 'Yes'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-24-mi-dnr-tie-glue",
+   "when": "2026-11-24",
+   "from": "2668aab8c1c1",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US address-tie 'glue' for the Michigan DNR tie: an address id made of two parts is joined with the tie's glue. No Canada tie has a glue, so no Canada join result changes. Also the US bridge's map-box check (kpc_us_key.py, shared code): no Canada result changes.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (4:19 AM 'Just fix your part'); merged only on his own review"
+  },
+  {
+   "id": "2026-11-24-county-safety-belt-shared",
+   "when": "2026-11-24",
+   "from": "3a1d4bf2e112",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US county safety belt in the US pass. The belt is not applied on Canada, so no Canada join result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (5:39 AM CT approved E)"
+ },
+ {
+   "id": "2026-11-24-auto-confirm-held-name-pin-shared",
+   "when": "2026-11-24",
+   "from": "5826be395087",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US auto-confirm rule in the US pass. The rule is not applied on Canada, so no Canada join result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (7:06 AM CT)"
+  },
+  {
+   "id": "2026-11-24-auto-confirm-held-pass-shared",
+   "when": "2026-11-24",
+   "from": "e3211051927e",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US auto-confirm held-record repair in the US pass. The rule is not applied on Canada, so no Canada join result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (7:06 AM CT yes; repair go 9:03 AM CST)"
+  },
+  {
+   "id": "2026-11-24-page-names-the-land-shared",
+   "when": "2026-11-24",
+   "from": "8e14ea47d92e",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US 'page names the land' witness, the spelling helpers and kinds_clash; the Canada pass does not use them, so no Canada result changes. Scope none.",
+   "scope": "none",
+   "approved": "owner's word, KPC owner, 2026-11-24 (6:57 AM); merged only after the other agent's review"
+  },
+  {
+   "id": "2026-11-24-confirm-report-shared",
+   "when": "2026-11-24",
+   "from": "7696c35aa512",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US report-only confirm evidence, per-rule counters, and a size flag. The Canada pass does not use them, so no Canada result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (report only; shared helper; Canada pass unchanged)"
+  },
+  {
+   "id": "2026-11-24-loose-name-guards-shared",
+   "when": "2026-11-24",
+   "from": "6cf67b0757cb",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) gains the US auto-confirm guards A1 to A4 and the NY bracket-twin cut. The Canada pass (canada_pass) does not use them, so no Canada result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-24 (t2067u 8:32 PM CT 'I agree work on it': the fixes from the check of 787 loose-name confirms); shared helper, Canada pass unchanged"
+  },
+  {
+   "id": "2026-11-25-batch16-shared",
+   "when": "2026-11-25",
+   "from": "48b7323c1c43",
+   "why": "Only because kpc_match_checks.py and kpc_store_attrs.py (Canada rule files too) change for the US: W-G13 lives in agency_check, which the Canada pass (canada_pass) does not run; publish_keys, sane_acres and the second-name field touch only US layer files (no Canada layer has an agency record id field or a state-gis nm2). No Canada result changes. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'; shared helper, Canada pass unchanged"
+  },
+  {
+   "id": "2026-11-26-key-batch-shared",
+   "when": "2026-11-26",
+   "from": "d0352dfc270b",
+   "why": "Shared rule files change for the US key batch of 26 Nov (kpc_match_checks.py, kpc_key_rules.py, kpc_same_land.py): a possessive written as one word is a second try in the exact-name test (DEVIL'S = DEVILS), a held id counts only while it is one of the park's joined records, and a thin shape must be long. Canada names with a possessive can now match where they did not; nothing else in the Canada pass reads these. Scope none: no Canada area is rebuilt for it now; the next full Canada build reads it.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 4:18 PM: 'your only job is to find and fix problems with keys...we want accuracy more matches more confirmed matches'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-11-26-name-gaps-shared",
+   "when": "2026-11-26",
+   "from": "bb5687fe3cbd",
+   "why": "Only because kpc_match_checks.py (a Canada rule file too) learns that FWS 'National Wildlife and Fish Refuge' = 'National Wildlife Refuge' in the exact-name test; Canada has no such name; and 'page names the land' also reads the page reader's whole-page names (page.names), which no Canada park facts carry yet. Scope none.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 26 Nov 5:18 PM: 'yeah no more putting stuff off so it does not get dropped'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  }
+ ]
+}

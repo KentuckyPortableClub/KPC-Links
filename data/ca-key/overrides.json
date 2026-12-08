@@ -1,0 +1,2845 @@
+{
+ "note": "Reviewed by hand. join = official land names (or ids) that ARE this park; no = pieces that are not; site = no outline of its own. kpc_ca_key.py follows this on every rerun.",
+ "blocked_ids_about": "Nov 9 2026 (Brandon t919u, 4:48 PM CST): a bad record id is listed here as {ref, id, reason, decided_by}; it is never used for that park (dropped from its saved joins and kept out as a NO); the park goes back to normal matching or to a person. No entry counts without decided_by.",
+ "blocked_ids": [],
+ "parks": {
+  "CA-1342": {
+   "join": [
+    "Carlington Woods"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1350": {
+   "join": [
+    "Chapel Hill'S North Forest"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1425": {
+   "join": [
+    "Green's Creek"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1506": {
+   "join": [
+    "Mccarthy Woods"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1515": {
+   "join": [
+    "Mer Bleue Bog"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1579": {
+   "join": [
+    "Pine Grove Forest"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1581": {
+   "join": [
+    "Pinhey Forest"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1645": {
+   "join": [
+    "Stony Swamp"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1597": {
+   "join": [
+    "Rockcliffe Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3055": {
+   "join": [
+    "Killarney-Reflex Lakes Heritage Rgeland Natural Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0032": {
+   "join": [
+    "Gwaii Haanas National Park Reserve Of Canada And Haida Heritage Site"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0823": {
+   "join": [
+    "Akami-Uapishku - Kakkasuak - Mealy Mountains National Park Reserve Of Canada"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0050": {
+   "join": [
+    "Lake Superior National Marine Conservation Area Of Canada",
+    "Lake Superior National Marine Conservation Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0125": {
+   "join": [
+    "Pingo Canadian Landmark"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4320": {
+   "join": [
+    "Banks Island Migratory Bird Sanctuary No. 1"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4321": {
+   "join": [
+    "Banks Island Migratory Bird Sanctuary No. 2"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0592": {
+   "join": [
+    "Cypress Hills Provincial Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0103": {
+   "join": [
+    "Tway National Wildlife Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1461": {
+   "join": [
+    "Kaladar Jackpine Barrens Conservation Reserve",
+    "KALADAR JACKPINE BARRENS CONSERVATION RESERVE"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5363": {
+   "join": [
+    "Fletcher Creek Ecological Preserve"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5090": {
+   "join": [
+    "Albion Hills Conservation Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5554": {
+   "join": [
+    "Boyd Conservation Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5559": {
+   "join": [
+    "Tommy Thompson Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5562": {
+   "join": [
+    "Ken Whillans Resource Management Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5671": {
+   "join": [
+    "Wilket Creek Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5301": {
+   "join": [
+    "David Dunlap Observatory Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4599": {
+   "join": [
+    "Twin Islands Wildlife Sanctuary"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4605": {
+   "join": [
+    "Ezǫdzìtì"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4560": {
+   "join": [
+    "Salmonier Nature Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1901": {
+   "join": [
+    "Tusket River Wilderness Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5161": {
+   "join": [
+    "Connors Bros. Nature Preserve at Pea Point"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5196": {
+   "join": [
+    "Margaret (Colburn) Cameron Woods"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5208": {
+   "join": [
+    "Nələkwənəkek / Noloqonokek"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1241": {
+   "join": [
+    "Irving Nature Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4419": {
+   "join": [
+    "Johnson's Mills"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6534": {
+   "join": [
+    "Cape Enrage"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5119": {
+   "join": [
+    "Assiniboine Forest"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1052": {
+   "join": [
+    "Hyland Provincial Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1073": {
+   "join": [
+    "Seton Provincial Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1081": {
+   "join": [
+    "Upper Fort Garry Heritage Provincial Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2379": {
+   "join": [
+    "Bell and Steeprock Canyons Protected Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2403": {
+   "join": [
+    "Douglas Marsh Protected Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2449": {
+   "join": [
+    "Little George Island Ecological Reserve / Asatiwisipe Aki Traditional Use Planning Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2474": {
+   "join": [
+    "Palsa Hazel Ecological Reserve / Grass River Provincial Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3173": {
+   "join": [
+    "ADAMS LAKE MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3249": {
+   "join": [
+    "TĀ CH'ILĀ PARK [A.K.A. BOYA LAKE PARK]"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3672": {
+   "join": [
+    "KHUTZEYMATEEN PARK [A.K.A. KHUTZEYMATEEN/K'TZIM-A-DEEN GRIZZLY SANCTUARY]"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4055": {
+   "join": [
+    "JÁJI7EM AND KW'ULH MARINE PARK [A.K.A. SANDY ISLAND MARINE PARK]"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4060": {
+   "join": [
+    "SAY NUTH KHAW YUM PARK [A.K.A. INDIAN ARM PARK]"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4074": {
+   "join": [
+    "SG̲áan K̲ínghlas-Bowie Marine Protected Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3887": {
+   "join": [
+    "Nechako River Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4258": {
+   "join": [
+    "Victoria Harbour Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3983": {
+   "join": [
+    "Princess Louisa Inlet"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3354": {
+   "join": [
+    "CODVILLE LAGOON MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4201": {
+   "join": [
+    "THURSTON BAY MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4109": {
+   "join": [
+    "SMALL INLET MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3581": {
+   "join": [
+    "HALKETT BAY MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3188": {
+   "join": [
+    "MᑫUQʷIN/BROOKS PENINSULA PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3327": {
+   "join": [
+    "Sx̱ótsaqel / CHILLIWACK LAKE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3477": {
+   "join": [
+    "Tplaqín / ENDERBY CLIFFS PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3641": {
+   "join": [
+    "ȽÁU,WELṈEW̱/JOHN DEAN PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3889": {
+   "join": [
+    "NENEIKEKH/NANIKA-KIDPRICE PARK"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-3170": {
+   "join": [
+    "I7LOQAW7/100 LAKES PLATEAU CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0493": {
+   "join": [
+    "Bois-de-l'île-Bizard Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0494": {
+   "join": [
+    "Bois-de-Liesse (inclut le Bois-Franc) Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0996": {
+   "join": [
+    "Anse-à-l'Orme Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0997": {
+   "join": [
+    "Pointe-aux-Prairies Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0998": {
+   "join": [
+    "Bois-de-Saraguay Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0999": {
+   "join": [
+    "Cap-Saint-Jacques Natural Area Under Private Stewardship"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1014": {
+   "join": [
+    "Parc-Régional-de-Val-David-Val-Morin (Sec. Dufresne) Nature Reserve",
+    "Parc-Régional-de-Val-David Val-Morin (Sec. Far Hills) Nature Reserve",
+    "Parc-Régional-de-Val-David-Val-Morin (Sec. CNQ) Nature Reserve"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2149": {
+   "join": [
+    "Mont-Saint-Grégoire (Se. CIME ) Nature Reserve",
+    "Mont-Saint-Grégoire (Sec. CIME-Haut-Richelieu-J.-P.-Deschênes) Nature Reserve"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0498": {
+   "join": [
+    "Gatineau Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5004": {
+   "join": [
+    "Leamy lake park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0503": {
+   "join": [
+    "Jacques-Cartier Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2616": {
+   "join": [
+    "Cranberry Flats Conservation Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2639": {
+   "join": [
+    "E. B. Campbell"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2839": {
+   "join": [
+    "Scentgrass Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6171": {
+   "join": [
+    "Radisson Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2879": {
+   "join": [
+    "Upper Rousay Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2829": {
+   "join": [
+    "Nipekamew Sand Cliffs"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2894": {
+   "join": [
+    "Wascana"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2644": {
+   "join": [
+    "Elbow Harbour Recreation Site"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2870": {
+   "join": [
+    "Tazin Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2552": {
+   "join": [
+    "Assiniboine Slopes"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2559": {
+   "join": [
+    "Basin Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2570": {
+   "join": [
+    "Berube Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2583": {
+   "join": [
+    "Boggy Creek"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2605": {
+   "join": [
+    "Charron Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2651": {
+   "join": [
+    "Fairy Island"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2675": {
+   "join": [
+    "Great Sand Hills"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2689": {
+   "join": [
+    "Heglund Island"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2738": {
+   "join": [
+    "Marsden"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2747": {
+   "join": [
+    "Mclaren Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2766": {
+   "join": [
+    "Nakuchi Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2786": {
+   "join": [
+    "Outlook"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2825": {
+   "join": [
+    "Rice River Canyon"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2828": {
+   "join": [
+    "Rock Island"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2891": {
+   "join": [
+    "Wapawekka Hills"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2844": {
+   "join": [
+    "Shamrock Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1104": {
+   "join": [
+    "Craik & District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1111": {
+   "join": [
+    "Ituna and District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1125": {
+   "join": [
+    "Manitou District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1134": {
+   "join": [
+    "Moosomin and District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1137": {
+   "join": [
+    "Nipawin and District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1147": {
+   "join": [
+    "Saltcoats District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1154": {
+   "join": [
+    "Sturgis & District Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1157": {
+   "join": [
+    "Valley (Rosthern) Regional Park"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0074": {
+   "join": [
+    "Prairie Unit number 01"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6173": {
+   "join": [
+    "Prairie Unit number 02"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6174": {
+   "join": [
+    "Prairie Unit number 03"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6175": {
+   "join": [
+    "Prairie Unit number 04"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6200": {
+   "join": [
+    "Prairie Unit number 08"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6201": {
+   "join": [
+    "Prairie Unit number 09"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6202": {
+   "join": [
+    "Prairie Unit number 12"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0849": {
+   "join": [
+    "Tagish River"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0850": {
+   "join": [
+    "Tatchun Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4603": {
+   "join": [
+    "Devil's Elbow"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4604": {
+   "join": [
+    "Ddhaw Ghro"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4609": {
+   "join": [
+    "Nuna K’óhonete Yédäk Tah’é (Horseshoe Slough)"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4611": {
+   "join": [
+    "Lewes Marsh"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4612": {
+   "join": [
+    "Lhutsaw Wetland"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4621": {
+   "join": [
+    "Nordenskiold"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4625": {
+   "join": [
+    "Pickhandle Lake"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4629": {
+   "join": [
+    "Ta'Tla Mun"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4635": {
+   "join": [
+    "Tombstone"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-4637": {
+   "join": [
+    "Ch’ihilii Chìk"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-2876": {
+   "join": [
+    "Waiparous Creek Group Camp"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6587": {
+   "join": [
+    "Lusk Creek"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-6589": {
+   "join": [
+    "Snow Creek"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0215": {
+   "join": [
+    "Foy Property Provincial Park (Recreational Class)",
+    "FOY PROPERTY PROVINCIAL PARK (RECREATIONAL CLASS)"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0264": {
+   "join": [
+    "Lake On The Mountain Provincial Picnic Grounds (Recreational Class)",
+    "LAKE ON THE MOUNTAIN PROVINCIAL PICNIC GROUNDS (RECREATIONAL CLASS)"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0364": {
+   "join": [
+    "Rideau Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-5112": {
+   "join": [
+    "Palgrave Forest and Wildlife Centre"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-1698": {
+   "join": [
+    "Wawanosh Conservation Area"
+   ],
+   "why": "Oct 18 review: same place, name written differently"
+  },
+  "CA-0011": {
+   "join": [
+    "Canadian Forces Base Suffield National Wildlife Area"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3026": {
+   "join": [
+    "Gipsy-Gordon Wildland Provincial Park",
+    "Gipsy-Gordon Wildland"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0743": {
+   "join": [
+    "TS'IL?OS PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3198": {
+   "join": [
+    "BANKS NII ŁUUTIKSM CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3222": {
+   "join": [
+    "BIG BUNSBY MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3458": {
+   "join": [
+    "ECSTALL-SPOKSUUT CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3536": {
+   "join": [
+    "GARDEN BAY MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3700": {
+   "join": [
+    "KLEWNUGGIT CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3701": {
+   "join": [
+    "KLEWNUGGIT INLET MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3714": {
+   "join": [
+    "KSI X' ANMAAS CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3816": {
+   "join": [
+    "MONCKTON NII ŁUUTIKSM CONSERVANCY"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3833": {
+   "join": [
+    "MOUNT ELLIOTT ECOLOGICAL RESERVE"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-3992": {
+   "join": [
+    "PUNTI ISLAND PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4179": {
+   "join": [
+    "TAKLA LAKE MARINE PARK"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-2371": {
+   "join": [
+    "A. Enns"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4556": {
+   "join": [
+    "Little Grand Lake Provisional Ecological Reserve"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0467": {
+   "join": [
+    "Mavilette Beach Provincial Park"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0064": {
+   "join": [
+    "Nirjutiqarvik National Wildlife Area"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0070": {
+   "join": [
+    "Nanuit Itillinga National Wildlife Area"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0124": {
+   "join": [
+    "Ninginganiq National Wildlife Area"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-0836": {
+   "join": [
+    "Malijuaq Territorial Park"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4572": {
+   "join": [
+    "Isulijarniq Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4573": {
+   "join": [
+    "Qaqsauqtuuq Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4577": {
+   "join": [
+    "Ikattuaq Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4581": {
+   "join": [
+    "Kuugaarjuk Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4586": {
+   "join": [
+    "Akpaqarvik Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4587": {
+   "join": [
+    "Ahiak Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4589": {
+   "join": [
+    "Naujavaat Migratory Bird Sanctuary"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-1344": {
+   "join": [
+    "Cat Lake-Slate Falls Dedicated Protected Area"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-1475": {
+   "join": [
+    "Weeskayjahk Ohtahzhoganeeng",
+    "WEESKAYJAHK OHTAHZHOGANEENG"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-1577": {
+   "join": [
+    "Beekahncheekahmeeng Deebahncheekayweehn Eenahohnahnuhn",
+    "BEEKAHNCHEEKAHMEENG DEEBAHNCHEEKAYWEEHN EENAHOHNAHNUHN"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4346": {
+   "join": [
+    "Dè Wexèlahodı ha-le"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-1119": {
+   "join": [
+    "LeRoy Leisure Land Regional Park"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-4808": {
+   "join": [
+    "Beaubears Island - Site of Boishébert and Beaubears Island Shipbuilding National Historic Sites of Canada"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-5426": {
+   "join": [
+    "Cole Harbour - Lawrencetown Provincial Park"
+   ],
+   "why": "Oct 18 review: same place (renamed or spelled differently)"
+  },
+  "CA-2969": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4773": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4779": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4780": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6075": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6087": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-3297": {
+   "join": [
+    "21900",
+    "21901"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-3358": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-3508": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-3591": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-3596": {
+   "join": [
+    "21900",
+    "21901"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-4231": {
+   "join": [
+    "20384"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-4233": {
+   "join": [
+    "19606"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5546": {
+   "join": [
+    "21361"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6381": {
+   "join": [
+    "19458"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0533": {
+   "join": [
+    "17767",
+    "Manitoba Par:89"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0572": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-1048": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2373": {
+   "why": "a different place, not this park (hand review Oct 22) · 2026-11-08 Quality grade PR#50: unjoined Manitoba Par:32 (Primrose Provincial Park) — Rule 18 kind/name mismatch with Primrose Wayside Recreation Park; sent to pile solver",
+   "when": "2026-11-08",
+   "none": true
+  },
+  "CA-2375": {
+   "join": [
+    "17886",
+    "17887"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-2450": {
+   "join": [
+    "17890"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-2464": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2491": {
+   "join": [
+    "17886",
+    "17887"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-2527": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4803": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5464": {
+   "join": [
+    "Manitoba wil:28",
+    "Manitoba wil:28"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5967": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5976": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5978": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6037": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-1227": {
+   "join": [
+    "3139",
+    "3140",
+    "3137"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-1250": {
+   "join": [
+    "3216",
+    "New Brunswic:96"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-4530": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5138": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5154": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5173": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5174": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5192": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5201": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5202": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5203": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5207": {
+   "join": [
+    "3267"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5244": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5259": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6161": {
+   "join": [
+    "New Brunswic:79",
+    "New Brunswic:80"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6377": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6444": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6482": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6522": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6115": {
+   "join": [
+    "44"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6166": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0043": {
+   "join": [
+    "22010",
+    "Nova Scotia :702",
+    "Nova Scotia :798"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0485": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0881": {
+   "join": [
+    "Nova Scotia :26"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-1736": {
+   "join": [
+    "1063",
+    "Nova Scotia :157",
+    "Nova Scotia :253"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1876": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4834": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5810": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6176": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6177": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6178": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6196": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6325": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6437": {
+   "join": [
+    "Nova Scotia :69"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-6564": {
+   "join": [
+    "1510",
+    "1513",
+    "1514",
+    "Blanche Provincial Park"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22) · 2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)",
+   "approx": true
+  },
+  "CA-6600": {
+   "join": [
+    "Nova Scotia :55"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-1280": {
+   "join": [
+    "ABITIBI LAKE NARROWS WILDERNESS AREA"
+   ],
+   "when": "2026-11-09",
+   "decided_by": "KPC owner, Nov 9 2026",
+   "why": "Official Ontario wilderness area outline (record 203353)."
+  },
+  "CA-1586": {
+   "join": [
+    "16334",
+    "Ontario Park:52481"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1596": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-1627": {
+   "join": [
+    "16211",
+    "Ontario Park:56017"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1667": {
+   "join": [
+    "16251",
+    "Ontario Park:39521"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1705": {
+   "join": [
+    "16505",
+    "Ontario Park:52817"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1708": {
+   "join": [
+    "16112",
+    "Ontario cons:11233"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-4856": {
+   "join": [
+    "22062"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-4867": {
+   "join": [
+    "Ontario fede:1"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-5555": {
+   "join": [
+    "17355"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5569": {
+   "join": [
+    "17283"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5606": {
+   "join": [
+    "17169"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6002": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6367": {
+   "join": [
+    "16582"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6371": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0852": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0855": {
+   "join": [
+    "400",
+    "403",
+    "402"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0858": {
+   "join": [
+    "533"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0874": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0877": {
+   "join": [
+    "470",
+    "466",
+    "460"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-0879": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4646": {
+   "join": [
+    "173"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-4657": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5753": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5791": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6172": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0049": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-0977": {
+   "join": [
+    "15813",
+    "12828"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-1010": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-1023": {
+   "join": [
+    "Réserve faunique de Matane"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1025": {
+   "join": [
+    "Réserve faunique des Chic-Chocs"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1026": {
+   "join": [
+    "Réserve faunique des Laurentides"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1027": {
+   "join": [
+    "Réserve faunique La Vérendrye"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1028": {
+   "join": [
+    "Réserve faunique Mastigouche"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1029": {
+   "join": [
+    "Réserve faunique Rouge-Matawin"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-1031": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-1928": {
+   "join": [
+    "Réserve faunique Ashuapmushuan"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-2039": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2042": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2096": {
+   "join": [
+    "12664",
+    "Québec prote:820",
+    "Québec recog:820"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-2208": {
+   "join": [
+    "Réserve faunique de Port-Cartier-Sept-Îles"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-2209": {
+   "join": [
+    "Réserve faunique de Port-Daniel"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-2218": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22) | Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2 | Nov 3: dropped to pin (Brandon 7:33 PM CST Nov 3, relayed by Super via Quality: 'When in doubt drop it put it on a list.'); on the ASK BRANDON list; no trim or join applied",
+   "no": [
+    "Québec Réser:n-Réserve faunique de Rimouski",
+    "Réserve faunique de Rimouski"
+   ]
+  },
+  "CA-2220": {
+   "join": [
+    "11283",
+    "Québec prote:4828"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-2242": {
+   "join": [
+    "Réserve faunique du Saint-Maurice"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)"
+  },
+  "CA-2335": {
+   "join": [
+    "Zec Onatchiway-Est"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)",
+   "approx": true
+  },
+  "CA-4918": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4968": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4970": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4972": {
+   "join": [
+    "Parc régional du réservoir Kiamika"
+   ],
+   "why": "Oct 25 round 5 hand check: the official name in Québec MRNF (the old id join pointed at a record with no id)",
+   "no": [
+    "Parc national du Mont-Tremblant"
+   ]
+  },
+  "CA-4981": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4984": {
+   "join": [
+    "11056"
+   ],
+   "why": "same place, another name (hand review Oct 22)"
+  },
+  "CA-4986": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4995": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4999": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5005": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5022": {
+   "join": [
+    "10424",
+    "Québec prote:1400",
+    "Québec recog:1400"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5023": {
+   "join": [
+    "15645"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5042": {
+   "join": [
+    "15330",
+    "Québec prote:2020",
+    "Québec recog:2020"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5048": {
+   "join": [
+    "10523"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-5052": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5054": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5059": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5062": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5868": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5869": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5872": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5897": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6205": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6206": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6405": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6408": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2720": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2727": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2779": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-2782": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-4928": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-5131": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6052": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6060": {
+   "none": true,
+   "why": "a different place, not this park (hand review Oct 22)"
+  },
+  "CA-6261": {
+   "join": [
+    "21762"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6280": {
+   "join": [
+    "21764"
+   ],
+   "why": "the closest official land; bigger or a different shape (hand review Oct 22)",
+   "approx": true
+  },
+  "CA-6368": {
+   "join": [
+    "Bells Lake Management Unit"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6010": {
+   "join": [
+    "Clinton CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5632": {
+   "join": [
+    "Cobourg C.A."
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6009": {
+   "join": [
+    "Crediton CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5638": {
+   "join": [
+    "Ganaraska Forest West"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6360": {
+   "join": [
+    "Hardwood Hills Management Unit"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6011": {
+   "join": [
+    "Lucan CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6013": {
+   "join": [
+    "Parkhill CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5652": {
+   "join": [
+    "Port Hope C.A."
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5647": {
+   "join": [
+    "Rice Lake C.A."
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6014": {
+   "join": [
+    "Rock Glen CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5658": {
+   "join": [
+    "Spirit Rock"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6015": {
+   "join": [
+    "Zurich CA"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-4460": {
+   "join": [
+    "Bonar Law Historic Site"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-4840": {
+   "join": [
+    "Grassy Island"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6054": {
+   "join": [
+    "Fort Carlton Provincial Park"
+   ],
+   "atpin": true,
+   "approx": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5459": {
+   "join": [
+    "Holy Trinity Anglican Church, Stanley Mission Historic Site"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6234": {
+   "join": [
+    "Fundy Trail Parkway"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5495": {
+   "join": [
+    "Swiss Air Memorial"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5877": {
+   "join": [
+    "Château De Ramezay"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5885": {
+   "join": [
+    "Site archéologique Droulers-Tsiionhiakwatha"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-4914": {
+   "join": [
+    "Maison Papineau"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-0963": {
+   "join": [
+    "Carré Royal"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5909": {
+   "join": [
+    "Pulperie de Chicoutimi"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5887": {
+   "join": [
+    "Maison Étienne-Paschal-Taché"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-6099": {
+   "join": [
+    "Castalia"
+   ],
+   "atpin": true,
+   "why": "Oct 25: outside research bot match (official provincial layer, pin inside or at it), accepted by chat 2"
+  },
+  "CA-5566": {
+   "join": [
+    "Devil's Punch Bowl Conservation Area & Saltfleet Conservation Area"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-3186": {
+   "join": [
+    "Anhluut'ukwsim Laxmihl Angwinga'asanskwhl Nisga'a Park",
+    "Anhluut'ukwsim Laxmihl Angwinga'asanskwhl Nisga'a Park [a.k.a. Nisga'a Memorial Lava Bed Park]"
+   ],
+   "no": [
+    "NISGA'A MEMORIAL LAVA BED PROTECTED AREA"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-1362": {
+   "join": [
+    "Crane Lake Forest Conservation Reserve"
+   ],
+   "no": [
+    "Crane Lake Reserve"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-2523": {
+   "no": [
+    "Turtle Mountain Provincial Park"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-1005": {
+   "join": [
+    "Parc régional de la Forêt Ouareau"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-4969": {
+   "join": [
+    "Parc régional des Sept-Chutes"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-1006": {
+   "join": [
+    "Parc régional de la Montagne du Diable"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-2317": {
+   "join": [
+    "Zec du Lac-de-la-Boiteuse"
+   ],
+   "why": "Oct 25 round 5 hand check"
+  },
+  "CA-6208": {
+   "alias": [
+    "Ausable River Cut CA"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Ausable River Cut CA'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5645": {
+   "alias": [
+    "Ball's Mill C.A."
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Ball's Mill C.A.'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5666": {
+   "alias": [
+    "Bighead River"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Bighead River'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5659": {
+   "alias": [
+    "Bognor Marsh"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Bognor Marsh'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5648": {
+   "alias": [
+    "Garden Hill C.A."
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Garden Hill C.A.'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5663": {
+   "alias": [
+    "Hepworth"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Hepworth'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5664": {
+   "alias": [
+    "Massie Hills"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Massie Hills'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-6012": {
+   "alias": [
+    "Morrison Dam CA"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Morrison Dam CA'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5649": {
+   "alias": [
+    "Richardson's Lookout C.A."
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Richardson's Lookout C.A.'; joins only with the POTA pin inside · Oct 29 1 PM: name-match bot + chat 2 + chat 11 YES (pin 181 m from the edge, 2.8 ac; a piece where the park is bigger)",
+   "when": "2026-10-29",
+   "join": [
+    "Richardson's Lookout C.A."
+   ]
+  },
+  "CA-5641": {
+   "alias": [
+    "Sylvan Glen C.A."
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Sylvan Glen C.A.'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5665": {
+   "alias": [
+    "The Glen"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'The Glen'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-5650": {
+   "alias": [
+    "Thurne Parks C.A."
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Thurne Parks C.A.'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-6596": {
+   "alias": [
+    "SOURIS BEACH"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'SOURIS BEACH'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-6111": {
+   "alias": [
+    "Swiss Air Memorial"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Swiss Air Memorial'; joins only with the POTA pin inside",
+   "when": "2026-10-29"
+  },
+  "CA-0964": {
+   "alias": [
+    "Site archéologique Cartier-Roberval"
+   ],
+   "why": "alias, chat 2 + chat 8 agree (Oct 29): the official layer calls it 'Site archéologique Cartier-Roberval'; joins only with the POTA pin inside · Oct 29 1 PM: name-match bot + chat 2 + chat 11 YES (no feature with that name near the pin (; a piece where the park is bigger) (join held: no shape of that name found within 500 m of the pin; a bot must look)",
+   "when": "2026-10-29"
+  },
+  "CA-1299": {
+   "alias": [
+    "Bannockburn CA"
+   ],
+   "when": "2026-10-29",
+   "why": "Oct 29 noon: name-match bot PASS + chat 2 review (pin inside; 61.0 ac)"
+  },
+  "CA-1519": {
+   "alias": [
+    "Milne Park"
+   ],
+   "when": "2026-10-29",
+   "why": "Oct 29 noon: name-match bot PASS + chat 2 review (pin inside; 283.2 ac)"
+  },
+  "CA-5661": {
+   "join": [
+    "Feversham"
+   ],
+   "when": "2026-10-29",
+   "why": "Oct 29 noon: name-match bot PASS + chat 2 review (pin 7 m from the edge; 193.0 ac)"
+  },
+  "CA-6125": {
+   "join": [
+    "Porcupine Hills"
+   ],
+   "when": "2026-10-29",
+   "why": "Oct 29 1 PM: name-match bot + chat 2 + chat 11 YES (pin 318 m from the edge, 96235.9 ac; a piece where the park is bigger)"
+  },
+  "CA-5653": {
+   "join": [
+    "Pottawatomi"
+   ],
+   "when": "2026-10-29",
+   "why": "Oct 29 1 PM: name-match bot + chat 2 + chat 11 YES (pin 13 m from the edge; a piece where the park is bigger)"
+  },
+  "CA-2503": {
+   "no": [
+    "Manitoba pro:22"
+   ],
+   "why": "Oct 30 4:45 AM chat 11 ca-key sample: joined to the WHOLE Sandilands Provincial Forest, not the WMA: kept out",
+   "when": "2026-10-30"
+  },
+  "CA-3300": {
+   "no": [
+    "Cariboo Conservation Area"
+   ],
+   "why": "Oct 30 5:30 AM chat 11 ca-key: the 'Cariboo Conservation Area' pieces are a different kind of place: NO; keeps the 5-ac 'Cariboo Park' piece",
+   "when": "2026-10-30"
+  },
+  "CA-5166": {
+   "join": [
+    "Dominion Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5190": {
+   "join": [
+    "Little River Reservoir"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5224": {
+   "join": [
+    "Seaside Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5694": {
+   "join": [
+    "King Square West"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5713": {
+   "join": [
+    "Queen Square West"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-6558": {
+   "join": [
+    "Horne Settlement Provincial Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-6560": {
+   "join": [
+    "Kingsburg Beach Provincial Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-6557": {
+   "join": [
+    "Louis Head Provincial Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-6553": {
+   "join": [
+    "Portobello Provincial Park"
+   ],
+   "why": "2026-11-03 06:32: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-4902": {
+   "join": [
+    "Coteau-du-Lac National Historic Site"
+   ],
+   "why": "2026-11-03 09:53: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5170": {
+   "join": [
+    "Fallsview Park"
+   ],
+   "why": "2026-11-03 09:53: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-5219": {
+   "join": [
+    "Riverview Park"
+   ],
+   "why": "2026-11-03 12:26: question row YES (auto (T1 map-match STRONG); applied by kpc_ca_answers)"
+  },
+  "CA-2137": {
+   "join": [
+    "Québec prote:4336",
+    "Québec recog:4336",
+    "14578"
+   ],
+   "why": "PROPOSED Nov 3 2026 (Mapping addendum, for Quality to grade): same place, POTA misspells the name ('Lichtfield' for Lac-Litchfield). Québec register #4336 'Réserve naturelle des Milieux-Humides-du-Lac-Litchfield' 106.58 ha = CPCAD 14578 106.58 ha, LOC 11 Quebec; checked live on the official layers",
+   "when": "2026-11-03"
+  },
+  "CA-2007": {
+   "join": [
+    "Québec prote:4180",
+    "15849",
+    "15873"
+   ],
+   "why": "PROPOSED Nov 3 2026 (Mapping addendum, for Quality to grade): Québec register #4180 'Réserve marine de l'Estuaire-de-la-Rivière-Bonaventure' 180.4 ha = CPCAD 15849 (112.1 ha) + 15873 (68.3 ha), both LOC 11 Quebec; only the kind differs (marine reserve vs POTA 'Nature Reserve'); CPCAD Bonaventure look-alikes are other places (rule 18 checked)",
+   "when": "2026-11-03"
+  },
+  "CA-2227": {
+   "no": [
+    "Québec prote:2496",
+    "Québec recog:2496",
+    "Québec prote:5246",
+    "Québec recog:5246",
+    "Réserve naturelle de la Rivière-Malbaie (Conservation de la nature - Québec)",
+    "Réserve naturelle de la Rivière-Malbaie (Sec. SCCN / Par. Stallman)"
+   ],
+   "none": true,
+   "why": "Nov 3: dropped to pin (Brandon 7:33 PM CST Nov 3, relayed by Super via Quality: 'When in doubt drop it put it on a list.'); on the ASK BRANDON list; no trim or join applied"
+  },
+  "CA-5989": {
+   "join": [
+    "Sulphur Spring Conservation Area"
+   ],
+   "why": "2026-11-04 14:23: question row YES (auto (AUTO-1C, trusted collector); applied by kpc_ca_answers)"
+  },
+  "CA-3550": {
+   "no": [
+    "BC recreatio:1006529",
+    "GLADSTONE CREEK"
+   ],
+   "when": "2026-11-05",
+   "why": "2026-11-05 Brandon standing rule verify-then-fix: drop BC recreatio:1006529 GLADSTONE CREEK (41 ha recreation site) — acreage way off vs Gladstone Provincial Park ~97k–104k ha (BC Parks / CPCAD); different kind. decided_by Brandon standing rule 2026-11-05 verify-then-fix.",
+   "decided_by": "Brandon standing rule 2026-11-05 verify-then-fix"
+  },
+  "CA-2897": {
+   "join": [
+    "Wascana Valley Natural Area Recreation Site"
+   ],
+   "why": "Nov 8: CA trails round 2 (Research lead, checked): SK ParksAsLegislated/4 OBJECTID 3392, POTA pin inside; Wascana Trails is the Wascana Valley Natural Area (name variant), same province",
+   "when": "2026-11-08"
+  },
+  "CA-0037": {
+   "join": [
+    "Estuary Islands National Wildlife Area"
+   ],
+   "decided_by": "Brandon t957u",
+   "when": "2026-11-09",
+   "why": "Brandon t957u (Nov 9 2026 7:11 PM CST): Iles de l'Estuaire = Estuary Islands NWA, the French and English names of the same park (CPCAD 22160, pin inside)",
+   "evidence": "CPCAD MapServer/0 record 22160 \"Estuary Islands National Wildlife Area\", pin inside (t955u research)"
+  },
+  "CA-1055": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-1067": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-1069": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-1079": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4774": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4791": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4794": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4799": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4812": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4818": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4819": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4823": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4824": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4825": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4827": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4831": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4836": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4843": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4846": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4853": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4855": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4858": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4859": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4860": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4862": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4864": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4866": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4868": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4870": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4875": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4876": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4877": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4879": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4880": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4881": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4883": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4884": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4886": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4888": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4891": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4893": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4894": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4896": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4898": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4899": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4900": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4903": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4904": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4907": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4911": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4912": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4913": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4916": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4920": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4924": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4925": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4927": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4934": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4937": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4938": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4619": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5286": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5455": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5456": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5458": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6299": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6300": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6301": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6302": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6303": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6304": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6305": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6306": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6307": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6308": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6309": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6330": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5538": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-6209": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4908": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-4930": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  },
+  "CA-5287": {
+   "none": true,
+   "when": "2026-11-09",
+   "decided_by": "official-point rule, Nov 9 2026",
+   "why": "Official point confirmed; no official boundary. A 100 ft point circle around the agency official point is in data/point-circles.json."
+  }
+ }
+}

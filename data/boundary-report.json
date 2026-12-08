@@ -1,0 +1,4149 @@
+{
+ "United States": {
+  "totals": {
+   "matched": 11679,
+   "far": 2299,
+   "noshape": 0,
+   "edge": 2189,
+   "out": 110,
+   "swap": 1
+  },
+  "states": [
+   {
+    "st": "AK",
+    "matched": 137,
+    "far": 38,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 33
+   },
+   {
+    "st": "AL",
+    "matched": 133,
+    "far": 35,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 34
+   },
+   {
+    "st": "AR",
+    "matched": 268,
+    "far": 99,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 97
+   },
+   {
+    "st": "AZ",
+    "matched": 106,
+    "far": 17,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 16
+   },
+   {
+    "st": "CA",
+    "matched": 392,
+    "far": 88,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 86
+   },
+   {
+    "st": "CO",
+    "matched": 266,
+    "far": 111,
+    "noshape": 0,
+    "out": 12,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 99
+   },
+   {
+    "st": "CT",
+    "matched": 150,
+    "far": 29,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 28
+   },
+   {
+    "st": "DC",
+    "matched": 30,
+    "far": 8,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 8
+   },
+   {
+    "st": "DE",
+    "matched": 85,
+    "far": 17,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 17
+   },
+   {
+    "st": "FL",
+    "matched": 438,
+    "far": 39,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 38
+   },
+   {
+    "st": "GA",
+    "matched": 227,
+    "far": 27,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 27
+   },
+   {
+    "st": "HI",
+    "matched": 89,
+    "far": 19,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 19
+   },
+   {
+    "st": "IA",
+    "matched": 178,
+    "far": 31,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 30
+   },
+   {
+    "st": "ID",
+    "matched": 228,
+    "far": 30,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 29
+   },
+   {
+    "st": "IL",
+    "matched": 211,
+    "far": 39,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 38
+   },
+   {
+    "st": "IN",
+    "matched": 202,
+    "far": 33,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 32
+   },
+   {
+    "st": "KS",
+    "matched": 124,
+    "far": 18,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 18
+   },
+   {
+    "st": "LA",
+    "matched": 116,
+    "far": 17,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 17
+   },
+   {
+    "st": "MA",
+    "matched": 410,
+    "far": 118,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 116
+   },
+   {
+    "st": "MD",
+    "matched": 178,
+    "far": 27,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 25
+   },
+   {
+    "st": "ME",
+    "matched": 141,
+    "far": 40,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 40
+   },
+   {
+    "st": "MI",
+    "matched": 355,
+    "far": 40,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 39
+   },
+   {
+    "st": "MN",
+    "matched": 316,
+    "far": 51,
+    "noshape": 0,
+    "out": 5,
+    "swap": 1,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 46
+   },
+   {
+    "st": "MO",
+    "matched": 551,
+    "far": 82,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 82
+   },
+   {
+    "st": "MS",
+    "matched": 100,
+    "far": 34,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 34
+   },
+   {
+    "st": "MT",
+    "matched": 246,
+    "far": 38,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 37
+   },
+   {
+    "st": "NC",
+    "matched": 227,
+    "far": 63,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 62
+   },
+   {
+    "st": "ND",
+    "matched": 115,
+    "far": 30,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 29
+   },
+   {
+    "st": "NE",
+    "matched": 180,
+    "far": 17,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 16
+   },
+   {
+    "st": "NH",
+    "matched": 194,
+    "far": 80,
+    "noshape": 0,
+    "out": 8,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 72
+   },
+   {
+    "st": "NJ",
+    "matched": 130,
+    "far": 28,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 28
+   },
+   {
+    "st": "NM",
+    "matched": 106,
+    "far": 22,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 22
+   },
+   {
+    "st": "NV",
+    "matched": 219,
+    "far": 72,
+    "noshape": 0,
+    "out": 16,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 56
+   },
+   {
+    "st": "NY",
+    "matched": 829,
+    "far": 130,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 130
+   },
+   {
+    "st": "OH",
+    "matched": 275,
+    "far": 58,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 57
+   },
+   {
+    "st": "OK",
+    "matched": 159,
+    "far": 42,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 37
+   },
+   {
+    "st": "OR",
+    "matched": 382,
+    "far": 73,
+    "noshape": 0,
+    "out": 4,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 69
+   },
+   {
+    "st": "PA",
+    "matched": 490,
+    "far": 23,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 22
+   },
+   {
+    "st": "RI",
+    "matched": 58,
+    "far": 24,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 24
+   },
+   {
+    "st": "SC",
+    "matched": 162,
+    "far": 39,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 39
+   },
+   {
+    "st": "SD",
+    "matched": 118,
+    "far": 13,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 13
+   },
+   {
+    "st": "TN",
+    "matched": 264,
+    "far": 84,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 82
+   },
+   {
+    "st": "TX",
+    "matched": 208,
+    "far": 26,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 26
+   },
+   {
+    "st": "UT",
+    "matched": 424,
+    "far": 79,
+    "noshape": 0,
+    "out": 13,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 66
+   },
+   {
+    "st": "VA",
+    "matched": 177,
+    "far": 31,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 30
+   },
+   {
+    "st": "VT",
+    "matched": 91,
+    "far": 18,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 15
+   },
+   {
+    "st": "WA",
+    "matched": 487,
+    "far": 101,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 101
+   },
+   {
+    "st": "WI",
+    "matched": 329,
+    "far": 46,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 44
+   },
+   {
+    "st": "WV",
+    "matched": 165,
+    "far": 17,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 15
+   },
+   {
+    "st": "WY",
+    "matched": 213,
+    "far": 58,
+    "noshape": 0,
+    "out": 9,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": null,
+    "edge": 49
+   }
+  ],
+  "swaps": [
+   [
+    "MN",
+    "US-11152",
+    "Heartland State Trail",
+    "Heartland State Trail",
+    "HEARTLAND"
+   ]
+  ],
+  "well_outside": [
+   [
+    "AK",
+    "US-6332",
+    "Hatcher Pass State Natural Area",
+    "Hatcher Pass"
+   ],
+   [
+    "CO",
+    "US-12185",
+    "Grand Junction: West Lake State Wildlife Area",
+    "Grand Junction - West Lake SWA"
+   ],
+   [
+    "CT",
+    "US-1696",
+    "Mianus River State Park",
+    "Mianus River State Park Scenic Reserve"
+   ],
+   [
+    "FL",
+    "US-3660",
+    "Suwannee River Wilderness State Trail",
+    "Suwannee River Wilderness Trail"
+   ],
+   [
+    "IA",
+    "US-4236",
+    "Upper Mississippi River National Wildlife Refuge",
+    "UPPER MISSISSIPPI RIVER FISH & WILDLIFE REFUGE"
+   ],
+   [
+    "IN",
+    "US-10237",
+    "Mongoquinong State Nature Preserve",
+    ""
+   ],
+   [
+    "MD",
+    "US-7760",
+    "Nanjemoy Creek Wildlife Management Area",
+    "NANJEMOY CREEK WMA"
+   ],
+   [
+    "MN",
+    "US-11023",
+    "Egret Island SNA State Conservation Area",
+    "Egret Island"
+   ],
+   [
+    "MN",
+    "US-13354",
+    "Pelican Lake Wildlife Management Area",
+    "Pelican Lake WMA"
+   ],
+   [
+    "MN",
+    "US-9388",
+    "Glacial Lakes State Trail",
+    "Glacial Lakes State Trail"
+   ],
+   [
+    "MT",
+    "US-4475",
+    "Caribou-Targhee National Forest",
+    "Caribou-Targhee National Forest (Targhee National Forest)"
+   ],
+   [
+    "NE",
+    "US-4015",
+    "Platte River Landing State Park",
+    ""
+   ],
+   [
+    "NH",
+    "US-4868",
+    "Annett State Forest",
+    ""
+   ],
+   [
+    "NH",
+    "US-4886",
+    "Connecticut Lakes State Forest",
+    ""
+   ],
+   [
+    "NH",
+    "US-4955",
+    "Saltmarsh Pond State Forest",
+    "Saltmarsh Pond State Forest"
+   ],
+   [
+    "NH",
+    "US-8396",
+    "Nashua River Rail Trail State Trail",
+    "Nashua River Rail Trail State Trail"
+   ],
+   [
+    "NV",
+    "US-10844",
+    "Diamond BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13018",
+    "Black Rock Range East/West BLM Herd Management Area",
+    "Black Rock Range East"
+   ],
+   [
+    "NV",
+    "US-13024",
+    "Callaghan BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13034",
+    "Goshute BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13048",
+    "Rocky Hills BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13128",
+    "Jackson Mountains BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13130",
+    "Lava Beds BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13132",
+    "Seven Mile BLM Herd Management Area",
+    ""
+   ],
+   [
+    "NV",
+    "US-13138",
+    "Wassuk BLM Herd Management Area",
+    ""
+   ],
+   [
+    "OH",
+    "US-9470",
+    "Jockey Hollow State Wildlife Area",
+    "JOCKEY HOLLOW (JckyHllwWA)"
+   ],
+   [
+    "OK",
+    "US-12027",
+    "Altus-Lugert State Fishing Lake",
+    "Altus - Lugert"
+   ],
+   [
+    "OR",
+    "US-4383",
+    "Rogue River-Siskiyou National Forest",
+    "Rogue River-Siskiyou National Forests (Rogue River National Forest)"
+   ],
+   [
+    "OR",
+    "US-9159",
+    "Lower Deschutes National Wild and Scenic River",
+    ""
+   ],
+   [
+    "OR",
+    "US-9993",
+    "Nestucca River OHV BLM Recreation Management Area",
+    "Nestucca River"
+   ],
+   [
+    "TN",
+    "US-6275",
+    "Walls of Jericho State Natural Area",
+    "Walls of Jericho State Natural Area"
+   ],
+   [
+    "TN",
+    "US-7565",
+    "AEDC and Woods Reservoir Wildlife Management Area",
+    ""
+   ],
+   [
+    "UT",
+    "US-11748",
+    "Cedar Mesa BLM Special Recreation Management Area",
+    ""
+   ],
+   [
+    "UT",
+    "US-4475",
+    "Caribou-Targhee National Forest",
+    "Caribou-Targhee National Forest (Targhee National Forest)"
+   ],
+   [
+    "UT",
+    "US-5782",
+    "Indian Creek BLM Special Recreation Management Area",
+    ""
+   ],
+   [
+    "UT",
+    "US-5828",
+    "Dark Canyon BLM Special Recreation Management Area",
+    "Dark Canyon"
+   ],
+   [
+    "VT",
+    "US-5553",
+    "Camels Hump State Forest",
+    "Camel's Hump State Forest"
+   ],
+   [
+    "WY",
+    "US-10890",
+    "Sinks Canyon BLM Recreation Management Area",
+    "Sinks Canyon"
+   ],
+   [
+    "WY",
+    "US-4475",
+    "Caribou-Targhee National Forest",
+    "Caribou-Targhee National Forest (Targhee National Forest)"
+   ]
+  ]
+ },
+ "Canada": {
+  "totals": {
+   "matched": 4402,
+   "far": 1628,
+   "noshape": 25,
+   "edge": 1527,
+   "out": 76,
+   "swap": 0
+  },
+  "states": [
+   {
+    "st": "CA-AB",
+    "matched": 395,
+    "far": 172,
+    "noshape": 1,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 166
+   },
+   {
+    "st": "CA-BC",
+    "matched": 1219,
+    "far": 350,
+    "noshape": 0,
+    "out": 6,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 344
+   },
+   {
+    "st": "CA-MB",
+    "matched": 219,
+    "far": 79,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 76
+   },
+   {
+    "st": "CA-NB",
+    "matched": 320,
+    "far": 163,
+    "noshape": 0,
+    "out": 27,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 136
+   },
+   {
+    "st": "CA-NL",
+    "matched": 74,
+    "far": 28,
+    "noshape": 6,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 21
+   },
+   {
+    "st": "CA-NS",
+    "matched": 359,
+    "far": 107,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 105
+   },
+   {
+    "st": "CA-NT",
+    "matched": 18,
+    "far": 4,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 3
+   },
+   {
+    "st": "CA-NU",
+    "matched": 34,
+    "far": 5,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 5
+   },
+   {
+    "st": "CA-ON",
+    "matched": 956,
+    "far": 387,
+    "noshape": 16,
+    "out": 7,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 364
+   },
+   {
+    "st": "CA-PE",
+    "matched": 18,
+    "far": 9,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 8
+   },
+   {
+    "st": "CA-QC",
+    "matched": 442,
+    "far": 166,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 161
+   },
+   {
+    "st": "CA-SI",
+    "matched": 1,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 0
+   },
+   {
+    "st": "CA-SK",
+    "matched": 319,
+    "far": 151,
+    "noshape": 2,
+    "out": 17,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 132
+   },
+   {
+    "st": "CA-SP",
+    "matched": 1,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 0
+   },
+   {
+    "st": "CA-YT",
+    "matched": 27,
+    "far": 7,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~2.2 km",
+    "thin": null,
+    "edge": 6
+   }
+  ],
+  "swaps": [],
+  "well_outside": [
+   [
+    "CA-AB",
+    "CA-0109",
+    "Waterton Biosphere Reserve",
+    ""
+   ],
+   [
+    "CA-AB",
+    "CA-6112",
+    "Kananaskis Country Provincial Park",
+    "The Kananaskis Country"
+   ],
+   [
+    "CA-BC",
+    "CA-3408",
+    "Denetiah Corridor Protected Area",
+    ""
+   ],
+   [
+    "CA-BC",
+    "CA-3900",
+    "Nisga'a Memorial Lava Bed Corridor Protected Area",
+    "NISGA'A MEMORIAL LAVA BED CORRIDOR PROTECTED AREA"
+   ],
+   [
+    "CA-MB",
+    "CA-2441",
+    "Lee Lake Wildlife Management Area",
+    "Lee Lake Wildlife Management Area"
+   ],
+   [
+    "CA-MB",
+    "CA-2506",
+    "Saskeram Wildlife Management Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-4350",
+    "Allardville Protected Natural Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-4357",
+    "Becaguimec Stream Protected Natural Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-4380",
+    "Cains River Protected Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-4435",
+    "MacFarlane Brook Protected Area",
+    "MacFarlane Brook"
+   ],
+   [
+    "CA-NB",
+    "CA-4443",
+    "McCluskey Brook Protected Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-4508",
+    "Shikatehawk Stream Protected Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-5153",
+    "Butternut Island Nature Reserve",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-6544",
+    "New Brunswick #5 Wildlife Management Area",
+    ""
+   ],
+   [
+    "CA-NB",
+    "CA-6549",
+    "New Brunswick #6 Wildlife Management Area",
+    ""
+   ],
+   [
+    "CA-NS",
+    "CA-5830",
+    "Marconi Wireless Station National Historic Site",
+    "Marconi Wireless Station"
+   ],
+   [
+    "CA-NT",
+    "CA-4344",
+    "Tarium Niryutait Marine Protected Area",
+    "Tarium Niryutait Marine Protected Area"
+   ],
+   [
+    "CA-ON",
+    "CA-1336",
+    "Cache Bay Wetland Conservation Reserve",
+    ""
+   ],
+   [
+    "CA-ON",
+    "CA-5111",
+    "Oak Ridges Corridor Conservation Reserve",
+    "Oak Ridges Corridor Park"
+   ],
+   [
+    "CA-ON",
+    "CA-5633",
+    "Bowmanville Valley Conservation Area",
+    "Bowmanville/Westside Conservation Area"
+   ],
+   [
+    "CA-ON",
+    "CA-6154",
+    "Big Creek Conservation Reserve",
+    "BIG CREEK CONSERVATION RESERVE"
+   ],
+   [
+    "CA-ON",
+    "CA-6620",
+    "Deerock Lake Conservation Area",
+    "Deerock Lake"
+   ],
+   [
+    "CA-ON",
+    "CA-6629",
+    "Whitefish River Conservation Reserve",
+    "Whitefish River Conservation Reserve"
+   ],
+   [
+    "CA-QC",
+    "CA-0129",
+    "Ulittaniujalik National Park",
+    ""
+   ],
+   [
+    "CA-QC",
+    "CA-2301",
+    "Zec Collin Nature Reserve",
+    "Zec Collin"
+   ],
+   [
+    "CA-QC",
+    "CA-2324",
+    "Zec Mars-Moulin Nature Reserve",
+    "Zec Mars-Moulin"
+   ],
+   [
+    "CA-QC",
+    "CA-2370",
+    "Zec Wessonneau Nature Reserve",
+    "Zec Wessonneau"
+   ],
+   [
+    "CA-QC",
+    "CA-5042",
+    "Sentiers p\u00e9destres Neil-Tillotson Regional Park",
+    "Neil-et-Louise-Tillotson (Conservation de la nature Canada) Nature reserve"
+   ],
+   [
+    "CA-SK",
+    "CA-2550",
+    "Arena Recreation Site",
+    "Arena"
+   ],
+   [
+    "CA-SK",
+    "CA-2554",
+    "Backes Island Wildlife Refuge",
+    ""
+   ],
+   [
+    "CA-SK",
+    "CA-2582",
+    "Bluebell Recreation Site",
+    "Bluebell"
+   ],
+   [
+    "CA-SK",
+    "CA-2658",
+    "Foam Lake Recreation Site",
+    "Foam Lake"
+   ],
+   [
+    "CA-SK",
+    "CA-2713",
+    "Laurier Recreation Site",
+    "Laurier"
+   ],
+   [
+    "CA-SK",
+    "CA-2778",
+    "Nokomis Recreation Site",
+    "Nokomis"
+   ],
+   [
+    "CA-SK",
+    "CA-2846",
+    "Shell Lake Recreation Site",
+    ""
+   ],
+   [
+    "CA-SK",
+    "CA-2860",
+    "St. Walburg Recreation Site",
+    "St. Walburg Recreation Site"
+   ],
+   [
+    "CA-SK",
+    "CA-2919",
+    "Wreford Recreation Site",
+    "Wreford"
+   ],
+   [
+    "CA-YT",
+    "CA-4623",
+    "Old Crow Flats Special Management Area Habitat Protection Area",
+    ""
+   ]
+  ]
+ },
+ "World": {
+  "totals": {
+   "matched": 43245,
+   "far": 7322,
+   "noshape": 0,
+   "edge": 7004,
+   "out": 318,
+   "swap": 1
+  },
+  "states": [
+   {
+    "st": "AE",
+    "matched": 8,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "AS",
+    "matched": 2,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "AT",
+    "matched": 286,
+    "far": 56,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 51
+   },
+   {
+    "st": "AU",
+    "matched": 8190,
+    "far": 808,
+    "noshape": 0,
+    "out": 25,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 783
+   },
+   {
+    "st": "AX",
+    "matched": 9,
+    "far": 3,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 3
+   },
+   {
+    "st": "BE",
+    "matched": 171,
+    "far": 38,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 38
+   },
+   {
+    "st": "BM",
+    "matched": 28,
+    "far": 7,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 7
+   },
+   {
+    "st": "BS",
+    "matched": 24,
+    "far": 8,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 8
+   },
+   {
+    "st": "BT",
+    "matched": 6,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "BW",
+    "matched": 6,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "BZ",
+    "matched": 54,
+    "far": 12,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 7
+   },
+   {
+    "st": "CC",
+    "matched": 2,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "CD",
+    "matched": 9,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "CG",
+    "matched": 4,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "CH",
+    "matched": 275,
+    "far": 25,
+    "noshape": 0,
+    "out": 2,
+    "swap": 1,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 23
+   },
+   {
+    "st": "CL",
+    "matched": 167,
+    "far": 51,
+    "noshape": 0,
+    "out": 4,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 47
+   },
+   {
+    "st": "CM",
+    "matched": 20,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "CO",
+    "matched": 372,
+    "far": 7,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 7
+   },
+   {
+    "st": "CV",
+    "matched": 29,
+    "far": 10,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 10
+   },
+   {
+    "st": "CX",
+    "matched": 1,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "CZ",
+    "matched": 193,
+    "far": 36,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 36
+   },
+   {
+    "st": "DE",
+    "matched": 683,
+    "far": 123,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 122
+   },
+   {
+    "st": "DK",
+    "matched": 109,
+    "far": 11,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 11
+   },
+   {
+    "st": "DO",
+    "matched": 120,
+    "far": 25,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 20
+   },
+   {
+    "st": "EC",
+    "matched": 18,
+    "far": 2,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 2
+   },
+   {
+    "st": "EE",
+    "matched": 73,
+    "far": 5,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 3
+   },
+   {
+    "st": "ES",
+    "matched": 1797,
+    "far": 345,
+    "noshape": 0,
+    "out": 12,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 333
+   },
+   {
+    "st": "FI",
+    "matched": 1650,
+    "far": 230,
+    "noshape": 0,
+    "out": 14,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 216
+   },
+   {
+    "st": "FO",
+    "matched": 2,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "FR",
+    "matched": 12160,
+    "far": 3338,
+    "noshape": 0,
+    "out": 149,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 3189
+   },
+   {
+    "st": "GA",
+    "matched": 12,
+    "far": 2,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "GB",
+    "matched": 3684,
+    "far": 847,
+    "noshape": 0,
+    "out": 15,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 832
+   },
+   {
+    "st": "GE",
+    "matched": 33,
+    "far": 14,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 14
+   },
+   {
+    "st": "GL",
+    "matched": 7,
+    "far": 2,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 2
+   },
+   {
+    "st": "GR",
+    "matched": 229,
+    "far": 7,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 7
+   },
+   {
+    "st": "GT",
+    "matched": 16,
+    "far": 6,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 5
+   },
+   {
+    "st": "GU",
+    "matched": 2,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "GY",
+    "matched": 4,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "HR",
+    "matched": 366,
+    "far": 51,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 51
+   },
+   {
+    "st": "HU",
+    "matched": 23,
+    "far": 4,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 4
+   },
+   {
+    "st": "ID",
+    "matched": 18,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "IE",
+    "matched": 106,
+    "far": 12,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 12
+   },
+   {
+    "st": "IM",
+    "matched": 4,
+    "far": 2,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 2
+   },
+   {
+    "st": "IT",
+    "matched": 1928,
+    "far": 83,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 83
+   },
+   {
+    "st": "JE",
+    "matched": 0,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "JP",
+    "matched": 188,
+    "far": 15,
+    "noshape": 0,
+    "out": 6,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 9
+   },
+   {
+    "st": "KE",
+    "matched": 24,
+    "far": 7,
+    "noshape": 0,
+    "out": 4,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 3
+   },
+   {
+    "st": "LK",
+    "matched": 12,
+    "far": 5,
+    "noshape": 0,
+    "out": 2,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 3
+   },
+   {
+    "st": "LR",
+    "matched": 4,
+    "far": 1,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "LT",
+    "matched": 28,
+    "far": 2,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 2
+   },
+   {
+    "st": "LU",
+    "matched": 45,
+    "far": 18,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 18
+   },
+   {
+    "st": "LV",
+    "matched": 7,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "MK",
+    "matched": 6,
+    "far": 5,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 5
+   },
+   {
+    "st": "MP",
+    "matched": 1,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "MT",
+    "matched": 33,
+    "far": 21,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 21
+   },
+   {
+    "st": "MV",
+    "matched": 0,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "MX",
+    "matched": 148,
+    "far": 43,
+    "noshape": 0,
+    "out": 11,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 32
+   },
+   {
+    "st": "NC",
+    "matched": 19,
+    "far": 7,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 4
+   },
+   {
+    "st": "NF",
+    "matched": 1,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "NI",
+    "matched": 47,
+    "far": 11,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 8
+   },
+   {
+    "st": "NL",
+    "matched": 81,
+    "far": 10,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 9
+   },
+   {
+    "st": "NO",
+    "matched": 3055,
+    "far": 173,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 173
+   },
+   {
+    "st": "NZ",
+    "matched": 831,
+    "far": 99,
+    "noshape": 0,
+    "out": 10,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 89
+   },
+   {
+    "st": "OM",
+    "matched": 4,
+    "far": 1,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "PA",
+    "matched": 43,
+    "far": 8,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 5
+   },
+   {
+    "st": "PE",
+    "matched": 35,
+    "far": 4,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 4
+   },
+   {
+    "st": "PF",
+    "matched": 4,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "PL",
+    "matched": 2708,
+    "far": 145,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 145
+   },
+   {
+    "st": "PR",
+    "matched": 47,
+    "far": 10,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 10
+   },
+   {
+    "st": "PT",
+    "matched": 223,
+    "far": 51,
+    "noshape": 0,
+    "out": 9,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 42
+   },
+   {
+    "st": "PY",
+    "matched": 29,
+    "far": 10,
+    "noshape": 0,
+    "out": 3,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 7
+   },
+   {
+    "st": "QA",
+    "matched": 4,
+    "far": 1,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 1
+   },
+   {
+    "st": "RO",
+    "matched": 310,
+    "far": 79,
+    "noshape": 0,
+    "out": 5,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 74
+   },
+   {
+    "st": "RW",
+    "matched": 3,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "SE",
+    "matched": 2052,
+    "far": 333,
+    "noshape": 0,
+    "out": 7,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 326
+   },
+   {
+    "st": "SI",
+    "matched": 144,
+    "far": 26,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 25
+   },
+   {
+    "st": "SJ",
+    "matched": 22,
+    "far": 2,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 2
+   },
+   {
+    "st": "SK",
+    "matched": 83,
+    "far": 27,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 26
+   },
+   {
+    "st": "SV",
+    "matched": 2,
+    "far": 1,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 0
+   },
+   {
+    "st": "UM",
+    "matched": 7,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "UY",
+    "matched": 17,
+    "far": 3,
+    "noshape": 0,
+    "out": 1,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 2
+   },
+   {
+    "st": "VI",
+    "matched": 7,
+    "far": 0,
+    "noshape": 0,
+    "out": 0,
+    "swap": 0,
+    "stale": false,
+    "detail": "~110 m",
+    "thin": 250,
+    "edge": 0
+   },
+   {
+    "st": "ZA",
+    "matched": 71,
+    "far": 28,
+    "noshape": 0,
+    "out": 4,
+    "swap": 0,
+    "stale": false,
+    "detail": "~1.1 km",
+    "thin": 60,
+    "edge": 24
+   }
+  ],
+  "swaps": [
+   [
+    "CH",
+    "CH-0226",
+    "Gh\u00f6ggerh\u00fctte Wetland Reserve",
+    "",
+    "Gh\u00f6ggerh\u00fctte"
+   ]
+  ],
+  "well_outside": [
+   [
+    "AT",
+    "AT-0029",
+    "Kaunergrat Nature Reserve",
+    ""
+   ],
+   [
+    "AT",
+    "AT-0388",
+    "Soboth - Radlpass Landscape Reserve",
+    "Soboth; Radlpa\u00df"
+   ],
+   [
+    "AU",
+    "AU-0016",
+    "Waychinicup National Park",
+    "Waychinicup"
+   ],
+   [
+    "AU",
+    "AU-0312",
+    "Mount Mitta Mitta (Mittamatite) Regional Park",
+    "Mount Mitta Mitta F.R."
+   ],
+   [
+    "AU",
+    "AU-0345",
+    "Macedon Regional Park",
+    "Macedon F.R"
+   ],
+   [
+    "AU",
+    "AU-0448",
+    "Crawford River Regional Park",
+    "CRAWFORD RIVER REGIONAL PARK - PART"
+   ],
+   [
+    "AU",
+    "AU-0748",
+    "Nuyts Archipelago Marine Park",
+    "Nuyts Archipelago"
+   ],
+   [
+    "AU",
+    "AU-0853",
+    "Investigator Marine Park",
+    ""
+   ],
+   [
+    "AU",
+    "AU-0888",
+    "Franklin Harbor Marine Park",
+    "Franklin Harbor"
+   ],
+   [
+    "AU",
+    "AU-10958",
+    "Anglo Saxon Mine and Groganville Township State Heritage Area",
+    "Anglo Saxon Mine and Groganville Township"
+   ],
+   [
+    "AU",
+    "AU-11002",
+    "Sandstone Railway Culvert State Heritage Area",
+    "Sandstone Railway Culvert"
+   ],
+   [
+    "AU",
+    "AU-1305",
+    "Homevale Conservation Park",
+    "Homevale Resources Reserve"
+   ],
+   [
+    "AU",
+    "AU-3159",
+    "Deep Creek National Park",
+    "Deep Creek"
+   ],
+   [
+    "AU",
+    "AU-3273",
+    "Morton Nature Reserve",
+    "Morton"
+   ],
+   [
+    "AU",
+    "AU-3672",
+    "Mount Manning Range Nature Reserve",
+    "Mount Manning Range"
+   ],
+   [
+    "AU",
+    "AU-3923",
+    "Ararat Bushland Reserve",
+    "Ararat (McLean St) B.R."
+   ],
+   [
+    "AU",
+    "AU-4021",
+    "Beenak G180 Bushland Reserve",
+    "BEENAK STATE FOREST"
+   ],
+   [
+    "AU",
+    "AU-4022",
+    "Beenak G183 Bushland Reserve",
+    "BEENAK STATE FOREST"
+   ],
+   [
+    "AU",
+    "AU-5170",
+    "Mitta Mitta River K26 Streamside Reserve",
+    ""
+   ],
+   [
+    "AU",
+    "AU-5171",
+    "Mitta Mitta River K27 Streamside Reserve",
+    ""
+   ],
+   [
+    "AU",
+    "AU-5172",
+    "Mitta Mitta River K28 Streamside Reserve",
+    ""
+   ],
+   [
+    "AU",
+    "AU-5809",
+    "Wail Bushland Reserve",
+    "WAIL STATE FOREST"
+   ],
+   [
+    "AU",
+    "AU-6995",
+    "Glen Rock State Forest",
+    "Glen Rock State Forest"
+   ],
+   [
+    "AU",
+    "AU-7029",
+    "Ellis Creek State Forest",
+    "Ellis Creek State Forest"
+   ],
+   [
+    "AU",
+    "AU-7261",
+    "Squirrel Creek State Forest",
+    "Squirrel Creek State Forest"
+   ],
+   [
+    "AU",
+    "AU-7410",
+    "Squire State Forest",
+    "Squire State Forest"
+   ],
+   [
+    "AU",
+    "AU-9788",
+    "Mooball National Park",
+    "Mooball"
+   ],
+   [
+    "BZ",
+    "BZ-0015",
+    "Bladen Nature Conservation Reserve",
+    "Bladen"
+   ],
+   [
+    "BZ",
+    "BZ-0033",
+    "Maya Mountain Forest Reserve",
+    "Maya Mountain"
+   ],
+   [
+    "BZ",
+    "BZ-0034",
+    "Sibun Forest Reserve",
+    ""
+   ],
+   [
+    "BZ",
+    "BZ-0035",
+    "Sittee River Forest Reserve",
+    "Sittee River"
+   ],
+   [
+    "BZ",
+    "BZ-0056",
+    "Man of War Caye Bird Sanctuary",
+    "Man of War Caye"
+   ],
+   [
+    "CH",
+    "CH-0225",
+    "Unteres Gh\u00f6gg Wetland Reserve",
+    ""
+   ],
+   [
+    "CL",
+    "CL-0012",
+    "Paposo Norte Natural Monument",
+    "Paposo Norte"
+   ],
+   [
+    "CL",
+    "CL-0037",
+    "Los Queules National Reserve",
+    "Los Queules"
+   ],
+   [
+    "CL",
+    "CL-0049",
+    "China Muerta National Reserve",
+    "China Muerta"
+   ],
+   [
+    "CL",
+    "CL-0110",
+    "Desierto Florido Protected Landscape Area",
+    "Desierto Florido"
+   ],
+   [
+    "DE",
+    "DE-0084",
+    "Bourtanger Moor-Bargerveen Nature Park",
+    "Bourtanger Moor-Bargerveen"
+   ],
+   [
+    "DO",
+    "DO-0027",
+    "Los Haitises National Park",
+    ""
+   ],
+   [
+    "DO",
+    "DO-0085",
+    "Lagunas B\u00e1varo y El Calet\u00f3n Wildlife Refuge",
+    ""
+   ],
+   [
+    "DO",
+    "DO-0095",
+    "Alto Bao Forest Reserve",
+    ""
+   ],
+   [
+    "DO",
+    "DO-0117",
+    "Autopista Juan Bosch Protected Landscape",
+    ""
+   ],
+   [
+    "DO",
+    "DO-0132",
+    "Alto Mao Forest Reserve",
+    ""
+   ],
+   [
+    "EE",
+    "EE-0015",
+    "K\u00f5rvemaa Natura 2000",
+    "K\u00f5rvemaa"
+   ],
+   [
+    "EE",
+    "EE-0060",
+    "Ontika Natura 2000",
+    "Ontika"
+   ],
+   [
+    "ES",
+    "ES-0033",
+    "Enebrales de Punta Umbria Nature and Landscape Complex",
+    "Enebrales de Punta Umbr\u00eda"
+   ],
+   [
+    "ES",
+    "ES-0044",
+    "Moncayo Nature Park",
+    "Moncayo"
+   ],
+   [
+    "ES",
+    "ES-0058",
+    "Sierra de Santo Domingo Nature and Landscape Complex",
+    ""
+   ],
+   [
+    "ES",
+    "ES-0198",
+    "Sierra de la Encina de la Lastra Nature Park",
+    "Sierra de la Encina de la Lastra"
+   ],
+   [
+    "ES",
+    "ES-0737",
+    "Puertos de Beceite Natura 2000",
+    ""
+   ],
+   [
+    "ES",
+    "ES-0785",
+    "Efesa de La Villa Natura 2000",
+    "Efesa de la Villa"
+   ],
+   [
+    "ES",
+    "ES-0832",
+    "Costa central y Ria de Ajo Natura 2000",
+    "Costa central y R\u00eda de Ajo"
+   ],
+   [
+    "ES",
+    "ES-1477",
+    "Laguna del Rincon del Muerto Wetland Reserve",
+    "Laguna del Rinc\u00f3n"
+   ],
+   [
+    "ES",
+    "ES-1665",
+    "Barranco Oscuro Nature Reserve",
+    "Barranco Oscuro"
+   ],
+   [
+    "ES",
+    "ES-1702",
+    "Macizo de Tauro II Natura 2000",
+    "Macizo de Tauro II"
+   ],
+   [
+    "ES",
+    "ES-1717",
+    "Tamanca Natura 2000",
+    "Tamanca"
+   ],
+   [
+    "ES",
+    "ES-1740",
+    "Los Sables Natura 2000",
+    "Los Sables"
+   ],
+   [
+    "FI",
+    "FI-0100",
+    "Livoj\u00e4rvi Natura 2000",
+    "LIVOJ\u00c4RVI"
+   ],
+   [
+    "FI",
+    "FI-0103",
+    "Torankij\u00e4rvi Natura 2000",
+    "Torankij\u00e4rvi"
+   ],
+   [
+    "FI",
+    "FI-0108",
+    "Runtelin lehto Natura 2000",
+    "Runtelin lehto"
+   ],
+   [
+    "FI",
+    "FI-0238",
+    "Sipoonkorpi National Park",
+    "Sipoonkorpi"
+   ],
+   [
+    "FI",
+    "FI-0378",
+    "Oukkulanlahti Marine Protected Area",
+    "Oukkulanlahti"
+   ],
+   [
+    "FI",
+    "FI-0528",
+    "Seksmiilarin saaristo Natura 2000",
+    "Seksmiilarin saaristo"
+   ],
+   [
+    "FI",
+    "FI-0590",
+    "Lamminj\u00e4rvi-Halila Natura 2000",
+    "Lamminj\u00e4rvi-Halila"
+   ],
+   [
+    "FI",
+    "FI-1086",
+    "M\u00e4ntypuro Natura 2000",
+    "M\u00e4ntypuro"
+   ],
+   [
+    "FI",
+    "FI-1417",
+    "Huutisuo - Sasi Natura 2000",
+    "Huutisuo-Sasi"
+   ],
+   [
+    "FI",
+    "FI-1461",
+    "Hangasnevan-S\u00e4\u00e4st\u00f6piirinnevan soidensuojelualue Protected Area",
+    "Hangasnevan-S\u00e4\u00e4st\u00f6piirinnevan soidensuojelualue"
+   ],
+   [
+    "FI",
+    "FI-1519",
+    "L\u00e4hdeneva Natura 2000",
+    "L\u00e4hdeneva"
+   ],
+   [
+    "FI",
+    "FI-1582",
+    "Kiiminkijoki Natura 2000",
+    ""
+   ],
+   [
+    "FI",
+    "FI-1593",
+    "J\u00e4nessuon soidensuojelualue Protected Area",
+    "J\u00e4nessuon soidensuojelualue"
+   ],
+   [
+    "FI",
+    "FI-1723",
+    "Kallioj\u00e4rvi - Pit\u00e4m\u00e4vaara Natura 2000",
+    "Kallioj\u00e4rvi - Pit\u00e4m\u00e4vaara"
+   ],
+   [
+    "FR",
+    "FR-10270",
+    "Marais de Thun-Saint-Amand Biological Reserve",
+    "Marais de Thun-Saint-Amand"
+   ],
+   [
+    "FR",
+    "FR-10432",
+    "Tannes d'arceau Conservation Park",
+    "Tannes d'arceau"
+   ],
+   [
+    "FR",
+    "FR-11106",
+    "Perimetre De Protection De La Reserve Naturelle De La Vallee De Chaudefour Biological Reserve",
+    "P\u00e9rim\u00e8tre De Protection De La R\u00e9serve Naturelle De La Vall\u00e9e De Chaudefour\r\n"
+   ],
+   [
+    "FR",
+    "FR-11182",
+    "vallee de l'automne Biological Reserve",
+    "VALL\u00c9E DE L'AUTOMNE"
+   ],
+   [
+    "FR",
+    "FR-11218",
+    "Foret de Remy et bois de Pieumelle Biological Reserve",
+    "FOR\u00caT DE R\u00c9MY ET BOIS DE PIEUMELLE"
+   ],
+   [
+    "FR",
+    "FR-11230",
+    "Versant sud du Massif du Madres Biological Reserve",
+    ""
+   ],
+   [
+    "FR",
+    "FR-11644",
+    "PLATEAU DE LA GRAU DE COURCHON ET DE LA MONTAGNE DE L'AUP Biological Reserve",
+    "PLATEAU DE LA GRAU DE COURCHON ET DE LA MONTAGNE DE L'AUP"
+   ],
+   [
+    "FR",
+    "FR-11649",
+    "ETANG DE HARAIGNE A DIEPPE-SOUS-DOUAUMONT Biological Reserve",
+    "ETANG DE HARAIGNE A DIEPPE-SOUS-DOUAUMONT"
+   ],
+   [
+    "FR",
+    "FR-11650",
+    "GITE A CHIROPTERES DE DIEPPE-SOUS-DOUAUMONT Biological Reserve",
+    "GITE A CHIROPTERES DE DIEPPE-SOUS-DOUAUMONT"
+   ],
+   [
+    "FR",
+    "FR-11822",
+    "Tourbiere de Panere Biological Reserve",
+    "Tourbi\u00e8re de Pan\u00e8re"
+   ],
+   [
+    "FR",
+    "FR-11879",
+    "L'ILE MOTELLE A LA ROQUETTE Biological Reserve",
+    "L'\u00ceLE MOTELLE A LA ROQUETTE"
+   ],
+   [
+    "FR",
+    "FR-11889",
+    "LE BOIS DES PLANCHES, LE HOM ET LA COTE DU HOM Biological Reserve",
+    "LE BOIS DES PLANCHES, LE HOM ET LA C\u00d4TE DU HOM"
+   ],
+   [
+    "FR",
+    "FR-11912",
+    "LES GRANDES COTES Biological Reserve",
+    "LES GRANDES C\u00d4TES"
+   ],
+   [
+    "FR",
+    "FR-11913",
+    "LES BOIS DES PRES ET DES MALADRERIES A JOUY-SUR-EURE Biological Reserve",
+    "LES BOIS DES PR\u00c9S ET DES MALADRERIES \u00c0 JOUY-SUR-EURE"
+   ],
+   [
+    "FR",
+    "FR-11914",
+    "LE BOIS DES PLAISIRS, LE BOIS DE VAUX, LA VALLEE COQUELINE Biological Reserve",
+    "LE BOIS DES PLAISIRS, LE BOIS DE VAUX, LA VALL\u00c9E COQUELINE"
+   ],
+   [
+    "FR",
+    "FR-11931",
+    "LA CAVITE DES MOULINS DE MEREY Biological Reserve",
+    "LA CAVITE DES MOULINS DE MEREY"
+   ],
+   [
+    "FR",
+    "FR-11941",
+    "LES COUTUMELLES Biological Reserve",
+    "LES COUTUMELLES"
+   ],
+   [
+    "FR",
+    "FR-12077",
+    "VALLON DE LA TRICHERIE Biological Reserve",
+    "VALLON DE LA TRICHERIE"
+   ],
+   [
+    "FR",
+    "FR-12099",
+    "Prairies humides du Touch a Fabas Biological Reserve",
+    "Prairies humides du Touch \u00e0 Fabas"
+   ],
+   [
+    "FR",
+    "FR-12129",
+    "L'ISOLE A PONT CROAC'H Biological Reserve",
+    "L'ISOLE A PONT CROAC'H"
+   ],
+   [
+    "FR",
+    "FR-12133",
+    "ETANG DE KERGAMP Biological Reserve",
+    "ETANG DE KERGAMP"
+   ],
+   [
+    "FR",
+    "FR-12171",
+    "ETANG DE LA VILLE ALAIN Biological Reserve",
+    "ETANG DE LA VILLE ALAIN"
+   ],
+   [
+    "FR",
+    "FR-12251",
+    "ANCIENS FOURS A CHAUX DE QUENON Biological Reserve",
+    "ANCIENS FOURS A CHAUX DE QUENON"
+   ],
+   [
+    "FR",
+    "FR-12255",
+    "ETANG DU BOULET Biological Reserve",
+    "ETANG DU BOULET"
+   ],
+   [
+    "FR",
+    "FR-12257",
+    "LA FONTAINE DE L'ILLE Biological Reserve",
+    "LA FONTAINE DE L'ILLE"
+   ],
+   [
+    "FR",
+    "FR-12279",
+    "RUISSEAU DE SAINT JEAN Biological Reserve",
+    "RUISSEAU DE SAINT JEAN"
+   ],
+   [
+    "FR",
+    "FR-12299",
+    "PARTIE AMONT DES MARAIS SALANTS ET ZONES DE TRANSITION Biological Reserve",
+    "PARTIE AMONT DES MARAIS SALANTS ET ZONES DE TRANSITION"
+   ],
+   [
+    "FR",
+    "FR-12310",
+    "Haute vallee de Planes Biological Reserve",
+    "Haute vall\u00e9e de Plan\u00e8s"
+   ],
+   [
+    "FR",
+    "FR-12328",
+    "Vallee dels Pedrons Biological Reserve",
+    "Vall\u00e9e dels Pedrons"
+   ],
+   [
+    "FR",
+    "FR-12351",
+    "Pic et Bois de la Rouquette Biological Reserve",
+    "Pic et Bois de la Rouquette"
+   ],
+   [
+    "FR",
+    "FR-12352",
+    "Haute vallee de la Casteillane Biological Reserve",
+    "Haute vall\u00e9e de la Casteillane"
+   ],
+   [
+    "FR",
+    "FR-12355",
+    "Foret domaniale de Montnaie-Gravas Biological Reserve",
+    "For\u00eat domaniale de Montnaie-Gravas"
+   ],
+   [
+    "FR",
+    "FR-12360",
+    "Haute vallee de la Grave Biological Reserve",
+    "Haute vall\u00e9e de la Grave"
+   ],
+   [
+    "FR",
+    "FR-12366",
+    "Foret de Rebenty Biological Reserve",
+    "For\u00eat de R\u00e9benty"
+   ],
+   [
+    "FR",
+    "FR-12400",
+    "Vallee de l'Aston Biological Reserve",
+    "Vall\u00e9e de l'Aston"
+   ],
+   [
+    "FR",
+    "FR-12401",
+    "Moyenne vallee de Vicdessos, Pic de Tristagne Biological Reserve",
+    "Moyenne vall\u00e9e de Vicdessos, Pic de Tristagne"
+   ],
+   [
+    "FR",
+    "FR-12419",
+    "Vallon du Nascouil et monts de la Bouiche, de la Garosse et de la Bouyche Biological Reserve",
+    "Vallon du Nascouil et monts de la Bouiche, de la Garosse et de la Bouyche"
+   ],
+   [
+    "FR",
+    "FR-12420",
+    "ETANG DES TREFFOUX Biological Reserve",
+    "ETANG DES TREFFOUX"
+   ],
+   [
+    "FR",
+    "FR-12432",
+    "Collines du Bas Razes Biological Reserve",
+    "Collines du Bas Raz\u00e8s"
+   ],
+   [
+    "FR",
+    "FR-12439",
+    "Pechs et vallees autour de Mayronnes Biological Reserve",
+    "Pechs et vall\u00e9es autour de Mayronnes"
+   ],
+   [
+    "FR",
+    "FR-12448",
+    "Crete du Ramaret et de la Serre de Massac Biological Reserve",
+    "Cr\u00eate du Ramaret et de la Serre de Massac"
+   ],
+   [
+    "FR",
+    "FR-12464",
+    "Garrigues de Vingrau Biological Reserve",
+    "Garrigues de Vingrau"
+   ],
+   [
+    "FR",
+    "FR-12472",
+    "Garrigues de Sournia et Grotte du Desix Biological Reserve",
+    "Garrigues de Sournia et Grotte du Desix"
+   ],
+   [
+    "FR",
+    "FR-12491",
+    "Soulane des gorges de l'Aude au Clat Biological Reserve",
+    "Soulane des gorges de l'Aude au Clat"
+   ],
+   [
+    "FR",
+    "FR-12495",
+    "Pic de Benal Biological Reserve",
+    "Pic de B\u00e9nal"
+   ],
+   [
+    "FR",
+    "FR-12513",
+    "Parois calcaires et quies de la haute vallee de l'Ariege Biological Reserve",
+    "Parois calcaires et qui\u00e8s de la haute vall\u00e9e de l'Ari\u00e8ge"
+   ],
+   [
+    "FR",
+    "FR-12518",
+    "Basse Cerdagne Biological Reserve",
+    "Basse Cerdagne"
+   ],
+   [
+    "FR",
+    "FR-12520",
+    "Capcir Biological Reserve",
+    "Capcir"
+   ],
+   [
+    "FR",
+    "FR-12522",
+    "Vallee du Conflent Biological Reserve",
+    ""
+   ],
+   [
+    "FR",
+    "FR-12528",
+    "Petit plateau de Sault Biological Reserve",
+    "Petit plateau de Sault"
+   ],
+   [
+    "FR",
+    "FR-12540",
+    "Coteaux de la Lauze et de l'Arrats Biological Reserve",
+    "Coteaux de la Lauze"
+   ],
+   [
+    "FR",
+    "FR-12542",
+    "Coteaux du Sousson de Samaran a Pavie Biological Reserve",
+    ""
+   ],
+   [
+    "FR",
+    "FR-12543",
+    "Coteau en rive droite de la Ba\u00efsole Biological Reserve",
+    "Coteau en rive droite de la Ba\u00efsole"
+   ],
+   [
+    "FR",
+    "FR-12553",
+    "Plateau de Ger et coteaux de l'ouest tarbais Biological Reserve",
+    "Plateau de Ger et coteaux de l'ouest tarbais"
+   ],
+   [
+    "FR",
+    "FR-12554",
+    "Coteaux de la Guiroue de Castelnau-d\u00b4Angles a Roquebrune Biological Reserve",
+    "Coteaux de la Guiroue de Castelnau-d\u00b4Angl\u00e8s \u00e0 Roquebrune"
+   ],
+   [
+    "FR",
+    "FR-12573",
+    "Coteaux de Castelnau-Barbarens Biological Reserve",
+    "Coteaux de Castelnau-Barbarens"
+   ],
+   [
+    "FR",
+    "FR-12574",
+    "Pelouses, landes et champs extensifs de Pavie Biological Reserve",
+    "Pelouses, landes et champs extensifs de Pavie"
+   ],
+   [
+    "FR",
+    "FR-12580",
+    "Landes et bois de la Caussade Biological Reserve",
+    "Landes et bois de la Caussade"
+   ],
+   [
+    "FR",
+    "FR-12583",
+    "Lac de Lasserre sur la Gelise Biological Reserve",
+    "Lac de Lasserre sur la G\u00e9lise"
+   ],
+   [
+    "FR",
+    "FR-12585",
+    "Etangs de Beaulieu et de La Coste Biological Reserve",
+    "\u00c9tangs de Beaulieu et de La Coste"
+   ],
+   [
+    "FR",
+    "FR-12602",
+    "Bois de Sainte-Dode Biological Reserve",
+    "Bois de Sainte-Dode"
+   ],
+   [
+    "FR",
+    "FR-12634",
+    "Etang et bois de l'Escoubillon Biological Reserve",
+    "\u00c9tang et bois de l'Escoubillon"
+   ],
+   [
+    "FR",
+    "FR-12640",
+    "Etang et bois de Monbel Biological Reserve",
+    "\u00c9tang et bois de Monbel"
+   ],
+   [
+    "FR",
+    "FR-12641",
+    "RETENUES ET ZONES HUMIDES DE L'HARTAOU Biological Reserve",
+    "RETENUES ET ZONES HUMIDES DE L'HARTAOU"
+   ],
+   [
+    "FR",
+    "FR-12653",
+    "Vieux chenes, suberaies et landes de Montreal Biological Reserve",
+    "Vieux ch\u00eanes, sub\u00e9raies et landes de Montr\u00e9al"
+   ],
+   [
+    "FR",
+    "FR-12722",
+    "Prairie de fauche des Bourgeois Biological Reserve",
+    "Prairie de fauche des Bourgeois"
+   ],
+   [
+    "FR",
+    "FR-12826",
+    "PELOUSES CALCAIRES DE JENZAT, SAULZET ET MAZERIER Biological Reserve",
+    "PELOUSES CALCAIRES DE JENZAT, SAULZET ET MAZERIER"
+   ],
+   [
+    "FR",
+    "FR-12900",
+    "Etang de l'Estagnol Biological Reserve",
+    "Etang de l'Estagnol"
+   ],
+   [
+    "FR",
+    "FR-12975",
+    "Cascade de Cubservies Biological Reserve",
+    "Cascade de Cubservi\u00e8s"
+   ],
+   [
+    "FR",
+    "FR-13008",
+    "Garrigues du Puech Estrous Biological Reserve",
+    "Garrigues du Puech Estrous"
+   ],
+   [
+    "FR",
+    "FR-13057",
+    "Versants et cretes des Plo de Canac et Puech de Canac Biological Reserve",
+    "Versants et cr\u00eates des Plo de Canac et Puech de Canac"
+   ],
+   [
+    "FR",
+    "FR-13063",
+    "Pelouses de Po de Cambre Biological Reserve",
+    "Pelouses de Po de Cambre"
+   ],
+   [
+    "FR",
+    "FR-13148",
+    "Plaine entre Rhony et Vistre Biological Reserve",
+    "Plaine entre Rhony et Vistre"
+   ],
+   [
+    "FR",
+    "FR-13203",
+    "Roc Blanc Biological Reserve",
+    "Roc Blanc"
+   ],
+   [
+    "FR",
+    "FR-13308",
+    "Pelouse seche de La Carralliere Biological Reserve",
+    "Pelouse s\u00e8che de La Carralli\u00e8re"
+   ],
+   [
+    "FR",
+    "FR-13422",
+    "VALLEE DE L'OZE ENTRE BOUX-SOUS-SALMAISE ET GISSEY-SOUS-FLAVIGNY Biological Reserve",
+    "VALLEE DE L'OZE ENTRE BOUX-SOUS-SALMAISE  ET GISSEY-SOUS-FLAVIGNY "
+   ],
+   [
+    "FR",
+    "FR-13627",
+    "ETANG GROSS SCHWARZWEIHER A NIEDERSTINZEL Biological Reserve",
+    "ETANG GROSS SCHWARZWEIHER A NIEDERSTINZEL"
+   ],
+   [
+    "FR",
+    "FR-13748",
+    "BARRE DE SAINT-QUINIS Biological Reserve",
+    "BARRE DE SAINT-QUINIS"
+   ],
+   [
+    "FR",
+    "FR-13779",
+    "STATION A OEIL DE BOEUF A LAMORVILLE Biological Reserve",
+    "STATION A OEIL DE BOEUF A LAMORVILLE"
+   ],
+   [
+    "FR",
+    "FR-13795",
+    "GITE A CHIROPTERES DE SOMMEDIEUE Biological Reserve",
+    "GITE A CHIROPTERES DE SOMMEDIEUE"
+   ],
+   [
+    "FR",
+    "FR-13803",
+    "PRAIRIES INONDABLES SUR LE RUISSEAU DE SAULX A LEROUVILLE Biological Reserve",
+    "PRAIRIES INONDABLES SUR LE RUISSEAU DE SAULX A LEROUVILLE"
+   ],
+   [
+    "FR",
+    "FR-13968",
+    "Pelouses de la Serre Gaoujac Biological Reserve",
+    "Pelouses de la Serre Gaoujac"
+   ],
+   [
+    "FR",
+    "FR-14015",
+    "Plaine de Pujaut et de Rochefort Biological Reserve",
+    "Plaine de Pujaut et de Rochefort"
+   ],
+   [
+    "FR",
+    "FR-14049",
+    "Carriere de la Cote de l\u2019etang Biological Reserve",
+    "Carri\u00e8re de la C\u00f4te de l\u2019\u00e9tang"
+   ],
+   [
+    "FR",
+    "FR-14064",
+    "MARAIS ET PELOUSES DU PLATEAU GRESEUX DES LEURRES A COLOMBIER EN BRIONNAIS Biological Reserve",
+    "MARAIS ET PELOUSES DU PLATEAU GRESEUX DES LEURRES A COLOMBIER EN BRIONNAIS"
+   ],
+   [
+    "FR",
+    "FR-14144",
+    "PLAINE DE LA CROIX D'INGRAND Biological Reserve",
+    "PLAINE DE LA CROIX D'INGRAND"
+   ],
+   [
+    "FR",
+    "FR-14356",
+    "Partie haute du ruisseau de la Coise Biological Reserve",
+    "Partie haute du ruisseau de la Coise"
+   ],
+   [
+    "FR",
+    "FR-14400",
+    "GOUDOFFRE Biological Reserve",
+    "GOUDOFFRE"
+   ],
+   [
+    "FR",
+    "FR-14402",
+    "FERME DU MEZENC Biological Reserve",
+    "FERME DU MEZENC"
+   ],
+   [
+    "FR",
+    "FR-14434",
+    "Bois du Brugeas Biological Reserve",
+    "Bois du Brugeas"
+   ],
+   [
+    "FR",
+    "FR-14437",
+    "Zone humide de Lieurond Biological Reserve",
+    "Zone humide de Lieurond"
+   ],
+   [
+    "FR",
+    "FR-14446",
+    "SITE A CHAUVES-SOURIS : MINE DU CHATELET Biological Reserve",
+    "SITE \u00c0 CHAUVES-SOURIS : MINE DU CHATELET"
+   ],
+   [
+    "FR",
+    "FR-14462",
+    "Ruisseaux de Laval et de la Thuilliere Biological Reserve",
+    "Ruisseaux de Laval et de la Thuilli\u00e8re"
+   ],
+   [
+    "FR",
+    "FR-14476",
+    "TOURBIERE DE L'OULE Biological Reserve",
+    "TOURBIERE DE L'OULE"
+   ],
+   [
+    "FR",
+    "FR-14477",
+    "CROIX DE BARRAS Biological Reserve",
+    "CROIX DE BARRAS"
+   ],
+   [
+    "FR",
+    "FR-14478",
+    "TOURBIERE DE PEGROL Biological Reserve",
+    "TOURBIERE DE PEGROL"
+   ],
+   [
+    "FR",
+    "FR-14479",
+    "HAUTE VALLEE DE L'ANCE Biological Reserve",
+    "HAUTE VALLEE DE L'ANCE"
+   ],
+   [
+    "FR",
+    "FR-14482",
+    "HAUTES CHAUMES PEYRE - MAYOU / PIERRE - SUR - HAUTE Biological Reserve",
+    "HAUTES CHAUMES PEYRE - MAYOU / PIERRE - SUR - HAUTE"
+   ],
+   [
+    "FR",
+    "FR-14483",
+    "HAUTES CHAUMES NORD COL DU BEAL Biological Reserve",
+    "HAUTES CHAUMES NORD COL DU BEAL"
+   ],
+   [
+    "FR",
+    "FR-14487",
+    "LA JACINE Biological Reserve",
+    "LA JACINE"
+   ],
+   [
+    "FR",
+    "FR-14495",
+    "Marais du Gand Biological Reserve",
+    "Marais du Gand"
+   ],
+   [
+    "FR",
+    "FR-14496",
+    "Etang de Lachaud Biological Reserve",
+    "Etang de Lachaud"
+   ],
+   [
+    "FR",
+    "FR-14497",
+    "Les etangs Couzon et Richard Biological Reserve",
+    "Les \u00e9tangs Couzon et Richard"
+   ],
+   [
+    "FR",
+    "FR-14629",
+    "TOURBIERE DE LA COTE DE BRAVEIX Biological Reserve",
+    "TOURBIERE DE LA COTE DE BRAVEIX"
+   ],
+   [
+    "FR",
+    "FR-14631",
+    "TOURBIERE DES GORCES Biological Reserve",
+    "TOURBIERE DES GORCES"
+   ],
+   [
+    "FR",
+    "FR-14637",
+    "Prairies de Mons Biological Reserve",
+    "Prairies de Mons"
+   ],
+   [
+    "FR",
+    "FR-14647",
+    "TOURBIERES DES JASSERIES DE VIALLEVIEILLE ET DE LA FAYOLLE Biological Reserve",
+    "TOURBIERES DES JASSERIES DE VIALLEVIEILLE ET DE LA FAYOLLE"
+   ],
+   [
+    "FR",
+    "FR-14648",
+    "LES ALLEBASSES ET LES BRULADIS Biological Reserve",
+    "LES ALLEBASSES ET LES BRULADIS"
+   ],
+   [
+    "FR",
+    "FR-14650",
+    "TOURBIERES DE BALAYOUX ET DE LA CROIX DU PIALOUX Biological Reserve",
+    "TOURBIERES DE BALAYOUX ET DE LA CROIX DU PIALOUX"
+   ],
+   [
+    "FR",
+    "FR-14651",
+    "TOURBIERE DE MALMOTTE Biological Reserve",
+    "TOURBIERE DE MALMOTTE"
+   ],
+   [
+    "FR",
+    "FR-14652",
+    "TOURBIERE DU PLATEAU DES EGAUX Biological Reserve",
+    "TOURBIERE DU PLATEAU DES EGAUX"
+   ],
+   [
+    "FR",
+    "FR-14656",
+    "ROCHER DE LA VOLPIE Biological Reserve",
+    "ROCHER DE LA VOLPIE"
+   ],
+   [
+    "FR",
+    "FR-14667",
+    "TOURBIERE DE SEYCHAL ET DES BARAQUES Biological Reserve",
+    "TOURBIERE DE SEYCHAL ET DES BARAQUES"
+   ],
+   [
+    "FR",
+    "FR-14704",
+    "Prairies humides de la Vallee de du Bourdin Biological Reserve",
+    "Prairies humides de la Vall\u00e9e du Bourdin"
+   ],
+   [
+    "FR",
+    "FR-14857",
+    "Tourbiere des Crottes Biological Reserve",
+    "Tourbi\u00e8re des Crottes"
+   ],
+   [
+    "FR",
+    "FR-14903",
+    "Marais du Grand Plan Biological Reserve",
+    "Marais du Grand Plan"
+   ],
+   [
+    "FR",
+    "FR-14939",
+    "Foret de Genieux Biological Reserve",
+    "For\u00eat de G\u00e9nieux"
+   ],
+   [
+    "FR",
+    "FR-14968",
+    "BOIS DE BROSSE-DIEU Biological Reserve",
+    "BOIS DE BROSSE-DIEU "
+   ],
+   [
+    "FR",
+    "FR-14969",
+    "COTE CHATILLON ET MONT-AIGRE Biological Reserve",
+    "COTE CHATILLON ET MONT-AIGRE "
+   ],
+   [
+    "FR",
+    "FR-14994",
+    "VALLON ET COTEAUX ENTRE CHAMOUX ET CHATEL-CENSOIR Biological Reserve",
+    "VALLON ET COTEAUX ENTRE CHAMOUX ET CHATEL-CENSOIR"
+   ],
+   [
+    "FR",
+    "FR-15145",
+    "LE CHEMIN DES MERISIERS ET LA MARE DES TULIPIERS Biological Reserve",
+    "LE CHEMIN DES MERISIERS ET LA MARE DES TULIPIERS"
+   ],
+   [
+    "FR",
+    "FR-15165",
+    "LA PELOUSE RASE DE LA MARE PERDUE Biological Reserve",
+    "LA PELOUSE RASE DE LA MARE PERDUE"
+   ],
+   [
+    "FR",
+    "FR-15184",
+    "Bois du chateau du Marais Biological Reserve",
+    "Bois du ch\u00e2teau du Marais"
+   ],
+   [
+    "FR",
+    "FR-15204",
+    "Tourbieres du plateau d'Ajon Biological Reserve",
+    "Tourbi\u00e8res du plateau d'Ajon"
+   ],
+   [
+    "FR",
+    "FR-15296",
+    "Mont d'Orchez - Pic de l'Aigle Biological Reserve",
+    "Mont d'Orchez - Pic de l'Aigle"
+   ],
+   [
+    "FR",
+    "FR-15347",
+    "STATIONS A SILENE VELUTINA ET A ROUYA POLYGAMA DU GOLFE DE PORTO-VECCHIO Biological Reserve",
+    "STATIONS A SILENE VELUTINA ET A ROUYA POLYGAMA DU GOLFE DE PORTO-VECCHIO"
+   ],
+   [
+    "FR",
+    "FR-15350",
+    "ZONE HUMIDE DU DELTA DU STABIACCIO Biological Reserve",
+    "ZONE HUMIDE DU DELTA DU STABIACCIO"
+   ],
+   [
+    "FR",
+    "FR-16532",
+    "agriates Biological Reserve",
+    "AGRIATE"
+   ],
+   [
+    "FR",
+    "FR-1954",
+    "Prairies de Schoubrouck Regional Reserve",
+    "Prairies Du Schoubrouck"
+   ],
+   [
+    "FR",
+    "FR-2560",
+    "LITTORAL CAUCHOIS FR2300139 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-2929",
+    "VALLEES DE LA SAYE ET DU MEUDON FR7200689 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3060",
+    "Massifs forestiers d Halatte de Chantilly et d Ermenonville FR2200382 Natura 2000",
+    "Massif forestier de Compi\u00e8gne"
+   ],
+   [
+    "FR",
+    "FR-3061",
+    "Massif forestier de Compiegne FR2200380 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3156",
+    "Marais d Ippling FR4112014 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3401",
+    "La Lauter FR4201796 Natura 2000",
+    "La Lauter"
+   ],
+   [
+    "FR",
+    "FR-3530",
+    "Tourbieres du plateau ardennais FR2100273 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3611",
+    "RESEAU DE CAVITES A MINIOPTERES DE SCHREIBERS EN FRANCHE COMTE 6 CAVITES  FR4301351 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3625",
+    "MARAIS SALANTS DE GUERANDE TRAICTS DU CROISIC ET DUNES DE PEN BRON  FR5200627 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3638",
+    "CHATAIGNERAIES A OSMODERMA EREMITA AU SUD DU MANS  FR5202005 Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3773",
+    "Massif Du Pibeste - Aoulhet Biological Reserve",
+    ""
+   ],
+   [
+    "FR",
+    "FR-3912",
+    "Bresse Jurassienne Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-4414",
+    "Bresse jurassienne Natura 2000",
+    ""
+   ],
+   [
+    "FR",
+    "FR-4445",
+    "Colonie de Goelands d'Audouin d'Aspretto Ajaccio Natura 2000",
+    "Colonie de Go\u00e9lands d'Audouin d'Aspretto/Ajaccio"
+   ],
+   [
+    "FR",
+    "FR-6023",
+    "Pointe du Hourdel Conservation Park",
+    "POINTE DU HOURDEL"
+   ],
+   [
+    "FR",
+    "FR-6035",
+    "Le Marais de Picquigny Biological Reserve",
+    "le marais de picquigny"
+   ],
+   [
+    "FR",
+    "FR-6682",
+    "Source du Lison a Nans-sous-Ste Anne Conservation Area",
+    "Source Du Lison A Nans Sous Sainte Anne"
+   ],
+   [
+    "FR",
+    "FR-9421",
+    "Complexe humide arriere littoral de Waben et Conchil-le-temple Biological Reserve",
+    "COMPLEXE HUMIDE ARRIERE LITTORAL DE WABEN ET CONCHIL-LE-TEMPLE"
+   ],
+   [
+    "FR",
+    "FR-9428",
+    "Le Marais d'Hebecourt et les Pres Valloires Biological Reserve",
+    "Marais d'H\u00e9b\u00e9court et les Pr\u00e9s Valloires \u00e0 Saulchoy"
+   ],
+   [
+    "FR",
+    "FR-9661",
+    "MONT RAYA - CAYRE D'ARCHAS - MONT GIRAUD Biological Reserve",
+    "MONT RAYA - CAYRE D'ARCHAS - MONT GIRAUD"
+   ],
+   [
+    "GA",
+    "GA-0001",
+    "Akanda National Park",
+    "AKANDA"
+   ],
+   [
+    "GB",
+    "GB-0056",
+    "Isle of Wight - Solent Maritime Conservation Reserve",
+    "Isle Of Wight"
+   ],
+   [
+    "GB",
+    "GB-0114",
+    "Elmley Marshes National Nature Reserve",
+    "ELMLEY MARSHES"
+   ],
+   [
+    "GB",
+    "GB-0228",
+    "Mersey Estuary SPA/SAC/Ramsar (and RSPB) Protected Area",
+    "MERSEY ESTUARY"
+   ],
+   [
+    "GB",
+    "GB-0774",
+    "Binevenagh Area of Outstanding Natural Beauty",
+    "Binevenagh"
+   ],
+   [
+    "GB",
+    "GB-0858",
+    "Cromarty Firth (West) - Conan Islands Protected Area",
+    "Cromarty Firth"
+   ],
+   [
+    "GB",
+    "GB-0904",
+    "Hirsel Country Park",
+    "The Hirsel"
+   ],
+   [
+    "GB",
+    "GB-4973",
+    "Drumkeeragh National Park",
+    "Drumkeeragh"
+   ],
+   [
+    "GB",
+    "GB-5213",
+    "Roding Valley Park",
+    "RODING VALLEY MEADOWS"
+   ],
+   [
+    "GB",
+    "GB-5531",
+    "Northlands Park",
+    "NORTHLANDS WOOD"
+   ],
+   [
+    "GT",
+    "GT-0005",
+    "Yaxh\u00e1 National Park",
+    "Yaxh\u00e1"
+   ],
+   [
+    "JP",
+    "JP-0114",
+    "Suigo-Tsukuba Quasi-National Park",
+    ""
+   ],
+   [
+    "JP",
+    "JP-0148",
+    "Genkai Quasi-National Park",
+    ""
+   ],
+   [
+    "JP",
+    "JP-0151",
+    "Kyushu Chuo Sanchi Quasi-National Park",
+    ""
+   ],
+   [
+    "JP",
+    "JP-1110",
+    "Oarai Prefectural Prefectural Nature Park",
+    "ooarai"
+   ],
+   [
+    "JP",
+    "JP-1114",
+    "Kasama Prefectural Nature Park",
+    "kasama"
+   ],
+   [
+    "JP",
+    "JP-1720",
+    "Omurawan Prefectural Park",
+    "oomurawan"
+   ],
+   [
+    "KE",
+    "KE-0009",
+    "Malindi Marine National Park",
+    "Malindi Marine N.P"
+   ],
+   [
+    "KE",
+    "KE-0018",
+    "Nairobi National Park",
+    "Nairobi N.P."
+   ],
+   [
+    "KE",
+    "KE-0022",
+    "Saiwa National Park",
+    "Saiwa N.P."
+   ],
+   [
+    "KE",
+    "KE-0023",
+    "Sibiloi National Park",
+    "Sibiloi N.P."
+   ],
+   [
+    "LK",
+    "LK-0026",
+    "Sri Jayawardanapura Bird Sanctuary",
+    "Sri Jayawardanap"
+   ],
+   [
+    "LK",
+    "LK-0027",
+    "Horagolla Reserve",
+    "Horagolla NP"
+   ],
+   [
+    "LR",
+    "LR-0006",
+    "Margibi Mangrove Marine Reserve",
+    "Margibi Mangrove"
+   ],
+   [
+    "MX",
+    "MX-0016",
+    "Cerro de Garnica National Park",
+    "Cerro de Garnica"
+   ],
+   [
+    "MX",
+    "MX-0140",
+    "Arrecife de Puerto Morelos National Park",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0141",
+    "Arrecifes de Sian Ka'an Biosphere Reserve",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0145",
+    "Banco Chinchorro Biosphere Reserve",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0147",
+    "Bavispe Protected Landscape Area",
+    "Bavispe"
+   ],
+   [
+    "MX",
+    "MX-0176",
+    "Lacan-Tun Biosphere Reserve",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0180",
+    "Las Huertas Protected Area",
+    "Las Huertas"
+   ],
+   [
+    "MX",
+    "MX-0181",
+    "Los Petenes Biosphere Reserve",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0186",
+    "Marismas Nacionales Biosphere Reserve",
+    ""
+   ],
+   [
+    "MX",
+    "MX-0191",
+    "Ray\u00f3n National Park",
+    "Ray\u00f3n"
+   ],
+   [
+    "MX",
+    "MX-0221",
+    "Sierra de \u00c1lamos-R\u00edo Cuchujaqui Biosphere Reserve",
+    "Sierra de \u00c1lamos-R\u00edo Cuchujaqui"
+   ],
+   [
+    "NC",
+    "NC-0023",
+    "parc provincial de la rivi\u00e8re Bleue Nature Reserve",
+    "Rivi\u00e8re bleue"
+   ],
+   [
+    "NC",
+    "NC-0025",
+    "Reserve Naturelle de la Haute Pourina Nature Reserve",
+    "Haute Pourina"
+   ],
+   [
+    "NC",
+    "NC-0049",
+    "Mont DO Nature Reserve",
+    "Mont Do"
+   ],
+   [
+    "NI",
+    "NI-0013",
+    "Chocoyero-El Brujo Nature Reserve",
+    "Chocoyero El Brujo"
+   ],
+   [
+    "NI",
+    "NI-0024",
+    "Cerro Arenal Nature Reserve",
+    "Cerro Arenal"
+   ],
+   [
+    "NI",
+    "NI-0057",
+    "R\u00edo Escalante \u2013 Chacocente Nature Reserve",
+    "R\u00edo Escalante Chacocente"
+   ],
+   [
+    "NL",
+    "NL-0204",
+    "de Voorde Historic Site",
+    ""
+   ],
+   [
+    "NZ",
+    "NZ-0051",
+    "Waimakariri River Regional Park",
+    "Waimakariri River Endowment"
+   ],
+   [
+    "NZ",
+    "NZ-0143",
+    "Kakaunui Conservation Area",
+    "Kakaunui Conservation Area"
+   ],
+   [
+    "NZ",
+    "NZ-0191",
+    "Rangataua Conservation Area",
+    "Rangataua Conservation Area"
+   ],
+   [
+    "NZ",
+    "NZ-0210",
+    "Tangarakau Conservation Area",
+    "Tangarakau Scenic Reserve"
+   ],
+   [
+    "NZ",
+    "NZ-0520",
+    "Larrys Wildlife Management Area",
+    "Larrys Wildlife Management Area"
+   ],
+   [
+    "NZ",
+    "NZ-0576",
+    "Te Tapui Scenic Reserve",
+    "Te Tapui Scenic Reserve"
+   ],
+   [
+    "NZ",
+    "NZ-0661",
+    "Peel Forest Scenic Reserve",
+    "Recreation Reserve Peel Forest"
+   ],
+   [
+    "NZ",
+    "NZ-0720",
+    "Waituhi-Kuratau Scenic Reserve",
+    ""
+   ],
+   [
+    "NZ",
+    "NZ-0818",
+    "Otututu Conservation Area",
+    "Otututu Scenic Reserve"
+   ],
+   [
+    "NZ",
+    "NZ-0862",
+    "Taupiri Scenic Reserve",
+    "Taupiri Recreation Reserve"
+   ],
+   [
+    "OM",
+    "OM-0005",
+    "Al Rustaq Wildlife Reserve",
+    "Al Rustaq Wildlife Reserve"
+   ],
+   [
+    "PA",
+    "PA-0043",
+    "Chepigana Forest Reserve",
+    "Chepigana"
+   ],
+   [
+    "PA",
+    "PA-0044",
+    "Los Pozos de Calobre Natural Monument",
+    "Los Pozos de Calobre"
+   ],
+   [
+    "PA",
+    "PA-0048",
+    "Serrania de Darien Other Conservation Area",
+    "Serran\u00eda de Dari\u00e9n"
+   ],
+   [
+    "PT",
+    "PT-0015",
+    "Alvito / Cuba Natura 2000",
+    "Alvito/Cuba"
+   ],
+   [
+    "PT",
+    "PT-0063",
+    "Azabuxo-Leiria Natura 2000",
+    "Azabuxo-Leiria"
+   ],
+   [
+    "PT",
+    "PT-0137",
+    "Reserva Natural da Terra Brava e Criacao das Lagoas Nature Reserve",
+    "Terra Brava e Criacao das Lagoas"
+   ],
+   [
+    "PT",
+    "PT-0146",
+    "Biscoito das Fontinhas Protected Area",
+    "Biscoito das Fontinhas"
+   ],
+   [
+    "PT",
+    "PT-0262",
+    "Reserva Natural do Morro do Castelo Branco Nature Reserve",
+    "Morro do Castelo Branco"
+   ],
+   [
+    "PT",
+    "PT-0263",
+    "Monumento Natural do Vulcao dos Capelinhos Natural Monument",
+    "Vulcao dos Capelinhos"
+   ],
+   [
+    "PT",
+    "PT-0283",
+    "Monumento Natural da Rocha dos Bordoes Natural Monument",
+    "Rocha dos Bordoes"
+   ],
+   [
+    "PT",
+    "PT-0318",
+    "Machico Protected Area",
+    "Machico"
+   ],
+   [
+    "PT",
+    "PT-0414",
+    "Serra da Malcata Protected Area",
+    "Serra da Malcata"
+   ],
+   [
+    "PY",
+    "PY-0008",
+    "Saltos del Guair\u00e1 National Park",
+    "SALTOS DEL GUAIR\u00c1"
+   ],
+   [
+    "PY",
+    "PY-0032",
+    "Isla Yacyret\u00e1 Biological Reserve",
+    "RESERVA BIOL\u00d3GICA ISLA YACYRETA"
+   ],
+   [
+    "PY",
+    "PY-0033",
+    "Mbaracay\u00fa Biosphere Reserve",
+    "MBARACAY\u00da"
+   ],
+   [
+    "RO",
+    "RO-0322",
+    "P\u0103durea Ro\u015fo\u015fa Forest Reserve",
+    "P\u0103durea Ro\u0219o\u0219a"
+   ],
+   [
+    "RO",
+    "RO-0450",
+    "P\u0103durea C\u0103lug\u0103reasc\u0103 Forest Reserve",
+    "P\u0103durea C\u0103lug\u0103reasc\u0103"
+   ],
+   [
+    "RO",
+    "RO-0880",
+    "P\u0103durea Homi\u021ba Protected Area",
+    "P\u0103durea Homi\u021ba"
+   ],
+   [
+    "RO",
+    "RO-0883",
+    "P\u0103durea T\u0103t\u0103ru\u0219i Forest Reserve",
+    "Padurea T\u0103t\u0103ru\u0219i"
+   ],
+   [
+    "RO",
+    "RO-1019",
+    "Bucia\u0219 Nature Reserve",
+    "Bucia\u0219"
+   ],
+   [
+    "SE",
+    "SE-0199",
+    "Pessinki Nature Reserve",
+    "K\u00f6nk\u00e4m\u00e4 (Pessinki)"
+   ],
+   [
+    "SE",
+    "SE-0266",
+    "Kragen\u00e4s Natura 2000",
+    "Kragen\u00e4s"
+   ],
+   [
+    "SE",
+    "SE-1574",
+    "Skansen L\u00e4ck\u00f6 Nature Reserve",
+    "2000570 Skansen L\u00e4ck\u00f6"
+   ],
+   [
+    "SE",
+    "SE-1575",
+    "Skansen L\u00e4ck\u00f6 Natura 2000",
+    "Skansen L\u00e4ck\u00f6"
+   ],
+   [
+    "SE",
+    "SE-2042",
+    "V\u00e4stan\u00e5 Nature Reserve",
+    "2001378 V\u00e4stan\u00e5"
+   ],
+   [
+    "SE",
+    "SE-2138",
+    "Norra Kvill Natura 2000",
+    "Norra Kvill"
+   ],
+   [
+    "SE",
+    "SE-2180",
+    "Brattforsheden Natura 2000",
+    "Brattforsheden"
+   ],
+   [
+    "SI",
+    "SI-0361",
+    "Dolina reke Reke Natura 2000",
+    "Dolina Reke"
+   ],
+   [
+    "SK",
+    "SK-0300",
+    "Hr\u00e1dok - Park",
+    "Hr\u00e1dok"
+   ],
+   [
+    "SV",
+    "SV-0003",
+    "El Imposible National Park",
+    "El Imposible"
+   ],
+   [
+    "UY",
+    "UY-0049",
+    "Montes del Queguay Protected Landscape Area",
+    "Montes del Queguay"
+   ],
+   [
+    "ZA",
+    "ZA-0075",
+    "Baviaanskloof Conservation Area",
+    ""
+   ],
+   [
+    "ZA",
+    "ZA-0085",
+    "Anysberg Nature Reserve",
+    "Anysberg Nature Reserve"
+   ],
+   [
+    "ZA",
+    "ZA-0156",
+    "Waters Meeting Nature Reserve",
+    ""
+   ],
+   [
+    "ZA",
+    "ZA-0157",
+    "New Germany Nature Reserve",
+    "New Germany Nature Reserve"
+   ]
+  ]
+ }
+}

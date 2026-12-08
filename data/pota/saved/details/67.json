@@ -1,0 +1,34 @@
+{
+"US-13678":{
+"data":{
+"accessMethods":"Other",
+"accessibility":null,
+"activationMethods":"Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Wayne Oliver",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"EN37",
+"grid6":"EN37tt",
+"latitude":47.8166,
+"locationDesc":"US-MN",
+"locationName":"Minnesota",
+"longitude":-92.4036,
+"name":"Lost Lake Peatland",
+"parkComments":"",
+"parkId":150722,
+"parkURLs":null,
+"parktypeDesc":"Natural Area",
+"parktypeId":164,
+"reference":"US-13678",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.dnr.state.mn.us/wmas/detail_report.html?id=WMA0139400"
+},
+"saved":1796037445
+}
+}

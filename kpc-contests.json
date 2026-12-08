@@ -1,0 +1,1731 @@
+{
+ "updated": "2026-12-08T13:47:02Z",
+ "week": [
+  {
+   "name": "DARC CW-Training Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0ehk",
+   "when": "1800Z-1859Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T18:00Z",
+     "2026-12-08T18:59Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Tuesday's Telegraphy Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqc50",
+   "when": "1930Z-2030Z, Dec 8",
+   "segs": [
+    [
+     "2026-12-08T19:30Z",
+     "2026-12-08T20:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NAQCC CW Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0tli",
+   "when": "0130Z-0330Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T01:30Z",
+     "2026-12-09T03:30Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gy94m",
+   "when": "0200Z-0330Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T02:00Z",
+     "2026-12-09T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Phone Weekly Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hjh2p",
+   "when": "0230Z-0300Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T02:30Z",
+     "2026-12-09T03:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "A1Club AWT",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkjqz",
+   "when": "1145Z-1300Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T11:45Z",
+     "2026-12-09T13:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8r76",
+   "when": "1300Z-1400Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T13:00Z",
+     "2026-12-09T14:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2raa",
+   "when": "1700Z-2100Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T17:00Z",
+     "2026-12-09T21:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 40",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlmbr",
+   "when": "1700Z-1759Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T17:00Z",
+     "2026-12-09T17:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 80",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmowo",
+   "when": "1800Z-1859Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T18:00Z",
+     "2026-12-09T18:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9ts2",
+   "when": "1900Z-2000Z, Dec 9",
+   "segs": [
+    [
+     "2026-12-09T19:00Z",
+     "2026-12-09T20:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3eio",
+   "when": "0000Z-0500Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T00:00Z",
+     "2026-12-10T05:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hawcy",
+   "when": "0300Z-0400Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T03:00Z",
+     "2026-12-10T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbyxu",
+   "when": "0700Z-0800Z, Dec 10",
+   "segs": [
+    [
+     "2026-12-10T07:00Z",
+     "2026-12-10T08:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC FT4 Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003homdh",
+   "when": "0100Z-0130Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T01:00Z",
+     "2026-12-11T01:30Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Weekly RTTY Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hph8x",
+   "when": "0145Z-0215Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T01:45Z",
+     "2026-12-11T02:15Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzjfa",
+   "when": "0200Z-0330Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T02:00Z",
+     "2026-12-11T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnqz0",
+   "when": "0230Z-0300Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T02:30Z",
+     "2026-12-11T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdwix",
+   "when": "2000Z-2100Z, Dec 11",
+   "segs": [
+    [
+     "2026-12-11T20:00Z",
+     "2026-12-11T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4w2v",
+   "when": "0000Z, Dec 12 to 2400Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "PODXS 070 Club Triple Play Low Band Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003geyri",
+   "when": "0000Z, Dec 12 to 2359Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "TRC Digi Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7wfx",
+   "when": "0600Z, Dec 12 to 1800Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T06:00Z",
+     "2026-12-13T18:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "SKCC Weekend Sprintathon",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2bnw",
+   "when": "1200Z, Dec 12 to 2400Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T12:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARI 40/80 Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4oqm",
+   "when": "1300Z, Dec 12 to 1259Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T13:00Z",
+     "2026-12-13T12:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "International Naval Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6e3k",
+   "when": "1600Z, Dec 12 to 1559Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-12T16:00Z",
+     "2026-12-13T15:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP ARCI Holiday Homebrew Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8bja",
+   "when": "2000Z-2300Z, Dec 13",
+   "segs": [
+    [
+     "2026-12-13T20:00Z",
+     "2026-12-13T23:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hd1nt",
+   "when": "0000Z-0100Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-14T00:00Z",
+     "2026-12-14T01:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "4 States QRP Group Second Sunday Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzyxf",
+   "when": "0100Z-0300Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-14T01:00Z",
+     "2026-12-14T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003herf4",
+   "when": "1300Z-1400Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-14T13:00Z",
+     "2026-12-14T14:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "OK1WC Memorial (MWC)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hhjp7",
+   "when": "1630Z-1729Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-14T16:30Z",
+     "2026-12-14T17:29Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hfma8",
+   "when": "1900Z-2000Z, Dec 14",
+   "segs": [
+    [
+     "2026-12-14T19:00Z",
+     "2026-12-14T20:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  }
+ ],
+ "month": [
+  {
+   "name": "DARC CW-Training Contest",
+   "url": "https://www.darc.de",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-08T18:00Z",
+     "2026-12-08T19:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5",
+   "exch": "RST, DOK/\"NM\" or serial"
+  },
+  {
+   "name": "NAQCC CW Sprint",
+   "url": "https://naqcc.info",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-09T01:30Z",
+     "2026-12-09T03:31Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://ft8activity-na.net",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-10T00:00Z",
+     "2026-12-10T05:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "432",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "url": "https://www.arrl.org/contest-calendar",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "28",
+   "exch": "RST, state/province/ITU Region or serial www.arrl.org/10-meter"
+  },
+  {
+   "name": "PODXS 070 Club Triple Play Low Band Sprint",
+   "url": "https://www.podxs070.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-15T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-7",
+   "exch": "RST, SPC"
+  },
+  {
+   "name": "TRC Digi Contest",
+   "url": "https://trcdx.org/rules-trc-digi",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T06:00Z",
+     "2026-12-13T18:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RST, serial, \"TRC\" if mbr"
+  },
+  {
+   "name": "SKCC Weekend Sprintathon",
+   "url": "https://www.skccgroup.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T12:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "RST, SPC, name, mbr or \"none\""
+  },
+  {
+   "name": "ARI 40/80 Contest",
+   "url": "https://www.ari.it",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T13:00Z",
+     "2026-12-13T13:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RS(T), 2-letter province code"
+  },
+  {
+   "name": "International Naval Contest",
+   "url": "https://www.marinefreunde.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-12T16:00Z",
+     "2026-12-13T16:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RS(T), club, mbr or serial"
+  },
+  {
+   "name": "QRP ARCI Holiday Homebrew Sprint",
+   "url": "https://qrparci.org",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-13T20:00Z",
+     "2026-12-13T23:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "4 States QRP Group Second Sunday Sprint",
+   "url": "https://www.4sqrp.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-14T01:00Z",
+     "2026-12-14T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RS(T), SPC, mbr or pwr"
+  },
+  {
+   "name": "NAQCC CW Sprint",
+   "url": "https://naqcc.info",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-16T01:30Z",
+     "2026-12-16T03:31Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://ft8activity-na.net",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-17T00:00Z",
+     "2026-12-17T05:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "1296",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Walk for the Bacon QRP Contest",
+   "url": "https://qrpcontest.com/pigwalk20",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-17T00:00Z",
+     "2026-12-18T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "14",
+   "exch": "Max 13 WPM; RST, SPC, name, mbr or pwr"
+  },
+  {
+   "name": "NTC QSO Party",
+   "url": "https://pi4ntc.nl",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-17T19:00Z",
+     "2026-12-17T20:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "Max 25 WPM; RST, name, mbr or \"NM\""
+  },
+  {
+   "name": "AGB-Party Contest",
+   "url": "https://www.ev5agb.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-18T16:00Z",
+     "2026-12-18T17:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RST, serial, mbr"
+  },
+  {
+   "name": "Feld Hell Sprint",
+   "url": "https://sites.google.com/site/feldhellclub",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-19T00:00Z",
+     "2026-12-20T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "See rules"
+  },
+  {
+   "name": "OK DX RTTY Contest",
+   "url": "https://okrtty.crk.cz",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-19T00:00Z",
+     "2026-12-20T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, CQ zone"
+  },
+  {
+   "name": "Croatian DX Contest",
+   "url": "https://www.hamradio.hr",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-19T14:00Z",
+     "2026-12-20T14:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RS(T), 9A county or ITU zone"
+  },
+  {
+   "name": "ARRL Rookie Roundup, CW",
+   "url": "https://www.arrl.org/rookie-roundup",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-20T18:00Z",
+     "2026-12-21T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "Name, 2-digit year first licensed, SPC"
+  },
+  {
+   "name": "Run for the Bacon QRP Contest",
+   "url": "https://qrpcontest.com/pigrun",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-20T23:00Z",
+     "2026-12-21T01:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "SKCC Sprint",
+   "url": "https://www.skccgroup.com",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-23T00:00Z",
+     "2026-12-23T02:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "RST, SPC, name, mbr or \"none\""
+  },
+  {
+   "name": "DARC Christmas Contest",
+   "url": "https://www.darc.de",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-26T08:30Z",
+     "2026-12-26T11:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RS(T), DOK or \"NM,\" serial"
+  },
+  {
+   "name": "Stew Perry Topband Challenge",
+   "url": "https://www.kkn.net/stew",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-26T15:00Z",
+     "2026-12-27T15:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Original QRP Contest",
+   "url": "https://www.qrpcc.de",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-26T15:00Z",
+     "2026-12-27T15:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, serial, \"/,\" pwr category"
+  },
+  {
+   "name": "RAEM Contest",
+   "url": "https://raem.srr.ru",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-27T00:00Z",
+     "2026-12-27T12:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "See rules"
+  },
+  {
+   "name": "RAC Winter Contest",
+   "url": "https://www.rac.ca",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-27T00:00Z",
+     "2026-12-28T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50,144",
+   "exch": "RS(T), province/territory or serial"
+  },
+  {
+   "name": "YOTA Contest",
+   "url": "https://yotacontest.mrasz.org",
+   "when": "",
+   "segs": [
+    [
+     "2026-12-28T10:00Z",
+     "2026-12-28T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RS(T), age (avg age for multiops)"
+  }
+ ],
+ "big": [
+  {
+   "name": "ARRL 10-Meter Contest",
+   "url": "https://www.arrl.org/10-meter",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2026-12-12T00:00Z",
+     "2026-12-14T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "url": "https://www.arrl.org/rtty-roundup",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-04T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (CW)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2027-01-09T18:00Z",
+     "2027-01-10T06:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (SSB)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2027-01-16T18:00Z",
+     "2027-01-17T06:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "ARRL January VHF Contest",
+   "url": "https://www.arrl.org/january-vhf",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-01-16T19:00Z",
+     "2027-01-18T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your 4-character grid square"
+  },
+  {
+   "name": "Winter Field Day",
+   "url": "https://www.winterfieldday.org/",
+   "when": "Usual dates (Winter Field Day Association); check the rules",
+   "segs": [
+    [
+     "2027-01-23T16:00Z",
+     "2027-01-24T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "FIELD",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "Winter Field Day Association",
+   "exch": "your class + ARRL section (KY)"
+  },
+  {
+   "name": "CQ 160-Meter Contest (CW)",
+   "url": "https://cq160.com/rules/",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-01-29T22:00Z",
+     "2027-01-31T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "ARRL International DX Contest (CW)",
+   "url": "https://www.arrl.org/arrl-dx",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-02-20T00:00Z",
+     "2027-02-22T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY); work DX stations only, they send RS(T) + power"
+  },
+  {
+   "name": "CQ 160-Meter Contest (SSB)",
+   "url": "https://cq160.com/rules/",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-02-26T22:00Z",
+     "2027-02-28T22:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (RTTY)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2027-02-27T18:00Z",
+     "2027-02-28T06:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "ARRL International DX Contest (Phone)",
+   "url": "https://www.arrl.org/arrl-dx",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-03-06T00:00Z",
+     "2027-03-08T00:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY); work DX stations only, they send RS(T) + power"
+  },
+  {
+   "name": "Virginia QSO Party",
+   "url": "https://www.qsl.net/sterling/home.htm",
+   "when": "Usual dates (Sterling Park ARC); check the rules",
+   "segs": [
+    [
+     "2027-03-20T14:00Z",
+     "2027-03-22T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Sterling Park ARC",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "CQ WPX Contest (SSB)",
+   "url": "https://cqwpx.com/rules/",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-03-27T00:00Z",
+     "2027-03-29T00:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + serial number (001, 002...)"
+  },
+  {
+   "name": "Missouri QSO Party",
+   "url": "https://www.moqp.org/",
+   "when": "Usual dates (Missouri QSO Party); check the rules",
+   "segs": [
+    [
+     "2027-04-03T14:00Z",
+     "2027-04-04T20:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Missouri QSO Party",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "Indiana QSO Party",
+   "url": "http://www.hdxcc.org/inqp/rules.html",
+   "when": "Usual dates (Hoosier DX and Contest Club); check the rules",
+   "segs": [
+    [
+     "2027-05-01T15:00Z",
+     "2027-05-02T03:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Hoosier DX and Contest Club",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "CQ WPX Contest (CW)",
+   "url": "https://cqwpx.com/rules/",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-05-29T00:00Z",
+     "2027-05-31T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + serial number (001, 002...)"
+  },
+  {
+   "name": "Kentucky QSO Party",
+   "url": "https://kyqsoparty.org/rules/",
+   "when": "Usual dates (Kentucky QSO Party); the 2027 rules are still marked DRAFT and the start time may change",
+   "segs": [
+    [
+     "2027-06-05T13:00Z",
+     "2027-06-06T01:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Kentucky QSO Party",
+   "exch": "RS(T) + your Kentucky county (out of state: RS(T) + state)"
+  },
+  {
+   "name": "ARRL International Digital Contest",
+   "url": "https://www.arrl.org/arrl-digital-contest",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-06-05T18:00Z",
+     "2027-06-07T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your 4-character grid square"
+  },
+  {
+   "name": "ARRL June VHF Contest",
+   "url": "https://www.arrl.org/june-vhf",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-06-12T18:00Z",
+     "2027-06-14T03:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your 4-character grid square"
+  },
+  {
+   "name": "West Virginia QSO Party",
+   "url": "https://contestcalendar.com/stateparties.php",
+   "when": "Usual dates (West Virginia State ARC); check the rules",
+   "segs": [
+    [
+     "2027-06-19T16:00Z",
+     "2027-06-20T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "West Virginia State ARC",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "ARRL Field Day",
+   "url": "https://www.arrl.org/field-day",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-06-26T18:00Z",
+     "2027-06-27T21:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "FIELD",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your class + ARRL section (KY)"
+  },
+  {
+   "name": "IARU HF World Championship",
+   "url": "https://www.arrl.org/iaru-hf-world-championship",
+   "when": "Usual dates (ARRL / IARU); check the rules",
+   "segs": [
+    [
+     "2027-07-10T12:00Z",
+     "2027-07-11T12:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL / IARU",
+   "exch": "RS(T) + ITU zone 8"
+  },
+  {
+   "name": "North American QSO Party (CW)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2027-08-07T18:00Z",
+     "2027-08-08T06:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (SSB)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2027-08-21T18:00Z",
+     "2027-08-22T06:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "Ohio QSO Party",
+   "url": "https://www.ohqp.org/index.php/rules/",
+   "when": "Usual dates (Ohio Contest Club); check the rules",
+   "segs": [
+    [
+     "2027-08-28T16:00Z",
+     "2027-08-29T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Ohio Contest Club",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "Tennessee QSO Party",
+   "url": "https://tnqp.org/",
+   "when": "Usual dates (Tennessee Contest Group); check the rules",
+   "segs": [
+    [
+     "2027-09-05T17:00Z",
+     "2027-09-06T03:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Tennessee Contest Group",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "ARRL September VHF Contest",
+   "url": "https://www.arrl.org/september-vhf",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-09-11T18:00Z",
+     "2027-09-13T03:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your 4-character grid square"
+  },
+  {
+   "name": "Illinois QSO Party",
+   "url": "https://w9awe.org/ilqp/",
+   "when": "Usual dates (Western Illinois ARC); check the rules",
+   "segs": [
+    [
+     "2027-10-17T17:00Z",
+     "2027-10-18T01:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "RULE",
+   "by": "Western Illinois ARC",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "CQ World Wide DX Contest (SSB)",
+   "url": "https://cqww.com/rules.htm",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-10-30T00:00Z",
+     "2027-11-01T00:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + CQ zone 4"
+  },
+  {
+   "name": "ARRL November Sweepstakes (CW)",
+   "url": "https://www.arrl.org/sweepstakes",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-11-06T21:00Z",
+     "2027-11-08T03:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "number, precedence (Q/A/B/U/M/S), your call, check (last 2 digits of the year you were first licensed), section (KY)"
+  },
+  {
+   "name": "ARRL November Sweepstakes (Phone)",
+   "url": "https://www.arrl.org/sweepstakes",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-11-20T21:00Z",
+     "2027-11-22T03:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "number, precedence (Q/A/B/U/M/S), your call, check (last 2 digits of the year you were first licensed), section (KY)"
+  },
+  {
+   "name": "CQ World Wide DX Contest (CW)",
+   "url": "https://cqww.com/rules.htm",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2027-11-27T00:00Z",
+     "2027-11-29T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + CQ zone 4"
+  },
+  {
+   "name": "ARRL 160-Meter Contest",
+   "url": "https://www.arrl.org/160-meter",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-12-03T22:00Z",
+     "2027-12-05T16:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + ARRL section (KY)"
+  },
+  {
+   "name": "ARRL 10-Meter Contest",
+   "url": "https://www.arrl.org/10-meter",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2027-12-11T00:00Z",
+     "2027-12-13T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY)"
+  }
+ ],
+ "status": {
+  "WA7BNM": "ok (31)",
+  "CORRAL": "ok (28)"
+ }
+}

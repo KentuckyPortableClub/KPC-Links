@@ -1,0 +1,38 @@
+{
+"US-13680":{
+"data":{
+"accessMethods":"Other",
+"accessibility":null,
+"activationMethods":"Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Wayne Oliver",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-03",
+"firstActivator":"N0QK",
+"firstHuntDate":"2026-12-03",
+"firstHunter":"AA5EY",
+"grid4":"EN34",
+"grid6":"EN34qc",
+"latitude":44.1117,
+"locationDesc":"US-MN",
+"locationName":"Minnesota",
+"longitude":-92.6156,
+"name":"Moon Valley",
+"parkComments":"",
+"parkId":150747,
+"parkURLs":null,
+"parktypeDesc":"Wildlife Management Area",
+"parktypeId":123,
+"reference":"US-13680",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":166,
+"website":"https://www.dnr.state.mn.us/wmas/detail_report.html?id=WMA0206900"
+},
+"saved":1796382722
+}
+}

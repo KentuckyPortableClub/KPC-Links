@@ -1,0 +1,228 @@
+{
+ "about": "The map files the public pages read. Written only by kpc_release.py (the by-hand Release workflow). files: working name -> [[released file, version]]. subs: a folder whose rows are in its own index file {prefix: {area, file, v, files}}.",
+ "areas": {
+  "CA": {
+   "files": 2969,
+   "run": "43149759401",
+   "sha": "3d6a2800402be776c88d09c013c8969d4fae54e6",
+   "time": "2026-11-12T03:40:54Z"
+  },
+  "KY": {
+   "files": 19,
+   "run": "43149768839",
+   "sha": "3d6a2800402be776c88d09c013c8969d4fae54e6",
+   "time": "2026-11-12T03:41:24Z"
+  },
+  "US": {
+   "files": 101,
+   "run": "43109409415",
+   "sha": "addf5c4e23d864a95a5c3fa7848819c93295034a",
+   "time": "2026-11-11T22:10:22Z"
+  }
+ },
+ "files": {
+  "ca-key/layers.json": [
+   [
+    "ca-key/layers.json",
+    "fa2749d51eb5"
+   ]
+  ],
+  "ca-key/refs.json": [
+   [
+    "ca-key/refs.json",
+    "3f088b336a40"
+   ]
+  ],
+  "ky/ky-answer-key.json": [
+   [
+    "ky/ky-answer-key.json",
+    "908281e52edc"
+   ]
+  ],
+  "ky/ky-dawkins.geojson": [
+   [
+    "ky/ky-dawkins.geojson",
+    "84e4c7735408"
+   ]
+  ],
+  "ky/ky-dbnf-owned.geojson": [
+   [
+    "ky/ky-dbnf-owned.geojson",
+    "112248128eae"
+   ]
+  ],
+  "ky/ky-dbnf.geojson": [
+   [
+    "ky/ky-dbnf.geojson",
+    "d05e436a4316"
+   ]
+  ],
+  "ky/ky-fws.geojson": [
+   [
+    "ky/ky-fws.geojson",
+    "1aafb3217c77"
+   ]
+  ],
+  "ky/ky-hunting-areas.geojson": [
+   [
+    "ky/ky-hunting-areas.geojson",
+    "e816f95dc15c"
+   ],
+   [
+    "ky/ky-hunting-areas.p2.geojson",
+    "69edfba85418"
+   ],
+   [
+    "ky/ky-hunting-areas.p3.geojson",
+    "f96bc8bef536"
+   ],
+   [
+    "ky/ky-hunting-areas.p4.geojson",
+    "a9755da88e01"
+   ]
+  ],
+  "ky/ky-kpc-drawn.geojson": [
+   [
+    "ky/ky-kpc-drawn.geojson",
+    "031125e1b236"
+   ]
+  ],
+  "ky/ky-lecl-auto.geojson": [
+   [
+    "ky/ky-lecl-auto.geojson",
+    "a5b4b5ac1eb3"
+   ]
+  ],
+  "ky/ky-natural-areas.geojson": [
+   [
+    "ky/ky-natural-areas.geojson",
+    "02c7805c92b8"
+   ]
+  ],
+  "ky/ky-nature-preserves.geojson": [
+   [
+    "ky/ky-nature-preserves.geojson",
+    "d85d5407000b"
+   ]
+  ],
+  "ky/ky-nps.geojson": [
+   [
+    "ky/ky-nps.geojson",
+    "e0ba8ffd5456"
+   ]
+  ],
+  "ky/ky-overlaps.geojson": [
+   [
+    "ky/ky-overlaps.geojson",
+    "fb43b43f8533"
+   ]
+  ],
+  "ky/ky-padus-parks.geojson": [
+   [
+    "ky/ky-padus-parks.geojson",
+    "91dd350a7d7f"
+   ]
+  ],
+  "ky/ky-pine-mountain.geojson": [
+   [
+    "ky/ky-pine-mountain.geojson",
+    "b4902fd70370"
+   ]
+  ],
+  "ky/ky-sheltowee.geojson": [
+   [
+    "ky/ky-sheltowee.geojson",
+    "0500ae4c5ab6"
+   ]
+  ],
+  "ky/ky-state-parks.geojson": [
+   [
+    "ky/ky-state-parks.geojson",
+    "10a28de3f316"
+   ]
+  ],
+  "ky/ky-usace.geojson": [
+   [
+    "ky/ky-usace.geojson",
+    "58acb7a05798"
+   ],
+   [
+    "ky/ky-usace.p2.geojson",
+    "7323ed3e05d9"
+   ],
+   [
+    "ky/ky-usace.p3.geojson",
+    "49c8d22f2a5e"
+   ]
+  ],
+  "ky/ky-wild-rivers.geojson": [
+   [
+    "ky/ky-wild-rivers.geojson",
+    "00fab0d4a94c"
+   ]
+  ],
+  "ky/ky-wilderness.geojson": [
+   [
+    "ky/ky-wilderness.geojson",
+    "121124378c9f"
+   ]
+  ],
+  "outlines/US-KY.geojson.gz": [
+   [
+    "outlines/US-KY.geojson.gz",
+    "9f31598476ed"
+   ],
+   [
+    "outlines/US-KY.p2.geojson.gz",
+    "19bee9cefa68"
+   ],
+   [
+    "outlines/US-KY.p3.geojson.gz",
+    "5e0d8dbc91db"
+   ],
+   [
+    "outlines/US-KY.p4.geojson.gz",
+    "91c4e5f4bbc8"
+   ]
+  ],
+  "us-key/US-KY.json": [
+   [
+    "us-key/US-KY.json",
+    "7d2536931241"
+   ]
+  ],
+  "us-key/layers.json": [
+   [
+    "us-key/layers.json",
+    "1009c8dc0f89"
+   ]
+  ]
+ },
+ "live": {
+  "KY": {
+   "build": "",
+   "kind": "KY",
+   "rules": "",
+   "run": "47402304222",
+   "sha": "4ac317cb09c44ae9f5e130265e7a26d7255e3276",
+   "time": "2026-12-04T18:53:13Z"
+  },
+  "US-KY": {
+   "build": "2026-12-05-223858",
+   "from": "PC export kpc_website_export 2 (2026-12-05)",
+   "kind": "US",
+   "rules": "",
+   "run": "47614824119",
+   "sha": "54bf9c4d1fb274f88c726c4d3ec892d541338c7b",
+   "time": "2026-12-06T05:49:01Z"
+  }
+ },
+ "subs": {
+  "canada-bounds/": {
+   "area": "CA",
+   "file": "canada-bounds/INDEX.json",
+   "files": 2952,
+   "v": "8d82c50d87cd"
+  }
+ }
+}

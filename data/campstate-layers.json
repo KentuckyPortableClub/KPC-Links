@@ -1,0 +1,56 @@
+{
+ "note": "Layers a person ruled out for the weekly state-camps bot (kpc_state_camps.py). A layer whose URL contains any fragment below is never read. Oct 24 2026 first runs: hotel lists, county parcels, campus buildings, history sites. ALLOW = layers/services a person found (Oct 24 probe: data/campstate/probe.json) that the crawl missed; FILES = official open-data file datasets (CKAN package_show url). · Oct 27 (HQ, research-bots review #1): Utah's state GIS office republishes Park Service, Forest Service and BLM campgrounds (not state ones) and Oklahoma's 'Camps' layer is historic army camps: denied.",
+ "deny": [
+  "SIN_GreenLodgings",
+  "Hosted/416Campgrounds",
+  "Recreational_Facility_Locations",
+  "1xFZPtKn1wKC6POA/ArcGIS/rest/services/Lodging",
+  "dil_land_assets_parking",
+  "MD_CampusFacilities",
+  "PSU_Commonwealth",
+  "State_Parks/MapServer/12",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/RecreationSites_NPS",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/RecreationSites_NF",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/BLCMP_Recreation",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/Co_Recreation",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/Gr_Recreation",
+  "ZzrwjTRez6FJiOq4/arcgis/rest/services/HRCamping_view",
+  "jRf8jjFwxedITdFe/arcgis/rest/services/Camps/"
+ ],
+ "allow": {
+  "TN": [
+   "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TSP_Campground_Point/FeatureServer",
+   "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/TSP_Cabin_Area_Points/FeatureServer"
+  ],
+  "HI": [
+   "https://geodata.hawaii.gov/arcgis/rest/services/Infrastructure/MapServer/31"
+  ],
+  "ID": [
+   "https://gis2.idaho.gov/arcgis/rest/services/ADM/Campgrounds/MapServer/0"
+  ],
+  "FL": [
+   "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/FFS_Recreation_Points/FeatureServer"
+  ],
+  "NY": [
+   "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/DEC_and_OPRHP_campground_points/FeatureServer",
+   "https://services.arcgis.com/1xFZPtKn1wKC6POA/arcgis/rest/services/NY_State_Parks_Camping/FeatureServer"
+  ],
+  "WA": [
+   "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Campsites/FeatureServer/78",
+   "https://gis.dnr.wa.gov/site2/rest/services/Recreation/DNR_Recreation_Sites/MapServer/2"
+  ],
+  "OH": [
+   "https://gis.ohiodnr.gov/arcgis/rest/services/DSP_Services/Camping_POI_Symbols/MapServer"
+  ]
+ },
+ "files": {
+  "CA": {
+   "ckan": "https://publish.data.ca.gov/api/3/action/package_show?id=campgrounds"
+  }
+ },
+ "group": {
+  "WA": [
+   "Campsites/FeatureServer"
+  ]
+ }
+}

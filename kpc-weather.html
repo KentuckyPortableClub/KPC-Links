@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Weather | Kentucky Portable Club</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta name="description" content="Kentucky Portable Club — portable ham radio, camping, Parks on the Air and outdoor adventure in Kentucky. Get outside. Get on the air.">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KPC Field Weather">
+<meta property="og:description" content="Kentucky Portable Club — portable ham radio, camping, Parks on the Air and outdoor adventure in Kentucky. Get outside. Get on the air.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-weather.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<style>
+:root{--black:#070807;--green:#183a27;--green2:#28563a;--gold:#f4c542;--cream:#f4f0e4;--muted:#b9b4a7;--line:rgba(244,197,66,.24)}
+*{box-sizing:border-box} body{margin:0;background:var(--black);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--gold)} .wrap{max-width:1050px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#070807 0%,#102419 55%,#1d4b31 100%);padding:55px 24px 42px;border-bottom:1px solid var(--line)}
+.hero h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3.5rem)} .hero p{max-width:780px;color:#d7d2c5;line-height:1.6}
+.panel{background:linear-gradient(180deg,#101511,#0c100d);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}
+.search-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #425047;background:#080b09;color:var(--cream);font-size:1rem}
+button{margin-top:12px;padding:12px 16px;border:0;border-radius:10px;background:var(--gold);color:#111;font-weight:800;cursor:pointer}
+button.secondary{background:#244a32;color:var(--cream);border:1px solid #4b6d57}
+.status{margin-top:12px;color:var(--muted);min-height:20px}
+.results{display:grid;gap:12px;margin-top:16px}.result{padding:14px;border:1px solid rgba(244,197,66,.18);border-radius:12px;background:#0b100d;cursor:pointer}.result:hover{border-color:var(--gold)}
+.weather{display:none}.weather.active{display:block}
+.current{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metric{padding:14px;border-radius:12px;background:#121a15;border:1px solid rgba(244,197,66,.14)}.metric b{display:block;font-size:1.15rem;margin-top:5px}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.day{padding:13px;border-radius:12px;background:#121a15;border:1px solid rgba(244,197,66,.14)}.day strong{display:block;margin-bottom:7px}.small{font-size:.82rem;color:var(--muted);line-height:1.45}
+.note{font-size:.83rem;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.search-grid,.current,.forecast{grid-template-columns:1fr}.wrap{padding:16px}.hero{padding:42px 16px 30px}}
+footer.kpc-about-footer{padding:38px 24px;background:#070707;color:#fff;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px}footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}footer.kpc-about-footer .footer-actions a:hover{border-color:#e5c87b;color:#e5c87b}@media(max-width:600px){footer.kpc-about-footer{flex-direction:column;align-items:flex-start}}
+</style>
+<style id="kpc-hero-art">
+.hero{background:linear-gradient(120deg,rgba(7,19,13,.9),rgba(16,36,25,.68)),#07130d url("hdr-river.jpg") center/cover no-repeat}
+@media(max-width:760px){.hero{background:linear-gradient(120deg,rgba(7,19,13,.9),rgba(16,36,25,.68)),#07130d url("hdr-river-mobile.jpg") center/cover no-repeat}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+<style id="kpc-wx">
+.sr{position:absolute;left:-9999px}
+.wx-locrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.wx-locrow>button{margin:0}
+.wx-q{flex:1;min-width:240px;display:flex;gap:8px}.wx-q input{flex:1;min-width:0}.wx-q button{margin:0}
+.wx-results{display:grid;gap:8px;margin-top:10px}.wx-res{margin:0;text-align:left;background:#0b100d;color:var(--cream);border:1px solid rgba(244,197,66,.25);font-weight:400}.wx-res b{display:block}.wx-res span{font-size:.82rem;color:var(--muted)}
+.wx-head{margin:26px 0 8px}.wx-head h2{margin:0 0 4px;font-size:clamp(1.5rem,4.5vw,2.2rem)}.wx-office{margin-top:6px}
+.wx-al{border-radius:14px;padding:12px 16px;margin:10px 0;border:1px solid;line-height:1.45}.wx-al summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.wx-al summary span{font-size:.85rem;opacity:.85}
+.wx-al.ex,.wx-al.sv{background:#3a0b0b;border-color:#ff4d4d;color:#ffe3e3}.wx-al.md{background:#3a2a07;border-color:#f4a020;color:#fff1d6}.wx-al.mn{background:#2a2a10;border-color:#d9c94a;color:#fbf6d2}
+.wx-al.none{background:#101511;border-color:var(--line);color:var(--muted)}.wx-al.ok{color:#bfe8c8;border-color:#3d7a52}
+.wx-al pre{white-space:pre-wrap;font:inherit;font-size:.9rem;margin:8px 0}.wx-al-h{font-weight:700;margin:10px 0 0}.wx-al-i{background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px}
+.panel h3{margin:0 0 10px;color:var(--gold);letter-spacing:.5px}
+.wx-now{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:18px;align-items:center}
+.wx-big{display:flex;align-items:center;gap:12px}.wx-ic{font-size:64px;line-height:1}.wx-t{font:700 72px/1 Georgia,serif}.wx-d{font-size:1.05rem}.wx-d small{color:var(--muted)}
+.wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wx-grid div{background:#121a15;border:1px solid rgba(244,197,66,.14);border-radius:12px;padding:10px}.wx-grid span{display:block;font-size:.7rem;letter-spacing:1px;color:var(--muted)}.wx-grid b{display:block;font-size:1.1rem;margin:3px 0}.wx-grid small{color:var(--muted);font-size:.78rem}
+.wx-calls{display:grid;gap:6px;margin:14px 0 6px}.wx-call{padding:9px 12px;border-radius:10px;font-weight:700;font-size:.95rem}.wx-call.good{background:#14301f;color:#bfe8c8}.wx-call.warn{background:#3a2a07;color:#ffe2a8}.wx-call.bad{background:#3a0b0b;color:#ffd0d0}
+.wx-hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.wx-h{flex:0 0 74px;scroll-snap-align:start;background:#121a15;border:1px solid rgba(244,197,66,.14);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.wx-h span{font-size:.78rem;color:var(--muted)}.wx-h i{font-style:normal;font-size:24px}.wx-h b{font-size:1.1rem}.wx-h small{font-size:.72rem;color:var(--muted)}.wx-h small em{font-style:normal;opacity:.75}.wx-h.ts{border-color:#ff4d4d}
+.pp.hi{color:#7fc4ff!important;font-weight:700}
+.wx-rctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.wx-rctl button{margin:0;padding:9px 12px}.wx-rctl label{display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--cream);font-size:.9rem}.wx-frame{font-weight:800;color:var(--gold);min-width:90px}
+.wx-map{height:440px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#0b100d;isolation:isolate}
+.wx-days{display:grid;gap:6px}.wx-day{display:grid;grid-template-columns:60px 34px 54px 38px 1fr 38px 52px;gap:8px;align-items:center;background:#121a15;border:1px solid rgba(244,197,66,.12);border-radius:10px;padding:8px 10px}
+.wx-day i{font-style:normal;font-size:22px}.wx-day .lo{color:#9fc2ff;text-align:right}.wx-day .hi{color:#ffb98a}.wx-day .pp,.wx-day .w{font-size:.8rem;color:var(--muted)}
+.wx-day .bar{position:relative;height:6px;border-radius:3px;background:#26302a}.wx-day .bar em{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#6fa8ff,#ffb35c)}
+.wx-nws{margin-top:14px;background:#0b100d;border:1px solid rgba(244,197,66,.18);border-radius:12px;padding:10px 14px}.wx-nws .t,.wx-nws summary{display:block;cursor:pointer;font-weight:800;color:var(--gold);margin-top:4px}.wx-nws p{line-height:1.5;margin:8px 0;font-size:.93rem}
+.wx-tx{display:flex;gap:12px;align-items:center;background:#121a15;border:1px solid rgba(244,197,66,.14);border-radius:12px;padding:10px 12px;margin:6px 0}.wx-tx .f{font:700 1.35rem/1 Georgia,serif;color:var(--gold);min-width:92px}.wx-tx .f small{display:block;font:600 .7rem Arial;color:var(--muted);margin-top:3px}
+.wx-tx .i b{display:block}.wx-tx .i span{display:block;font-size:.8rem;color:var(--muted)}.wx-tx .i a{display:inline-block;margin-top:6px;font-weight:800;font-size:.8rem}.wx-tx.off{opacity:.65}.wx-tx em{color:#ffb35c;font-style:normal}
+@media(max-width:760px){.wx-now{grid-template-columns:1fr}.wx-grid{grid-template-columns:repeat(2,1fr)}.wx-t{font-size:60px}.wx-ic{font-size:52px}.wx-map{height:360px}
+ .wx-day{grid-template-columns:44px 28px 46px 30px 1fr 30px;gap:6px;padding:8px}.wx-day .w{display:none}.wx-q{min-width:100%}#wxGeo{width:100%}}
+.wx-listen{margin:14px 0;padding:12px 14px;border-radius:12px;background:#0b100d;border:1px solid rgba(244,197,66,.3)}.wx-listen .t{color:var(--gold);display:block;margin-bottom:4px}
+.wx-pl{cursor:pointer;font:inherit}.wx-tx .i .wx-nos{display:inline-block;margin-top:6px;padding:5px 9px;font-size:.75rem;border-radius:8px;background:#1a1f1b;color:var(--muted);border:1px dashed #4b5a50}.wx-tx .i .wx-pl{margin-top:6px;padding:6px 10px;font-size:.78rem;background:#183a27;color:var(--cream);border:1px solid #3d7a52}.wx-pl.on{border-color:var(--gold)!important}
+.wx-play{width:100%;text-align:left;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-decoration:none;color:var(--cream);background:#183a27;border:1px solid #3d7a52;border-radius:12px;padding:10px 12px;margin:8px 0}
+.wx-play span{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:18px}.wx-play small{color:var(--muted)}
+</style>
+<style id="kpc-hero-pic">.kpc-who{position:absolute;right:14px;bottom:12px;z-index:3;background:rgba(7,7,7,.74);border:1px solid rgba(213,166,58,.7);color:#fff;font:800 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.6px;padding:7px 12px;border-radius:999px;white-space:nowrap}.kpc-who b{color:#e8c46a}@media(min-width:761px){.hero{position:relative;background:#070707;min-height:520px;overflow:hidden}.hero:before{content:"";display:block;position:absolute;top:0;bottom:0;right:0;left:auto;width:auto;height:auto;aspect-ratio:1672/941;max-width:100%;border:0;border-radius:0;box-shadow:none;background:url("hero-n4bdw.jpg") right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%);z-index:0}.hero .hero-inner,.hero .wrap{position:relative;z-index:2}header.hero{display:flex;align-items:center}header.hero .wrap{width:100%}.hero h1,.hero .hero-copy,.hero .eyebrow{text-shadow:0 2px 12px rgba(0,0,0,.85)}}@media(max-width:760px){.hero{position:relative;display:block;min-height:0;padding-top:104vw;background:linear-gradient(180deg,rgba(7,7,7,0) 0,rgba(7,7,7,0) calc(104vw - 150px),#070707 104vw),url("hero-n4bdw-mobile.jpg") center calc(-29vw)/100% auto no-repeat #070707}.hero:before,.hero:after{display:none}.hero .hero-inner,.hero .wrap{margin:0 auto;padding-top:4px;padding-bottom:38px}.kpc-who{top:12px;bottom:auto}}</style>
+</head>
+<body>
+<style id="kpc-sitebar-css">
+.ksb{position:sticky;top:0;z-index:2000;background:rgba(7,7,7,.97);border-bottom:1px solid rgba(213,166,58,.55);box-shadow:0 4px 20px rgba(0,0,0,.18);font-family:Arial,Helvetica,sans-serif}
+.ksb *{box-sizing:border-box}
+.ksb-in{position:relative;max-width:1200px;min-height:78px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ksb a{text-decoration:none}
+.ksb-brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:#fff}
+.ksb-brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}
+.ksb-brand span{color:#fff;font:700 18px/1.1 Georgia,"Times New Roman",serif}
+.ksb-brand small{display:block;margin-top:4px;color:#f0c96b;font:900 11px Arial,Helvetica,sans-serif;letter-spacing:3px}
+.ksb-links{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0;padding:0;background:none}
+.ksb-links a{color:#fff;padding:11px 10px;font-size:13px;font-weight:800;letter-spacing:.7px;border-bottom:2px solid transparent;transition:.2s}
+.ksb-links a:hover,.ksb-links a[aria-current=page]{color:#f0c96b;border-bottom-color:#d5a63a}
+.ksb-tog{display:none;width:44px;height:44px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:0}
+@media(min-width:1181px) and (max-width:1320px){.ksb-links a{padding-left:7px;padding-right:7px;font-size:12px;letter-spacing:.4px}.ksb-in{gap:16px}}
+@media(max-width:1180px){.ksb-tog{display:block}.ksb-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 16px;background:rgba(7,7,7,.99);border-bottom:1px solid rgba(213,166,58,.45);box-shadow:0 15px 25px rgba(0,0,0,.22);max-height:calc(100vh - 80px);overflow-y:auto}.ksb-links.open{display:flex}.ksb-links a{padding:13px 8px;font-size:14px;border-bottom:1px solid #292929}.ksb-links a:last-child{border-bottom:0}}
+@media(max-width:760px){.ksb-in{min-height:70px;padding:8px 18px}.ksb-brand img{width:52px;height:52px}.ksb-brand span{font-size:15px}}
+.ksb nav.ksb-links{position:static;top:auto;z-index:auto;border-bottom:0;padding:0;background:none}.ksb nav.ksb-links a{margin-right:0}
+@media(max-width:1180px){.ksb nav.ksb-links{position:absolute;top:100%;padding:10px 18px 16px;background:rgba(7,7,7,.99);border-bottom:1px solid rgba(213,166,58,.45)}}
+</style>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<header class="hero"><span class="kpc-who">Brent · <b>N4BDW</b></span><div class="wrap">
+<p class="wx-eyebrow">KENTUCKY PORTABLE CLUB • FIELD WEATHER</p>
+<h1>FIELD <span>WEATHER</span></h1>
+<p>Your spot’s weather the way a field operator needs it: NWS warnings, right-now conditions, the next 24 hours, a 7-day outlook, live radar and lightning, and the NOAA Weather Radio frequency for your county. Use your location, or search any Kentucky park, summit, town or ZIP.</p>
+</div></header>
+
+<style id="kpc-wx-hero">.hero .wx-eyebrow{margin:0 0 12px;color:#f0c96b;font:900 13px/1.4 Arial,Helvetica,sans-serif;letter-spacing:4px}.hero h1{font-family:Georgia,"Times New Roman",serif!important;font-weight:700;letter-spacing:-1px;line-height:1.02}.hero h1 span{color:#f0c96b}.hero h1,.hero p{text-shadow:0 2px 12px rgba(0,0,0,.8)}@media(min-width:761px){.hero .wrap>p,.hero .wrap>h1{max-width:min(500px,42vw)}}</style>
+<main class="wrap wx">
+<section class="panel wx-loc">
+ <div class="wx-locrow"><button id="wxGeo" type="button">📍 USE MY LOCATION</button>
+ <div class="wx-q"><label for="wxQ" class="sr">Search</label><input id="wxQ" placeholder="Park name or number (1277, US-0001, CA-0005), summit, town or ZIP" autocomplete="off"><button id="wxGo" type="button">SEARCH</button></div></div>
+ <div id="wxStatus" class="status" aria-live="polite"></div><div id="wxResults" class="wx-results"></div>
+</section>
+
+<section class="wx-head"><h2 id="wxPlace">Loading…</h2><div id="wxMeta" class="small"></div><div id="wxOffice" class="small wx-office"></div></section>
+<div id="wxAlerts" aria-live="polite"></div>
+
+<section class="panel" id="wxNow"><h3>Right now</h3><div id="wxNowBody"></div></section>
+
+<section class="panel"><h3>Next 24 hours</h3><p class="small">Temperature, chance of rain 💧, and wind / gusts. Swipe sideways for more.</p><div class="wx-hours" id="wxHours"></div></section>
+
+<section class="panel" id="wxRadarP"><h3>Radar &amp; lightning</h3>
+ <div class="wx-rctl"><button id="wxPlay" type="button" class="secondary">▶ PLAY LOOP</button><span id="wxFrame" class="wx-frame">Latest</span>
+ <label><input type="checkbox" id="wxLight"> Lightning</label><label><input type="checkbox" id="wxWarnT" checked> Warning areas</label><button id="wxMe" type="button" class="secondary">◎ MY SPOT</button></div>
+ <div id="wxMap" class="wx-map" role="img" aria-label="Weather radar map"></div>
+ <p class="small">NEXRAD radar (last 50 minutes, refreshes every 5) from the Iowa Environmental Mesonet; lightning strike density from NOAA nowCOAST. Colored outlines are active NWS warnings.</p></section>
+
+<section class="panel"><h3>7-day outlook</h3><div id="wxDays"></div></section>
+
+<section class="panel" id="wxNwr"><h3>📻 NOAA Weather Radio</h3><div id="wxNwrBody"></div></section>
+
+<p class="note">Planning aid, not an official forecast. For warnings, always go by the National Weather Service and your local officials. Lightning: if you can hear thunder, you are close enough to be struck. Get the antenna down and get inside. More Kentucky conditions on <a href="kpc-live.html">Happening Now</a> and <a href="kpc-space-weather.html">Radio Conditions</a>.</p>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+
+<script src="kpc-weather.js?v=20261111f"></script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+<script src="kpc-lounge-tabs.js?v=20261026b" defer></script>
+</body>
+</html>

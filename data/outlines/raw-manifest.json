@@ -1,0 +1,2042 @@
+{
+ "about": "Raw layer downloads are NOT in git (2.76 GB and growing). One row per file: name, size, sha256, source, date. The files live on the club Google Drive folder (backup) and on the bot's computer (working copy). Add a row with: python3 .github/scripts/kpc_master_cli.py raw-add FILE --source 'Agency, layer name'",
+ "files": [
+  {
+   "date": "2026-11-11",
+   "name": "BLM-recreation-areas-west-3478.geojson",
+   "sha256": "0c769507a7fd1da1c562e3cb956d0087785b46cf96820215be5c015b8f8c5ff5",
+   "size": 53199668,
+   "source": "https://gis.blm.gov (person download; not used: saved copies already hold this layer)"
+  },
+  {
+   "count": 7,
+   "date": "2026-11-09",
+   "name": "CA_MB_wildlife_lands_layer1",
+   "sha256": "00a6f91009bb6182b2f29995c88e0524dac385c918a96fc776199a8fc117c2c3",
+   "size": 108604,
+   "source": "https://geoportal.gov.mb.ca/apps/manitoba::manitoba-wildlife-lands"
+  },
+  {
+   "count": 129,
+   "date": "2026-11-09",
+   "name": "CA_MB_wildlife_lands_layer2",
+   "sha256": "466d20ba7231fd1ac4adee6fb18ff4c9321f2dd739ed6aaa9ae05fa73047aadf",
+   "size": 3651633,
+   "source": "https://geoportal.gov.mb.ca/apps/manitoba::manitoba-wildlife-lands"
+  },
+  {
+   "count": 53,
+   "date": "2026-11-06",
+   "name": "CA_parks_canada_places.zip",
+   "sha256": "335c61f85f41af3f89efc54be77b398d010609720ff23a8eb12216d353554ce9",
+   "size": 24341117,
+   "source": "https://open.canada.ca/data/dataset/e1f0c975-f40c-4313-9be2-beb951e35f4e"
+  },
+  {
+   "count": 481,
+   "date": "2026-11-09",
+   "name": "GB_forest_blocks",
+   "sha256": "16d33f775f1965b5bc29388825da235c48e4a3a3027ff7b492f28c5823c4898c",
+   "size": 18243668,
+   "source": "https://hub.arcgis.com/search?q=Forest%20Blocks%20WFS"
+  },
+  {
+   "count": 1728,
+   "date": "2026-11-09",
+   "name": "GB_local_nature_reserves_england",
+   "sha256": "0dad2378d88204c3232cd8ec6f4f27fe9b6f56241ec649f17b14e5a0dd95cd57",
+   "size": 43725157,
+   "source": "https://www.data.gov.uk/dataset/acdf4a9e-a115-41fb-bbe9-603c819aa7f7/local-nature-reserves-england1"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.nca.geojson.gz",
+   "sha256": "be1b3d21f6d34cbe5a077ed2c228051ed44e50ad859d8fe067cd2921bc484724",
+   "size": 4404,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.rma.geojson.gz",
+   "sha256": "584ad51afc5bde09691b3e6d70a6b448bbcca841dfe87d1cf81576cae0d5cceb",
+   "size": 4867,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.rst.geojson.gz",
+   "sha256": "c2d8eb5af25dab1e20291cb7fa4071f2c7ae937d845e4b1f35ee68a1b2d7a419",
+   "size": 43805,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgaka.geojson.gz",
+   "sha256": "6137c54220d759cc34039d7845641eb6514c5a283984ec758935c96beadb97b5",
+   "size": 65472,
+   "source": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/MapServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgakb.geojson.gz",
+   "sha256": "d1cebdb0a170f025b0764057fe73eb17f27eaa2534f0ee81ea50231d41412696",
+   "size": 313551,
+   "source": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/SurfaceClassification_LegislativelyDesignatedAreas/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgake.geojson.gz",
+   "sha256": "dc2cfb43cefb18acfef8da9c9bd76485c40534508ff7906562121596b0d343fa",
+   "size": 65486,
+   "source": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/FeatureServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgakf.geojson.gz",
+   "sha256": "d7f03a0a1d2bbf50c2844c276169cf6dfaeedaf101dd5cf0b0811b8b6a65e7e2",
+   "size": 65548,
+   "source": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/DPOR/Park_Boundary_Facility/MapServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgakg.geojson.gz",
+   "sha256": "77bd116a890353dce89ee05e97f1fb2ea26d3be95fb13b2239c2cce7bd4d40b0",
+   "size": 43838,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgakh.geojson.gz",
+   "sha256": "ecc23842a69a5754f699d83b6ddd4c83931104b344a35c6c4bf43d4193eee74d",
+   "size": 20747,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.sgaki.geojson.gz",
+   "sha256": "57bb5e10ac841bf5acafe821a37bc161d8168e5a90d6cd1d9339c617a8b6ed9d",
+   "size": 9226,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AK.wsa.geojson.gz",
+   "sha256": "a5ec11d7045ed3fa09fcc330eb92787813fac66143fbc21ddebb925a9004c9ee",
+   "size": 1974,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AL.sgaki.geojson.gz",
+   "sha256": "969727e48b428319758251b5ca67bcee675128a884f524cd42f09d4511158c46",
+   "size": 578,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AL.sgala.geojson.gz",
+   "sha256": "de3b0b6567357ac35aa13aee61b0aa216cd92c29c194941bf998c24e4e969f85",
+   "size": 8206,
+   "source": "https://conservationgis.alabama.gov/adcnrweb/rest/services/StateParks/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AL.sgalb.geojson.gz",
+   "sha256": "d05ef5853ca97defa0a9eb47a0a0278cc46736c9a40fabbd59b8f0101277f9bb",
+   "size": 51896,
+   "source": "https://conservationgis.alabama.gov/adcnrweb/rest/services/ForeverWildTracts/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AL.sgalc.geojson.gz",
+   "sha256": "bd59d80f352523fe1444a54c2c52f6ed11745056df59405af90b8a493ef3a12d",
+   "size": 54895,
+   "source": "https://conservationgis.alabama.gov/adcnrweb/rest/services/WildlifeManagementAreas/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AL.sgald.geojson.gz",
+   "sha256": "100d48f4241205e0b7c32b2e53c654bc5e7310c6e200f30d9beacd27b9333f97",
+   "size": 2909,
+   "source": "https://conservationgis.alabama.gov/adcnrweb/rest/services/PublicFishingLakes/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-AR.arw.geojson.gz",
+   "sha256": "e0d84376642d1656c063d28d1b8830b4ea9a40b2206c00f94cc79b1e349e87e0",
+   "size": 224214,
+   "source": "svc:https://gisec2.agfc.com/arcgis/rest/services/APP_AGFC/MapServer|wma boundar"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AR.sgara.geojson.gz",
+   "sha256": "084ed7bff3080fca2e65aefa93deaf55055523260eaa1b359178cd39122223d5",
+   "size": 15776,
+   "source": "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Boundaries/FeatureServer/21/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AR.sgarb.geojson.gz",
+   "sha256": "05cc0251d586f0a20f1eac53b5dd1f884a074cb28bad0a894effc7d9fe53f061",
+   "size": 15159,
+   "source": "https://gis.ardot.gov/hosting/rest/services/Hosted/StateParks/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-AZ.hab.geojson.gz",
+   "sha256": "20ba4d92d85342c855614cf465742250b75c28c6fbfbba97d35f474aebdecb73",
+   "size": 23811,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.hma.geojson.gz",
+   "sha256": "fa3b124298e77956ad63a2cf2440a74853014dd7e16b9bd98f34eb7c5c5f7e0c",
+   "size": 20037,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-AZ.nca.geojson.gz",
+   "sha256": "e3565b6df13983b0f89f054825e4f058874733d7735033a88e3a052382031984",
+   "size": 41427,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.rma.geojson.gz",
+   "sha256": "5fece9a2c522602ad1dfa5a9249982a23830ed21498baa319a33658a6daa48fe",
+   "size": 14461,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.rst.geojson.gz",
+   "sha256": "eaf60100de36db3d3203308c373415e7dd159e1dd9d679c7ba26871adb502112",
+   "size": 45167,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.sgakg.geojson.gz",
+   "sha256": "5ff9f298a3600d12181c18cd7755eca72f2e549bd0dfa3ff958385ba90ecc977",
+   "size": 45177,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-AZ.sgakh.geojson.gz",
+   "sha256": "6b33ba0bb39dae174b112b73594e34706b806c83027908e14d179401dca9c8a7",
+   "size": 50147,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.sgazg.geojson.gz",
+   "sha256": "20258399b7674f6d01c6870b0d9d0dfb95e7816daf160766c2a9d74f5642a0fa",
+   "size": 17831,
+   "source": "https://gis.blm.gov/azarcgis/rest/services/recreation/BLM_AZ_RECS/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.wbl.geojson.gz",
+   "sha256": "154d4484745db544bc9e0371c5dfdcdf35badd5d6f404bb06690ca3e9d51a894",
+   "size": 47500,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-AZ.wsa.geojson.gz",
+   "sha256": "00c64bf3ef0b5ab209ae427965912846edc30d6f760712c198c2a30f041bc068",
+   "size": 2552,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-CA.hab.geojson.gz",
+   "sha256": "988e8a2a9d43cccf8741826c9cbd6a5aaa7ae1d95b637362386f7b841cd7d11a",
+   "size": 115445,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.hma.geojson.gz",
+   "sha256": "6617d9a037488ef83fd05a986852a1636969035c697ec70376ce936de5ab28f4",
+   "size": 85040,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-CA.nca.geojson.gz",
+   "sha256": "57cfcf5ba962fe9079b0c34011f6bb50fbeeeed4f8606bc54c7cc1b4ea61e6ef",
+   "size": 76710,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.rma.geojson.gz",
+   "sha256": "bbd025ef6bc6af63cc383f30739ebecf151d50aca3aff7d17f61290ec8d83f75",
+   "size": 23728,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.rst.geojson.gz",
+   "sha256": "e5300ea96cbab7dc655dea96ab3af63d98d328444fbaf7b0027f4cb2c13e609b",
+   "size": 190742,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.sgakg.geojson.gz",
+   "sha256": "ee179039bfc175b5cee9dc63c715d8b86e1c940b4b75870aea8f3eef0dd959a9",
+   "size": 190822,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-CA.sgakh.geojson.gz",
+   "sha256": "febb371644d2954973dc85c25b8aa2ccb23e7a5d2499fe6c12636896c75f5fb2",
+   "size": 134925,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.sgcad.geojson.gz",
+   "sha256": "e213b921a68d5fce9c2a2e4e1a4643754a12db527a9d7348aaf616ba762271ed",
+   "size": 55347,
+   "source": "https://gis.blm.gov/caarcgis/rest/services/Recreation/BLM_CA_RECS/FeatureServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.wbl.geojson.gz",
+   "sha256": "8ae48bb17e76a4710966b545bc073fc21bfc86a80caae6b0d284395fc90e0771",
+   "size": 134396,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CA.wsa.geojson.gz",
+   "sha256": "2a14124397a9cbb09988ba1721c682f9945afbb37ab5ed668994ca55acd13099",
+   "size": 80612,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-CO.hab.geojson.gz",
+   "sha256": "5e932a50ed9a0697150529df81164fd25f246ab8a7688884057996bd2d31cd38",
+   "size": 12057,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.hma.geojson.gz",
+   "sha256": "9dfa62d7de8e00e24f576ba88c89034e548206bb6743cce8849a785e363e6984",
+   "size": 5577,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.nca.geojson.gz",
+   "sha256": "b4806e58f99af0072418c8ae39b2c5a2015e7b3e941a702adec4e0a4103ce932",
+   "size": 9865,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.rma.geojson.gz",
+   "sha256": "b1dba6a015d4da403e214953ce325d074ff8656235af506a6744f2991636204f",
+   "size": 11223,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.sgakh.geojson.gz",
+   "sha256": "2f2b30ab04048831784f99eaaea610d4679988b7f870061caef3fd9318fa25f0",
+   "size": 62299,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-CO.sgcoa.geojson.gz",
+   "sha256": "ff985c3d1e5424e224a447e0a30634b05c7806bca92d580f4f2f4c04dc2a83b4",
+   "size": 65292,
+   "source": "https://gis.colorado.gov/public/rest/services/OIT/Colorado_State_Basemap/MapServer/30/query"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-CO.sgcob.geojson.gz",
+   "sha256": "061c8c4c998cbeb63694146c65170ed9d2657a74ce6ce69ced89b07d15e8ef73",
+   "size": 16099,
+   "source": "https://gis.colorado.gov/public/rest/services/OIT/Colorado_State_Basemap/MapServer/41/query"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-CO.sgcoc.geojson.gz",
+   "sha256": "460bd3336aea88bbe1036d8eb2c851d9b68c9255839da57fba2a1ea0a40baaac",
+   "size": 312379,
+   "source": "https://cpw.state.co.us/maps-and-gis"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.sgcoe.geojson.gz",
+   "sha256": "915ea8106a4cfd1801962fc2722d6a9f3341fb76a1b6cc98b56c15cce484306e",
+   "size": 208395,
+   "source": "https://gis.blm.gov/coarcgis/rest/services/recreation/BLM_Colorado_Recreation_for_HUB/FeatureServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.wbl.geojson.gz",
+   "sha256": "86920d899bd2570cbaf73ee9c233ec6a57586082faa8fde5cc9625c21cfdf300",
+   "size": 5686,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-CO.wsa.geojson.gz",
+   "sha256": "c782725a3071183de513d741a4a7229d042e815bac6e1320f3974cefbb7458df",
+   "size": 32138,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-DE.sgdea.geojson.gz",
+   "sha256": "ea8877e75808b0d9dc80626cc3b3763601b3718e6b10d541939e0635546a08c5",
+   "size": 110279,
+   "source": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Society/DE_State_Lands/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-DE.sgdeb.geojson.gz",
+   "sha256": "ee518ba260eddd73c393b34c60e4eccf77feb9a0aaa70ca33c92c0fc7377f9fb",
+   "size": 6136,
+   "source": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Biota/DE_Forestry/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-DE.sgdec.geojson.gz",
+   "sha256": "b3f25273581818bcfc6d53ead32e4994f6e36b7651c5e3eed94eadeed180459a",
+   "size": 19218,
+   "source": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/17/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-DE.sgded.geojson.gz",
+   "sha256": "43580e9f38c2d8d21e9818c64ab12b0cd1ee0656d686575a222d769d065b4694",
+   "size": 11647,
+   "source": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/8/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-DE.sgdee.geojson.gz",
+   "sha256": "07e5cb7e861ec6d1c1c5518f0d61e9b4d0d0f69591c45805400bf4a117dd24da",
+   "size": 96722,
+   "source": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Protected_Natural_Resources/MapServer/11/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.nca.geojson.gz",
+   "sha256": "7a9cad3643fbc10e49b8788e073621a8bc857dc1680e339fb1a0e2c1a7402cab",
+   "size": 451,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgfla.geojson.gz",
+   "sha256": "757d963b7ff048dad52c23ffc1fb644fc5addb70ae29faece9b03714c09d3846",
+   "size": 243010,
+   "source": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgflb.geojson.gz",
+   "sha256": "6585547d2b13d78f12b1adfa41ae0fc2fcdcad6ba936d9c04d9b6d09ccf9d20b",
+   "size": 230337,
+   "source": "https://geodata.fdacs.gov/maps/florida-state-forests-"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgfld.geojson.gz",
+   "sha256": "b66cfb61fae5be41509ed2e0f894c4ad432a6868aebc8ee018b3c5d62f51abcc",
+   "size": 265498,
+   "source": "https://services1.arcgis.com/59dBAbzYnRk8johU/arcgis/rest/services/SRWMD_LM_Ownership/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgfle.geojson.gz",
+   "sha256": "57c819ffa6ff31abdc5722bac8bfb8d2014cb529641358bdc4b0624b24d79020",
+   "size": 121428,
+   "source": "https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/SJRWMD_Management_Area_viewLayer/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgflf.geojson.gz",
+   "sha256": "a61bbc2fa87bf6281a531e52a9356a555c45c0df23e242d215decf054f07e182",
+   "size": 6728659,
+   "source": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-FL.sgflg.geojson.gz",
+   "sha256": "5951a71b88ace4e34b5696cb11d887c8ac3c94191a21cf7d9c69080db2e58a28",
+   "size": 281494,
+   "source": "https://gis.myfwc.com/mapping/rest/services/Open_Data/Wildlife_Management_Areas_Florida/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-HI.sgaki.geojson.gz",
+   "sha256": "40b3eec66bedb6cbb4a25b62cc3a27d3f847091478a3c98b4bd4cc6b154b2b69",
+   "size": 735,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-HI.sghia.geojson.gz",
+   "sha256": "0f9ce4ca68793eb68ef58c0d35bdc970de75e1ad0e8f5d5b3e735f84dd889795",
+   "size": 10480,
+   "source": "https://geodata.hawaii.gov/arcgis/rest/services/Infrastructure/MapServer/16/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-HI.sghib.geojson.gz",
+   "sha256": "ff8281631887098306ef0edea084c4e878d67072610a56e5ba06398735797f78",
+   "size": 65673,
+   "source": "https://geodata.hawaii.gov/arcgis/rest/services/Terrestrial/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IA.sgiaa.geojson.gz",
+   "sha256": "bc5d8aba71d75bae00a998f919de3c614cecb213f3b38916e5035a1bad1c14ad",
+   "size": 272823,
+   "source": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IA.sgiab.geojson.gz",
+   "sha256": "45ef825e84154369cfa69b6d80c26c0eee0c0779c7601661e08ff77f9aff6501",
+   "size": 37822,
+   "source": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks_Trails/MapServer/2/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IA.sgiac.geojson.gz",
+   "sha256": "8632128e19679983c0f832fc1ff25eabe140a443e4c364e46cc7589762be684b",
+   "size": 522022,
+   "source": "https://programs.iowadnr.gov/geospatial/rest/services/Boundaries/Public_Lands/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IA.sgiad.geojson.gz",
+   "sha256": "5fd61fc77f408a63b98c7fc4e6cfce5caa4276299c254c4c5a59e321e04c0b7f",
+   "size": 33588,
+   "source": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/State_Parks/MapServer/10/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-ID.hab.geojson.gz",
+   "sha256": "963d2e3d4b22b2df51d9539185632fafcd0dacd43cf4b7a8ae2f07414afb6f76",
+   "size": 9290,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.hma.geojson.gz",
+   "sha256": "7f54b61f5566bc26a991dd539015806fe5766241c4a1422bcef1943f92f64e68",
+   "size": 6939,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-ID.nca.geojson.gz",
+   "sha256": "aae9c1a227e3b5b5eea3ffde9fd4b71e6b13dae62b90d822769bae1df97b0d0d",
+   "size": 6643,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.rma.geojson.gz",
+   "sha256": "061ce9e2a3075c4b0771df87aea143697baa501dc937876cd1e58ffa553cab97",
+   "size": 3206,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.rst.geojson.gz",
+   "sha256": "65ba2628d9b3c19a2bbad5be0cd51dab74e705856ab5cd04bcf49b623decc8cb",
+   "size": 271604,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.sgakg.geojson.gz",
+   "sha256": "e6d5894dcadf623ad4f22fd147059c4236ebb3fce4cf637804fef7ffd0297846",
+   "size": 271663,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-ID.sgakh.geojson.gz",
+   "sha256": "6a63b7b0162e764ed1cddbfc566d892f361fcfab67b285d09c12decc21e1b199",
+   "size": 59501,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.sgidc.geojson.gz",
+   "sha256": "a63da0369a8a17c6bbcd6dbd237cab0f0317b10d4a719a64a350b6cb48367fbb",
+   "size": 52050,
+   "source": "https://gis.blm.gov/idarcgis/rest/services/recreation/BLM_ID_Recreation_Area_Poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.wbl.geojson.gz",
+   "sha256": "3b4ca56b723da725e34ec12aebced720118f3f5d34eb1cca94fa6c29e59a235a",
+   "size": 14980,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ID.wsa.geojson.gz",
+   "sha256": "4dcf35e02428800018094d4e8b11d9392ff2945e82f1c16bbe1f161ef528b6dc",
+   "size": 69210,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-IL.sgide.geojson.gz",
+   "sha256": "695a6e89981d1489b681664b932209cec03a233d2dbe83cd581fef8a289ad6d4",
+   "size": 26315,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-IL.sgilc-ProtectedLands-ChicagoWilderness.geojson",
+   "sha256": "92e1a654a7810f8d0a79f69763578b7f42672247f29d5bbea206031f7cc31f63",
+   "size": 66331697,
+   "source": "https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/HolmanConservationPropertiesUpdate_7_18/FeatureServer/2"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-IL.sgilc.geojson.gz",
+   "sha256": "91d5c4fcffb4b810b7a919ea8478a13e4013f3962aab15f51b0160ef96ed0168",
+   "size": 1226859,
+   "source": "https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/HolmanConservationPropertiesUpdate_7_18/FeatureServer/2"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-IL.sgild.geojson.gz",
+   "sha256": "f723a1762baf88141a3ef91c21ea499935cd1442139caa7a51d4e92e188ae0f3",
+   "size": 108756,
+   "source": "https://maps.dnr.illinois.gov/geoservices/rest/services/BaseLayers/MapServer/11/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IN.ind.geojson.gz",
+   "sha256": "c74277732ee045701226a7a97594b01d9bb90e4e653e52c9dc11ebe9c6f31648",
+   "size": 117900,
+   "source": "svc:https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer|."
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-IN.sgide.geojson.gz",
+   "sha256": "e845bf1362df89bdb085e41664be4016db06e00068174ea655b4a71e38b6d4e5",
+   "size": 14938,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IN.sgina.geojson.gz",
+   "sha256": "fb6ac32dcf9ef8b135d30f0b2d16bedc1bdf3b032b5427eb7d4bc69fd004e909",
+   "size": 124628,
+   "source": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IN.sginb.geojson.gz",
+   "sha256": "33ea96af9000a192e8552374ced97a205bab5a509b590c488cb1c96cc2781204",
+   "size": 22163,
+   "source": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_NaturePreserves/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-IN.sginc.geojson.gz",
+   "sha256": "1e7f4838df45164b78d661ceeee7bfb6e97e34fbcf030d5af9fd1eea56fb4438",
+   "size": 32952,
+   "source": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLandsAll_DNR_INHD_IN_SP/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-KS.sgaki.geojson.gz",
+   "sha256": "62cc4c8f8690bebb318d96b775d02cf0fc80e5cdbc08f353cb4bb1c3c173c1fc",
+   "size": 585,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-KS.sgide.geojson.gz",
+   "sha256": "fcfb3ae9950c06eef2d792197f2514a5764efb19ab226296f11ef248a2698f40",
+   "size": 39229,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MA.sgmad.geojson.gz",
+   "sha256": "9e1fbc4b111ab4327df2162342bbbf2844c7881a5f1d30f736e17a9bb77379a7",
+   "size": 4299536,
+   "source": "https://gis.eea.mass.gov/server/rest/services/Protected_and_Recreational_OpenSpace_Polygons/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MD.mdd.geojson.gz",
+   "sha256": "5bb6b33ca615f4ff3e540d2c64d86d34f18cde7c44f602c1a70080ec666ec99c",
+   "size": 167629,
+   "source": "svc:https://mdgeodata.md.gov/imap/rest/services/Environment/MD_ProtectedLands/FeatureServer|dnr owned"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MD.sgaki.geojson.gz",
+   "sha256": "97bd79ebfc2e58ec2bf98d1dace8a77da72b21de578e531ab0ee3377d96e48f6",
+   "size": 580,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MD.sgmda.geojson.gz",
+   "sha256": "9fbdc271a04354c3f9802139b346f9185474b7fecb91f7b04ba949da79e70e5a",
+   "size": 193895,
+   "source": "https://mdgeodata.md.gov/imap/rest/services/Environment/MD_ProtectedLands/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MD.sgmdb.geojson.gz",
+   "sha256": "3b919429ee8746607eeff44f92771623ffda61da139c3d21ea8d829fd47cb3d6",
+   "size": 8517,
+   "source": "https://dnr.geodata.md.gov/dnrdata/rest/services/Environment/MDNaturalAreasGuide/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ME.sgmec.geojson.gz",
+   "sha256": "8d84a2d87c926750385a2d2da25c1942a77604f49eb976852e17e123c477ddaa",
+   "size": 62485,
+   "source": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_Eco_Reserves/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MN.sgmna.geojson.gz",
+   "sha256": "cfedabde26427a9fa2f345d0cd284060602bb0fb577407be6330933526267fac",
+   "size": 253327,
+   "source": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_wildlife_mgmt_areas_pub/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MN.sgmnb.geojson.gz",
+   "sha256": "c08b71323c57f1d472bb1d179b0bf52c20955040ba96a37af6beb539a351df3f",
+   "size": 64121,
+   "source": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_state_forest/FeatureServer/4/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MN.sgmnc.geojson.gz",
+   "sha256": "562493105fd0d0fbbccfa32995ee04aad91abc6cf70198887d4e07297dad753f",
+   "size": 34285,
+   "source": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_scientific_and_nat_areas/FeatureServer/4/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MN.sgmne.geojson.gz",
+   "sha256": "b48d7c9587082e189feece9a43a538258ec24e92f1b14a15e61599f9b9c3f52b",
+   "size": 642285,
+   "source": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/plan_stateland_dnr/FeatureServer/10/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MN.sgmnf.geojson.gz",
+   "sha256": "f6b7f758a98cfffcb74f45a76c0d30e8976cfa9112e680188dac1a89d118c36c",
+   "size": 1036671,
+   "source": "https://apps.bwsr.state.mn.us/arcgis/rest/services/DNR_Management_Units/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmoa.geojson.gz",
+   "sha256": "429ed487ad5b9859ad16d4bf036757cf54bc201fc6166798e48cae35115563c1",
+   "size": 35047,
+   "source": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmob.geojson.gz",
+   "sha256": "bfb2aa60c38c9f11885ce0119061db0987cea28f37e221a147c0f9bd6fe1cddb",
+   "size": 6332,
+   "source": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmoc.geojson.gz",
+   "sha256": "912c73234939d46c1e06c52d7ec99f31b72a3ca18b254b5b3214241d31b111ce",
+   "size": 195193,
+   "source": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/FeatureServer/5/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MO.sgmod.geojson.gz",
+   "sha256": "9fa53c70595e147b38922bdbde774c388e2cacf242122ca56a8c079ed74b2030",
+   "size": 25556,
+   "source": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/FeatureServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmoe.geojson.gz",
+   "sha256": "12e372985e8420bb01c8a223bec274e409564498707db5211f7eab101da6a7c2",
+   "size": 3432,
+   "source": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmof.geojson.gz",
+   "sha256": "f16471a197893ac84917aafeddf4363316e117f30af6edfbafb97907b89ffd97",
+   "size": 195199,
+   "source": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Boundaries/MDC_Administrative_Boundaries/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmog.geojson.gz",
+   "sha256": "c4694c8ab30d3e7fdb8fb8e129d87ed771c8b51d317979f3bf0dc7e84d11bb51",
+   "size": 29553,
+   "source": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Boundaries/MDC_Administrative_Boundaries/FeatureServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MO.sgmoh.geojson.gz",
+   "sha256": "877e4a0a15f59177e717f7151bc707100890f06d9e655e6ad5ff070a1d64a666",
+   "size": 195185,
+   "source": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/MapServer/5/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MS.sgide.geojson.gz",
+   "sha256": "7dd882f58bef7032ecb6898c3045a338ec595fd29cda3cb78423f2f3c65af1a4",
+   "size": 30017,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MT.hab.geojson.gz",
+   "sha256": "f63a471bcb7dd8b8ab96a2edfaae07b427cdb15472a5991c9949d4718371896f",
+   "size": 7722,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.hma.geojson.gz",
+   "sha256": "041a1520873af7acc83af6e7f3358890da88efa76dfbedb6408f8a4ea8e27f1c",
+   "size": 3122,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MT.nca.geojson.gz",
+   "sha256": "8217d701e5aa77f1ea37c58be1b02ea2df824c0b179bf5c8553482f9e3396aa5",
+   "size": 6987,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.rma.geojson.gz",
+   "sha256": "b23e40923897d11248ec0286bc67df30f11f385d4af232aab52ffeb4f6266509",
+   "size": 2883,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.rst.geojson.gz",
+   "sha256": "619046ce4344745fe5e672eeaffa0bf0b027032e880da0f099819c3de71ef88d",
+   "size": 176020,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.sgakg.geojson.gz",
+   "sha256": "b2eb23f0e82cec880feba53313549aac1209fb2f41c6cc95e2b9490f72d58102",
+   "size": 176076,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-MT.sgakh.geojson.gz",
+   "sha256": "913af230de3ed18d7f018f8c779290a4382c90ac1d0a2f8c3f6ed566601ccdb1",
+   "size": 36063,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.sgmtd.geojson.gz",
+   "sha256": "695fc1eb3e632cbad9a3aa485e8dfc5b8a14fee2317a94d5bdc3ecb210a154a9",
+   "size": 1410281,
+   "source": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_administrative_boundaries_map_v1/MapServer/70/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.sgmte.geojson.gz",
+   "sha256": "6cf41aa2226698585be6fd115dab6f66386814a30660083a1017c8990735c008",
+   "size": 12251,
+   "source": "https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd/fwpLands/MapServer/5/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.sgmtf.geojson.gz",
+   "sha256": "7a3a1104617f1fab6d0f8dc18a7d90bf2ce6d92ced818ea78ecba49f9441f849",
+   "size": 32343,
+   "source": "https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd/fwpLands/MapServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.wbl.geojson.gz",
+   "sha256": "96dcb119105fbecd5442bc24c28e467d086f41a75324682be912b215d0a5f607",
+   "size": 1050,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-MT.wsa.geojson.gz",
+   "sha256": "d55a328bd37e17baa0204598665aa72480c85951c8c27ee9b84cef703a99f55d",
+   "size": 24535,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.rma.geojson.gz",
+   "sha256": "0c9c4d278fd0d789599f0bbe9e34537baaaaf7bfeb1e29de351064166545aada",
+   "size": 645,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.rst.geojson.gz",
+   "sha256": "1cfc23361ecf376a88527749ab386b50bdf56587f8d4e2579be86245e5ab00fc",
+   "size": 11701,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.sgakg.geojson.gz",
+   "sha256": "811fbe4d0a8100513b0ab527d431193a50e36c7bc7dbb0e54305a86ba12e01ac",
+   "size": 11730,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.sgaki.geojson.gz",
+   "sha256": "d6b9af4d2e498722357727c7420a66c7d5cd05ffb1c84e550562019e6e5765e7",
+   "size": 1073,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.sgide.geojson.gz",
+   "sha256": "1663f5760a986d91d6dba798115b2e253d6ae790d5828eaf49db5ab864127919",
+   "size": 13676,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-ND.sgndd.geojson.gz",
+   "sha256": "6c71686ec72c4c99f6b5c7faaf2834f67e5d3178fd7c00f98a1eae963c4a074d",
+   "size": 3079,
+   "source": "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/State_Forest/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NE.rst.geojson.gz",
+   "sha256": "cfbfbe12e109e68bfc06a6ac9fbdaeb28abe6d3ff5acab1dfc5f47aa66e8de89",
+   "size": 210116,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NE.sgaki.geojson.gz",
+   "sha256": "ffe21acdfd0c33418098ad00fb0a795095032fc3a595655a71125f38a11f2ab8",
+   "size": 595,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NH.nhc.geojson.gz",
+   "sha256": "41f97b1b81328768ef5f565cf7084d477ac558cc52809a8c7c08fa4022736e86",
+   "size": 927936,
+   "source": "svc:https://nhgeodata.unh.edu/hosting/rest/services/Hosted/EC_Conservation/FeatureServer|conservation|public"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NH.sgnha.geojson.gz",
+   "sha256": "27c79406b0a15d19efedeccdbb46e9c5a17ef9a416ad52177496b50544dd7036",
+   "size": 940794,
+   "source": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/EC_Conservation/FeatureServer/6/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NH.sgnhc.geojson.gz",
+   "sha256": "8804d4f25ddac550ce211c50c0f9221cc81d861877976a5bd01144fb67a0deb3",
+   "size": 234777,
+   "source": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CSD_RecreationResources/FeatureServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NH.sgnhd.geojson.gz",
+   "sha256": "66d14ec0d461b9cf95b459a549c6922b266da4964a7a25574f062bfdc22dc725",
+   "size": 949530,
+   "source": "https://nhgeodata.unh.edu/nhgeodata/rest/services/EC/Conservation/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NJ.sgnja.geojson.gz",
+   "sha256": "78ec147ce09d20cbb4debdba02c1696fcf42418bc9cf01eb1deef35e95d6cae5",
+   "size": 29007,
+   "source": "https://mapsdep.nj.gov/arcgis/rest/services/Applications/DEP_NLT/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NM.hab.geojson.gz",
+   "sha256": "d8f3a9d377a8baf4a3ad9e99e7c2896fbea647da88b5b56ad6d43d83ae12005c",
+   "size": 2151,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.hma.geojson.gz",
+   "sha256": "1954b96ee1aa4cde1f060c51d0db0fe723692a7a535060eaeaa7cbf9c5d1a0c9",
+   "size": 667,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.nca.geojson.gz",
+   "sha256": "46616f02b2db3ea56353db85410085086783fdc7b1f9cc371c4ce131e50c6563",
+   "size": 9645,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.rma.geojson.gz",
+   "sha256": "6ad9950ebc3bed280515c5b208716bc876d9aec652f250f86cb182e5581f0be1",
+   "size": 5900,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.rst.geojson.gz",
+   "sha256": "aeaf249b5146890bc55e4e0b39a5072ed61d317be7fe759a9f3a653d6bf69800",
+   "size": 227488,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.sgakg.geojson.gz",
+   "sha256": "5a359eef4bb4288c28999e8f671e26e7b4684d47a7bb1b54b9f091d53d29233a",
+   "size": 227538,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NM.sgakh.geojson.gz",
+   "sha256": "f290e919d88a502731e3ebc5bcf8655a212a9b35bd081d1b9bc7492b8fe52541",
+   "size": 38703,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NM.wbl.geojson.gz",
+   "sha256": "b97474257f63542980d933a090fc5a1fe4fa7b4c89aeeb1435c7bd8887a83643",
+   "size": 11622,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NM.wsa.geojson.gz",
+   "sha256": "34b673d36d0160321a4ec34fbfb4d2ba093e1b04579c8d97ffdfea58b93ef5f1",
+   "size": 27852,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NV.hab.geojson.gz",
+   "sha256": "c48f5e8f38b8679773572a1fbed081150790b359ca4e9fed5f78d390566bfae7",
+   "size": 107685,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.hma.geojson.gz",
+   "sha256": "24569a7d237ef94c8781bd4f861ee1f252c5896b91d50cc52a5f647efac72256",
+   "size": 79344,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.nca.geojson.gz",
+   "sha256": "0e4a1133a7309c3911d251847f8f46e243f8fa225e22ed05ecdec1cc871906bb",
+   "size": 41026,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.rma.geojson.gz",
+   "sha256": "6a0de9b56d09ee1ca15b236572cb85b41d0ab442d2678bce50988791d78342dc",
+   "size": 12946,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.rst.geojson.gz",
+   "sha256": "941d0de71fe9490416f6d707085dc7f8cb24b664f30b2bdaaf21cb0b58e6e401",
+   "size": 179027,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgakg.geojson.gz",
+   "sha256": "9f987a993379a6e07c547789c2db8bd68aaadd402cd7bf9572b125243868d4ae",
+   "size": 179086,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NV.sgakh.geojson.gz",
+   "sha256": "7196bf205b036de55af12f882779d37c46c7a1df96fec7d2f8dc4da91b7ceb35",
+   "size": 74649,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgaki.geojson.gz",
+   "sha256": "288cb0c2974b92d3283c2d7fdad5363267010de80b4668b98df5fee59dcf36b7",
+   "size": 832,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NV.sgnvb.geojson.gz",
+   "sha256": "25de127516df665bda02c49a314c4ab77d28e537cd1cfc596afa2c4d71563ade",
+   "size": 84389,
+   "source": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NV.sgnvd.geojson.gz",
+   "sha256": "141a53b4373d6c89e1cb2ed3ba4d00e5b9f3e4d6482a094644933c4591bf95bf",
+   "size": 81910,
+   "source": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgnve.geojson.gz",
+   "sha256": "68eccfb3f0478719f1a53077fdfe7a47ddb07e665ba2249f6a89972ba100543c",
+   "size": 10214,
+   "source": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgnvf.geojson.gz",
+   "sha256": "95e978451e3851663c07d9dd813e10fb20098eef550d040075ae11fd1a168e8b",
+   "size": 16149,
+   "source": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_National_Landscape_Conservation_System/BLM_NV_National_Monument_National_Conservation_Area/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgnvh.geojson.gz",
+   "sha256": "bc4f2bce540081638df94fe4d8c53ac1e3dfa0e531d83fab20ca21e103aee9ae",
+   "size": 74636,
+   "source": "https://gis.blm.gov/natl/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.sgnvi.geojson.gz",
+   "sha256": "6582064f3ab5b16505c059b86224548b84e9cee46324f00684db97e8f2522d6d",
+   "size": 63515,
+   "source": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_Wild_Horse_Burro/BLM_NV_Wild_Horse_and_Burro_Herd_Management_Areas/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-NV.sgnvj.geojson.gz",
+   "sha256": "ba340859f9372bbee82d95153559aa3f8f1281226cec215e29c72fa849846570",
+   "size": 12857,
+   "source": "https://www.ndow.org/blog/gis-data/"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NV.wbl.geojson.gz",
+   "sha256": "424d857a9f0cf9c64597684b219edf2fbd50afbbbb4e8352e542883856b6dfc1",
+   "size": 82079,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-NV.wsa.geojson.gz",
+   "sha256": "588d304103fb1d86d91d50cf5ab18f90369039a2304696cc5caa33de4456b04e",
+   "size": 69783,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NY.sgnyc.geojson.gz",
+   "sha256": "26deedfbb94bdc7ec202e5ad9bf6f1590c8ffcc5fa3acda53329a383313f218d",
+   "size": 7261,
+   "source": "https://apa.ny.gov/planning/gis/downloads.html"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-NY.sgnyd.geojson.gz",
+   "sha256": "1afea3db770c3300ee478094c93f5512ad0df5a6ff0f0dc06330cb6a4d8ac77e",
+   "size": 8611,
+   "source": "https://data.gis.ny.gov/datasets/nysdec::catskill-park-boundary"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OH.sgide.geojson.gz",
+   "sha256": "412f0c2d7927f5260e1f3d454febb9263d4ce66818d2d890aff0550ba150ed8a",
+   "size": 29460,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OH.sgohf.geojson.gz",
+   "sha256": "3de921c3803f7a48931b434f233f293bb6336ee4c66d9ceab13d609789a4a8c9",
+   "size": 180150,
+   "source": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_External/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OH.sgohg.geojson.gz",
+   "sha256": "63e8badc66031cb441d53ab7f670a6f4d193933e341ac894dcb7a53e53dbd813",
+   "size": 126769,
+   "source": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/Ohio_Conservation_Lands/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OK.rst.geojson.gz",
+   "sha256": "fdc8214c9fcef5ad3e14d49a9d80fda5c7fa1cbe6d70fc151d7e9cbc5f7de60d",
+   "size": 749,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OK.sgaki.geojson.gz",
+   "sha256": "1e2c928c223f50c3565cbadab8b0b01a64a4c3e703a6411f20d183d32881ed6c",
+   "size": 926,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OK.sgide.geojson.gz",
+   "sha256": "b2db3238ccad44d9b173ae384a07f0818df454f8bebcabb18ef38ab4cff0f235",
+   "size": 81884,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OR.hab.geojson.gz",
+   "sha256": "c045afbf988ea7872b66e8266daea18c24e2da3cfe41b5e0148094dbd7d837f7",
+   "size": 28953,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.hma.geojson.gz",
+   "sha256": "c55d46392b4aeded288cfaa6064c5ea3ddedacd81fec37dbd75d542497ddb63c",
+   "size": 19570,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.nca.geojson.gz",
+   "sha256": "efdc144a4c0134087370331157a1426d0cb25ad4f5eb04e34acb4bbf97e78122",
+   "size": 9318,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OR.osp.geojson.gz",
+   "sha256": "f1a8aacf414969e284f5eb3241a51b51afecb7d5df62e631f4377013e12c47f3",
+   "size": 45763,
+   "source": "svc:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer|."
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.rma.geojson.gz",
+   "sha256": "4fcabec14a662f69db8bd1eb67b2c323354568191c2f6fa5cc420ce2b0a362ac",
+   "size": 19931,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.rst.geojson.gz",
+   "sha256": "9d4718cf4e62801f53bf0999aa91fc436826b64e11f832a014eb69d07000c594",
+   "size": 379149,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.sgakg.geojson.gz",
+   "sha256": "2020168e14628ff6066d77c26b7b44744e7731319fbda2a0884179519d046072",
+   "size": 379159,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OR.sgakh.geojson.gz",
+   "sha256": "b2307d381bec5cd1f395741703eca0604b1aa6fe6a2d45e035f2110dc84db8b0",
+   "size": 76591,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.sgide.geojson.gz",
+   "sha256": "8888f3b1ae5b37347e7a881b823fbe2ecdfcabfee21d56a71f23ebc1597b6d2b",
+   "size": 21773,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.sgora.geojson.gz",
+   "sha256": "a81ab74eae65750e63dd43dfe8587d5dc0e3a000ab2c3629da58af570d996261",
+   "size": 54299,
+   "source": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OR.sgore.geojson.gz",
+   "sha256": "d5cd3ad6f360143b71ade38f75ec69d109e09136f601c36bbce77532a9a1e83a",
+   "size": 438571,
+   "source": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-OR.sgorf.geojson.gz",
+   "sha256": "8f362c66d5c159b402598914195c16c6316e18ca68aa46c86542006674f960ac",
+   "size": 321808,
+   "source": "https://gis.blm.gov/orarcgis/rest/services/Recreation/BLM_OR_Recreation_Management_Areas/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.sgorg.geojson.gz",
+   "sha256": "1b2326873505955f960b9b79804e00422fdf4a4be0dbd9bd4cab1cd99b862c05",
+   "size": 45756,
+   "source": "https://gis.blm.gov/orarcgis/rest/services/Administrative/BLM_OR_Wild_and_Scenic_River_Corridor/MapServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-OR.wbl.geojson.gz",
+   "sha256": "69b2dd6b1fb68ee11b4d070355537cf58c0b9033818b0343f8f730adf2d154de",
+   "size": 13310,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-OR.wsa.geojson.gz",
+   "sha256": "c7d65e3df97896bc68871a3554330cdf894f94d70b99a174e112dd9a028cafaf",
+   "size": 73668,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-PA.sgpaa.geojson.gz",
+   "sha256": "cf457f2199754ac4463241b99730574169d32b7e5a0c022f87500d26940c69fe",
+   "size": 44734,
+   "source": "https://www.gis.dcnr.pa.gov/agsprod/rest/services/Parks/State_Parks/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-PA.sgpab.geojson.gz",
+   "sha256": "8bc5bb063436c75320c11554b1ec2add999d2dfe13dfed1fc90426e0f250fa13",
+   "size": 46150,
+   "source": "https://conservationexplorer.dcnr.pa.gov/arcgis/rest/services/PA_Public/State_Parks/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-PA.sgpad.geojson.gz",
+   "sha256": "03854f1c365d651a9f67754873a09bfacba45f0224ff254be70617697cc18e95",
+   "size": 4251,
+   "source": "https://gis.dcnr.pa.gov/agsprod/rest/services/StateParks/BSP_StateParksNaturalAreas/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-PA.sgpae.geojson.gz",
+   "sha256": "98dfc281f620374b3413091c7e89a91c9580de99e0986b029af240787dcd5fbe",
+   "size": 137319,
+   "source": "https://www.gis.dcnr.pa.gov/agsprod/rest/services/BOF/State_Forests/MapServer/4/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-RI.sgria.geojson.gz",
+   "sha256": "d660d839de60cd0cfff19042aec4a4ccce5a883872c7e936295b549f388d006c",
+   "size": 111616,
+   "source": "https://risegis.ri.gov/hosting/rest/services/RIDEM/State_Conservation_Land/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-RI.sgric.geojson.gz",
+   "sha256": "1ca754c2b7f9839ebd7d594cd34537f51a9ebbe8cf7ae308c8cfc4e507fd1eea",
+   "size": 111805,
+   "source": "https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.rma.geojson.gz",
+   "sha256": "1216e3423799305d5b16d38703b3b55dfc4765b2b93c811edf7341221ba8c0d7",
+   "size": 927,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.rst.geojson.gz",
+   "sha256": "d7d3d021dca74fe10eefb766dd1cee78b21bf8ff0bf26730d2b0f42f94c48640",
+   "size": 294946,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.sgakg.geojson.gz",
+   "sha256": "e3f3d6945dd5463575e9e3f6e9f7a061af800a8dc05998cd9557707d2b8b10d2",
+   "size": 294984,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.sgakh.geojson.gz",
+   "sha256": "ba589c336dfb4dfce213ae51b1832fc5c67d2e8bd51975ace45ef76a8eaa35ea",
+   "size": 970,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.sgide.geojson.gz",
+   "sha256": "be11788269545dff0bddf2a5128361fbfe4aa31c5c689185608b07bbf17c7b1f",
+   "size": 12036,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.sgsda.geojson.gz",
+   "sha256": "91e620ec57ed3e520dfe6fc4deb8cb1d743aa03934e6920c4d2fa6e94298b567",
+   "size": 18300,
+   "source": "https://utility.arcgis.com/usrsvcs/servers/4787d99dcb1f4728b33f89a9eb9ae03e/rest/services/OpenData/SouthDakota_ParksAndRecreationAreas/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-SD.sgsdb.geojson.gz",
+   "sha256": "00d2c287a8144058c0f3570bb0cbc3c08553b277c9c7672dc678f5a91c0ca70f",
+   "size": 18330,
+   "source": "https://utility.arcgis.com/usrsvcs/servers/0a01764b6c3b4d13b9af23df1610214b/rest/services/OpenData/SouthDakota_GFPManagedLands/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TN.sgide.geojson.gz",
+   "sha256": "0a1f4986fbba5a330ee9dbe305fa90f24a67afd538cebc6e48966bfa8e9534b8",
+   "size": 37715,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-TN.sgtni.geojson.gz",
+   "sha256": "89fbe510aee2f7f1b86decf1a53ae7ae93cfca72f93b213159d3ad6c1eb07fb7",
+   "size": 217790,
+   "source": "https://tnmap.tn.gov/arcgis/rest/services/ENVIRONMENTAL/TWRA/MapServer/3/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-TX.hab.geojson.gz",
+   "sha256": "505e178d882b126332cb45b09a29a9776fa14474ddea0157a2eda6bb4773aa25",
+   "size": 941,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.hma.geojson.gz",
+   "sha256": "032ee2c41f8ad2f20de9a91c37a3b15859bfe2d946da538b13c5afce57201cd5",
+   "size": 668,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-TX.nca.geojson.gz",
+   "sha256": "f71cae24f3d91992a3627f6a237e6c4544807bf0f08c4534d1e324274b970333",
+   "size": 3747,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.rma.geojson.gz",
+   "sha256": "280fdd8bc75ff76630aa3d97d2cf0c1c512ab7dd847bbc613df62977f4903dd5",
+   "size": 3743,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.rst.geojson.gz",
+   "sha256": "c6406081e9188683bb7404ec6143a850dfd57e79500cf6615545710829a7b40b",
+   "size": 202099,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.sgide.geojson.gz",
+   "sha256": "724424fb2abfe53713867c3693b689ac08f16dd78e223869d194c0c3ccb8cfdb",
+   "size": 176665,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-TX.sgtxb.geojson.gz",
+   "sha256": "d64f641cfa011ee7cc896e74c31f0f1d6068e7f80098b6d67ebad26f3b7ff46b",
+   "size": 82870,
+   "source": "https://tpwd.texas.gov/arcgis/rest/services/Wildlife/TPWD_PublicHuntLocatorMap/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.wbl.geojson.gz",
+   "sha256": "399a5a29b20e3c8df8984c705b70ef72289c258f84ad996002884d9945c9c622",
+   "size": 2453,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-TX.wsa.geojson.gz",
+   "sha256": "4b017efbf69746811f8910906ce6672f07ba0f86f3bbb62b39d51549cb9d5cb1",
+   "size": 4727,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-UT.hab.geojson.gz",
+   "sha256": "d98e3cc38712688faeb41958f1110efb97ebf8f69649e6ae6f7c5733f1570ce7",
+   "size": 32962,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.hma.geojson.gz",
+   "sha256": "36e7a91e45ea2b90c7e5ed37b24c0e7f730e242cf4678cc26b4d60990d1616c6",
+   "size": 24955,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.nca.geojson.gz",
+   "sha256": "566aa89eba8941431f744526ea58f45c7ef0a960fde1b17935e5b4ef7a9badf9",
+   "size": 18131,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.rma.geojson.gz",
+   "sha256": "3bd25bcb3f57d11050507eed2d48feebfe5759652689712713feab540c3bb6b9",
+   "size": 10417,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.rst.geojson.gz",
+   "sha256": "ce12f0fc768e6d98c1c9c896503cb770872927efa0116e952bdc6bb08b06fc6f",
+   "size": 323825,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.sgakg.geojson.gz",
+   "sha256": "a1c5076baa29e0d408532d7f18b0d1de66f503a4eea77b50d3eb989fff9d49ca",
+   "size": 323875,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-UT.sgakh.geojson.gz",
+   "sha256": "71a3c6c087b779d4dc0d38fa2ae7cc6f80873c221fcd89580839f22774918906",
+   "size": 66171,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.sgaki.geojson.gz",
+   "sha256": "02eec3789c22a09af43cb268439c0684dad7af4a75438aa51cd0b48a10640748",
+   "size": 574,
+   "source": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.sgutd.geojson.gz",
+   "sha256": "749b90554fc5a3d349e66bfe63e9bc8de2ed3d68a5781aba2b44c50281eaacd4",
+   "size": 8725,
+   "source": "https://gis.blm.gov/utarcgis/rest/services/Recreation/BLM_UT_RecAreas/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-UT.wbl.geojson.gz",
+   "sha256": "5ec4bc0fb7c485abdbeb02627ec65e64af3819c843008740f763975dae8e749b",
+   "size": 33379,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-UT.wsa.geojson.gz",
+   "sha256": "5a00fab548ba61e7414cbeceae03565f1444c54fe0e2ef591ad97faf35818f14",
+   "size": 92523,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-VA.sgvag.geojson.gz",
+   "sha256": "9b7195c8c78edeb14f30a53f2ec4673890b6755d292c59b4c0c3a347a227d28e",
+   "size": 37007,
+   "source": "https://services.dwr.virginia.gov/arcgis/rest/services/HUB_Layers/DWR_WMA_Boundaries/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-VA.sgvah.geojson.gz",
+   "sha256": "3c21880e08b9222a9b04bf1ae2965e3b53e449037f0272fa40a7ec8e1c793113",
+   "size": 381819,
+   "source": "https://vcris.dhr.virginia.gov/arcgis/rest/services/dhr/dhr_public/MapServer/3/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-VT.sgvta.geojson.gz",
+   "sha256": "8e303cac6239bbfee68fdbb72655160fec5dc8465a0ecb730ac7a347b8491e25",
+   "size": 101019,
+   "source": "https://anrmaps.vermont.gov/arcgis/rest/services/Open_Data/OPENDATA_ANR_CADASTRAL_SP_NOCACHE_v2/MapServer/38/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-VT.vta.geojson.gz",
+   "sha256": "45c3d2c850eb89a748526a81898ec01f996031cbabda58be187ed912957921fb",
+   "size": 11615,
+   "source": "svc:https://anrmaps.vermont.gov/arcgis/rest/services/Open_Data/OPENDATA_ANR_CADASTRAL_SP_NOCACHE_v2/MapServer|unit"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.nca.geojson.gz",
+   "sha256": "6cc6a93eb5eb224d1e74dbcb498301cc6635997823580943751cf8fcf7ac03a3",
+   "size": 843,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.rma.geojson.gz",
+   "sha256": "a9ebcffa4394eb7c4b55aef7e3ef9ac36cbc53012341ca097a1199f9fc4a1559",
+   "size": 1753,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.rst.geojson.gz",
+   "sha256": "159810bfb4ed8d88740b2c7282c18f44fa145d5f0b551db9018ac71a9e8d4733",
+   "size": 21926,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.sgakg.geojson.gz",
+   "sha256": "a6bb2b8e945edbcc8207a47308dc717dd92dba9adb87e4333e9be882d54268ab",
+   "size": 21922,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-WA.sgakh.geojson.gz",
+   "sha256": "3889a5a57ffb42aef1ff4af91e2598db78c9249a1ae069b4f76d779cdedfef35",
+   "size": 9220,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.sgide.geojson.gz",
+   "sha256": "75cffc556d448c054e9e2a8324173bcbfe97dd42c0d5c24628c44d39199cee52",
+   "size": 35988,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "US-WA.sgorf.geojson.gz",
+   "sha256": "ed33237bc7251319049a5de0cb8cd8998f0ce0173ba1a2c7fcac142d3f85a905",
+   "size": 17593,
+   "source": "https://gis.blm.gov/orarcgis/rest/services/Recreation/BLM_OR_Recreation_Management_Areas/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.sgwab.geojson.gz",
+   "sha256": "fb96f598e304c50e495b54c78c5ca55842245ad79fd153e0398e3f13f9b577d6",
+   "size": 195993,
+   "source": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/ManagedPlaces/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-WA.sgwac.geojson.gz",
+   "sha256": "34a56be884229fa3c6bc2cde62d559a738a46b3a2805f27997a337e99949135a",
+   "size": 833170,
+   "source": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/6/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-WA.sgwad.geojson.gz",
+   "sha256": "82a269787a823113751a3e9edfad10607bb7588b2d5346c68e271067bbbe65d6",
+   "size": 202495,
+   "source": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Major_Public_Lands_NonDNR/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.sgwaf.geojson.gz",
+   "sha256": "7ee1e145f8dbbe18e227add1ec78157593fe286d5f0ace06b1363b6c56e66b31",
+   "size": 80377,
+   "source": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/FeatureServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.sgwag.geojson.gz",
+   "sha256": "e6cf23cb4563a89113ce9db989bfbd1afe6ec6fe46c0e3c6fd97acec20cebc2b",
+   "size": 85621,
+   "source": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/FeatureServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.wbl.geojson.gz",
+   "sha256": "71d880a41786bcd83633de3fffed5da5c0cbfd438b0c944fc36cfff7e77ea7fc",
+   "size": 678,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|^(?!.*study).*wilderness"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WA.wdw.geojson.gz",
+   "sha256": "3148f38e15a17abf520e0b3a0bf5a80df65a1ca5c29e2299103d7e9585db85cb",
+   "size": 77080,
+   "source": "svc:https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/WildlifeAreas/MapServer|wildlife"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-WA.wsa.geojson.gz",
+   "sha256": "b3997413fc9c29de67c04c7776a72218f234829439d35da17f97dccb47052228",
+   "size": 816,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwia.geojson.gz",
+   "sha256": "76d73d8c2da7bddb56ac47c90f0c30a2e2e3afe6a1d02f3f0ee9d200ee706f2c",
+   "size": 549625,
+   "source": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_AGOL_STAGING_WTM_Ext/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwib.geojson.gz",
+   "sha256": "3bdd1d04678c006218e77e3443233cf79e0c3b72e2914b9effb02c3f68bed0eb",
+   "size": 131347,
+   "source": "https://dnrmaps.wi.gov/arcgis2/rest/services/PR_Recreation/PR_WSPS_Property_Info_WTM_Ext/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwic.geojson.gz",
+   "sha256": "4d5e9fc9d12cdc15e951f368677e08e6ecb34ff839b4c51078d239ab59ad5479",
+   "size": 137534,
+   "source": "https://dnrmaps.wi.gov/arcgis/rest/services/ER_Biotics/ER_Biotics_WGS84_Managed_Lands/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwid.geojson.gz",
+   "sha256": "721e7ec0e29350ba5a5d5501e6626ac45e62f5ad84e8ba852ab29db892a4da1a",
+   "size": 3896057,
+   "source": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_AGOL_STAGING_WTM_Ext/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwie.geojson.gz",
+   "sha256": "4fc7564711ab5f01e25d6c754fb35023c1257cb087c30b7414da308d6735e785",
+   "size": 169827,
+   "source": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_DNR_PUBLIC_LAND_WTM_Ext/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.sgwif.geojson.gz",
+   "sha256": "4ee288b83c3fecd6f58168d7eb487d2eb68910fb498e9ad4c5e227655681c261",
+   "size": 147761,
+   "source": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/ER_DNR_NA_StateNaturalAreas_WTM/MapServer/2/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WI.wid.geojson.gz",
+   "sha256": "e3aa0217a84d9cdd4a8b3a68d4f63cf9219e605a5351c2da6ee1cd8f43189f33",
+   "size": 498213,
+   "source": "svc:https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_AGOL_STAGING_WTM_Ext/MapServer|propert"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WV.sgide.geojson.gz",
+   "sha256": "22947b5f6914e0599796d6137177fa96b128332771e296e1432e233a6f33c150",
+   "size": 32995,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WV.sgwvc.geojson.gz",
+   "sha256": "b226f5346e4d904037db2bb17498e9aebf19d08cc03c5505645c348c4f0b2074",
+   "size": 11242,
+   "source": "https://gis.transportation.wv.gov/arcgis/rest/services/Boundaries/MapServer/10/query"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "US-WY.hab.geojson.gz",
+   "sha256": "4e935beebee1a35ce403f957b0ada83d5ec6688eba7c97aeb0a63f27b964cc9d",
+   "size": 24670,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.hma.geojson.gz",
+   "sha256": "112a48b6eec9867ec584b508dcd242767a43ac5fc625ea04f55719dfb53bec45",
+   "size": 13473,
+   "source": "https://gis.blm.gov/arcgis/rest/services/range/BLM_Natl_WHB/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.rma.geojson.gz",
+   "sha256": "98ad5d602b008c6f426d765db16f3a2e7a0e110df47b12bc487a7b3231db427c",
+   "size": 1238,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation/MapServer/9/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.rst.geojson.gz",
+   "sha256": "40430840b28ea3d8a5bfdd6a3a4e96e8ed7141806485ff7137784066610b8703",
+   "size": 941420,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.sgakg.geojson.gz",
+   "sha256": "6b70ee4c64f30479c9a7b07e42c80dadfab47ebaa72bce0a9f7e31660e0d943b",
+   "size": 941567,
+   "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_poly/MapServer/1/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.sgakh.geojson.gz",
+   "sha256": "1efaa295364299a97a18d46e9b53372281722eac8853ccbc40977325e204574c",
+   "size": 45004,
+   "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_ACEC/MapServer/0/query"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "US-WY.wsa.geojson.gz",
+   "sha256": "0eb07984e7fa60618a3b803deadc5daa066a990997a38ac907e029ec8c87cf62",
+   "size": 21295,
+   "source": "svc:https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer|study"
+  },
+  {
+   "count": 358,
+   "date": "2026-11-09",
+   "name": "US_ID_fishing_boating_access",
+   "sha256": "169d57534cbecb2b5e451ec8101840d6360662c7b4b5d37a3d2da7c1a0a71fe6",
+   "size": 243979,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 395,
+   "date": "2026-11-09",
+   "name": "US_ND_wildlife_management_areas",
+   "sha256": "40520078f9d9f80259c5b4db80fac98088a42ceb5546440656b3b0790519411f",
+   "size": 3450417,
+   "source": "https://www.gis.nd.gov/data"
+  },
+  {
+   "count": 266,
+   "date": "2026-11-09",
+   "name": "US_UT_wmas_wfl1",
+   "sha256": "d5687d199e7d2a9f55ddf5fd73a2563dd8f6b010850d6952d684494dbc85a804",
+   "size": 1066834,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 3478,
+   "date": "2026-11-06",
+   "name": "US_blm_natl_recreation_site_polygons.zip",
+   "sha256": "4dc98028c600cf0ac798da172b056841cbf2b6218d8c43736fc888c8e1bb8141",
+   "size": 16569122,
+   "source": "https://www.blm.gov/services/geospatial/GISData"
+  },
+  {
+   "count": 442,
+   "date": "2026-11-06",
+   "name": "US_nps_boundary.gdb.zip",
+   "sha256": "867087f9e13c07b4d07f630638bbd45e56f60db72bf339c20a1fce16705bb485",
+   "size": 12798555,
+   "source": "https://irma.nps.gov/DataStore/Reference/Profile/2319366"
+  },
+  {
+   "count": 105,
+   "date": "2026-11-09",
+   "name": "US_public_wma_boundaries",
+   "sha256": "abcba64a8faeda46f0c5e1f1a9092cc56f115e8f974a959b6e296e654c1cc698",
+   "size": 14816069,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 1051,
+   "date": "2026-11-06",
+   "name": "US_wild_scenic_river_segments.zip",
+   "sha256": "5220e3a519cc6b659e30403c452634b684d5083af2f72325719cb2ad650b0078",
+   "size": 19191028,
+   "source": "https://www.rivers.gov/maps-graphics"
+  },
+  {
+   "count": 47,
+   "date": "2026-11-10",
+   "name": "UT_state_parks_all.geojson",
+   "sha256": "7544710f1dae6b54616001e88437c4dc902999f523a35f85e694a712e83076d1",
+   "size": 288461,
+   "source": "https://gis.utah.gov/documentation/sgid/"
+  },
+  {
+   "date": "2026-11-10",
+   "name": "W-AS.h172.301500",
+   "sha256": "6c9bd21c65324d26d01701942b8f26ed2e09418686d4a03a04f8bc4c986bd820",
+   "size": 81530669,
+   "source": "https://iris.fws.gov/APPS/ServCat/DownloadFile/301500?Reference=194090"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "W-PF.h210-PGEM-AMP-TeFenua.geojson",
+   "sha256": "aca84e4f49a1edf705b4670fc239839b94a9ff81de0cfd0dbe6790a783606f86",
+   "size": 121164,
+   "source": "https://www.tefenua.data.gov.pf/datasets/ef2bdc8e55f049318a3888f8134349b0_0/about"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-FL-sgflb-florida-state-forests.geojson",
+   "sha256": "f59662ae6bf2b27539595f57d166a6a88ab1562e827860114f12a27cc2fba079",
+   "size": 10163230,
+   "source": "https://geodata.fdacs.gov/maps/florida-state-forests-"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-FL-sgfld-srwmd-page1.geojson+hand-US-FL-sgfld-srwmd-page2.geojson",
+   "sha256": "d4e5e07cc14177f247d31c8ebf9e264305ad57ad266e79990a3805ef01de62ee",
+   "size": 3859311,
+   "source": "https://services1.arcgis.com/59dBAbzYnRk8johU/arcgis/rest/services/SRWMD_LM_Ownership/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-FL-sgfle-sjrwmd-areas.geojson",
+   "sha256": "3e78647014881e28b8a76bc4e9652694e0212206c4a71dfaa639734e46b16cb1",
+   "size": 2508523,
+   "source": "https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/SJRWMD_Management_Area_viewLayer/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-ME-eco-reserves.geojson",
+   "sha256": "ee012d4dedd83d2862ae82b52c69050c0c3a689fa51c6eb622005144b082255c",
+   "size": 1403770,
+   "source": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_Eco_Reserves/FeatureServer/0"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-MI-dnr-public-forest-inventory.geojson",
+   "sha256": "4f1c3bb6f1161b00f538f7b4cffdfe30f7adcd0f6bf7c0fa8ccd2dc18bb694be",
+   "size": 36098485,
+   "source": "Michigan DNR Forest Inventory compartments (a person's download); FMU key: michigandnr.com stumpage price reports"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-NY-adirondack-park-boundary.geojson",
+   "sha256": "72040ee86e7b58fae615fcc3b29860b8bd78f67320efdc339c7a44fc55c60c9b",
+   "size": 223008,
+   "source": "https://apa.ny.gov/planning/gis/downloads.html"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-NY-catskill-park-boundary.geojson",
+   "sha256": "78954b0e96baf3bf277c739c68eb5c251f3413868f4bbbbbb346f26bbb895f83",
+   "size": 99763,
+   "source": "https://data.gis.ny.gov/datasets/nysdec::catskill-park-boundary"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "hand-US-usace-recreation-areas.geojson",
+   "sha256": "ee7aa8659d5a329a410835ba5e8f9a039cf97f414ca08ea9aca679e99388aba8",
+   "size": 10617604,
+   "source": "https://geospatial-usace.opendata.arcgis.com/datasets/e314790ee1bb4eec982f0b669accb6fc_0"
+  },
+  {
+   "count": 116,
+   "date": "2026-11-09",
+   "name": "query (1).json",
+   "sha256": "3dd338dd5d91cc1e56305c34d3c3141e03c7c954847979bebfef2ddf3b63dbe5",
+   "size": 2994965,
+   "source": "https://tpwd.texas.gov/gis/data/baselayers/state-park-boundaries-zip/view"
+  },
+  {
+   "count": 346,
+   "date": "2026-11-09",
+   "name": "query (17).json",
+   "sha256": "e681be5990d507ef16ed7904212cd3dd2fedea87c1d3e9c616a5bee81182b992",
+   "size": 1767724,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 16,
+   "date": "2026-11-09",
+   "name": "query (21).json",
+   "sha256": "56e5bc502b2fd033c0115670aa5963c957a63080812005bc3f3cda89f66e3310",
+   "size": 2925,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 56,
+   "date": "2026-11-09",
+   "name": "query (24).json",
+   "sha256": "d806773ff5c68c1291735d29430a238dbf6a00cd8a524623968d4853b1739021",
+   "size": 27018,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 129,
+   "date": "2026-11-09",
+   "name": "query (25).json",
+   "sha256": "3dbb903effa70b3e6c84785ecdc939f29735dab15ed65843ba533b6974fe5da6",
+   "size": 100803,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "count": 33,
+   "date": "2026-11-09",
+   "name": "query (27).json",
+   "sha256": "9911903006f5c0a20dfd9c1ae949db8893ffe59925dab7216e0a70865d485a15",
+   "size": 8521,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "date": "2026-11-09",
+   "name": "query (5).json",
+   "sha256": "948367aa616fedee4fa7f6469415b68cb9bf214c67effe3436867c5fa1657ea9",
+   "size": 123328,
+   "source": "https://www.ndow.org/blog/gis-data/"
+  },
+  {
+   "date": "2026-11-09",
+   "name": "query (7).json",
+   "sha256": "0ebe5f1bafed937078ad56cdc48dbdff7848330a3c94388ecc5a33e29b07c262",
+   "size": 4960959,
+   "source": "https://cpw.state.co.us/maps-and-gis"
+  },
+  {
+   "count": 183,
+   "date": "2026-11-09",
+   "name": "query.json",
+   "sha256": "bf6249360d77127189721139b8105c34fc9bff3c6ebc062363499f0fe9ecea91",
+   "size": 10944176,
+   "source": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004"
+  },
+  {
+   "date": "2026-11-11",
+   "name": "sgflf-full-esri.json.gz",
+   "sha256": "ba40c35939423238434b89e2adc094cc7160985c0fccfee004a169c06e27aa02",
+   "size": 5141175,
+   "source": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0"
+  }
+ ],
+ "format": 1
+}

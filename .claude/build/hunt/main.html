@@ -1,0 +1,212 @@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="kpc-hunt.css?v=20261119c"><link rel="stylesheet" href="kpc-ft8.css?v=20261118b">
+@@HEADER@@
+<main id="hl" data-keep-light data-theme="lodge">
+<nav class="hl-ptabs mem-only" aria-label="Hunters Lounge pages"><a href="kpc-hunt.html" data-pt="lounge">🎯 SPOTS &amp; LOG</a><a href="kpc-hunt-need.html" data-pt="need">📋 PARKS I NEED</a><a href="kpc-top50.html" data-pt="top50">🏆 TOP 50</a><a href="kpc-hunt-cat.html" data-pt="cat">📻 CAT &amp; QRZ</a></nav>
+<div id="hlApp">
+<div class="hl-far" id="hlFar" hidden><span class="hl-far-k">FAR AWAY NEW ONES</span><div class="hl-far-run"><div class="hl-far-track" id="hlFarT"></div></div></div>
+
+<section class="hl-hero"><div class="hl-embers" aria-hidden="true"><i style="--x:8%;--d:0s;--t:7s"></i><i style="--x:17%;--d:2.1s;--t:9s"></i><i style="--x:29%;--d:4s;--t:8s"></i><i style="--x:41%;--d:1.2s;--t:10s"></i><i style="--x:53%;--d:3.3s;--t:7.5s"></i><i style="--x:64%;--d:0.6s;--t:9.5s"></i><i style="--x:76%;--d:2.7s;--t:8s"></i><i style="--x:88%;--d:4.4s;--t:10s"></i><i style="--x:94%;--d:1.8s;--t:7s"></i></div><div class="hl-in">
+<p class="hl-eyebrow">KPC HUNTERS LOUNGE • POTA • WWFF • SOTA</p>
+<h1><span class="hl-vip mem-only">VIP </span>HUNTERS <span>LOUNGE</span></h1>
+<p class="hl-copy">Live POTA, WWFF, SOTA, DX and special-event spots, all on one screen. Filter by program, band, mode and how far away they are, watch the parks bar roll by, and set an alert so you know the moment something you want comes on the air.</p>
+<div class="hl-stats">
+ <div><b id="hsLive">–</b><span>SPOTS ON THE AIR</span></div>
+ <div class="g"><b id="hsNew">–</b><span>NEW TO YOU</span></div>
+ <div class="clk"><b id="hsUtc">--:--</b><span id="hsUtcL">UTC</span></div>
+ <div><b id="hsAge">–</b><span>NEXT CHECK</span></div>
+</div>
+<div class="hl-acts"><span class="hl-vipb mem-only" title="KPC members VIP Lounge">⭐ VIP</span><button type="button" class="hl-btn ghost" data-hxradio title="Connect your radio by its USB cable (CAT): tune on a spot tap, meters, bands, more">📻 RADIO</button><a class="hl-btn gold mem-only" href="#hPota">⭐ GET MY PARKS FROM POTA</a><a class="hl-btn gold pub-only" href="#hlSetup">📄 LOAD MY WORKED PARKS</a><a class="hl-btn ghost mem-only" href="kpc-hunt-need.html">🎯 PARKS I NEED</a><a class="hl-btn ghost mem-only" href="kpc-top50.html">🏆 TOP 50 BY STATE</a></div>
+<div class="hl-theme" role="group" aria-label="Look">LOOK: <button type="button" class="hl-chip" data-theme-pick="lodge">🔥 CABIN LODGE</button><button type="button" class="hl-chip" data-theme-pick="night">🌌 NIGHT SKY</button><button type="button" class="hl-chip" data-theme-pick="dark">🌑 DARK + GHOST FLAMES</button></div>
+</div></section>
+
+<section class="hl-tick" id="hlTick" aria-live="polite">
+ <div class="hl-tick-k"><span class="dot"></span>NEW TO YOU</div>
+ <button type="button" class="hl-na" id="hlNa" aria-label="Map of new parks on the air (tap to enlarge)"><svg viewBox="0 0 480 305" id="hlNaSvg" aria-hidden="true"></svg><span class="hl-na-cap">Blinking green = new to you in your range · blue = new but far · gray = other spots · gold ring = home. Tap to close.</span></button>
+ <div class="hl-mycall" id="hlMyCall" hidden></div><div class="hl-tick-run"><div class="hl-tick-track" id="hlTickT"><span class="hl-wait">Waiting for a park that's new to you…</span></div></div>
+ <button type="button" class="hl-bell" id="hlFlame" aria-pressed="true" title="What happens on screen when a new park comes on: flames, fireworks or nothing (tap to change)">🔥 FLAMES</button><button type="button" class="hl-bell" id="hlFlameW" aria-pressed="false" title="Where the flames go off">🌎<span class="t"> N. AMERICA</span></button><button type="button" class="hl-bell" id="hlBell" aria-pressed="false" title="Alert me">🔕 ALERT OFF</button><button type="button" class="hl-bell hl-bellf" id="hlBellF" title="Choose which new parks make the alert sound">⚙<span class="t"> ALERT FOR…</span><span class="n"></span></button><button type="button" class="hl-bell" id="hlBan" aria-pressed="true" title="Turn the scrolling new-parks bar on or off">🎞<span class="t"> PARKS BAR ON</span></button><button type="button" class="hl-bell hl-bellf" id="hlBanF" title="Choose which new parks roll across the parks bar">⚙<span class="t"> BAR FOR…</span><span class="n"></span></button><button type="button" class="hl-bell" id="hlCxBan" aria-pressed="true" title="Turn the scrolling conditions bar (sun, weather, WSPR) on or off">📡<span class="t"> CONDITIONS ON</span></button>
+</section>
+<div class="hl-cx" id="hlCx" aria-label="Solar, weather and band conditions"><span class="hl-cx-k" id="hlCxK">📡 CONDITIONS</span><div class="hl-cx-run"><div class="hl-cx-track" id="hlCxT"><span>Checking the sun, your weather and WSPR reports near you…</span></div></div><button type="button" class="hl-cx-b" id="hlCxLoc" title="Use my location for the weather and band reports">📍 MY SPOT</button></div>
+
+<div class="hl-split">
+<section class="hl-dk" id="hlDk" aria-label="My hunting log">
+ <div class="dk-hd"><b>📒 MY LOG</b><button type="button" class="dk-back" id="dkBack">↑ BACK TO SPOTS</button><span id="dkN"></span><input type="search" id="dkQ" placeholder="Search my log…" aria-label="Search my log"><a href="#lgModal" class="dk-files" title="Download for QRZ, backups, restore">⬇ FILES</a></div>
+ <div class="dk-list" id="dkList"></div>
+ <div class="dk-mapslot" id="dkMapSlot"></div>
+ <form class="dk-dock" id="dkForm" autocomplete="off">
+  <div class="dk-fx" aria-hidden="true"><i style="--x:6%;--d:0s;--s:1"></i><i style="--x:18%;--d:1.3s;--s:1.3"></i><i style="--x:31%;--d:.6s;--s:.9"></i><i style="--x:44%;--d:2.1s;--s:1.2"></i><i style="--x:57%;--d:.2s;--s:1.4"></i><i style="--x:69%;--d:1.7s;--s:1"></i><i style="--x:81%;--d:.9s;--s:1.25"></i><i style="--x:93%;--d:2.5s;--s:.95"></i></div>
+  <div class="dk-top"><span class="dk-clk" id="dkClk">--:-- UTC</span><button type="button" class="dk-rad" data-vk-open title="Voice keyer: play a recorded call / thanks through the radio">🎙</button><button type="button" class="dk-rad" id="dkRad" aria-expanded="false">📻 <span id="dkRadT">FREQ?</span> ▾</button><a class="dk-cat mem-only" id="dkCat" href="kpc-hunt-cat.html" hidden title="Radio control (CAT)">📻 CAT</a><span class="dk-tip">Click a spot and it fills in · <b>Enter</b> logs it</span><span class="dk-dupe" id="dkDupe" hidden></span></div>
+  <div class="dk-r1"><label>FREQ<input id="dFreq" inputmode="decimal" placeholder="14.285"></label><label>MODE<select id="dMode"><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>FM</option><option>AM</option><option>RTTY</option><option>PSK31</option><option>JS8</option><option>OTHER</option></select></label><label class="b">BAND<input id="dBand" readonly tabindex="-1"></label><label class="w">PARK / REF<input id="dRef" autocapitalize="characters" placeholder="US-1234"></label><label class="w">NAME<input id="dName"></label></div>
+  <div class="dk-who" id="dkWho" aria-live="polite"></div>
+  <div class="dk-r2"><label class="c">CALL<input id="dCall" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><label>SENT<input id="dRs" inputmode="numeric"></label><label>RCVD<input id="dRr" inputmode="numeric"></label><label class="s">ST<input id="dSt" maxlength="2" autocapitalize="characters"></label><label class="w">NOTE<input id="dNote" maxlength="200"></label><button type="button" class="dk-x" id="dkClr" title="Clear">⌫</button><button type="submit" class="dk-go" id="dkLog">⬆ LOG</button></div>
+ </form>
+</section>
+<div class="hl-ltabs" id="hlLtabs"><button type="button" data-rt="log">📒 MY LOG</button><button type="button" data-rt="map">🗺 LIVE MAP</button><button type="button" class="lt-log" data-qmode>☁ QRZ MODE</button></div>
+<div class="hl-rtabs" id="hlRtabs"><span class="rt-lab">📡 SPOTS <i id="rtN"></i></span><span class="rt-w"><button type="button" class="rt-wb" id="hlWT0" data-wt="0" title="Turn this extra spot list on or off">🪟 LIST 2</button><button type="button" class="rt-wb" id="hlWT1" data-wt="1" title="Turn this extra spot list on or off">🪟 LIST 3</button></span><button type="button" class="rt-wb rt-pop" id="hlPop" title="Make the main spots list a window you can drag and size (computers)">⧉ POP OUT</button><button type="button" class="rt-wb rt-f8" data-ft8open title="FT8, FT4 and CW: decode, call and log (like WSJT-X)">📡 FT8 · CW</button><button type="button" class="rt-f" id="hlFbtn" aria-expanded="false">⚙ FILTERS <i id="hlFbN"></i></button></div>
+<section class="hl-mapsec" id="hlMapSec"><div class="hl-in">
+<div class="hl-maphd"><b>🗺 LIVE MAP</b><span>Blinking green = new to you · gold = parks you’ve hunted · gray = other spots. Tap a dot for the station.</span><button type="button" class="hl-btn line sm" id="hlMapTog">HIDE MAP</button></div>
+<div class="hl-bigmap" id="hlBigMap"><div id="hlLmap" role="region" aria-label="Map of spots"></div><div class="hl-mapbtns"><span class="hl-mm"><button type="button" class="hl-chip" data-mm="air">📡 ON THE AIR</button><button type="button" class="hl-chip" data-mm="today">✅ WORKED TODAY <i id="hlMmN"></i></button></span><button type="button" class="hl-chip" data-mz="na">NORTH AMERICA</button><button type="button" class="hl-chip" data-mz="us">USA</button><button type="button" class="hl-chip" data-mz="world">WORLD</button></div></div>
+</div></section>
+
+<section class="hl-sec hl-spsec" id="hlSpSec"><div class="hl-in">
+<div class="hl-filters" id="hlFilters">
+ <button type="button" class="hl-ftog" id="hlFtog" aria-expanded="false"><span>⚙ FILTERS</span><span id="hlFtogN">TAP TO OPEN ▾</span></button>
+ <div class="hl-row" role="group" aria-label="Program"><button type="button" class="hl-chip" data-g="p" data-v="POTA">POTA</button><button type="button" class="hl-chip" data-g="p" data-v="WWFF">WWFF / KFF</button><button type="button" class="hl-chip" data-g="p" data-v="SOTA">SOTA</button><button type="button" class="hl-chip" data-g="p" data-v="DXPED">DXPEDITIONS</button><button type="button" class="hl-chip" data-g="p" data-v="EVENT">SPECIAL EVENTS</button><button type="button" class="hl-chip" data-g="p" data-v="DX">DX CLUSTER</button></div>
+ <div class="hl-row" role="group" aria-label="Show"><button type="button" class="hl-chip big" id="fHide" aria-pressed="false">🙈 HIDE PARKS I'VE HUNTED</button><button type="button" class="hl-chip big" id="fQrt" aria-pressed="false">🚫 HIDE QRT</button><button type="button" class="hl-chip big" id="fCalls" aria-pressed="false">🙋 HIDE CALLS I'VE WORKED TODAY</button><button type="button" class="hl-chip big" id="fNew" aria-pressed="false">✨ NEW TO ME ONLY</button><button type="button" class="hl-chip big" id="fRange" aria-pressed="false" hidden>📏 IN MY RANGE ONLY</button></div>
+ <details class="hl-dd"><summary>BAND <i id="sBand">ALL</i></summary><div class="hl-row" id="fBands"></div></details>
+ <details class="hl-dd"><summary>MODE <i id="sMode">ALL</i></summary><div class="hl-row" id="fModes"></div></details>
+ <details class="hl-dd"><summary>HIDE COUNTRIES <i id="sCty">NONE</i></summary><div class="hl-row" id="fCty"></div><p class="hl-src" style="margin:4px 0 0">Tap a country to hide its spots (tap again to bring them back). Only countries on the air right now are listed.</p></details>
+ <details class="hl-dd"><summary>WHERE <i id="sWhere">EVERYWHERE</i></summary><div class="hl-row" id="fWhere"></div><label class="hl-lab">State <select id="fSt"><option value="">Any state</option></select></label></details>
+ <div class="hl-row"><input type="search" id="fQ" placeholder="Search call, park, number, state…" aria-label="Search spots"><select id="fSort" aria-label="Sort"><option value="new">Newest first</option><option value="mine">New to me first</option><option value="freq">By band / frequency</option><option value="mode">By mode</option><option value="call">By call sign</option><option value="park">By park number</option></select></div>
+</div>
+<div class="hl-active" id="hlActive" hidden></div>
+<details class="hl-favbox" id="hlFavBox"><summary>⭐ MY FAVORITE ACTIVATORS <i id="favN"></i></summary>
+<p class="hl-p">Tap the ☆ on any spot, or type a call here. When a favorite comes on the air they're pinned to the top until you've worked them today (log them, or tap ✓ GOT THEM).</p>
+<form class="hl-row" id="favForm"><input id="favIn" aria-label="Call sign to add to my favorites" placeholder="Add a call" autocapitalize="characters" autocomplete="off" style="width:160px"><button type="submit" class="hl-btn gold sm">＋ ADD</button></form>
+<div class="hl-row" id="favList"></div></details>
+<div id="hlFavs"></div>
+<details class="hl-favbox" id="hlChBox"><summary>🎯 MY CHASE LIST (PARKS I WANT) <i id="chN"></i></summary>
+<p class="hl-p">Type the park numbers you're chasing: POTA (US-1234, or just 1234), WWFF/KFF (KFF-0001) or SOTA (W4K/EC-001). When one comes on the air, on any band or mode, it's pinned to the top with a sound and flames, even if your filters would hide it and even with 🔔 ALERT off. Worked it? Tap <b>✓ GOT IT</b> and it comes off the list. You can also tap 🎯 on any spot.</p>
+<form class="hl-row" id="chForm"><input id="chIn" aria-label="Park numbers to add to my chase list" placeholder="US-1234, KFF-0001, W4K/EC-001" autocapitalize="characters" autocomplete="off" style="width:240px"><button type="submit" class="hl-btn gold sm">＋ ADD</button></form>
+<div class="hl-row" id="chList"></div></details>
+<div id="hlChase"></div>
+<a class="hl-nolog mem-only" id="hlNoLog" href="#hPota" hidden>⭐ <b>Load your hunted parks from POTA</b> so the new-to-you ones light up. Tap here ›</a><a class="hl-nolog pub-only" id="hlNoLogP" href="#hlSetup" hidden>📄 <b>Load the parks you've worked</b> (your logbook as an ADIF file) so the new-to-you ones light up. Tap here ›</a>
+<div class="hl-row hl-viewbar"><span class="hl-count" id="hlCount"></span><button type="button" class="hl-chip hl-logtog-m" data-qmode>☁ QRZ MODE</button><a href="#awModal" class="hl-chip hl-awq mem-only" title="What the badges on the spots mean">🏅 BADGES?</a><button type="button" class="hl-chip hl-f8m" data-ft8open>📡 FT8 · CW</button><span class="hl-vt" role="group" aria-label="View"><button type="button" class="hl-chip" data-view="cards">▦ CARDS</button><button type="button" class="hl-chip" data-view="table">☰ TABLE</button></span></div>
+<div class="hl-grid" id="hlSpots"><div class="hl-empty">Loading spots…</div></div>
+<p class="hl-src" id="hlSrc"></p>
+</div></section>
+</div>
+
+<section class="hl-sec hl-barsec" id="hlLog"><div class="hl-in">
+<a class="hl-bar" href="#lgModal">📒 <b>MY LOG FILES</b><span class="d">Download for QRZ · backup file · restore · my call &amp; grid</span><i>OPEN ▸</i></a><div class="hl-wbar" id="hlWbar"><span class="wl">🪟 EXTRA SPOT LISTS</span><button type="button" class="wbb" id="hlWB0" data-wt="0">＋ LIST 1</button><button type="button" class="wbb" id="hlWB1" data-wt="1">＋ LIST 2</button><span class="wh">tap to open or close · drag them anywhere</span></div>
+<div class="hl-modal" id="awModal" hidden role="dialog" aria-label="What the badges mean"><div class="hl-mbox"><button type="button" class="hl-mx" data-mclose aria-label="Close">✕</button>
+<h2 class="hl-h">🏅 What the badges on a spot mean</h2>
+<p class="hl-p">They show how close this contact gets you to a POTA hunter award. They come from your own POTA numbers, so tap ⭐ GET MY PARKS first (and again now and then to keep them fresh).</p>
+<div class="aw-leg">
+<div><span class="ac">🔁 Park 14/20</span><p><b>Repeat Offender.</b> You've worked this park 14 times; the award comes every 20 contacts with the same park. Working it now makes 15.</p></div>
+<div><span class="ac">🤝 K4TEST 37/50</span><p><b>Operator to Operator.</b> You've worked this activator 37 times (at any park); the award comes every 50 contacts with the same person.</p></div>
+<div><span class="ac near">📶 NEW BAND 4/10</span><p><b>N1CC.</b> You've worked this park on 4 bands and this spot is on a band you don't have there yet. The award is one park on 10 bands.</p></div>
+<div><span class="ac near">🔁 Park 17/20 · ALMOST</span><p><b>Glowing gold = almost there.</b> Within 5 of the next Repeat Offender level, within 10 of the next Op to Op level, or any new N1CC band.</p></div>
+</div>
+<p class="hl-p" style="font-size:12px;opacity:.8">On the table view the numbers show without the words. POTA decides the awards; these are just a heads-up.</p>
+</div></div>
+<div class="hl-modal" id="lgModal" hidden role="dialog" aria-label="My log files"><div class="hl-mbox"><button type="button" class="hl-mx" data-mclose aria-label="Close">✕</button>
+<p class="hl-k">YOUR CONTACTS</p><h2>📝 My hunting log</h2>
+<p class="hl-p">Tap any spot card (or <b>📝 LOG IT</b>) and the contact fills itself in: call, frequency, band, mode, park and the time in UTC. Fix anything, tap <b>SAVE</b>. Every save is kept on this device right away, twice over (and in a backup file on computers that allow it), and the park is marked worked.</p>
+<div class="hl-safe" id="lgSafe"></div>
+<div data-kpc-drive="hunt"></div>
+<div class="hl-row"><button type="button" class="hl-btn gold sm" id="lgAdif">⬇ DOWNLOAD FOR QRZ (ADIF)</button><button type="button" class="hl-btn line sm" id="lgNew">⬇ ONLY THE NEW ONES</button><button type="button" class="hl-btn line sm" id="lgCsv">⬇ CSV</button><button type="button" class="hl-btn line sm" id="lgFile">💾 KEEP A BACKUP FILE</button><label class="hl-btn line sm" style="position:relative">↥ RESTORE FROM A FILE<input type="file" id="lgLoad" accept=".adi,.adif,.txt" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><button type="button" class="hl-btn line sm" id="lgAdd">＋ ADD ONE BY HAND</button></div>
+<div class="hl-qz"><b>☁ QRZ</b><span id="lgQzN"></span><button type="button" class="hl-btn gold sm" id="lgQzSend">☁ SEND THE ONES NOT IN QRZ YET</button><button type="button" class="hl-btn line sm" id="lgQzSee" title="Sends your newest contact again and opens QRZ's own answer in a new tab">🔎 SEE QRZ'S ANSWER</button><a class="hl-btn line sm mem-only" href="kpc-hunt-cat.html#ctQrz">🔑 MY QRZ KEY</a><span class="hl-qzk pub-only"><label class="hl-lab">🔑 My QRZ logbook key <input id="lgQzKey" type="password" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:210px"></label><button type="button" class="hl-btn line sm" id="lgQzKeyS">SAVE KEY</button><a class="hl-src" href="https://logbook.qrz.com/logbook" target="_blank" rel="noopener">Where is my key? (QRZ Logbook → Settings, needs a QRZ subscription)</a></span><p class="hl-src" id="lgQzMsg"></p></div>
+<div class="hl-row"><label class="hl-lab">My call <input id="lgMy" autocomplete="off" autocapitalize="characters" placeholder="Your call" style="width:130px"></label><label class="hl-lab">My grid <input id="lgGrid" autocomplete="off" maxlength="6" placeholder="EM77" style="width:100px"></label><input type="search" id="lgQ" placeholder="Search my log…" aria-label="Search my log"></div>
+<div class="hl-logwrap"><div id="lgList"><div class="hl-empty">No contacts logged on this device yet.</div></div></div>
+<p class="hl-src"><b>Putting it in QRZ:</b> tap DOWNLOAD FOR QRZ, then open your <a href="https://logbook.qrz.com" target="_blank" rel="noopener">QRZ Logbook</a> and use its ADIF import to add the file. The same file works in LoTW (through TQSL) and most logging programs. Hunters don't upload to POTA: your credit comes from the activator's log. <b>•</b> = not downloaded yet.</p>
+</div></div>
+</div></section>
+
+
+<section class="hl-sec" id="hlNeed"><div class="hl-in">
+<p class="hl-k">STATE BY STATE</p><h2>🎯 Parks I still need</h2>
+<div class="hl-row"><select id="nSt" aria-label="State"></select><input type="search" id="nQ" placeholder="Search parks…" aria-label="Search parks"><select id="nSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="name">A to Z</option><option value="ref">By number</option><option value="busy">Most activated first</option></select><label class="hl-chk"><input type="checkbox" id="nAir"> On the air now</label></div>
+<div class="hl-row" role="group" aria-label="View"><button type="button" class="hl-chip" data-nv="list">☰ LIST</button><button type="button" class="hl-chip" data-nv="map">🗺 STATE MAP</button><button type="button" class="hl-chip" data-nv="all">🇺🇸 ALL STATES</button></div>
+<div class="hl-prog" id="nBar"></div>
+<div class="hl-stmap" id="nMap" hidden></div>
+<div class="hl-list" id="nList"><div class="hl-empty">Pick a state.</div></div>
+</div></section>
+
+<section class="hl-sec hl-barsec" id="hlSetup"><div class="hl-in">
+<a class="hl-bar" href="#suModal"><span class="mem-only">⭐ <b>GET MY PARKS FROM POTA</b></span><span class="pub-only">📄 <b>LOAD MY WORKED PARKS</b></span><span class="d">Try loading a log file to mark the parks you have worked · alerts</span><i>OPEN ▸</i></a>
+<div class="hl-modal" id="suModal" hidden role="dialog" aria-label="Get my parks"><div class="hl-mbox"><button type="button" class="hl-mx" data-mclose aria-label="Close">✕</button>
+<p class="hl-k">STEP 1</p><h2>📥 Your log</h2>
+<div class="hl-two">
+<div class="hl-card">
+ <h3>Load the parks you've worked</h3>
+ <div class="hl-pota" id="hPota"><b>⭐ GET MY HUNTED PARKS + AWARD NUMBERS STRAIGHT FROM POTA</b>
+ <p>pota.app has no hunted-parks download, so a little bookmark asks POTA for your list (and how many times you've worked each park and operator) while you're signed in there, then brings just those numbers back here. Your POTA sign-in never leaves pota.app. Set it up once per phone or computer.</p>
+ <div class="hl-row" role="group" aria-label="Which device"><button type="button" class="hl-chip" data-dev="pc">💻 COMPUTER</button><button type="button" class="hl-chip" data-dev="iphone">📱 IPHONE / IPAD</button><button type="button" class="hl-chip" data-dev="android">📱 ANDROID</button></div>
+ <ol data-devs="pc">
+ <li>Drag this button up to your bookmarks bar: <a class="hl-btn gold sm" id="hBm" href="#" title="Drag me to your bookmarks bar">⭐ KPC: MY POTA PARKS</a> <small>(no bookmarks bar? Ctrl+Shift+B shows it)</small></li>
+ <li>Go to <a href="https://pota.app" target="_blank" rel="noopener">pota.app</a>, sign in, and click the bookmark.</li>
+ <li>You land back here with everything loaded. Click it again any time to refresh.</li>
+ </ol>
+ <ol data-devs="iphone" hidden>
+ <li>Tap <button type="button" class="hl-btn gold sm" data-bmcopy>📋 COPY THE BOOKMARK</button></li>
+ <li><b>Bookmark this page.</b> Tap the <b>Share</b> button (square with an arrow). On newer iPhones tap the <b>•••</b> button at the bottom first, then <b>Share</b>. Scroll down and tap <b>Add Bookmark</b> → <b>Save</b>.</li>
+ <li><b>Open your bookmarks.</b> Tap the <b>open book</b> button (newer iPhones: <b>•••</b> → <b>Bookmarks</b>). Tap <b>Edit</b> at the bottom, then tap the bookmark you just made (it's called <b>Hunters Lounge</b> or similar).</li>
+ <li><b>Swap in the code.</b> Change the name to <b>KPC parks</b>. Tap the web address line under the name, tap the little <b>ⓧ</b> to clear it, then press and hold in the empty box → <b>Paste</b>. Tap <b>Done</b>, then <b>Done</b> again.</li>
+ <li>Go to <a href="https://pota.app" target="_blank" rel="noopener">pota.app</a> in Safari, sign in and let the page finish loading. Open your bookmarks again (open book, or <b>•••</b> → <b>Bookmarks</b>) and tap <b>KPC parks</b>.</li>
+ <li>You land back here with a big ✅ box saying how many parks came in. Tap the bookmark again any time to refresh.</li>
+ </ol>
+ <ol data-devs="android" hidden>
+ <li>Tap <button type="button" class="hl-btn gold sm" data-bmcopy>📋 COPY THE BOOKMARK</button></li>
+ <li>In Chrome tap <b>⋮</b> → the <b>☆ star</b> to bookmark this page. Tap <b>Edit</b> on the message that pops up (or ⋮ → Bookmarks → this page → ✏️).</li>
+ <li>Change the name to <b>KPC parks</b>, clear the web address (URL) box and <b>paste</b>. There is no Save button: just tap the <b>← back arrow</b> at the top and Chrome saves it.</li>
+ <li>Go to <a href="https://pota.app" target="_blank" rel="noopener">pota.app</a> and sign in. Then tap the address bar, type <b>KPC parks</b> and tap the bookmark that shows up under it (that's the only way Chrome on Android runs it).</li>
+ <li>You land back here with everything loaded.</li>
+ </ol></div>
+ <p class="hl-p" style="margin-top:14px"><b>Or load a file:</b></p>
+ <label class="hl-lab">Your call sign <input id="hCall" autocomplete="off" autocapitalize="characters" placeholder="Your call"></label>
+ <div class="hl-drop" id="hDrop"><input type="file" id="hFile" accept=".csv,.txt,.adi,.adif,text/csv" multiple><b>📄 TAP TO PICK YOUR FILE</b><span>or drop it here · ADIF (or CSV) · POTA, WWFF and SOTA</span></div>
+ <div class="hl-row"><label class="hl-chk"><input type="checkbox" id="hAdd"> Add to my list (don't replace it)</label></div>
+ <p class="hl-msg" id="hMsg"></p>
+ <div class="hl-progs" id="hProgs"></div>
+ <label class="hl-chk"><input type="checkbox" id="hNotify"> When a new-to-you park comes on (with 🔔 ALERT on), also pop up a phone/computer notice while this page is open</label>
+ <div class="hl-row"><button type="button" class="hl-btn line sm" id="hClear">CLEAR MY LIST</button></div>
+</div>
+<div class="hl-card">
+ <h3>Where do I get the file?</h3>
+ <ul class="hl-how">
+ <li><b>Best: your logbook as an ADIF file.</b> From your QRZ Logbook (Logbook → Settings → Export → ADIF) or your logging program. The page reads the POTA, WWFF / KFF and SOTA numbers saved on each contact, so it only knows the parks you logged with their number.</li>
+ <li><b>SOTA:</b> your chaser log from <a href="https://www.sotadata.org.uk" target="_blank" rel="noopener">sotadata.org.uk</a> (CSV) works too.</li>
+ <li><b>Logged here?</b> Contacts you log in this Lounge count right away, no file needed.</li>
+ <li>Old POTA numbers like <b>K-1234</b> count as <b>US-1234</b>.</li>
+ </ul>
+ <div class="hl-note"><b>Will it remember me?</b> Yes, on this phone or computer. Your list is saved in this web browser, not on GitHub or anywhere else, so it's still here when you come back in 4 days (or 4 months). It's gone if you clear your browser's data or use a private window, and a different phone needs its own upload. Your log only changes when you upload again, so do that every week or two. Logging a contact here adds that park right away.</div>
+</div>
+</div>
+
+<div hidden>
+<div class="hl-card">
+ <p class="hl-p">Far-away new parks are harder to work, so they can go to the small ticker at the very top instead of the big one. Set where you are and how far you usually hear.</p>
+ <div class="hl-row"><button type="button" class="hl-btn green sm" id="hGps">📍 USE MY LOCATION</button><select id="hSt" aria-label="Home state"><option value="">…or pick your state</option></select><input id="hGrid" placeholder="…or grid (EM77)" maxlength="6" style="width:150px" aria-label="Grid square"></div>
+ <p class="hl-msg" id="hHome"></p>
+ <div class="hl-row" role="group" aria-label="Range" id="hRange"></div>
+ <label class="hl-chk"><input type="checkbox" id="hFarMode" checked> Far-away new parks go to the small ticker at the top only (no alert)</label>
+ </div>
+</div>
+</div></div>
+</div></section>
+
+</div>
+<div class="hl-sheet" id="lgSheet" role="dialog" aria-label="Log this contact"><div class="in">
+<h3><span id="lgTitle">📝 Log this contact</span><button type="button" id="lgX" aria-label="Close">✕</button></h3>
+<form id="lgForm" autocomplete="off"><div class="hl-f">
+<label>CALL<input id="fCall" required autocapitalize="characters"></label>
+<label>FREQ (MHz)<input id="fFreq" inputmode="decimal"></label>
+<label>MODE<select id="fMode"><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>FM</option><option>AM</option><option>RTTY</option><option>PSK31</option><option>JS8</option><option>OTHER</option></select></label>
+<label>BAND<input id="fBand" readonly tabindex="-1"></label>
+<label class="w2">PARK / REF<input id="fRef" autocapitalize="characters" placeholder="US-1234, KFF-1234, W4K/EC-001"></label>
+<label class="w2">NAME<input id="fName"></label>
+<label>DATE (UTC)<input id="fDate" type="date"></label>
+<label>TIME (UTC)<input id="fTime" type="time"></label>
+<label>RST SENT<input id="fRs" inputmode="numeric"></label>
+<label>RST RCVD<input id="fRr" inputmode="numeric"></label>
+<label class="w2">STATE<input id="lgSt" maxlength="2" autocapitalize="characters"></label>
+<label class="w2">NOTE<input id="fNote" maxlength="200"></label>
+</div>
+<p class="hl-dupe" id="fDupe" hidden></p>
+<div class="hl-row" style="margin-top:12px"><button type="submit" class="hl-btn gold">✓ SAVE</button><button type="button" class="hl-btn line" id="fNow">⏱ TIME = NOW</button><button type="button" class="hl-btn line" id="fCancel">CANCEL</button></div>
+</form></div></div>
+<div class="hl-ghost" aria-hidden="true"><i style="--x:4%;--d:0s;--t:9s;--s:1"></i><i style="--x:14%;--d:3s;--t:11s;--s:1.3"></i><i style="--x:25%;--d:1.5s;--t:10s;--s:0.9"></i><i style="--x:36%;--d:5s;--t:12s;--s:1.4"></i><i style="--x:48%;--d:2s;--t:9.5s;--s:1.1"></i><i style="--x:59%;--d:6s;--t:11s;--s:1.3"></i><i style="--x:70%;--d:0.8s;--t:10.5s;--s:1"></i><i style="--x:81%;--d:4s;--t:12s;--s:1.5"></i><i style="--x:92%;--d:2.6s;--t:9s;--s:1.1"></i></div>
+<canvas class="hl-fire" id="hlFire" aria-hidden="true"></canvas>
+<div class="hl-firemsg" id="hlFireMsg" aria-live="polite"></div>
+<div class="hl-modal" id="bfModal" hidden role="dialog" aria-label="Parks bar filters"><div class="hl-mbox"><button type="button" class="hl-mx" data-mclose aria-label="Close">✕</button>
+<h2 class="hl-h">🎞 What rolls across the parks bar</h2><div id="bfBody"></div></div></div>
+<div class="hl-modal" id="afModal" hidden role="dialog" aria-label="Alert sound filters"><div class="hl-mbox"><button type="button" class="hl-mx" data-mclose aria-label="Close">✕</button>
+<h2 class="hl-h">🔔 What makes the alert sound</h2><div id="afBody"></div></div></div>
+<section class="f8" id="cFt8" data-keep-light hidden aria-label="FT8, FT4 and CW"></section>
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+@@FOOTER@@
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="kpc-ambient.js?v=20261017a"></script><script src="kpc-cat.js?v=20261110a"></script><script src="kpc-nr.js?v=20261118a" defer></script><script src="kpc-lounge-radio.js?v=20261119b" defer></script><script src="kpc-meters.js?v=20261026a" defer></script>
+<script src="kpc-hunt.js?v=20261119a"></script><script src="kpc-hunt-x.js?v=20261119d" defer></script><script src="kpc-ft8-wasm.js?v=20261118a"></script><script src="kpc-ft8.js?v=20261118a"></script><script src="kpc-logger-ft8.js?v=20261119b"></script><script src="kpc-digi.js?v=20261118a"></script><script src="kpc-digi-ui.js?v=20261118a"></script><script src="kpc-voicekeyer.js?v=20261018a"></script><script src="kpc-gdrive.js?v=20261018a"></script>

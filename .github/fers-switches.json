@@ -1,0 +1,54 @@
+{
+  "about": "The 2-fer rule switches (hand-off 06, KPC owner, 19 Nov 2026). One value everywhere. An environment variable of the same name wins for a test. A missing or broken file stops the bot.",
+  "switches": {
+    "KPC_FERS_SUMMARY_APPROX": {
+      "value": "1",
+      "rule": "R-2F1",
+      "date": "2026-11-19",
+      "ruled_by": "KPC owner",
+      "words": "Yes, approximate"
+    },
+    "KPC_FERS_NEAR_LINE": {
+      "value": "1",
+      "rule": "R-2F3",
+      "date": "2026-11-16",
+      "ruled_by": "KPC owner",
+      "words": "I agree with fine lines for 2fers"
+    },
+    "KPC_FERS_CARRY_MADE_ON": {
+      "value": "1",
+      "rule": "R-2F4",
+      "date": "2026-11-19",
+      "ruled_by": "KPC owner",
+      "words": "Need yo be from the new better system we are building now...old efee data is not trustworthy pre rebuild....after rebuild i trust this system more sp yeah maybe? Yes, that's it"
+    },
+    "KPC_FERS_FINE_ONLY": {
+      "value": "count",
+      "rule": "R-2F5",
+      "date": "2026-11-17",
+      "ruled_by": "KPC owner",
+      "words": "A separate overlap piece that passes the 25-yard test is its own spot; a piece joined to a listed spot is that spot."
+    },
+    "KPC_FERS_STRIP_HELD": {
+      "value": "1",
+      "rule": "R-2F6",
+      "date": "2026-11-19",
+      "ruled_by": "KPC owner",
+      "words": "Say we are missing this boundary possible 2fer check for offical missing boundary or something like thay"
+    },
+    "KPC_FERS_FED_NEIGHBOUR": {
+      "value": "1",
+      "rule": "F16-A",
+      "date": "2026-11-22",
+      "ruled_by": "KPC owner",
+      "words": "Shared-boundary slivers 25 yards or wider next to federal land are counted only when they are a real gap, not a drawing error. The old blanket forest hold stays gone."
+    },
+    "KPC_FERS_SLIVER_ASPECT": {
+      "value": "8",
+      "rule": "F16-A",
+      "date": "2026-11-22",
+      "ruled_by": "KPC owner",
+      "words": "A sliver in the 25-to-50-yard very-tight band is a drawing error when its length divided by its width is at least 8 (a thin offset along the shared edge). A more compact overlap in that band, a sliver whose length is not known, or any overlap 50 yards or wider, is counted. Length is measured on the 25-yard-or-wider core (core_m2 / max(wide_m - 22.86 m, one grid cell)), so a compact real gap with a thin drawing-offset ribbon attached is not treated as a long sliver. When core_m2 is missing, length is len_m when present, else acres * 4046.86 / wide_m."
+    }
+  }
+}

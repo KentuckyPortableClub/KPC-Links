@@ -1,0 +1,34 @@
+{
+"US-13679":{
+"data":{
+"accessMethods":"Automobile",
+"accessibility":null,
+"activationMethods":"Automobile",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Wayne Fussell",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DM73",
+"grid6":"DM73fn",
+"latitude":33.5457,
+"locationDesc":"US-NM",
+"locationName":"New Mexico",
+"longitude":-105.574,
+"name":"Smokey Bear",
+"parkComments":"Caution:  Avoid the overhead power lines in the rear parking area. Parking in front on 380 is recommended. A vehicle mounted antenna is highly recommended. ",
+"parkId":150725,
+"parkURLs":null,
+"parktypeDesc":"Historic Site",
+"parktypeId":296,
+"reference":"US-13679",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.emnrd.nm.gov/sfd/smokey-bear-historical-park/"
+},
+"saved":1796037447
+}
+}

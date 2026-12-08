@@ -1,0 +1,34 @@
+{
+"US-13682":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Eddie Daniel",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"EM43",
+"grid6":"EM43hu",
+"latitude":33.8693,
+"locationDesc":"US-AR",
+"locationName":"Arkansas",
+"longitude":-91.3824,
+"name":"Pat Fitts Oakwood WMA",
+"parkComments":"https://agfc-publicusemaps.s3.amazonaws.com/Pat%20Fitts%20Oakwood%20WMA.pdf",
+"parkId":150751,
+"parkURLs":null,
+"parktypeDesc":"Wildlife Management Area",
+"parktypeId":123,
+"reference":"US-13682",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.agfc.com/wma/pat-fitts-oakwood-wma/"
+},
+"saved":1796466708
+}
+}

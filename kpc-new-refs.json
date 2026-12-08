@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-07T14:09:59+00:00",
+ "start": "2026-10-21T22:00:00+00:00",
+ "days": 7,
+ "items": [
+  {
+   "ref": "US-13689",
+   "prog": "pota",
+   "name": "Council Creek Wildlife Management Area",
+   "st": [
+    "NE"
+   ],
+   "la": 41.4372,
+   "lo": -97.8685,
+   "found": "2026-12-07"
+  },
+  {
+   "ref": "US-13688",
+   "prog": "pota",
+   "name": "Loup River Public Power District Wildlife Management Area",
+   "st": [
+    "NE"
+   ],
+   "la": 41.3949,
+   "lo": -97.7915,
+   "found": "2026-12-07"
+  },
+  {
+   "ref": "US-13687",
+   "prog": "pota",
+   "name": "Don Dworak Wildlife Management Area",
+   "st": [
+    "NE"
+   ],
+   "la": 41.4237,
+   "lo": -97.7343,
+   "found": "2026-12-07"
+  },
+  {
+   "ref": "US-13686",
+   "prog": "pota",
+   "name": "Sunny Hollow Wildlife Management Area",
+   "st": [
+    "NE"
+   ],
+   "la": 41.3784,
+   "lo": -97.7338,
+   "found": "2026-12-07"
+  },
+  {
+   "ref": "US-13685",
+   "prog": "pota",
+   "name": "Goat Island Wildlife Management Area",
+   "st": [
+    "NH"
+   ],
+   "la": 43.1254,
+   "lo": -70.8534,
+   "found": "2026-12-06"
+  },
+  {
+   "ref": "US-13684",
+   "prog": "pota",
+   "name": "Blair Bridge Access State Conservation Area",
+   "st": [
+    "MO"
+   ],
+   "la": 36.6544,
+   "lo": -92.2296,
+   "found": "2026-12-06"
+  },
+  {
+   "ref": "US-13683",
+   "prog": "pota",
+   "name": "Catwalk National Recreation Area",
+   "st": [
+    "NM"
+   ],
+   "la": 33.3725,
+   "lo": -108.842,
+   "found": "2026-12-06"
+  },
+  {
+   "ref": "US-13682",
+   "prog": "pota",
+   "name": "Pat Fitts Oakwood WMA Wildlife Management Area",
+   "st": [
+    "AR"
+   ],
+   "la": 33.8693,
+   "lo": -91.3824,
+   "found": "2026-12-05"
+  },
+  {
+   "ref": "US-13681",
+   "prog": "pota",
+   "name": "Sitting Bull Falls National Recreation Area",
+   "st": [
+    "NM"
+   ],
+   "la": 32.2458,
+   "lo": -104.697,
+   "found": "2026-12-05"
+  },
+  {
+   "ref": "US-13680",
+   "prog": "pota",
+   "name": "Moon Valley Wildlife Management Area",
+   "st": [
+    "MN"
+   ],
+   "la": 44.1117,
+   "lo": -92.6156,
+   "found": "2026-12-04"
+  },
+  {
+   "ref": "US-3494",
+   "prog": "pota",
+   "name": "Albert & Bessie Kronkosky State Natural Area",
+   "st": [
+    "TX"
+   ],
+   "la": 29.74,
+   "lo": -98.8371,
+   "found": "2026-12-02"
+  }
+ ]
+}

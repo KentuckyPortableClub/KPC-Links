@@ -1,0 +1,404 @@
+{
+ "updated": "2026-12-08T00:03:51Z",
+ "stations": [
+  {
+   "title": "W2W Pearl Harbor Day Commemoration",
+   "start": "2026-12-04",
+   "end": "2026-12-14",
+   "times": "1300Z-2200Z",
+   "call": "K3NEM",
+   "calls": [
+    "K3NEM",
+    "W2W"
+   ],
+   "where": "Middle River, MD",
+   "st": "MD",
+   "by": "Amateur Radio Club of the National Electronics Museum",
+   "freqs": "7.041 7.241 14.041 14.241",
+   "qsl": "Certificate & QSL",
+   "url": "http://WW-2.us",
+   "note": ", Middle River, MD. Amateur Radio Club of the National Electronics Museum. 7.041 7.241 14.041 14.241. Certificate & QSL. ARCNEM, c/o Fred Heath AI3Z, 202 Baltimore-Annapolis Blvd., Severna Park, MD 21146-1368. Amateur Radio Club of the National Electronics Museum (ARCNEM) will operate W2W in commemoration of the anniversary of Pearl Harbor Day and the role of electronics in WWII. Primary operation"
+  },
+  {
+   "title": "WX3MAS",
+   "start": "2026-12-10",
+   "end": "2026-12-13",
+   "times": "1400Z-2200Z",
+   "call": "WX3MAS",
+   "calls": [
+    "WX3MAS"
+   ],
+   "where": "Nazareth, PA",
+   "st": "PA",
+   "by": "Christmas City ARC",
+   "freqs": "3850 7270 14265",
+   "qsl": "QSL",
+   "url": "http://DLARC.club",
+   "note": ", Nazareth, PA. Christmas City ARC. 3850 7270 14265 . QSL. WX3MAS c/o DLARC, 14 Gracedale Ave, Nazareth, PA 18064."
+  },
+  {
+   "title": "OSCAR-1: 65th Anniversary of First Amateur Radio Satellite Launch",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "times": "0000Z-2359Z",
+   "call": "W0O",
+   "calls": [
+    "W0O"
+   ],
+   "where": "Cottage Grove, MN",
+   "st": "MN",
+   "by": "South East Metro Amateur Radio Club",
+   "freqs": "7.244 14.035 14.074 14.244",
+   "qsl": "Certificate",
+   "url": "http://semarc.org",
+   "note": ", Cottage Grove, MN. South East Metro Amateur Radio Club. 7.244 14.035 14.074 14.244. Certificate. Bruce MacDonald, 4340 11th Av S, Minneapolis, MN 55407."
+  },
+  {
+   "title": "Pearl Harbor Remembrance Day (12-7-1941)",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "times": "1700Z-2359Z",
+   "call": "NI6IW",
+   "calls": [
+    "NI6IW"
+   ],
+   "where": "San Diego, CA",
+   "st": "CA",
+   "by": "USS Midway Museum Ship CV-41 COMEDTRA NI6IW",
+   "freqs": "7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", San Diego, CA. USS Midway Museum Ship CV-41 COMEDTRA NI6IW. 7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters. QSL. USS Midway Ship Museum CV-41 COMEDTRA NI6IW, 910 N Harbor Drive, San Diego, CA 92101. See www.qrz.com for details."
+  },
+  {
+   "title": "95th Anniversary of Tri-Town Radio Amateur Club",
+   "start": "2026-12-15",
+   "end": "2026-12-21",
+   "times": "0000Z-2359Z",
+   "call": "W9VT",
+   "calls": [
+    "W9VT"
+   ],
+   "where": "Homewood, IL",
+   "st": "IL",
+   "by": "Tri-Town Radio Amateur Club",
+   "freqs": "7.240 14.240",
+   "qsl": "Certificate",
+   "url": "http://w9vt.org",
+   "note": ", Homewood, IL. Tri-Town Radio Amateur Club. 7.240 14.240. Certificate. Tricia Jaggard N9WDG, 17609 Golfview Ave, Homewood, IL 60430. Look for us on Facebook, QRZ, LoTW- W9VT- may be on other frequencies- please look us up for more information"
+  },
+  {
+   "title": "Annual 160m AM Night on 1936kHz",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "times": "0000Z-0400Z",
+   "call": "W8GNM",
+   "calls": [
+    "W8GNM"
+   ],
+   "where": "Cincinnati, OH",
+   "st": "OH",
+   "by": "Greater Cincinnati Amateur Radio Assoc.",
+   "freqs": "1.936",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", Cincinnati, OH. Greater Cincinnati Amateur Radio Assoc.. 1.936. QSL. Bill Donermeyer -NM4A, LoTW only, LoTW only."
+  },
+  {
+   "title": "Edwin Howard Armstrong Memorial SE",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "times": "0000Z-2359Z",
+   "call": "W4A",
+   "calls": [
+    "W4A"
+   ],
+   "where": "Bluff City, TN",
+   "st": "TN",
+   "by": "N9EN",
+   "freqs": "3.530 7.030 14.030 21.030",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", Bluff City, TN. N9EN. 3.530 7.030 14.030 21.030. QSL. Bradley Anbro, N9EN, 1118 WALNUT GROVE RD, BLUFF CITY, TN 37618-4021."
+  },
+  {
+   "title": "U.S. Steel Fairless Works (and Levittown \"Opening Day\")",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "times": "1200Z-0200Z",
+   "call": "W3S",
+   "calls": [
+    "W3S"
+   ],
+   "where": "Levittown, PA",
+   "st": "PA",
+   "by": "PENN WIRELESS ASSOCIATION",
+   "freqs": "7.200 14.250 18.135 146.79 -0.6 131.8PL",
+   "qsl": "QSL",
+   "url": "http://WWW.PENNWIRELESS.ORG",
+   "note": ", Levittown, PA. PENN WIRELESS ASSOCIATION. 7.200 14.250 18.135 146.79 -0.6 131.8PL. QSL. PENN WIRELESS ASSOCIATION, PO 925, Levittown, PA 19058. The industrial engine behind Levittown's growth. U.S. Steel's Fairless Works began steel production on December 11, 1952; the plant (named for executive Benjamin Franklin Fairless) drew thousands of workers who needed nearby housing — the direct economic"
+  },
+  {
+   "title": "Green Valley Amateur Radio Club Christmas Event",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "times": "1700Z-2100Z",
+   "call": "WE7GV",
+   "calls": [
+    "WE7GV"
+   ],
+   "where": "Sahuarita, AZ",
+   "st": "AZ",
+   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
+   "freqs": "14.242 14.245 14.247",
+   "qsl": "Certificate & QSL",
+   "url": "",
+   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
+  },
+  {
+   "title": "21st Annual Straight Key Month. K3Y/0 thru 9 plus KH6, KL7, KP4 and DX member stations in six WAC areas operating straight key, bug and cootie keys. QSL card confirms one QSO per area, up to 19 for all-area sweep. See URL for op sched/map, stats, etc.",
+   "start": "2027-01-02",
+   "end": "2027-01-31",
+   "times": "0000Z-2359Z",
+   "call": "K3Y",
+   "calls": [
+    "K3Y"
+   ],
+   "where": "Ellicot City",
+   "st": "",
+   "by": "SKCC - Straight Key Century Club",
+   "freqs": "3.550 7.055 14.050 21.050",
+   "qsl": "Certificate & QSL",
+   "url": "https://www.skccgroup.com/k3y",
+   "note": ", Ellicot City. SKCC - Straight Key Century Club. 3.550 7.055 14.050 21.050. Certificate & QSL. SKCC c/o Bill Hunt KJ7GNB, PO Box 731, Shelby, MT 59474."
+  },
+  {
+   "title": "Washington's Conference on Horseback in Kingston 250th",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "times": "0000Z-2359Z",
+   "call": "W2K",
+   "calls": [
+    "W2K"
+   ],
+   "where": "Kingston, NJ",
+   "st": "NJ",
+   "by": "David Sarnoff Radio Club",
+   "freqs": "14.235 14.090 JTTY",
+   "qsl": "QSL",
+   "url": "https://n2re.org/w2k",
+   "note": ", Kingston, NJ. David Sarnoff Radio Club. 14.235 14.090 JTTY. QSL. W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528. This event marks the end of the 1776/1777 Ten Crucial Days... More frequencies and updates on web page https://n2re.org/w2k"
+  },
+  {
+   "title": "\"Remembering W0JH Father Metcalf\"",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "times": "1600Z-2200Z",
+   "call": "W0JH",
+   "calls": [
+    "W0JH"
+   ],
+   "where": "Stillwater, MN",
+   "st": "MN",
+   "by": "Stillwater (MN) Amateur Radio Assoc",
+   "freqs": "",
+   "qsl": "Certificate",
+   "url": "http://www.radioham.org",
+   "note": ", Stillwater, MN. Stillwater (MN) Amateur Radio Assoc. (SARA). 3.860 7.260 14.260 21.360. Certificate. Shel Mann - N0DRX, 1618 Pine St W, Stillwater, MN 55082. The event pays tribute to the original W0JH, Father George Metcalf. As a WWII Chaplain for General Patton, Fr. Metcalf drafted the famous “Weather Prayer.” The General and his troops believed it ended 3 months of cloudy, rainy skies during "
+  },
+  {
+   "title": "Gray Whale Watch Festival",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "times": "1600Z-2300Z",
+   "call": "K6W",
+   "calls": [
+    "K6W",
+    "K2W"
+   ],
+   "where": "San Diego, CA",
+   "st": "CA",
+   "by": "Wildlife Signals Society",
+   "freqs": "146.52 28.074 14.074",
+   "qsl": "QSL",
+   "url": "https://www.qrz.com/db/K6W",
+   "note": ", San Diego, CA. Wildlife Signals Society. 146.52 28.074 14.074. QSL. K2W Whale Migration Festival SES, c/o Gregory Chapelle WA6YLR, 13309 Trailhead Place, San Diego, CA 92129."
+  },
+  {
+   "title": "MRAC 110th Anniversary",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "times": "1600Z-2200Z",
+   "call": "",
+   "calls": [],
+   "where": "Milwaukee, WI",
+   "st": "WI",
+   "by": "Milwaukee Radio Amateurs' Club",
+   "freqs": "7.250 14.250 28.490",
+   "qsl": "Certificate",
+   "url": "https://www.w9rh.org/special-event-station-w9rh-110",
+   "note": ", Milwaukee, WI. Milwaukee Radio Amateurs' Club. 7.250 14.250 28.490. Certificate. Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. The Milwaukee Radio Amateur's Club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area. Join our celebration and contact W9RH/110. All QSOs will be sent a commemorative certificate if requested by email. Vis"
+  },
+  {
+   "title": "336th ANNIVERSARY OF TUMACACORI MISSION",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "times": "1700Z-2100Z",
+   "call": "WE7GV",
+   "calls": [
+    "WE7GV"
+   ],
+   "where": "Sahuarita, AZ",
+   "st": "AZ",
+   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
+   "freqs": "14.242 14.245 14.247",
+   "qsl": "Certificate & QSL",
+   "url": "",
+   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
+  },
+  {
+   "title": "Discovery of Gold in California 179th Anniversary Special Event Station",
+   "start": "2027-01-23",
+   "end": "2027-01-25",
+   "times": "1700Z-0000Z",
+   "call": "AG6AU",
+   "calls": [
+    "AG6AU"
+   ],
+   "where": "Placerville, CA",
+   "st": "CA",
+   "by": "CERA",
+   "freqs": "7.248 14.248 21.248",
+   "qsl": "QSL",
+   "url": "http://edcarc.net",
+   "note": ", Placerville, CA. CERA. 7.248 14.248 21.248. QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667."
+  },
+  {
+   "title": "2027 AM Rally Operating Event",
+   "start": "2027-02-06",
+   "end": "2027-02-08",
+   "times": "0000Z-0700Z",
+   "call": "WA1QIX",
+   "calls": [
+    "WA1QIX"
+   ],
+   "where": "Global, OT",
+   "st": "",
+   "by": "AM Rally",
+   "freqs": "1880 3880 7290 14286",
+   "qsl": "Certificate",
+   "url": "https://amrally.com",
+   "note": ", Global, OT. AM Rally. 1880 3880 7290 14286. Certificate. N/A, N/A, N/A, OT."
+  },
+  {
+   "title": "GVARC LADIES VALENTINE'S DAY EVENT",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "times": "1700Z-2100Z",
+   "call": "WE7GV",
+   "calls": [
+    "WE7GV"
+   ],
+   "where": "Sahuarita, AZ",
+   "st": "AZ",
+   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
+   "freqs": "14.242 14.245 14.247",
+   "qsl": "Certificate & QSL",
+   "url": "",
+   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
+  },
+  {
+   "title": "Ice Station WØJH - Frozen Minnesota Lake Portable",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "times": "1800Z-2300Z",
+   "call": "W0JH",
+   "calls": [
+    "W0JH"
+   ],
+   "where": "Stillwater, MN",
+   "st": "MN",
+   "by": "Stillwater Amatuer Radio Association",
+   "freqs": "21.360 14.260 7.260 3.860",
+   "qsl": "Certificate",
+   "url": "",
+   "note": ", Stillwater, MN. Stillwater Amatuer Radio Association . 21.360 14.260 7.260 3.860. Certificate. Shel Mann, 1618 Pine St W, Stillwater, MN 55082. W0JH will operate portable from a frozen lake in Washington County, Minnesota (Grid Square EN34). In a meager attempt to drive away the remainder of Minnesota winter, the Stillwater Amateur Radio Association will be generating as much RF as possible over"
+  },
+  {
+   "title": "Calvert High School STEM Expo",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "times": "1600Z-2000Z",
+   "call": "K3CAL",
+   "calls": [
+    "K3CAL"
+   ],
+   "where": "Prince Frederick, MD",
+   "st": "MD",
+   "by": "Calvert Amateur Radio Assoc.",
+   "freqs": "14.250 14.275 14.300 14.325",
+   "qsl": "QSL",
+   "url": "http://k3cal.club",
+   "note": ", Prince Frederick, MD. Calvert Amateur Radio Assoc.. 14.250 14.275 14.300 14.325. QSL. Calvert Amateur Radio Assoc., P.O. Box 306, Huntingtown, MD 20639."
+  }
+ ],
+ "yearly": [
+  {
+   "title": "Straight Key Night",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "times": "0000Z-2359Z",
+   "about": "Every January 1. CW with a straight key or bug; everyone is welcome, no score.",
+   "calls": "W1AW and stations everywhere",
+   "url": "https://www.arrl.org/straight-key-night"
+  },
+  {
+   "title": "Museum Ships Weekend",
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "times": "0000Z Sat-2359Z Sun",
+   "about": "First full weekend of June. Battleships, submarines, lightships and other museum ships on the air.",
+   "calls": "NJ2BB (USS New Jersey) and 100+ ships",
+   "url": "https://www.nj2bb.org/museum/"
+  },
+  {
+   "title": "13 Colonies Special Event",
+   "start": "2027-07-01",
+   "end": "2027-07-07",
+   "times": "1300Z Jul 1-0400Z Jul 7",
+   "about": "Every July 1-7. Work all 13 colonies plus the bonus stations for a clean sweep certificate.",
+   "calls": "K2A-K2M, WM3PEN, GB13COL",
+   "url": "https://www.13colonies.net/"
+  },
+  {
+   "title": "International Lighthouse Lightship Weekend (ILLW)",
+   "start": "2027-08-21",
+   "end": "2027-08-22",
+   "times": "0001Z Sat-2400Z Sun",
+   "about": "Third full weekend of August. Hundreds of lighthouses worldwide on the air.",
+   "calls": "Lighthouse stations worldwide",
+   "url": "https://illw.net/"
+  },
+  {
+   "title": "Route 66 On The Air",
+   "start": "2027-09-11",
+   "end": "2027-09-19",
+   "times": "",
+   "about": "Usually starts the second Saturday of September for 9 days. Stations along historic Route 66 (W6A-W6U style calls).",
+   "calls": "Citrus Belt ARC (W6JBR) and stations along Route 66",
+   "url": "https://www.arrl.org/Events/view/159881"
+  },
+  {
+   "title": "Jamboree on the Air (JOTA)",
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "times": "",
+   "about": "Third full weekend of October. Scouts on the air around the world; be kind and slow down for them.",
+   "calls": "K2BSA and Scout stations everywhere",
+   "url": "https://en.wikipedia.org/wiki/Jamboree_on_the_Air"
+  }
+ ],
+ "status": {
+  "ARRL": "ok (20)"
+ }
+}

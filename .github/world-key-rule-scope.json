@@ -1,0 +1,134 @@
+{
+ "about": "World answer key rule changes and what each one touches (KPC owner, 2026-11-11). Part of the world rules hash. Same format as .github/us-key-rule-scope.json; the areas are country codes. The world key has no per-country rules rows yet, so a change that says all (or lists nothing) rebuilds every country on the next run.",
+ "changes": [
+  {
+   "id": "2026-11-11-layer-fall-back",
+   "when": "2026-11-11",
+   "from": "096a551a8cb6",
+   "why": "A layer that fails with no saved records no longer holds its country: the parks the previous key joined through it keep their previous entry and the rest is rebuilt (logged, listed as fell_back in the key file). A saved copy's records from a layer the country no longer reads are not counted or brought back. decided_by KPC owner, 2026-11-11.",
+   "scope": {
+    "all": true
+   }
+  },
+  {
+   "id": "2026-11-11-fr-patrinat-layers",
+   "when": "2026-11-11",
+   "from": "9358c2ede2d5",
+   "why": "France reads three more PatriNat layers from the IGN Géoplateforme WFS it already reads the ZNIEFF layers from: marine ZNIEFF type II (patrinat_znieff2_mer), Conservatoire du littoral sites (patrinat_cdl) and the protection perimeters of national nature reserves (patrinat_pprnn); only France reads them. With them, the saved-outline step judges a park by the pieces W-2 keeps (the agency pieces when a park also has EEA pieces), so a park joined to an agency WFS record and its EEA copy gets a saved outline the page can draw. That step runs for every country, so the scope is all; no join changes outside France. decided_by KPC owner, 2026-11-11.",
+   "scope": {
+    "all": true
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-11"
+  },
+  {
+   "id": "2026-11-12-d6-tables-out",
+   "when": "2026-11-12",
+   "from": "889d37136cf8",
+   "why": "D6, tables out of the rule scripts (KPC owner, 2026-11-12): the per-country tables (built-in sources SRC with the EEA layers of each EU country, the EU list, GEN, LOC, KINDS, SIDE_NOT, the Swiss type preference, the Queensland split layers) move, unchanged, from kpc_world_key.py into data/world-key/area-tables.json, read at start (fail closed on a missing or malformed file); the saved copy's date is the one run date (KPC_BUILD_DATE, else today read once). No result changes: the loaded tables equal the old ones (SRC in the same order), and the builder gives byte-identical key files before and after on the same saved copy (tests/test_area_tables_nov12.py). So no country is rebuilt for it; an area-hash add run rebuilds every country once (the D7 run).",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-12-official-pin-fills",
+   "when": "2026-11-12",
+   "from": "1e262d7d3c0a",
+   "why": "Official pin fills (kpc_pin_fill.py; KPC-Data data/intake/official-pins-nov12.json, the pin-fill rows marked ready): a park POTA has no usable pin for (absent or 0,0) is joined by its official pin and marked pf; a POTA pin is never moved and a fill is ignored once POTA has a usable pin. The ready world fills are PF-0033 and PF-0034 (French Polynesia) and AU-10111 (Australia, on the signed expected-hold list: it waits until AU is built again), so only PF and AU results change.",
+   "scope": {
+    "states": [
+     "AU",
+     "PF"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-12-jp-a10-crosswalk-off",
+   "when": "2026-11-12",
+   "from": "9613774326a4",
+   "why": "The world builder can read the Japan A10 crosswalk (data/research-inbox/answers/nov5/JP_A10_crosswalk.csv, kpc_jp_crosswalk.py) as official Japanese name aliases for JP parks, behind the repo variable KPC_JP_A10_CROSSWALK. The switch stays OFF until the owner signs the Japan A10 licence terms; OFF, the file is not read and every country's result is byte for byte what it was, so no country is due for this change. Turning the switch on changes JP only (that is a variable, not a code change: the JP area hash must count it).",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-12-pin-crosswalk-in-hash",
+   "when": "2026-11-12",
+   "from": "92c8f4f24e70",
+   "why": "Quality must-fix M2: kpc_pin_fill.py and kpc_jp_crosswalk.py are in the world RULE_FILES (removed from NOT_RULES). A later edit to either file moves the world hash. No join result changes (the builders already called them; the Japan switch stays off); no country is rebuilt for this alone.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-12"
+  },
+  {
+   "id": "2026-11-13-hold-ca-2241-1974-1997",
+   "when": "2026-11-13",
+   "from": "a47e0479ad41",
+   "why": "Owner hold of CA-2241, CA-1974 and CA-1997 in kpc_pin_fill.py (Quality, delegated by Brandon 4:43 AM CT). The file is in the world RULE_FILES so this edit moves the world hash; no world country result changes (the new holds are Canada refs; PF-0033/34 stay held; the AU fill still applies), so no country is rebuilt.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-13"
+  },
+  {
+   "id": "2026-11-16-no-list-every-path",
+   "when": "2026-11-16",
+   "from": "158325de87ce",
+   "why": "The NO list wins on every build path (rule 21; KPC owner, 2026-11-16). kpc_world_key.py read a park's 'no' list (data/world-key/overrides.json) on the name paths only. Once the list had emptied a park's join, the later paths (the pin inside one area, the pin inside + name words, same name / other kind, the Japan crosswalk) ran because the join was empty and joined the same record again. enforce_no() now runs once after every join path: a joined record whose id or name is on the park's NO list is taken out and listed as a candidate; a park left with no record is a pin. On the Nov 14 key this changes 14 parks: AU 1, BZ 1, CV 1, DO 1, GB 4, ID 1, NZ 3, PA 2 (11 become pins, among them BZ-0051, CV-0012, DO-0110, ID-0060, NZ-0150, NZ-0624, NZ-0676, PA-0001, PA-0054). No other park changes.",
+   "scope": {
+    "states": [
+     "AU",
+     "BZ",
+     "CV",
+     "DO",
+     "GB",
+     "ID",
+     "NZ",
+     "PA"
+    ]
+   },
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-16"
+  },
+  {
+   "id": "2026-11-23-bridge-world-build-487a",
+   "when": "2026-11-23",
+   "from": "487a51327b86",
+   "why": "Bridge (confirm of the audit response, 23 Nov 2026 evening; owner's OK relayed 8:10 PM, wording corrected 8:54 PM): 487a51327b86 is the 4 Nov stamp carried by partial builds; areas use their own row rules (kpc_area_hash: a row with no rules of its own rebuilds). This entry joins the chain at that stamp. It changes no rule and no result.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (8:10 PM, the confirm's fix 1)"
+  },
+  {
+   "id": "2026-11-17-h8-fixes",
+   "when": "2026-11-17",
+   "from": "24cd942eca01",
+   "why": "Handoff 8 part 2 (world fixes 7-8: Japan A10 names next to the code; North Macedonia layer 93, proposed is never land). Both switches OFF: no result changes.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-17-near-names",
+   "when": "2026-11-17",
+   "from": "f56329a65b3d",
+   "why": "World near names (matching plan section 6; owner YES 17 Nov, grey area 3), switch KPC_WORLD_NEAR_NAME OFF: a park with no join whose pin is inside ONE area of a kind that does not disagree, with a nearly identical name, joins it as approximate and a person is asked. Offline AT / LT / PL: 4 parks (AT-0067, PL-0976, PL-1275, PL-2299), each the same place.",
+   "scope": "none"
+  },
+  {
+   "id": "2026-11-20-d6-src-switch-mk",
+   "when": "2026-11-20",
+   "from": "b1f23bf0deea",
+   "why": "D6 leftover: the North Macedonia switch-gated official layer leaves kpc_world_key.py for data/world-key/area-tables.json under SRC_SWITCH, and is appended (not assigned) only when KPC_MK_LAYER_93 is on (off by default). With the switch off, SRC[MK] is unchanged and no join change is predicted; today's saved keys would stay byte-identical. The world rules hash moves because the table file and this scope file are in RULE_FILES. Every world area hash also moves because the loader line and this scope entry are shared; the new table row itself is attributed only to MK. Scope none: nothing is rebuilt until the owner approves and says GO. DRAFT PR, not merged.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-20 (the owner handed the call on this PR to Grok Bot at 4:47 PM CT; approved after the review and the full gate on Python 3.12 and 3.13)"
+  },
+  {
+   "id": "2026-11-21-park-facts-read-in-hash",
+   "when": "2026-11-21",
+   "from": "21e858156b22",
+   "why": "kpc_park_facts_read.py is in the world RULE_FILES (it was already a US rule file; world key runs already called it). A later edit to it moves the world hash. No join result changes; no country is rebuilt for this alone.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-21"
+  },
+  {
+   "id": "2026-11-23-audit3-park-facts-warning",
+   "when": "2026-11-23",
+   "from": "5bdc51d2d809",
+   "why": "Audit 3 S7 (owner 23 Nov 2026 6:02 PM 'Yes'): kpc_park_facts_read.py (a world rule file) says in the log when the park facts file cannot be read, instead of going on silently. No join result changes; no country is rebuilt for this alone.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 2026-11-23 (6:02 PM 'Yes'); merged only on his own review"
+  }
+ ]
+}

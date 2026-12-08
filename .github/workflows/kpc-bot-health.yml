@@ -1,0 +1,183 @@
+name: KPC check-up
+# Oct 23 2026 (Brandon: 'I do want daily checks on bots'); grown into the nightly KPC CHECK-UP by chat 5 on Oct 26
+# (Brandon GO 11:50 AM). ONE issue (label bot-health), grouped by chat; only a NEW real problem adds a comment
+# (= one email). Every part is its own step and never fails the job.
+#   DAILY : bot check (did each timed bot run, did it work) + public-list guard (kpc-gate.js PUBLIC list vs the pages).
+#   DAILY (Oct 28): each data bot's OUTPUT (last change vs its timer, size vs last time) + keys/tokens answer (FB expiry).
+#   SUNDAY: weekly BACKUP snapshot = a DRAFT release (drafts are private and send no email), last 8 kept.
+#   SUNDAY: site test as a guest (390 px + desktop), reference check for every state, data link check.
+# Run it by hand with 'full' ticked to do the Sunday parts on any day.
+on:
+  # Nov 2 review (G11): a watchdog restart passes as_schedule=<the missed cron>, so it runs exactly like that scheduled run.
+  schedule:
+    - cron: '44 9 * * *'    # 4:47 AM Central (3:47 in winter), after the night's data bots   # G9 Nov 2: was '47 9 * * *' (spread the start times; now 3 min earlier)
+  workflow_dispatch:
+    inputs:
+      as_schedule:
+        description: 'Set by the watchdog only: run as the missed scheduled run of this cron (empty = a normal by-hand run)'
+        required: false
+        default: ''
+      full:
+        description: 'Also run the Sunday parts (site test, reference check, link check)'
+        type: boolean
+        default: false
+      backup:
+        description: 'Make the weekly backup snapshot now (normally Sundays)'
+        type: boolean
+        default: false
+      release:
+        description: 'RELEASE NIGHT: guard + site test on the LIVE site, as a guest (phone + desktop) and as a member on every page (about 10 min)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  actions: read
+concurrency:
+  group: kpc-bot-health
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04   # Nov 9: Playwright has no build for ubuntu 26.04 (Guide PDFs run 42637107981)
+    timeout-minutes: 45
+    # next round v3 (Quality's grade of v2, Nov 5): 'checks: read' sits on this job only, not the whole workflow. A job's own block
+    # replaces the workflow's, so the workflow's three are repeated here unchanged (no other permission is added).
+    permissions:
+      contents: write
+      issues: write
+      actions: read
+      checks: read   # next round C4: the G8 'Hidden failures' lines (data/status/hidden-failures.json)
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 300
+      - name: Read the moved data from KPC-Data (Step B, read only)
+        run: bash .github/scripts/kpc_overlay.sh
+      - name: KPC-Data's bot files (read-only), so moved bots are checked too
+        id: kept_green_1
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          repository: KentuckyPortableClub/KPC-Data
+          path: kpcdata-wf
+          sparse-checkout: .github/workflows
+          persist-credentials: false
+      - name: Which parts today
+        id: day
+        run: |
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ inputs.full }}" = "true" ]; then echo "weekly=yes" >> "$GITHUB_OUTPUT"; else echo "weekly=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ inputs.release }}" = "true" ]; then echo "release=yes" >> "$GITHUB_OUTPUT"; else echo "release=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Public-list guard (daily)
+        id: kept_green_2
+        continue-on-error: true
+        run: python3 .github/scripts/kpc_checkup.py guard || { kpc_rc=$?; echo "::error title=kpc_checkup.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_checkup.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Keys and tokens answer (daily; a key is never printed)
+        id: kept_green_3
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
+          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
+        run: python3 .github/scripts/kpc_key_check.py || { kpc_rc=$?; echo "::error title=kpc_key_check.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_key_check.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Reference check, every state (Sunday)
+        if: steps.day.outputs.weekly == 'yes'
+        id: kept_green_4
+        continue-on-error: true
+        run: python3 .github/scripts/kpc_checkup.py refs || { kpc_rc=$?; echo "::error title=kpc_checkup.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_checkup.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Data link check (Sunday)
+        if: steps.day.outputs.weekly == 'yes'
+        id: kept_green_5
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          LINK_MINUTES: '18'
+        run: python3 .github/scripts/kpc_checkup.py links || { kpc_rc=$?; echo "::error title=kpc_checkup.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_checkup.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - uses: actions/setup-node@v5
+        if: steps.day.outputs.weekly == 'yes' || steps.day.outputs.release == 'yes'
+        id: kept_green_6
+        continue-on-error: true
+        with:
+          node-version: '22'
+      - name: Site test as a guest (Sunday) / guest + member on the live site (release)
+        if: steps.day.outputs.weekly == 'yes' || steps.day.outputs.release == 'yes'
+        id: kept_green_7
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.0 >/dev/null 2>&1 || { kpc_rc=$?; echo "::warning title=install::an install step failed (exit $kpc_rc); the next steps may not work"; echo "install - an install step failed (exit $kpc_rc); the next steps may not work" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          npx playwright install --with-deps chromium >/dev/null 2>&1 || { kpc_rc=$?; echo "::warning title=install::an install step failed (exit $kpc_rc); the next steps may not work"; echo "install - an install step failed (exit $kpc_rc); the next steps may not work" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          if [ "${{ steps.day.outputs.release }}" = "yes" ]; then
+            MEMBER_PASS=1 node .github/scripts/kpc_site_test.js https://kentuckyportableclub.github.io/KPC-Links/ checkup-out/site.json || { kpc_rc=$?; echo "::error title=kpc_site_test.js::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_site_test.js - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+            exit 0
+          fi
+          # served under /KPC-Links/ like GitHub Pages (404.html uses <base href="/KPC-Links/">)
+          mkdir -p /tmp/site && ln -sfn "$GITHUB_WORKSPACE" /tmp/site/KPC-Links
+          (cd /tmp/site && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          node .github/scripts/kpc_site_test.js http://127.0.0.1:8765/KPC-Links/ checkup-out/site.json || { kpc_rc=$?; echo "::error title=kpc_site_test.js::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_site_test.js - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Bot check + one report grouped by chat
+        id: kept_green_8
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KPC_ADMIN_WEBHOOK: ${{ secrets.KPC_ADMIN_WEBHOOK }}
+        run: python3 .github/scripts/kpc_bot_health.py || { kpc_rc=$?; echo "::error title=kpc_bot_health.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_bot_health.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Weekly backup snapshot (Sunday) as a DRAFT release, last 8 kept
+        if: ((github.event_name == 'schedule' || inputs.as_schedule) && steps.day.outputs.weekly == 'yes') || inputs.backup
+        id: kept_green_9
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(date -u +%F); R=$GITHUB_REPOSITORY; W=$RUNNER_TEMP/bk; mkdir -p $W
+          git clone -q --depth 1 https://github.com/KentuckyPortableClub/KPC-Data $W/kd || { echo "::notice title=Backup::KPC-Data could not be read; no backup this week"; exit 0; }
+          (cd $W/kd && zip -qr -9 $W/KPC-Data-data-$D.zip data) || true   # ok: nothing to do is fine
+          # KPC-Links: the COMMITTED data (not the overlay copies on disk) + the notes
+          git archive --format=zip -9 -o $W/KPC-Links-data-notes-$D.zip HEAD data .claude/notes || true   # ok: optional git step; the next step reports
+          ls -la $W/*.zip
+          gh release create "backup-$D" $W/*.zip -R $R --draft --title "Backup $D" \
+            --notes "Weekly backup: KPC-Data data/ + KPC-Links data/ and .claude/notes, as of $D. Draft = only club admins see it; nothing is published." \
+            && echo "::notice title=Backup::backup-$D saved ($(du -ch $W/*.zip | tail -1 | cut -f1))" || echo "::notice title=Backup::could not save the backup"
+          gh api "repos/$R/releases?per_page=100" --jq '[.[] | select(.name|startswith("Backup "))] | sort_by(.created_at) | reverse | .[8:] | .[].id' \
+            | while read id; do gh api -X DELETE "repos/$R/releases/$id" >/dev/null && echo "old backup $id removed"; done || { kpc_rc=$?; echo "::warning title=Release::a release step failed (exit $kpc_rc)"; echo "Release - a release step failed (exit $kpc_rc)" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+      - name: Save
+        id: kept_green_10
+        continue-on-error: true
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 .github/scripts/kpc_save_filter.py data/bot-health.json data/status/hidden-failures.json || { kpc_rc=$?; echo "::error title=kpc_save_filter.py::stopped with an error (exit $kpc_rc), see the log above"; echo "kpc_save_filter.py - stopped with an error (exit $kpc_rc), see the log above" | tee -a "$RUNNER_TEMP/kpc-hidden-errors.txt" >> "$RUNNER_TEMP/kpc-hidden.txt"; }
+          git add data/bot-health.json
+          git add data/status/hidden-failures.json 2>/dev/null || true   # ok: an optional path may not exist (next round C4)
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m 'KPC check-up'
+          { for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep $((i*10)); done; echo "::error title=Save::not saved after every try; the next run tries again"; }; exit 0
+      - name: Report hidden failures (Nov 2 review, G8)
+        if: always()
+        env:
+          KPC_STEPS: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = json.loads(os.environ.get('KPC_STEPS') or '{}')
+          bad = [k for k, v in s.items() if v.get('outcome') == 'failure' and v.get('conclusion') == 'success']
+          for k in bad: print(f'::error title=Step failed (kept green)::step {k} failed; continue-on-error kept the job green. See its log.')
+          print(f'{len(bad)} hidden step failure(s)')
+          if bad and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('**Steps that failed but were kept green:** ' + ', '.join(bad) + '\n')
+          # Next round C4 (Nov 5; Brandon's yes relayed via Super): the errors a step caught itself ('|| { ...; echo ::error ... }') are listed
+          # too (kpc-hidden.txt), one 'Hidden failures' line is left for the check-up (data/status/hidden-failures.json), and a job the
+          # check-up lists as safe to fail (KPC_FAIL_SAFE=1: it starts nothing after it) goes red on a caught ERROR (not on a warning).
+          import sys
+          h = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'kpc-hidden.txt'); he = h[:-4] + '-errors.txt'
+          said = [x.strip() for x in open(h, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(h) else []
+          errs = [x.strip() for x in open(he, encoding='utf-8', errors='replace') if x.strip()] if os.path.exists(he) else []
+          print(f'{len(said)} error(s) caught inside steps and kept green')
+          if said and os.environ.get('GITHUB_STEP_SUMMARY'):
+              open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'**Errors caught inside steps and kept green ({len(said)}):**\n' + ''.join(f'- {x}\n' for x in said[:50]))
+          if said or bad:
+              print(f"::warning title=Hidden failures::{len(errs)} error(s) and {len(said) - len(errs)} warning(s) caught inside steps, {len(bad)} step(s) failed but kept green (job {os.environ.get('GITHUB_JOB', '?')})")
+          if errs and os.environ.get('KPC_FAIL_SAFE') == '1':
+              print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
+              sys.exit(1)
+          PY

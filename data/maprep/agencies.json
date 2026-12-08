@@ -1,0 +1,5132 @@
+{
+ "built": "2026-11-06",
+ "note": "Land agencies for the Mapping Rep Tool Box. A URL is verified only after a plain read that robots.txt allowed. Hub and services*.arcgis.com addresses were not fetched. Grant County NM is not listed. Round-3 confirmed URLs (2026-11-06) are stored in this same file. The Tool Box and the research link post-check both read it. Round 3 (2026-11-07): GB, IE, AU and NZ places added. Only URLs that passed a robots.txt-allowed plain read (HTTP 200) are kept (a 403 or block page is kept as unverified_block); robots-blocked and dead ones are left out. The access block (fees, parking, entrances, hours) holds official-site addresses only; no stored claim about any fee or hour. No per-park page addresses are built.",
+ "places": {
+  "AL": {
+   "name": "Alabama",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Alabama State Parks",
+     "home": {
+      "url": "https://alapark.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://alapark.com/parks/gulf-state-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Alabama Wildlife & Freshwater Fisheries (DCNR)",
+     "home": {
+      "url": "https://outdooralabama.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://outdooralabama.com/public-lands",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.gsa.state.al.us/apps/CAGDV/Metadata/Political/Wildlife_Management_Areas.txt",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.gsa.state.al.us/apps/CAGDV/Metadata/Political/Wildlife_Management_Areas.txt",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "AK": {
+   "name": "Alaska",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Alaska State Parks (DNR)",
+     "home": {
+      "url": "https://dnr.alaska.gov/parks/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dnr.alaska.gov/parks/aspunits/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://dnr.alaska.gov/commis/pic/maps",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Alaska Department of Fish & Game",
+     "home": {
+      "url": "https://adfg.alaska.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://soa-adfg.opendata.arcgis.com",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gis.adfg.alaska.gov/ags/rest/services/dfg_public/LDA/MapServer/0",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "AZ": {
+   "name": "Arizona",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Arizona State Parks & Trails",
+     "home": {
+      "url": "https://azstateparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://azstateparks.com/find-a-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Arizona Game & Fish Department",
+     "home": {
+      "url": "https://azgfd.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Arizona State Land Department",
+     "home": {
+      "url": "https://land.az.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "AR": {
+   "name": "Arkansas",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Arkansas State Parks",
+     "home": {
+      "url": "https://arkansasstateparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://arkansasstateparks.com/parks",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.arkansas.gov/product/public-land-boundary-polygon/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Arkansas Game & Fish Commission",
+     "home": {
+      "url": "https://agfc.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://agfc.com/en/hunting/where-hunt/wildlife-management-areas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.arkansas.gov/2019/10/22/data-updates-anhc-agfc/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "heritage",
+     "roles": [
+      "heritage",
+      "preserves"
+     ],
+     "name": "Arkansas Natural Heritage Commission",
+     "home": {
+      "url": "https://www.arkansasheritage.com/arkansas-natural-heritage",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://arkansasheritage.com/arkansas-natural-heritage/naturalareas/natural-heritage-natural-areas/view-natural-heritage-areas",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://gis.arkansas.gov/product/natural-areas-polygon/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://arkansasheritage.com/arkansas-natural-heritage/naturalareas/natural-heritage-natural-areas/view-natural-heritage-areas",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "CA": {
+   "name": "California",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "California State Parks",
+     "home": {
+      "url": "https://parks.ca.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.parks.ca.gov/Find-a-Park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://catalog.data.gov/dataset/park-boundaries",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "California Department of Fish & Wildlife",
+     "home": {
+      "url": "https://wildlife.ca.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://cdfwmarine.wordpress.com/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://wildlife.ca.gov/Data/GIS/Clearinghouse",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "CO": {
+   "name": "Colorado",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Colorado Parks & Wildlife",
+     "home": {
+      "url": "https://cpw.state.co.us/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://cpw.state.co.us/placestogo/parks/Pages/WildlifeAreaMap.aspx",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://cpw.state.co.us/maps-and-gis",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Colorado State Land Board",
+     "home": {
+      "url": "https://slb.colorado.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "CT": {
+   "name": "Connecticut",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks",
+      "wildlife"
+     ],
+     "name": "Connecticut DEEP (state parks, forests, wildlife areas)",
+     "home": {
+      "url": "https://portal.ct.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://portal.ct.gov/deep/state-parks/listing-of-state-parks",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://portal.ct.gov/deep/gis-and-maps/geographic-information-systems",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "DE": {
+   "name": "Delaware",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Delaware State Parks",
+     "home": {
+      "url": "https://destateparks.com/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Society/DE_State_Lands/FeatureServer/0",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Society/DE_State_Lands/FeatureServer/0",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Delaware Fish & Wildlife (DNREC)",
+     "home": {
+      "url": "https://dnrec.delaware.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dnrec.delaware.gov/fish-wildlife/wildlife-areas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://dnrec.delaware.gov/dnrec-open-data/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "National Park Service (most DC parkland)",
+     "home": {
+      "url": "https://nps.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://nps.gov/subjects/abandonedplaces/index.htm",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://opendata.dc.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "DC Department of Parks and Recreation (district land: not eligible)",
+     "home": {
+      "url": "https://dpr.dc.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://dpr.dc.gov/service/find-park",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://opendata.dc.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    }
+   ]
+  },
+  "FL": {
+   "name": "Florida",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Florida State Parks",
+     "home": {
+      "url": "https://floridastateparks.org/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://geodata.dep.state.fl.us/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Florida Fish & Wildlife Conservation Commission",
+     "home": {
+      "url": "https://myfwc.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://myfwc.com/recreation/wmas/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://myfwc.com/research/gis/maps-data/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "Florida Forest Service",
+     "home": {
+      "url": "https://fdacs.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://geodata.fdacs.gov/datasets/florida-state-forests-/about",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://geodata.fdacs.gov/datasets/florida-state-forests-/about",
+      "actions": [
+       {
+        "field": "home",
+        "result": "skipped-answer-not-confirmed"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "GA": {
+   "name": "Georgia",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Georgia State Parks & Historic Sites",
+     "home": {
+      "url": "https://gastateparks.org/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://gastateparks.org/state-parks-blog",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Georgia DNR Wildlife Resources Division",
+     "home": {
+      "url": "https://georgiawildlife.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://georgiawildlife.com/allwmas",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://maps.itos.uga.edu/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "HI": {
+   "name": "Hawaii",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Hawaii Division of State Parks (DLNR)",
+     "home": {
+      "url": "https://dlnr.hawaii.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dlnr.hawaii.gov/dsp/about-our-parks",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://planning.hawaii.gov/?p=2137",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "wildlife"
+     ],
+     "name": "Hawaii Division of Forestry & Wildlife (DLNR)",
+     "home": {
+      "url": "https://dlnr.hawaii.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dlnr.hawaii.gov/dofaw/lands",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://planning.hawaii.gov/?p=2137",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "ID": {
+   "name": "Idaho",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Idaho Parks & Recreation",
+     "home": {
+      "url": "https://parksandrecreation.idaho.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://parksandrecreation.idaho.gov/find-a-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.fs.usda.gov/visit/maps",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Idaho Fish & Game",
+     "home": {
+      "url": "https://idfg.idaho.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://idfg.idaho.gov/data/app/wildlife-management-areas",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://data-idfggis.opendata.arcgis.com/maps/IDFGgis::wildlife-management-areas",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://data-idfggis.opendata.arcgis.com/maps/IDFGgis::wildlife-management-areas",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Idaho Department of Lands",
+     "home": {
+      "url": "https://idl.idaho.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.idl.idaho.gov/about-forestry/idaho-state-forestry-contest/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.idl.idaho.gov/idl-gis-program-idaho-maps-and-land-records/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "IL": {
+   "name": "Illinois",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Illinois DNR (state parks, fish & wildlife areas)",
+     "home": {
+      "url": "https://dnr.illinois.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dnr.illinois.gov/parks/allparks.html",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://dnr.illinois.gov/parks/allparks.html",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "IN": {
+   "name": "Indiana",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Indiana DNR (state parks, fish & wildlife areas)",
+     "home": {
+      "url": "https://in.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://in.gov/dnr/fish-and-wildlife/properties",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer/0",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer/0",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "replaced-unverified"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "IA": {
+   "name": "Iowa",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Iowa DNR (state parks, wildlife areas)",
+     "home": {
+      "url": "https://iowadnr.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://iowadnr.gov/Hunting/Places-to-Hunt-Shoot/Wildlife-Management-Areas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://programs.iowadnr.gov/maps/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "KS": {
+   "name": "Kansas",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Kansas Department of Wildlife & Parks",
+     "home": {
+      "url": "https://ksoutdoors.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://ksoutdoors.com/KDWP-Info/Locations/Wildlife-Areas",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     },
+     "gis": {
+      "url": "https://hub.kansasgis.org/pages/data-sharing",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "KY": {
+   "name": "Kentucky",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Kentucky State Parks",
+     "home": {
+      "url": "https://parks.ky.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://parks.ky.gov/parks/find",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://kygeonet.ky.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Kentucky Department of Fish & Wildlife Resources",
+     "home": {
+      "url": "https://fw.ky.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://app.fw.ky.gov/Public_Lands_Search/default.aspx",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://kygeonet.ky.gov/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "preserves"
+     ],
+     "name": "Kentucky Energy & Environment Cabinet (nature preserves, forestry)",
+     "home": {
+      "url": "https://eec.ky.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://eec.ky.gov/Natural-Resources/Forestry/ky-state-forests/Pages/default.aspx",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://kygeonet.ky.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "preserves",
+     "roles": [
+      "preserves",
+      "heritage"
+     ],
+     "name": "Office of Kentucky Nature Preserves",
+     "home": {
+      "url": "https://eec.ky.gov/Nature-Preserves/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://eec.ky.gov/Nature-Preserves/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://kygeonet.ky.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "LA": {
+   "name": "Louisiana",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Louisiana State Parks",
+     "home": {
+      "url": "https://lastateparks.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Louisiana Department of Wildlife & Fisheries",
+     "home": {
+      "url": "https://wlf.louisiana.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.wlf.louisiana.gov/page/wildlife-management-areas",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     },
+     "gis": {
+      "url": "https://www.wlf.louisiana.gov/page/wma-gis-data-download",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "ME": {
+   "name": "Maine",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Maine Bureau of Parks & Lands",
+     "home": {
+      "url": "https://maine.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://www.maine.gov/geolib/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Maine Inland Fisheries & Wildlife",
+     "home": {
+      "url": "https://maine.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://maine.hub.arcgis.com/datasets/1adcd31a16134741b014f39a9d04d8f6_0/about",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "MD": {
+   "name": "Maryland",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Maryland DNR (state parks, wildlife management areas)",
+     "home": {
+      "url": "https://dnr.maryland.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://dnr.maryland.gov/wildlife/pages/publiclands/allbyregion.aspx",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://imap.maryland.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    }
+   ]
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks"
+     ],
+     "name": "Massachusetts DCR (state parks, forests)",
+     "home": {
+      "url": "https://mass.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.mass.gov/get-involved-with-dcr/locations?page=5",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.mass.gov/get-involved-with-dcr/locations?page=5",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "MassWildlife",
+     "home": {
+      "url": "https://mass.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.mass.gov/how-to/masswildlife-lands-viewer",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://www.mass.gov/orgs/massgis-bureau-of-geographic-information",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.mass.gov/how-to/masswildlife-lands-viewer",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "MI": {
+   "name": "Michigan",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks",
+      "wildlife"
+     ],
+     "name": "Michigan DNR (state parks, game areas, forests)",
+     "home": {
+      "url": "https://michigan.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://gis-midnr.opendata.arcgis.com",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "MN": {
+   "name": "Minnesota",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks",
+      "wildlife"
+     ],
+     "name": "Minnesota DNR (state parks, WMAs, forests, SNAs)",
+     "home": {
+      "url": "https://dnr.state.mn.us/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.dnr.state.mn.us/wmas/index.html",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gisdata.mn.gov/organization/us-mn-state-dnr",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "MS": {
+   "name": "Mississippi",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Mississippi Wildlife, Fisheries & Parks",
+     "home": {
+      "url": "https://mdwfp.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://mdwfp.com/wildlife-hunting/wma-draw-hunts",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "MO": {
+   "name": "Missouri",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Missouri State Parks",
+     "home": {
+      "url": "https://mostateparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://mostateparks.com/park/crowder-state-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/layers",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gis.dnr.mo.gov/server/rest/services/parks/Missouri_State_Parks_Boundaries/FeatureServer/layers",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Missouri Department of Conservation",
+     "home": {
+      "url": "https://mdc.mo.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://mdc.mo.gov/",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "MT": {
+   "name": "Montana",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Montana Fish, Wildlife & Parks",
+     "home": {
+      "url": "https://fwp.mt.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://fwp.mt.gov/stateparks/find-a-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://fwp.mt.gov/conservation/gis",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Montana DNRC (state trust land)",
+     "home": {
+      "url": "https://dnrc.mt.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.dnrc.mt.gov/TrustLand/public-use/Access_and_maps",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.dnrc.mt.gov/apps/StAGE/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "NE": {
+   "name": "Nebraska",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Nebraska Game & Parks Commission",
+     "home": {
+      "url": "https://outdoornebraska.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://data-outdoornebraska.opendata.arcgis.com/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    }
+   ]
+  },
+  "NV": {
+   "name": "Nevada",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Nevada State Parks",
+     "home": {
+      "url": "https://parks.nv.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://parks.nv.gov/galleries/cave-lake-state-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/layers",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/layers",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Nevada Department of Wildlife",
+     "home": {
+      "url": "https://ndow.org/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New Hampshire State Parks",
+     "home": {
+      "url": "https://nhstateparks.org/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.nhstateparks.org/nh-state-park-lotteries",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://ftp.granit.unh.edu/GRANIT_Data/Vector_Data/Environment_and_Conservation/d-conservation/consnh_Lite.html",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "New Hampshire Fish & Game",
+     "home": {
+      "url": "https://wildlife.nh.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New Jersey State Park Service (DEP)",
+     "home": {
+      "url": "https://nj.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": "round-4 finder unverified (parks/maps move notice); not used"
+     },
+     "gis": {
+      "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Land/MapServer/68",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace; GIS layer only; the finder was not used"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Land/MapServer/68",
+      "actions": [
+       {
+        "field": "gis",
+        "result": "filled"
+       },
+       {
+        "field": "finder",
+        "result": "unverified-not-used"
+       },
+       {
+        "field": "home",
+        "result": "already"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "New Jersey Fish & Wildlife (DEP)",
+     "home": {
+      "url": "https://dep.nj.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "NM": {
+   "name": "New Mexico",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New Mexico State Parks (EMNRD)",
+     "home": {
+      "url": "https://emnrd.nm.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://emnrd.nm.gov/spd/climate-change-in-new-mexico-state-parks/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.emnrd.nm.gov/sfd/gis-and-maps/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "New Mexico Department of Game & Fish",
+     "home": {
+      "url": "https://wildlife.dgf.nm.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wildlife.dgf.nm.gov/conservation/public-land-user-stamp/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://wildlife.dgf.nm.gov/hunting/maps/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "New Mexico State Land Office",
+     "home": {
+      "url": "https://nmstatelands.org/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "NY": {
+   "name": "New York",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New York State Parks",
+     "home": {
+      "url": "https://parks.ny.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://parks.ny.gov/parks/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     },
+     "gis": {
+      "url": "https://gis.ny.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "wildlife"
+     ],
+     "name": "New York State DEC (WMAs, state forests)",
+     "home": {
+      "url": "https://dec.ny.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://gis.ny.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gisservices.dec.ny.gov/arcgis/rest/services/dil/dil_land_activities/MapServer/2 | https://dec.ny.gov/maps/interactive-maps",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "NC": {
+   "name": "North Carolina",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "North Carolina State Parks",
+     "home": {
+      "url": "https://ncparks.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://ncparks.gov/state-parks",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "North Carolina Wildlife Resources Commission",
+     "home": {
+      "url": "https://ncwildlife.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://ncwildlife.gov/wildlife-habitat/game-lands-program",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.nconemap.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "North Carolina Forest Service",
+     "home": {
+      "url": "https://ncforestservice.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://ncforestservice.gov/divisions/nc-forest-service/state-forests",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "ND": {
+   "name": "North Dakota",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "North Dakota Parks & Recreation",
+     "home": {
+      "url": "https://www.parkrec.nd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.parkrec.nd.gov/search",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://www.gis.nd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.parkrec.nd.gov/search",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "North Dakota Game & Fish",
+     "home": {
+      "url": "https://gf.nd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://gf.nd.gov/wma-listing",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gf.nd.gov/maps",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "North Dakota Trust Lands",
+     "home": {
+      "url": "https://land.nd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "OH": {
+   "name": "Ohio",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks",
+      "wildlife",
+      "preserves"
+     ],
+     "name": "Ohio DNR (state parks, wildlife areas, forests, preserves)",
+     "home": {
+      "url": "https://ohiodnr.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_Basemap_Streets_103_2/MapServer/6",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_Basemap_Streets_103_2/MapServer/6",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Oklahoma State Parks (Tourism & Recreation Dept)",
+     "home": {
+      "url": "https://travelok.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://travelok.com/state-parks",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data.ok.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Oklahoma Department of Wildlife Conservation",
+     "home": {
+      "url": "https://wildlifedepartment.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wildlifedepartment.com/hunting/wma",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data.ok.gov/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    }
+   ]
+  },
+  "OR": {
+   "name": "Oregon",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Oregon State Parks",
+     "home": {
+      "url": "https://stateparks.oregon.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://stateparks.oregon.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://catalog.data.gov/dataset/oregon-state-parks",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://catalog.data.gov/dataset/oregon-state-parks",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "verified"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Oregon Department of Fish & Wildlife",
+     "home": {
+      "url": "https://myodfw.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://myodfw.com/visit-odfw-wildlife-areas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://myodfw.com/articles/maps",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://myodfw.com/articles/maps | https://nrimp.dfw.state.or.us/DataClearinghouse/default.aspx?p=202&XMLname=861.xml",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "Oregon Department of Forestry",
+     "home": {
+      "url": "https://oregon.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.oregon.gov/odf/recreation",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://www.oregon.gov/ODF/AboutODF/Pages/MapsData.aspx",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.oregon.gov/odf/recreation",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks"
+     ],
+     "name": "Pennsylvania DCNR (state parks, forests)",
+     "home": {
+      "url": "https://dcnr.pa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dcnr.pa.gov/services/dcnr/bid-on-state-forest-timber-sales",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.dcnr.pa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Pennsylvania Game Commission",
+     "home": {
+      "url": "https://pgc.pa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://pgc.pa.gov/agencies/pgc/habitat-management/state-game-lands-management",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://pgc.pa.gov/agencies/pgc/maps",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Pennsylvania Fish & Boat Commission",
+     "home": {
+      "url": "https://fishandboat.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Rhode Island DEM (state parks, management areas)",
+     "home": {
+      "url": "https://dem.ri.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://riparks.ri.gov/find",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://dem.ri.gov/maps/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://riparks.ri.gov/find",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Rhode Island State Parks",
+     "home": {
+      "url": "https://riparks.ri.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "SC": {
+   "name": "South Carolina",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "South Carolina State Parks",
+     "home": {
+      "url": "https://southcarolinaparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://southcarolinaparks.com/stories/tee-off-at-two-newly-renovated-south-carolina-state-park-golf-courses",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data-scdnr.opendata.arcgis.com/",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "South Carolina DNR",
+     "home": {
+      "url": "https://dnr.sc.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.dnr.sc.gov/mlands/wmaprogram.html",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://public-lands-scdnr.hub.arcgis.com/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    }
+   ]
+  },
+  "SD": {
+   "name": "South Dakota",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "South Dakota Game, Fish & Parks",
+     "home": {
+      "url": "https://gfp.sd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://gfp.sd.gov/hunting-areas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gfp.sd.gov/maps",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "South Dakota School & Public Lands",
+     "home": {
+      "url": "https://sdpubliclands.sd.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://sdpubliclands.sd.gov/Surface/public-surface-areas.aspx",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://sdpubliclands.sd.gov/Surface/surface-acres.aspx",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://sdpubliclands.sd.gov/Surface/surface-acres.aspx | https://sdpubliclands.sd.gov/Surface/public-surface-areas.aspx",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TN": {
+   "name": "Tennessee",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Tennessee State Parks",
+     "home": {
+      "url": "https://tnstateparks.com/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://tnstateparks.com/parks",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "https://tdeconline.tn.gov/arcgis/rest/services/TN_Natural_Areas/MapServer",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace; TDEC REST only; a non-agency mirror was not used"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://tdeconline.tn.gov/arcgis/rest/services/TN_Natural_Areas/MapServer | https://reserve.tnstateparks.com/",
+      "actions": [
+       {
+        "field": "gis",
+        "result": "filled"
+       },
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "verified"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Tennessee Wildlife Resources Agency",
+     "home": {
+      "url": "https://tn.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "preserves"
+     ],
+     "name": "Tennessee Division of Forestry / Natural Areas",
+     "home": {
+      "url": "https://tn.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "TX": {
+   "name": "Texas",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "parks"
+     ],
+     "name": "Texas Parks & Wildlife Department",
+     "home": {
+      "url": "https://tpwd.texas.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://tpwd.texas.gov/state-parks/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://tpwd.texas.gov/gis/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Texas General Land Office",
+     "home": {
+      "url": "https://glo.texas.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.glo.texas.gov/es/node/891",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://glo.texas.gov/land/gis-maps-and-data",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "UT": {
+   "name": "Utah",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Utah State Parks",
+     "home": {
+      "url": "https://stateparks.utah.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://stateparks.utah.gov/parks/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://stateparks.utah.gov/parks/",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Utah Division of Wildlife Resources",
+     "home": {
+      "url": "https://wildlife.utah.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wildlife.utah.gov/wmas",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://goo.gl/maps/SxLW1paZ9T7DDK2w5",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Utah Trust Lands Administration",
+     "home": {
+      "url": "https://trustlands.utah.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "VT": {
+   "name": "Vermont",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Vermont State Parks",
+     "home": {
+      "url": "https://vtstateparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://vtstateparks.com/news/vermont-state-parks-seeks-public-input-2026-rules-and-regulations",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geodata.vermont.gov/datasets/VTANR::anr-land-dataset-unit",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://catalog.data.gov/dataset/anr-land-dataset-unit | https://geodata.vermont.gov/datasets/VTANR::anr-land-dataset-unit",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Vermont Fish & Wildlife",
+     "home": {
+      "url": "https://vtfishandwildlife.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://vtfishandwildlife.com/hunt/find-a-place-to-hunt/find-a-wildlife-management-area/st-johnsbury-district-wmas/nek-and-kingdom-heritage-lands-road-conditions",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geodata.vermont.gov/datasets/VTANR::anr-land-dataset-unit",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://catalog.data.gov/dataset/anr-land-dataset-unit | https://geodata.vermont.gov/datasets/VTANR::anr-land-dataset-unit",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "VA": {
+   "name": "Virginia",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Virginia State Parks (DCR)",
+     "home": {
+      "url": "https://dcr.virginia.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dcr.virginia.gov/state-parks/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://dcr.virginia.gov/natural-heritage/clinfo",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://dcr.virginia.gov/natural-heritage/clinfo",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Virginia Department of Wildlife Resources",
+     "home": {
+      "url": "https://dwr.virginia.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dwr.virginia.gov/wma/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://services.dwr.virginia.gov/arcgis/rest/services/Public/DGIF_WMAs/MapServer/0",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://services.dwr.virginia.gov/arcgis/rest/services/Public/DGIF_WMAs/MapServer/0 | https://dwr.virginia.gov/gis/werms/",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "Virginia Department of Forestry",
+     "home": {
+      "url": "https://dof.virginia.gov/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://dof.virginia.gov/state-forests",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://dof.virginia.gov/state-forests | https://dof.virginia.gov/about",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "filled"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "WA": {
+   "name": "Washington",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Washington State Parks",
+     "home": {
+      "url": "https://parks.wa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.parks.wa.gov/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Washington Department of Fish & Wildlife",
+     "home": {
+      "url": "https://wdfw.wa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wdfw.wa.gov/places-to-go",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/MapServer",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WildlifeAreas/MapServer",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "Washington DNR (state forests, trust land, NRCAs)",
+     "home": {
+      "url": "https://dnr.wa.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://dnr.wa.gov/natural-areas",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://dnr.wa.gov/washington-geological-survey/publications-and-data/geology-gis-data-and-databases",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "WV": {
+   "name": "West Virginia",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "West Virginia State Parks",
+     "home": {
+      "url": "https://wvstateparks.com/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "https://wvstateparks.com/parks/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://wvgis.wvu.edu/metadata_waf/state_park_utm83.html",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://wvgis.wvu.edu/metadata_waf/state_park_utm83.html",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "West Virginia DNR Wildlife Resources",
+     "home": {
+      "url": "https://wvdnr.gov/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://wvdnr.gov/wildlife-management-areas/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://wvgis.wvu.edu/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks",
+      "wildlife"
+     ],
+     "name": "Wisconsin DNR (state parks, wildlife areas, forests)",
+     "home": {
+      "url": "https://dnr.wisconsin.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "WY": {
+   "name": "Wyoming",
+   "country": "US",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Wyoming State Parks, Historic Sites & Trails",
+     "home": {
+      "url": "https://wyoparks.wyo.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wyoparks.wyo.gov/index.php/places-to-go/boysen",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gis.deq.wyo.gov/arcgis/rest/services/WYSPHST_pts/MapServer/info/iteminfo",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://gis.deq.wyo.gov/arcgis/rest/services/WYSPHST_pts/MapServer/info/iteminfo",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "finder",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "filled"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Wyoming Game & Fish Department",
+     "home": {
+      "url": "https://wgfd.wyo.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://wgfd.wyo.gov/fishing-boating/places-fish-wyoming",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://wgfd.wyo.gov/geospatial-data",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Wyoming Office of State Lands",
+     "home": {
+      "url": "https://lands.wyo.gov/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://lands.wyo.gov/resources/recreation",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://lands.wyo.gov/resources/maps-records",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "AB": {
+   "name": "Alberta",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Alberta Parks",
+     "home": {
+      "url": "https://albertaparks.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.albertaparks.ca/albertaparks-ca/visit/our-parks/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     },
+     "gis": {
+      "url": "https://geospatial.alberta.ca/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Alberta Environment and Protected Areas",
+     "home": {
+      "url": "https://alberta.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "BC": {
+   "name": "British Columbia",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "BC Parks",
+     "home": {
+      "url": "https://bcparks.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://bcparks.ca/find-a-park/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://catalogue.data.gov.bc.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "BC Ministry of Water, Land and Resource Stewardship",
+     "home": {
+      "url": "https://gov.bc.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www2.gov.bc.ca/gov/content/environment/plants-animals-ecosystems/wildlife/wildlife-habitats/conservation-lands/wma/wmas-list",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://catalogue.data.gov.bc.ca/dataset/tantalis-wildlife-management-areas/resource/05f663c3-896a-44a8-a911-84bcece987ff",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "MB": {
+   "name": "Manitoba",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Manitoba Parks",
+     "home": {
+      "url": "https://gov.mb.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.travelmanitoba.com/places-to-go/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geoportal.gov.mb.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Manitoba Natural Resources (wildlife management areas)",
+     "home": {
+      "url": "https://gov.mb.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.travelmanitoba.com/places-to-go/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geoportal.gov.mb.ca/",
+      "verified": false,
+      "source": "research pack; not re-fetched (crawl delay)"
+     }
+    }
+   ]
+  },
+  "NB": {
+   "name": "New Brunswick",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New Brunswick Parks",
+     "home": {
+      "url": "https://parcsnbparks.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://tourismnewbrunswick.ca/parks",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.snb.ca/geonb1/e/DC/ProtectedA.asp",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "preserves",
+     "roles": [
+      "preserves",
+      "wildlife"
+     ],
+     "name": "New Brunswick Natural Resources (protected natural areas)",
+     "home": {
+      "url": "https://gnb.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.gnb.ca/en/topic/environment-resources/biodiversity-conservation/protected-areas.html",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www2.gnb.ca/content/gnb/en/departments/erd/open-data/conservation-biodiversity.html",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "NL": {
+   "name": "Newfoundland and Labrador",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Newfoundland and Labrador Parks",
+     "home": {
+      "url": "https://gov.nl.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.gov.nl.ca/tcar/parks/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.gov.nl.ca/tcar/parks/gis-data/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "wildlife"
+     ],
+     "name": "NL Fisheries, Forestry and Agriculture (wildlife reserves)",
+     "home": {
+      "url": "https://gov.nl.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.gov.nl.ca/ecc/natural-areas/wer/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.gov.nl.ca/tcar/parks/gis-data/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "NT": {
+   "name": "Northwest Territories",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "NWT Parks",
+     "home": {
+      "url": "https://nwtparks.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://nwtparks.ca/find-a-park",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.geomatics.gov.nt.ca/en/services/spatial-data/spatial-data-iso-categories",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "NWT Environment and Climate Change",
+     "home": {
+      "url": "https://gov.nt.ca/",
+      "verified": true,
+      "source": "round-4 confirmed 2026-11-06; suggestion, never auto-replace"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://www.gov.nt.ca/ecc/en/services/research-and-data-nwt/view-and-share-data",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/layers",
+      "actions": [
+       {
+        "field": "home",
+        "result": "verified"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "NS": {
+   "name": "Nova Scotia",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Nova Scotia Parks",
+     "home": {
+      "url": "https://parks.novascotia.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://parks.novascotia.ca/parks",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data.novascotia.ca/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Nova Scotia Natural Resources (wilderness areas, nature reserves)",
+     "home": {
+      "url": "https://novascotia.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://novascotia.ca/nse/protectedareas/consult/areas.aspx",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://novascotia.ca/natr/landscape/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "NU": {
+   "name": "Nunavut",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Nunavut Parks",
+     "home": {
+      "url": "https://nunavutparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://nunavutparks.com/parks/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://nunavutparks.com/parks/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Government of Nunavut Environment",
+     "home": {
+      "url": "https://gov.nu.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "ON": {
+   "name": "Ontario",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Ontario Parks",
+     "home": {
+      "url": "https://ontarioparks.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.ontarioparks.ca/park-locator",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://geohub.lio.gov.on.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Ontario Ministry of Natural Resources (conservation reserves, Crown land)",
+     "home": {
+      "url": "https://ontario.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.ontario.ca/page/crown-land-use-policy-atlas",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data.ontario.ca/en/dataset/conservation-reserve-land",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "PE": {
+   "name": "Prince Edward Island",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "PEI Provincial Parks",
+     "home": {
+      "url": "https://tourismpei.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.princeedwardisland.ca/en/information/tourism-pei/provincial-parks-and-beaches",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://data.princeedwardisland.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "PEI Environment, Energy and Climate Action",
+     "home": {
+      "url": "https://princeedwardisland.ca/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "https://www.princeedwardisland.ca/en/information/environment-energy-and-climate-action/public-lands",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://www.princeedwardisland.ca/en/information/environment-energy-and-climate-action/wildlife-management-areas",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     }
+    }
+   ]
+  },
+  "QC": {
+   "name": "Quebec",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "S\u00e9paq (parcs nationaux du Qu\u00e9bec)",
+     "home": {
+      "url": "https://sepaq.com/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.sepaq.com/pq/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     },
+     "gis": {
+      "url": "https://www.donneesquebec.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Qu\u00e9bec Environnement (r\u00e9serves fauniques, aires prot\u00e9g\u00e9es)",
+     "home": {
+      "url": "https://quebec.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "SK": {
+   "name": "Saskatchewan",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Saskatchewan Parks",
+     "home": {
+      "url": "https://saskparks.com/",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://gis.saskatchewan.ca/",
+      "verified": true,
+      "source": "link on the official homepage, confirmed by a plain read"
+     },
+     "round4": {
+      "confirmed": true,
+      "date": "2026-11-06",
+      "suggestion": "suggestion, never auto-replace",
+      "source_url": "https://open.canada.ca/data/en/dataset/65f14e41-c6c7-512e-e231-aa1079978b12",
+      "actions": [
+       {
+        "field": "home",
+        "result": "already"
+       },
+       {
+        "field": "gis",
+        "result": "already"
+       }
+      ]
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Saskatchewan Environment (wildlife lands)",
+     "home": {
+      "url": "https://saskatchewan.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "https://www.saskatchewan.ca/Business/Agriculture-Natural-Resources-and-Industry/Land-Management/protected-and-conserved-areas-network/designated-area-types-definitions",
+      "verified": true,
+      "source": "confirmed by a plain read"
+     },
+     "gis": {
+      "url": "https://gisappl.saskatchewan.ca/Html5Ext/Resources/GOS_Standard_Unrestricted_Use_Data_Licence_v2.0.pdf",
+      "verified": false,
+      "source": "research pack sources.csv (robots ok)"
+     }
+    }
+   ]
+  },
+  "YT": {
+   "name": "Yukon",
+   "country": "CA",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Yukon Parks",
+     "home": {
+      "url": "https://yukon.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://open.yukon.ca/",
+      "verified": false,
+      "source": "research pack or state GIS portal list"
+     }
+    },
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife"
+     ],
+     "name": "Yukon Environment (habitat protection areas)",
+     "home": {
+      "url": "https://yukon.ca/",
+      "verified": false,
+      "source": "site agency table"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "GB": {
+   "name": "United Kingdom (UK-wide bodies)",
+   "country": "GB",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "National Parks UK (umbrella for the 15 UK national park authorities)",
+     "home": {
+      "url": "https://nationalparks.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://nationalparks.uk/parks/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "National Trust (landowner, not a government agency; GUESS: POTA lists NT land only where it is a designated park or reserve, not confirmed)",
+     "home": {
+      "url": "https://www.nationaltrust.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.nationaltrust.org.uk/visit",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Woodland Trust (landowner/charity, not a government agency; GUESS: POTA counts its woods only if they are a listed park or reserve, not confirmed)",
+     "home": {
+      "url": "https://www.woodlandtrust.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.woodlandtrust.org.uk/visiting-woods/find-woods/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands",
+      "preserves"
+     ],
+     "name": "RSPB (landowner/charity, not a government agency; GUESS: POTA counts RSPB reserves only where they are a listed park or protected area, not confirmed)",
+     "home": {
+      "url": "https://www.rspb.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://web-cdn.rspb.org.uk/days-out/reserves",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Canal & River Trust (charity, not a government agency; waterways, towpaths, reservoirs in England and Wales; GUESS: POTA counts only where a listed park)",
+     "home": {
+      "url": "https://canalrivertrust.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://canalrivertrust.org.uk/canals-and-rivers/places-to-visit",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://data-canalrivertrust.opendata.arcgis.com/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    }
+   ]
+  },
+  "GB-ENG": {
+   "name": "England",
+   "country": "GB",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "preserves"
+     ],
+     "name": "Natural England (NNRs, SSSIs, National Landscapes advice; Defra body)",
+     "home": {
+      "url": "https://www.gov.uk/government/organisations/natural-england",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://naturalengland-defra.opendata.arcgis.com/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks"
+     ],
+     "name": "Forestry England (public forest estate; agency of the Forestry Commission)",
+     "home": {
+      "url": "https://www.forestryengland.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.forestryengland.uk/visit",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://www.data.gov.uk/dataset/3d279869-555d-45c2-a859-d029dab1fc39/forestry-england-recreation-areas",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "access": {
+      "parking": {
+       "url": "https://www.forestryengland.uk/new-forest/parking-information",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "New Forest parking charges and hours only",
+       "only": "new forest"
+      },
+      "hours": {
+       "url": "https://www.forestryengland.uk/car-parks/parking-in-the-new-forest",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "New Forest car parks, open 4am to 11pm",
+       "only": "new forest"
+      }
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "National Landscapes Association (AONB / National Landscapes teams; designation, not landowner)",
+     "home": {
+      "url": "https://national-landscapes.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Broads Authority (The Broads National Park)",
+     "home": {
+      "url": "https://www.broads-authority.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.broads-authority.gov.uk/visiting",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Exmoor National Park Authority",
+     "home": {
+      "url": "https://www.exmoor-nationalpark.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.exmoor-nationalpark.gov.uk/exmoor-for-everyone/plan-your-visit",
+      "verified": false,
+      "unverified_block": true,
+      "source": "unverified_block: robots allowed but a plain read got HTTP 403"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Lake District National Park Authority",
+     "home": {
+      "url": "https://lakedistrict.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://lakedistrict.gov.uk/explore/visitor-facilities/car-parks-and-parking/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "New Forest National Park Authority",
+     "home": {
+      "url": "https://www.newforestnpa.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Northumberland National Park Authority",
+     "home": {
+      "url": "https://www.northumberlandnationalpark.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.northumberlandnationalpark.org.uk/discover-explore/places-to-visit/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Peak District National Park Authority",
+     "home": {
+      "url": "https://www.peakdistrict.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "South Downs National Park Authority",
+     "home": {
+      "url": "https://www.southdowns.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Yorkshire Dales National Park Authority",
+     "home": {
+      "url": "https://www.yorkshiredales.org.uk/",
+      "verified": false,
+      "unverified_block": true,
+      "source": "unverified_block: robots allowed but a plain read got a bot-challenge page"
+     },
+     "finder": {
+      "url": "https://www.yorkshiredales.org.uk/plan-your-visit/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "GB-SCT": {
+   "name": "Scotland",
+   "country": "GB",
+   "agencies": [
+    {
+     "role": "wildlife",
+     "roles": [
+      "wildlife",
+      "preserves"
+     ],
+     "name": "NatureScot (National Nature Reserves, nature reserves; partner-managed NNRs listed separately)",
+     "home": {
+      "url": "https://www.nature.scot/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.nature.scot/nnr",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks"
+     ],
+     "name": "Forestry and Land Scotland (national forests and land, 6 forest parks)",
+     "home": {
+      "url": "https://forestryandland.gov.scot/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://forestryandland.gov.scot/visit",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://www.data.gov.uk/dataset/f46d4abe-d97a-425d-97e3-be18d10f22df/national-forest-estate-recreation-areas-gb",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands",
+      "heritage"
+     ],
+     "name": "National Trust for Scotland (charity landowner, not a government agency; GUESS: POTA counts its NNRs/country parks only where separately listed)",
+     "home": {
+      "url": "https://www.nts.org.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Cairngorms National Park Authority",
+     "home": {
+      "url": "https://cairngorms.co.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Loch Lomond & The Trossachs National Park Authority",
+     "home": {
+      "url": "https://www.lochlomond-trossachs.org/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "GB-WLS": {
+   "name": "Wales",
+   "country": "GB",
+   "agencies": [
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "wildlife",
+      "parks"
+     ],
+     "name": "Natural Resources Wales (Welsh Government forests, NNRs, visitor sites)",
+     "home": {
+      "url": "https://naturalresources.wales/splash?orig=/&lang=cy",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://naturalresources.wales/days-out/places-to-visit/?lang=en",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://datamap.gov.wales/layers/inspire-nrw:pilot_nft_nrw_forest_carparks",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Bannau Brycheiniog (Brecon Beacons) National Park Authority",
+     "home": {
+      "url": "https://beacons-npa.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Eryri (Snowdonia) National Park Authority",
+     "home": {
+      "url": "https://eryri.gov.wales/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://eryri.gov.wales/visit/plan-your-visit/information-centres/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Pembrokeshire Coast National Park Authority",
+     "home": {
+      "url": "https://www.pembrokeshirecoast.wales/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "GB-NIR": {
+   "name": "Northern Ireland",
+   "country": "GB",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "forestry",
+      "wildlife"
+     ],
+     "name": "DAERA / Northern Ireland Environment Agency (DAERA-owned forest parks, country parks, nature reserves; some trails run by councils)",
+     "home": {
+      "url": "https://www.daera-ni.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.nidirect.gov.uk/information-and-services/forests/public-forests-northern-ireland",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://www.opendatani.gov.uk/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    }
+   ]
+  },
+  "IE": {
+   "name": "Ireland",
+   "country": "IE",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife",
+      "preserves"
+     ],
+     "name": "National Parks and Wildlife Service (national parks, nature reserves, protected sites)",
+     "home": {
+      "url": "https://www.npws.ie",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.npws.ie/national-parks",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "access": {
+      "entrances": {
+       "url": "https://www.npws.ie/places-visit",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "directory of places to visit, not entry points"
+      },
+      "hours": {
+       "url": "https://www.npws.ie/contact-us/national-parks",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "contact list for national parks and reserves, not an opening-hours page"
+      }
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "parks"
+     ],
+     "name": "Coillte (state-owned forestry company: 260 recreation sites, 12 forest parks)",
+     "home": {
+      "url": "https://www.coillte.ie/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.coillte.ie/our-business/our-products/recreation/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "access": {
+      "fees": {
+       "url": "https://www.coillte.ie/our-forests/explore/",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "forest finder, not one forest\u2019s parking"
+      },
+      "parking": {
+       "url": "https://www.coillte.ie/our-forests/explore/",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "forest finder, not one forest\u2019s parking"
+      }
+     }
+    },
+    {
+     "role": "heritage",
+     "roles": [
+      "heritage",
+      "lands"
+     ],
+     "name": "Office of Public Works (OPW) Heritage Ireland (heritage sites, some parks and gardens, e.g. Phoenix Park)",
+     "home": {
+      "url": "https://heritageireland.ie/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://heritageireland.ie/visit/places-to-visit/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "AU": {
+   "name": "Australia (Commonwealth)",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Parks Australia (Director of National Parks: Kakadu, Uluru-Kata Tjuta, Booderee, Christmas Island, Pulu Keeling, Norfolk Island, ANBG, Commonwealth marine parks)",
+     "home": {
+      "url": "https://parksaustralia.gov.au/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://parksaustralia.gov.au/national-parks/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "AU-NSW": {
+   "name": "New South Wales",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife",
+      "preserves"
+     ],
+     "name": "NSW National Parks and Wildlife Service (national parks, nature reserves, state conservation areas)",
+     "home": {
+      "url": "https://www.nationalparks.nsw.gov.au/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://data.nsw.gov.au/data/dataset/nsw-national-parks-and-wildlife-service-npws-estate3f9e7",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "access": {
+      "fees": {
+       "url": "https://www.nationalparks.nsw.gov.au/passes-and-fees/fee-collecting-parks",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "which of 45 parks charge vehicle entry"
+      },
+      "hours": {
+       "url": "https://www.nationalparks.nsw.gov.au/visit-a-park",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "each park page has hours, entry points and parking under visitor info (page address pattern in park_page)"
+      }
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry"
+     ],
+     "name": "Forestry Corporation of NSW (state forests; recreation and camping)",
+     "home": {
+      "url": "https://www.forestrycorporation.com.au",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.forestrycorporation.com.au/visiting",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "AU-VIC": {
+   "name": "Victoria",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife"
+     ],
+     "name": "Parks Victoria (national, state and regional parks, 3,369 listed sites)",
+     "home": {
+      "url": "https://www.parks.vic.gov.au/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.parks.vic.gov.au/places-to-see/parks",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "access": {
+      "fees": {
+       "url": "https://www.parks.vic.gov.au/about-us/fees-and-charges",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "fees schedule (camping and services); day entry to most parks is free"
+      }
+     }
+    },
+    {
+     "role": "forestry",
+     "roles": [
+      "forestry",
+      "lands"
+     ],
+     "name": "Victorian DEECA (state forests and recreation sites, DEECA-maintained)",
+     "home": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://discover.data.vic.gov.au/dataset/recreation-sites",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    }
+   ]
+  },
+  "AU-SA": {
+   "name": "South Australia",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife"
+     ],
+     "name": "National Parks and Wildlife Service South Australia (Department for Environment and Water)",
+     "home": {
+      "url": "https://www.parks.sa.gov.au",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.parks.sa.gov.au/find-a-park",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "access": {
+      "fees": {
+       "url": "https://www.parks.sa.gov.au/book-and-pay/parks-passes",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "vehicle entry fees; most parks free"
+      },
+      "entrances": {
+       "url": "https://www.parks.sa.gov.au/book-and-pay/frequently-asked-questions",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "booking and payment questions, not a map of entrances"
+      }
+     }
+    }
+   ]
+  },
+  "AU-WA": {
+   "name": "Western Australia",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "forestry",
+      "wildlife"
+     ],
+     "name": "Parks and Wildlife Service WA (Department of Biodiversity, Conservation and Attractions; national parks, conservation parks, state forests)",
+     "home": {
+      "url": "https://exploreparks.dbca.wa.gov.au/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park-finder-map",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "access": {
+      "fees": {
+       "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "vehicle entry fees at ~30 parks"
+      },
+      "entrances": {
+       "url": "https://exploreparks.dbca.wa.gov.au/park-passes",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "passes cover unlimited vehicle entry"
+      }
+     }
+    }
+   ]
+  },
+  "AU-TAS": {
+   "name": "Tasmania",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife",
+      "preserves"
+     ],
+     "name": "Tasmania Parks and Wildlife Service (national parks, state reserves, conservation areas, regional reserves)",
+     "home": {
+      "url": "https://parks.tas.gov.au/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://parks.tas.gov.au/explore-our-parks",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "access": {
+      "fees": {
+       "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "a parks pass is needed in all national parks"
+      }
+     }
+    }
+   ]
+  },
+  "AU-NT": {
+   "name": "Northern Territory",
+   "country": "AU",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife"
+     ],
+     "name": "Parks and Wildlife Commission of the Northern Territory (80+ parks and reserves)",
+     "home": {
+      "url": "https://nt.gov.au/parks",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://nt.gov.au/parks/find-a-park",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     }
+    }
+   ]
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "country": "NZ",
+   "agencies": [
+    {
+     "role": "parks",
+     "roles": [
+      "parks",
+      "wildlife",
+      "preserves"
+     ],
+     "name": "Department of Conservation / Te Papa Atawhai (national parks, conservation parks, public conservation land)",
+     "home": {
+      "url": "https://www.doc.govt.nz/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-08 (robots allowed, HTTP 200): nationwide DOC places list (was Auckland only; Quality Nov 7 B1)"
+     },
+     "gis": {
+      "url": "https://www.doc.govt.nz/maps",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "access": {
+      "fees": {
+       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-at-a-campsite/facilities-and-fees/",
+       "verified": true,
+       "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)",
+       "scope": "campsite fees by category; day entry to conservation land is free"
+      }
+     }
+    },
+    {
+     "role": "lands",
+     "roles": [
+      "lands"
+     ],
+     "name": "Land Information New Zealand (LINZ Data Service: cadastral/crown land, parcels; not a park manager)",
+     "home": {
+      "url": "https://www.linz.govt.nz/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "getting_in": false
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Auckland Council (28 regional parks)",
+     "home": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://data-aucklandcouncil.opendata.arcgis.com/datasets/park-extents/explore",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Greater Wellington Regional Council (Belmont, Queen Elizabeth, Kaitoke and other regional parks and forests)",
+     "home": {
+      "url": "https://www.gw.govt.nz/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "finder": {
+      "url": "https://www.gw.govt.nz/parks/",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "gis": {
+      "url": "https://opendata.gw.govt.nz/datasets/greater-wellington-regional-parks-and-forests-boundaries",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     },
+     "only": "belmont|queen elizabeth|kaitoke|akatarawa|pakuratahi|east harbour|battle hill|wainuiomata|whitireia|wellington"
+    },
+    {
+     "role": "parks",
+     "roles": [
+      "parks"
+     ],
+     "name": "Environment Canterbury (regional council; GUESS: few regional parks, most Canterbury parks are district or city council)",
+     "home": {
+      "url": "https://www.ecan.govt.nz/",
+      "verified": false,
+      "unverified_block": true,
+      "source": "unverified_block: robots allowed but a plain read got a bot-challenge page"
+     },
+     "finder": {
+      "url": "",
+      "verified": false,
+      "source": ""
+     },
+     "gis": {
+      "url": "https://opendata.canterburymaps.govt.nz/datasets/ecan::parks/explore",
+      "verified": true,
+      "source": "confirmed by a plain read 2026-11-07 (robots allowed, HTTP 200)"
+     }
+    }
+   ]
+  }
+ },
+ "round3": "2026-11-07",
+ "round4": "Nov 8 2026 (Quality Nov 7 B1/B2): New Forest pages only for New Forest parks; DOC finder nationwide; Wellington council only for Wellington-region parks; LINZ (not a park manager) left out of Getting in; generic scopes named in the link text."
+}

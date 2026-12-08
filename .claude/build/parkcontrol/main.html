@@ -1,0 +1,93 @@
+<link rel="stylesheet" href="kpc-boards.css?v=20261017a">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style id="pc-look">
+main#pc .pc-wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+main#pc .pc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+main#pc .pc-search{position:relative;flex:1 1 280px}
+main#pc .pc-search input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid #c9b48a;border-radius:10px;font-size:16px;background:#fffdf7;color:#1b1307}
+main#pc .pc-sug{position:absolute;z-index:1500;left:0;right:0;top:100%;margin-top:4px;background:#fffdf7;border:1px solid #c9b48a;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.25);max-height:320px;overflow:auto}
+main#pc .pc-sug button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid #eee3cc;background:none;font:14px Arial;color:#1b1307;cursor:pointer}
+main#pc .pc-sug button b{font-family:monospace;color:#7a5410;margin-right:6px}main#pc .pc-sug button small{color:#6b6252;margin-left:6px}
+main#pc .pc-sug button:hover,main#pc .pc-sug button.on{background:#f6ecd4}
+main#pc .pc-chip{padding:9px 13px;border-radius:999px;border:1px solid #c9b48a;background:#fffdf7;color:#3a2a10;font:900 12px Arial;letter-spacing:.6px;cursor:pointer}
+main#pc .pc-chip.on{background:linear-gradient(90deg,#f6d58a,#d5a63a);border-color:#d5a63a;color:#2a1a05}
+main#pc .pc-chip .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+main#pc .pc-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+main#pc #pcMap{height:min(72vh,640px);border-radius:14px;border:1px solid #c9b48a;box-shadow:0 8px 24px rgba(0,0,0,.18);isolation:isolate;z-index:0;background:#1b2a1a}
+main#pc .pc-side{display:flex;flex-direction:column;gap:12px}
+main#pc .pc-card{background:#fffdf7;border:1px solid #c9b48a;border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.12);color:#1b1307}
+main#pc .pc-card h3{margin:0 0 4px;font:700 20px/1.2 Georgia,serif}main#pc .pc-k{font:900 11px Arial;letter-spacing:1.4px;color:#7a5410}
+main#pc .pc-meta{margin:4px 0 8px;color:#5a503f;font-size:13.5px}main#pc .pc-ref{font-family:monospace;font-weight:900;color:#1f6b3a}
+main#pc .pc-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+main#pc .pc-acts a,main#pc .pc-acts button{display:inline-flex;align-items:center;padding:8px 11px;border-radius:999px;border:1px solid #c9b48a;background:#fff;color:#3a2a10;font:900 11.5px Arial;letter-spacing:.4px;text-decoration:none;cursor:pointer}
+main#pc .pc-acts .gold{background:linear-gradient(90deg,#f6d58a,#d5a63a);border-color:#d5a63a;color:#2a1a05}
+main#pc .pc-list{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}main#pc .pc-list li{padding:5px 0;border-top:1px dashed #e2d6bb;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main#pc .pc-list a{color:#7a5410;font-weight:700}main#pc .pc-empty{color:#6b6252;font-size:14px}
+main#pc .pc-trip ol{margin:6px 0 8px 20px;padding:0;font-size:14px}main#pc .pc-trip li{margin:4px 0}main#pc .pc-trip li button{margin-left:6px;border:0;background:none;color:#a33;font-weight:900;cursor:pointer}
+main#pc .pc-note{font-size:12.5px;color:#6b6252;margin:8px 0 0}
+main#pc .pc-tag{display:inline-block;padding:2px 8px;border-radius:999px;font:900 10.5px Arial;letter-spacing:.5px;background:#e9f5ec;color:#1f6b3a;border:1px solid #a9d3b4}
+.pc-pin{width:14px;height:14px}
+@media(max-width:900px){main#pc .pc-grid{grid-template-columns:1fr}main#pc #pcMap{height:62vh}}
+html[data-theme=dark] main#pc .pc-card,html[data-theme=dark] main#pc .pc-search input,html[data-theme=dark] main#pc .pc-sug,html[data-theme=dark] main#pc .pc-chip:not(.on){background:#17130c!important;color:#f3e6c8!important;border-color:#5a4a2a!important}
+html[data-theme=dark] main#pc .pc-acts a:not(.gold),html[data-theme=dark] main#pc .pc-acts button:not(.gold),html[data-theme=dark] main#pc .pc-sug button{background:#221b10!important;color:#f3e6c8!important}
+html[data-theme=dark]:has(main#pc),html[data-theme=dark] body:has(main#pc),html[data-theme=dark] main#pc{background:#0d0b07!important}
+html[data-theme=dark] main#pc{color:#e9dfc8}
+html[data-theme=dark] main#pc>section:not(.kb-hero),html[data-theme=dark] main#pc .pc-wrap{background:transparent!important}
+html[data-theme=dark] main#pc .pc-hint,html[data-theme=dark] main#pc .pc-count,html[data-theme=dark] main#pc .pc-foot,html[data-theme=dark] main#pc>p,html[data-theme=dark] main#pc .pc-note{color:#c9bea4!important}
+html[data-theme=dark] main#pc .km-bar{background:#17130c!important;color:#f3e6c8!important;border-color:#5a4a2a!important}
+html[data-theme=dark] main#pc .km-call,html[data-theme=dark] main#pc .km-key,html[data-theme=dark] main#pc .km-st{color:#d8cdb3!important}
+html[data-theme=dark] main#pc .km-call input{background:#221b10!important;color:#f3e6c8!important;border-color:#6b5a35!important}
+html[data-theme=dark] main#pc .km-chip:not([aria-pressed=true]){background:#221b10!important;color:#f3e6c8!important;border-color:#6b5a35!important}
+@media(max-width:700px){main#pc .pc-list a{display:inline-block;padding:9px 2px;min-height:38px}}
+</style>
+@@HEADER@@
+<main class="kb" id="pc" data-keep-light>
+<section class="kb-hero" style="--pic:url('hero-statepark.jpg');--picm:url('hero-statepark-mobile.jpg')"><div class="kb-hero-in">
+<p class="kb-eyebrow">KENTUCKY PORTABLE CLUB • POTA • KFF • SOTA</p>
+<h1>KENTUCKY <span>PARK CONTROL</span></h1>
+<p class="kb-copy">Every Kentucky POTA park, KFF (WWFF) reference and W4K SOTA summit on one map. Search by name, number or town, tap a dot for directions, official links, parking and park tips, and put a trip together.</p>
+<div class="kb-chips"><span>🌲 193 POTA parks</span><span>🌳 142 KFF references</span><span>⛰ 216 SOTA summits</span><span>🧭 Trip list</span></div>
+</div></section>
+<section class="kb-sec"><div class="pc-wrap">
+<div class="pc-bar">
+  <div class="pc-search"><input id="pcQ" type="search" placeholder="Park name, US-1234, KFF-0001, W4K/… or a Kentucky town" autocomplete="off" aria-label="Search Kentucky parks"><div class="pc-sug" id="pcSug" hidden></div></div>
+  <button type="button" class="pc-chip" id="pcNear">📍 NEAR ME</button>
+  <button type="button" class="pc-chip" id="pcDrop">📌 DROP A PIN</button>
+</div>
+<div class="pc-bar" role="group" aria-label="Show on the map">
+  <button type="button" class="pc-chip" data-pg="pota"><span class="dot" style="background:#2e9e52"></span>POTA PARKS</button>
+  <button type="button" class="pc-chip" data-pg="kff"><span class="dot" style="background:#1aa6a0"></span>KFF (WWFF)</button>
+  <button type="button" class="pc-chip" data-pg="sota"><span class="dot" style="background:#e07a1c"></span>SOTA SUMMITS</button>
+  <button type="button" class="pc-chip" data-pg="trails"><span class="dot" style="background:#6cdb97;border-radius:2px;height:4px;width:14px"></span>🥾 TRAILS</button>
+  <button type="button" class="pc-chip" data-pg="parking" title="Parking, trailheads, boat ramps and entrances for the park you pick"><span class="dot" style="background:#1d5fbf"></span>🅿 PARKING</button>
+  <button type="button" class="pc-chip" id="pcPad" title="Official land owner outlines (USGS PAD-US): gold federal, cyan state, orange Army Corps"><span class="dot" style="background:transparent;border:2px solid #ff8c38"></span>🗺 LAND OWNERS</button>
+  <span class="pc-note" id="pcCount"></span>
+</div>
+<p class="pc-note" id="pcPinHint">👆 Zoomed in, tap an outline to see what land it is. 📌 Press and hold the map (right-click on a computer) or tap DROP A PIN for directions and GPS.</p>
+<div class="pc-grid">
+  <div id="pcMap" role="region" aria-label="Map of Kentucky parks"></div>
+  <div class="pc-side">
+    <div class="pc-card" id="pcInfo"><div class="pc-k">PICK A PARK</div><p class="pc-empty">Tap a dot on the map or search above. Green = POTA park, teal = KFF reference, orange = SOTA summit.</p></div>
+    <div class="pc-card pc-mine" id="pcMineC"><div class="pc-k">📻 MY CALL SIGN · PARKS NEW TO ME</div><div id="pcMine"></div><div id="pcMineL"></div></div>
+    <div class="pc-card pc-trip" id="pcTrip"><div class="pc-k">🧭 MY TRIP</div><div id="pcTripL"><p class="pc-empty">Tap <b>+ ADD TO MY TRIP</b> on a park, or drop a pin, to start a trip.</p></div></div>
+    <details class="pc-card pc-rules" id="pcRules"><summary><span class="pc-k">📋 RULES TO KNOW BEFORE YOU ACTIVATE</span><span class="pc-rtog">OPEN ▾</span></summary>
+      <div class="pc-r"><b>🌲 POTA</b><ul><li>You and all your gear must be inside the park's boundary and on public property.</li><li>2-fers, 3-fers and more are allowed, but only where every park's boundary overlaps, and you and all your gear must be inside that overlap.</li><li>Trail or river parks (with no land boundary of their own): be on public property within 100 ft (30.5 m) of the trail or river.</li><li>10 contacts in one UTC day = a valid activation.</li></ul></div>
+      <div class="pc-r"><b>🌳 KFF / WWFF</b><ul><li>You and all your gear (antenna, radio, battery) must be inside the reference area.</li><li>One reference at a time; you can start a second one only after the first is finished.</li><li>44 contacts count toward WWFF awards and can add up over several visits; KFF may accept fewer.</li><li>Operating from your vehicle is OK; send your log to the KFF log manager (activators don't upload it themselves).</li></ul></div>
+      <div class="pc-r"><b>⛰ SOTA</b><ul><li>Operate inside the activation zone: within 82 ft (25 m) below the summit's top.</li><li>No operating from or connected to a vehicle; the last part of the trip up must be on foot (or other non-motor way).</li><li>Portable power only. 1 contact logs the activation; 4 contacts earn the points.</li></ul></div>
+      <p class="pc-note">Our short summary, not the official rules. Read them: <a href="https://parksontheair.com/rules/" target="_blank" rel="noopener">POTA</a> · <a href="https://wwff.co/wwff_cont/uploads/2025/09/WWFF-Global-Rules-V_5.10.pdf" target="_blank" rel="noopener">WWFF</a> · <a href="https://wwff.us/" target="_blank" rel="noopener">KFF</a> · <a href="https://www.sota.org.uk/" target="_blank" rel="noopener">SOTA</a>.</p>
+    </details>
+  </div>
+</div>
+<p class="pc-note">Pins and outlines are guides only. Confirm every boundary on the official map before you set up. Kentucky only: KPC's checked Kentucky data (official websites, maps, parking points from the land managers). Park tips and places to stay come from KPC members.</p>
+</div></section>
+</main>
+<script src="kpc-bounds.js?v=20261205a" defer></script>
+<script src="kpc-padus-layer.js?v=20261205a" defer></script>
+<script src="kpc-map-tools.js?v=20261111zr" defer></script>
+<style id="pc-mine-css">main#pc .pc-mineb{margin:2px 0 4px}main#pc .pc-mine .km-bar{margin:0;padding:0;background:none;border:0;box-shadow:none}main#pc .pc-more{margin-top:6px;border:1px solid #c9a24a;border-radius:999px;padding:5px 12px;background:#fff6dd;font:800 11px Arial;cursor:pointer}</style>
+<style id="pc-rules-css">main#pc .pc-rules summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}main#pc .pc-rules summary::-webkit-details-marker{display:none}main#pc .pc-rtog{font:800 11px Arial;letter-spacing:.06em;border:1px solid #c9a24a;border-radius:999px;padding:3px 10px;background:linear-gradient(#f6d58a,#d5a63a);color:#2a1a05;white-space:nowrap}main#pc .pc-rules[open] .pc-rtog::before{content:"CLOSE ▴"}main#pc .pc-rules[open] .pc-rtog{font-size:0}main#pc .pc-rules[open] .pc-rtog::before{font-size:11px}main#pc .pc-r{margin-top:10px;font-size:.88rem;line-height:1.45}main#pc .pc-r ul{margin:4px 0 0;padding-left:18px}main#pc .pc-r li{margin:2px 0}</style>
+<style id="pc-apmore">.pc-more{margin:6px 0 2px;font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.06em;border:1px solid #c9a24a;border-radius:999px;padding:5px 12px;background:#fff6dc;color:#2a1a05;cursor:pointer}</style>
+<script src="kpc-my-parks.js?v=20261019o" defer></script>
+<script src="kpc-park-control.js?v=20261206c" defer></script>
+@@FOOTER@@

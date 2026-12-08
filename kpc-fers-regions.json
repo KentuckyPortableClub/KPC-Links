@@ -1,0 +1,547 @@
+{
+ "about": "Park Overlap Finder regions (chat 3, Oct 27). Each region = its own list on kpc-overlap-finder.html. files = data/fers/<file>.json in KPC-Data (base below); missing = the region's Missing-boundary file (members only). public:false = members only until Brandon's GO for that region. Add a region (e.g. Southeast) when chat 2 says its data is final. showWaiting:true = members see the results still waiting for review without ticking the box (tagged WAITING FOR REVIEW); Brandon Oct 27 2:15 PM for testing Kentucky. note = a banner over that region's list (e.g. while a rerun is pending); remove it when the region's data is final. beta:true = a BETA tag in the drop-down + the banner (members testing); Brandon Oct 28 9:20 AM: KY + OH on as BETA, and every area chat 8 marks READY goes on too (members only, BETA, one push a day at most). missing + missingSt = a shared missing file (e.g. missing-midwest) filtered to this state. hide = {pair key: why}: rows chat 8 said to drop (wrong joins), hidden on every region until the data drops them.",
+ "base": "../KPC-Data/data/fers/",
+ "regions": [
+  {
+   "id": "KY",
+   "label": "Kentucky",
+   "files": [
+    "US-KY"
+   ],
+   "missing": "missing-ky",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "OH",
+   "label": "Ohio",
+   "files": [
+    "US-OH"
+   ],
+   "missing": "missing-oh",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "MI",
+   "label": "Michigan",
+   "files": [
+    "US-MI"
+   ],
+   "missing": "missing-mi",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "IN",
+   "label": "Indiana",
+   "files": [
+    "US-IN"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "IN",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "IL",
+   "label": "Illinois",
+   "files": [
+    "US-IL"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "IL",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "MO",
+   "label": "Missouri",
+   "files": [
+    "US-MO"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "MO",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "WI",
+   "label": "Wisconsin",
+   "files": [
+    "US-WI"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "WI",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "MN",
+   "label": "Minnesota",
+   "files": [
+    "US-MN"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "MN",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "ND",
+   "label": "North Dakota",
+   "files": [
+    "US-ND"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "ND",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "SD",
+   "label": "South Dakota",
+   "files": [
+    "US-SD"
+   ],
+   "missing": "missing-midwest",
+   "missingSt": "SD",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "IA",
+   "label": "Iowa",
+   "files": [
+    "US-IA"
+   ],
+   "missing": "missing-ia",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "TN",
+   "label": "Tennessee",
+   "files": [
+    "US-TN"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "TN"
+  },
+  {
+   "id": "NC",
+   "label": "North Carolina",
+   "files": [
+    "US-NC"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "NC"
+  },
+  {
+   "id": "VA",
+   "label": "Virginia",
+   "files": [
+    "US-VA"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "VA"
+  },
+  {
+   "id": "WV",
+   "label": "West Virginia",
+   "files": [
+    "US-WV"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "WV"
+  },
+  {
+   "id": "GA",
+   "label": "Georgia",
+   "files": [
+    "US-GA"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "GA"
+  },
+  {
+   "id": "AL",
+   "label": "Alabama",
+   "files": [
+    "US-AL"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "AL"
+  },
+  {
+   "id": "SC",
+   "label": "South Carolina",
+   "files": [
+    "US-SC"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "SC"
+  },
+  {
+   "id": "FL",
+   "label": "Florida",
+   "files": [
+    "US-FL"
+   ],
+   "missing": "missing-southeast",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "FL"
+  },
+  {
+   "id": "PA",
+   "label": "Pennsylvania",
+   "files": [
+    "US-PA"
+   ],
+   "missing": "missing-nea",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "PA"
+  },
+  {
+   "id": "NJ",
+   "label": "New Jersey",
+   "files": [
+    "US-NJ"
+   ],
+   "missing": "missing-nea",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "NJ"
+  },
+  {
+   "id": "DE",
+   "label": "Delaware",
+   "files": [
+    "US-DE"
+   ],
+   "missing": "missing-nea",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "DE"
+  },
+  {
+   "id": "MD",
+   "label": "Maryland",
+   "files": [
+    "US-MD"
+   ],
+   "missing": "missing-nea",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "MD"
+  },
+  {
+   "id": "DC",
+   "label": "District of Columbia",
+   "files": [
+    "US-DC"
+   ],
+   "missing": "missing-nea",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map.",
+   "missingSt": "DC"
+  },
+  {
+   "id": "CO",
+   "label": "Colorado",
+   "files": [
+    "US-CO"
+   ],
+   "missing": "missing-mtcowy",
+   "missingSt": "CO",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "WY",
+   "label": "Wyoming",
+   "files": [
+    "US-WY"
+   ],
+   "missing": "missing-mtcowy",
+   "missingSt": "WY",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "ID",
+   "label": "Idaho",
+   "files": [
+    "US-ID"
+   ],
+   "missing": "missing-mtidmt",
+   "missingSt": "ID",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "MT",
+   "label": "Montana",
+   "files": [
+    "US-MT"
+   ],
+   "missing": "missing-mtidmt",
+   "missingSt": "MT",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "AR",
+   "label": "Arkansas",
+   "files": [
+    "US-AR"
+   ],
+   "missing": "missing-southcentral",
+   "missingSt": "AR",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "LA",
+   "label": "Louisiana",
+   "files": [
+    "US-LA"
+   ],
+   "missing": "missing-southcentral",
+   "missingSt": "LA",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "OK",
+   "label": "Oklahoma",
+   "files": [
+    "US-OK"
+   ],
+   "missing": "missing-southcentral",
+   "missingSt": "OK",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "TX",
+   "label": "Texas",
+   "files": [
+    "US-TX"
+   ],
+   "missing": "missing-southcentral",
+   "missingSt": "TX",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "KS",
+   "label": "Kansas",
+   "files": [
+    "US-KS"
+   ],
+   "missing": "missing-southcentral",
+   "missingSt": "KS",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "NY",
+   "label": "New York",
+   "files": [
+    "US-NY"
+   ],
+   "missing": "missing-neb",
+   "missingSt": "NY",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "CT",
+   "label": "Connecticut",
+   "files": [
+    "US-CT"
+   ],
+   "missing": "missing-neb",
+   "missingSt": "CT",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "RI",
+   "label": "Rhode Island",
+   "files": [
+    "US-RI"
+   ],
+   "missing": "missing-neb",
+   "missingSt": "RI",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "CA-SK",
+   "label": "Saskatchewan",
+   "files": [
+    "CA-SK"
+   ],
+   "missing": "missing-cambsk",
+   "missingSt": "CA-SK",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "CA-QC",
+   "label": "Quebec",
+   "files": [
+    "CA-QC"
+   ],
+   "missing": "missing-caqc",
+   "missingSt": "CA-QC",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "CA-NL",
+   "label": "Newfoundland and Labrador",
+   "files": [
+    "CA-NL"
+   ],
+   "missing": "missing-caatl",
+   "missingSt": "CA-NL",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  },
+  {
+   "id": "CA-NT",
+   "label": "Northwest Territories",
+   "files": [
+    "CA-NT"
+   ],
+   "missing": "missing-canorth",
+   "missingSt": "CA-NT",
+   "public": false,
+   "beta": true,
+   "showWaiting": true,
+   "note": "BETA: members are testing this list. If something looks wrong, tap REPORT A MISTAKE on the map."
+  }
+ ],
+ "hide": {
+  "US-6936+US-6937": "chat 8 Oct 29: wrong join (Pisgah SGL vs Pisgah WRC SGL, 81 km apart)",
+  "US-2937+US-7580": "chat 8 Oct 29: wrong join (Cordell Hull Birthplace SP vs Cordell Hull WMA)",
+  "US-2937+US-7581": "chat 8 Oct 29: wrong join (Cordell Hull Birthplace SP vs Cordell Hull WMA)",
+  "US-6893+US-6894": "chat 8 Oct 29 5 AM check + chat 3 test: 'same land' pins 34 km apart and NOT both inside the shared outline (Chowan vs Chowan Swamp SGL)",
+  "US-3933+US-7578": "chat 8 Oct 29 5 AM check + chat 3 test: 'same land' pins 12 km apart and NOT both inside the shared outline (Cheatham WMA vs Cheatham Lake WMA)",
+  "US-7580+US-7581": "chat 8 Oct 29 5 AM check + chat 3 test: 'same land' pins 13 km apart and NOT both inside the shared outline (Cordell Hull WMA vs Cordell Hull Waterfowl Refuge)",
+  "US-12417+US-7452": "chat 8 Oct 29 5 AM check + chat 3 test: 'same land' pins 19 km apart and NOT both inside the shared outline (Rich Mountain Cartecay Tract vs Rich Mountain WMA)",
+  "US-0831+US-11015": "chat 8 Oct 29 10:20: wrong same land (Truman Family Farm vs Truman Home NHS, two sites 23 km apart)",
+  "US-11813+US-11814": "chat 8 Oct 29 10:20: wrong same land (Salinas Abo vs Quarai, separate units)",
+  "US-5833+US-5846": "chat 8 Oct 29 10:20: wrong same land (Horseshoe Canyon North vs South units)",
+  "US-0030+US-7887": "chat 8 Oct 29 10:20: to CHECK (Grand Canyon NP vs Parashant NM may only touch); hidden until checked",
+  "US-0771+US-4429": "chat 8 Oct 29 10:20: to CHECK (Coronado NMem is not forest-owned land); hidden until checked",
+  "US-10186+US-1457": "chat 8 Oct 29 10:20: to CHECK (Kinnickinnic SFWA vs State Park, pins 22 km); hidden until checked",
+  "US-1569+US-4764": "chat 8 Oct 29 check + chat 3 test: 'same land' pins 13 km apart, only one pin inside the shared outline (Elk Neck State Park vs Elk Neck State Forest)",
+  "US-6694+US-6729": "chat 8 Oct 29 check + chat 3 test: 'same land' pins 9 km apart, only one pin inside the shared outline (Gratiot-Saginaw SGL vs Gratiot-Saginaw Connector SGL)",
+  "US-0681+US-8906": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (Upper Delaware x PA 209 State Game Land)",
+  "US-0681+US-5466": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (Upper Delaware x Delaware State Forest)",
+  "US-13160+US-4492": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (John Baumgardt CA x Mark Twain NF, 266 km)",
+  "US-11137+US-4492": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (Peter A. Eck CA x Mark Twain NF, 80 km)",
+  "US-2764+US-2766": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (Lake Sakakawea SP x Little Missouri SP, 97 km)",
+  "US-2764+US-5747": "chat 8 Oct 29 ~8:10 AM: to CHECK (small park, far pins); hidden until checked (Lake Sakakawea SP x Crow Flies High SRA, 96 km)",
+  "US-2621+US-4015": "chat 8 Oct 29 ~8:10 AM: WRONG join (Platte River SP x Platte River Landing SP, sister names 40 km)",
+  "CA-1027+CA-2312": "chat 8 Oct 29 ~8:10 AM: to CHECK (QC, pins 228 km); hidden until checked"
+ }
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Live: Happening Now | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live: Happening Now | KPC">
+<meta property="og:description" content="Kentucky right now: bands, spots, space weather, field weather, radar and lightning.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-live.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="Kentucky right now: band activity, POTA spots, space weather, field weather, radar and lightning on one page.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="kpc-tools.css">
+<script src="kpc-tools.js?v=20261027a"></script>
+<link rel="stylesheet" href="kpc-band-maps.css">
+<style>
+.lv-hero{position:relative;overflow:hidden;min-height:420px;background-image:url('kpc-live.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff;padding:34px 24px 26px;border-bottom:1px solid rgba(213,166,58,.45);display:flex;align-items:center}.lv-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,4,.82) 0%,rgba(4,4,4,.60) 45%,rgba(4,4,4,.28) 75%,rgba(4,4,4,.14) 100%);pointer-events:none}.lv-hero>.lv-w{position:relative;z-index:1}
+.lv-hero .k{color:#f0c96b;letter-spacing:3px;font-size:12px;font-weight:800}.lv-hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,56px);margin:8px 0 6px;line-height:1}.lv-hero h1 span{color:#f0c96b}
+.lv-hero p{color:#d9d4c8;margin:0;max-width:700px}.lv-stamp{margin-top:14px;font-size:12px;color:#cfdad2;display:flex;gap:8px;align-items:center}
+.lv-dot{width:10px;height:10px;border-radius:50%;background:#3ecf6e;display:inline-block;animation:lvp 1.8s infinite}.lv-dot.off{background:#8a8a8a;animation:none}@keyframes lvp{50%{opacity:.35}}
+.lv-w{width:min(1200px,100%);margin:auto;padding:0 24px;position:relative}
+.lv-status{background:#0d2419;border-bottom:1px solid rgba(213,166,58,.45);color:#fff}.lv-status .lv-w{display:flex;gap:24px;flex-wrap:wrap;align-items:center;padding-top:14px;padding-bottom:14px}
+.lv-pill{font-size:12px;font-weight:900;letter-spacing:2px;color:#f0c96b;white-space:nowrap}.lv-st b{font-size:20px;color:#fff;display:block;line-height:1.2}.lv-st span{display:block;font-size:12px;color:#cfdad2}
+.lv-best{margin-left:auto;background:rgba(240,201,107,.12);border:1px solid #80632e;border-radius:10px;padding:10px 14px;font-size:14px;max-width:440px;line-height:1.45}.lv-best b{color:#f0c96b}
+.lv-spots{background:#10281c;border-bottom:1px solid rgba(213,166,58,.45);color:#fff;padding:11px 0}.lv-spots .lv-w{display:flex;gap:14px;align-items:center}
+.lv-chips{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}.lv-chips::-webkit-scrollbar{display:none}
+.ch{flex:0 0 auto;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}.ch.k{background:#d5a63a;border-color:#d5a63a;color:#090909}
+.lv-btn{border:1px solid #80632e;color:#f0c96b;font-weight:800;font-size:12px;letter-spacing:.6px;padding:9px 12px;border-radius:6px;white-space:nowrap;text-decoration:none;background:none;cursor:pointer}.lv-btn:hover{background:#3c321a}
+.lv-btn.dk{color:#1d5a3a;border-color:#1d5a3a;background:#fff}.lv-btn.dk:hover{background:#eef5f0}
+.lv-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:26px 0 6px}
+.lv-card{background:#fff;border:1px solid #d8cfbf;border-left:5px solid #d5a63a;padding:18px 20px;box-shadow:0 8px 20px rgba(0,0,0,.05);min-width:0}
+.lv-card h2{margin:0 0 4px;font-family:Georgia,serif;font-size:24px}.lv-card .sub{color:#68635a;font-size:13px;margin-bottom:12px}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.w{border:1px solid #e3d9bd;background:#fbf8ef;padding:12px;border-radius:8px}.w.you{border-color:#1d5a3a;background:#eef5f0}.w b{font-size:13px;letter-spacing:.5px}.w .t{font-size:32px;font-family:Georgia,serif;font-weight:700;margin:4px 0 0}.w small{display:block;color:#68635a;font-size:12px;line-height:1.4}
+.alert,.ok{margin-top:10px;padding:9px 12px;font-size:13px;border-radius:6px;line-height:1.5}.alert{background:#fff6dc;border:1px solid #e3c36a;border-left:5px solid #d5a63a}.alert.sev{background:#fdecea;border-color:#e3a59d;border-left-color:#b5452b}.ok{background:#e9f3ec;border:1px solid #b9d6c1;border-left:5px solid #1d5a3a}.alert a,.ok a{color:#171717;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.sw div{text-align:center;border:1px solid #e3d9bd;background:#fbf8ef;border-radius:8px;padding:10px 6px}.sw b{font-size:24px;font-family:Georgia,serif;display:block}.sw span{display:block;font-size:11px;color:#68635a;letter-spacing:.5px}
+.lv-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.lv-chip{font-size:12px;font-weight:900;letter-spacing:1px;border:1px solid #cbbf9f;border-radius:999px;padding:9px 14px;background:#fff;color:#171717;cursor:pointer;min-height:40px}.lv-chip[aria-pressed=true]{background:#070707;color:#f0c96b;border-color:#070707}
+.lv-scrub{margin-left:auto;font-size:12px;color:#68635a;display:flex;gap:8px;align-items:center}.lv-scrub input{width:150px}
+#lv-map{height:520px;border-radius:8px;border:1px solid #d8cfbf;background:#cfe3ea}
+.lv-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#68635a;margin-top:8px}.lv-leg i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:middle}
+.cm{display:flex;align-items:center;gap:5px;transform:translate(-6px,-6px);white-space:nowrap;pointer-events:none}.cm i{width:12px;height:12px;border-radius:50%;background:#171717;border:2px solid #fff;flex:0 0 auto}.wd{display:flex;align-items:center;gap:0;transform:translate(-15px,-15px);pointer-events:auto}.wd span{font:900 11px Arial;color:#111;background:rgba(255,255,255,.85);border-radius:6px;padding:0 3px;margin-left:-4px}.stl{transform:translate(-50%,-50%);font:800 11px Arial;letter-spacing:2px;color:#333;text-transform:uppercase;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}.cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:2px solid #fff;box-shadow:0 0 0 1px #aaa;vertical-align:-1px}.cm.t{transform:translate(-14px,7px)}.cm.t i{display:none}.cm.t span{background:#171717;color:#fff;padding:2px 7px;border-radius:10px;border:1px solid #fff;text-shadow:none}.cm span{font:800 12px Arial;color:#171717;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lv-go{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 34px}.lv-go a{background:#171717;color:#f0c96b;font-weight:900;font-size:12px;letter-spacing:.8px;padding:13px 16px;border-radius:6px;text-decoration:none}
+/* Gray line / ham tools */
+.lv-gl-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:20px;margin-top:4px}
+#lv-gl-map{height:400px;border-radius:8px;border:1px solid #d8cfbf;background:#0b1a26}
+.lv-gl-caption{font-size:12px;color:#68635a;margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lv-gl-caption i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle;border-radius:2px}
+.lv-ham-tools{display:flex;flex-direction:column;gap:12px}
+.lv-ht{border:1px solid #e3d9bd;background:#fbf8ef;border-radius:8px;padding:12px 14px}
+.lv-ht .lv-ht-label{font-size:11px;font-weight:900;letter-spacing:2px;color:#68635a;margin-bottom:6px}
+.lv-ht .lv-ht-val{font-family:Georgia,serif;font-size:20px;font-weight:700;line-height:1.15}
+.lv-ht .lv-ht-sub{font-size:12px;color:#68635a;margin-top:3px;line-height:1.45}
+.lv-moon{display:flex;gap:14px;align-items:center}
+.lv-moon svg{width:64px;height:64px;flex:0 0 auto}
+.lv-solar-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv-solar-pill{text-align:center;border:1px solid #e3d9bd;background:#fff;border-radius:8px;padding:8px 2px}
+.lv-solar-pill b{display:block;font-family:Georgia,serif;font-size:20px}
+.lv-solar-pill span{display:block;font-size:10px;color:#68635a;letter-spacing:.5px;margin-top:2px}
+.lv-sunpin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,#ffcf3a 45%,rgba(255,180,0,.0) 72%)}
+.lv-kypin{width:12px;height:12px;border-radius:50%;background:#d5a63a;border:2px solid #fff;box-shadow:0 0 0 2px #173a28}
+@media(max-width:900px){.lv-gl-wrap{grid-template-columns:1fr}#lv-gl-map{height:300px}}
+@media(max-width:640px){#lv-gl-map{height:230px}.lv-solar-row{grid-template-columns:repeat(2,1fr)}}
+/* HF receiver + spots */
+.rx-top{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.rx-top label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#68635a;display:flex;flex-direction:column;gap:5px}
+.rx-top select,.rx-top input,.sp-tools select,.sp-tools input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #cbbf9f;border-radius:6px;background:#fff;min-height:42px;color:#171717}
+.rx-top select{max-width:min(420px,80vw)}
+#rx-form{display:flex;gap:6px;align-items:flex-end}#rx-freq{width:120px}
+.rx-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rx-row .lv-chip{padding:8px 12px;min-height:40px}
+.rx-lab{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#68635a;margin-top:10px}
+#rx-now{margin:12px 0 8px;font-size:14px;color:#3d3a33}#rx-now b{font-family:Georgia,serif;font-size:22px;color:#171717;margin-right:4px}
+#rx-frame{width:100%;height:560px;border:1px solid #d8cfbf;border-radius:8px;background:#111;display:none}
+#rx-blocked{display:none;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;border:1px dashed #cbbf9f;border-radius:8px;background:#fbf8ef;font-size:14px;line-height:1.55}
+.rx-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px;color:#68635a}.rx-links a,.rx-links button{color:#1d5a3a;font-weight:700;background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.sp-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 4px}
+.sp-tools label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#68635a;display:flex;flex-direction:column;gap:5px}
+#sp-q{width:200px}
+.sp-dds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.sp-dd{position:relative;min-width:0}
+.sp-dd summary{list-style:none;cursor:pointer;border:1px solid #cbbf9f;border-radius:8px;padding:6px 30px 6px 11px;background:#fff;min-height:46px;display:flex;flex-direction:column;justify-content:center;position:relative;box-sizing:border-box}
+.sp-dd summary::-webkit-details-marker{display:none}.sp-dd summary::after{content:'\25BE';position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:14px;color:#68635a}
+.sp-dd[open] summary::after{content:'\25B4'}
+.sp-dd summary small{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#68635a}
+.sp-dd summary span{font-weight:800;font-size:13.5px;color:#171717;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-dd[open] .sp-f{position:absolute;z-index:40;left:0;top:calc(100% + 4px);width:max-content;min-width:100%;max-width:min(92vw,560px);background:#fff;border:1px solid #cbbf9f;border-radius:10px;padding:10px;box-shadow:0 12px 28px rgba(0,0,0,.2);margin:0;box-sizing:border-box}
+.sp-dd:last-child[open] .sp-f{left:auto;right:0}
+.sp-f .sp-done{margin-left:auto}
+@media(max-width:640px){.sp-dds{grid-template-columns:1fr}.sp-dd[open] .sp-f{position:static;width:auto;max-width:none;box-shadow:none;margin-top:6px}}
+.sp-f{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sp-f .lv-chip{padding:7px 11px;min-height:36px;font-size:11px}
+.sp-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:12px;font-size:12px;color:#68635a}
+#sp-list{margin-top:8px;max-height:640px;overflow:auto;border:1px solid #e3d9bd;border-radius:8px}
+.sp-row{display:grid;grid-template-columns:190px 230px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee5cf;font-size:13px}
+.sp-row:nth-child(even){background:#fbf8ef}
+.sp-row.sp-kpc{background:#fff4d6;border-left:5px solid #d5a63a}.sp-row.sp-kpc .sp-call{color:#6b4f00}
+.sp-badge{background:#0b0b0b;color:#f0c96b;font-size:10px;font-weight:900;letter-spacing:1px;padding:2px 6px;border-radius:4px}
+.sp-kpchead{padding:8px 12px;background:#0b0b0b;color:#f0c96b;font-size:11px;font-weight:900;letter-spacing:1.5px}.sp-kpchead span{color:#bcb8ae;font-weight:400;letter-spacing:.5px;margin-left:6px}.sp-kpchead.sp-rest{background:#efe8d6;color:#3b3320}
+.sp-a{display:flex;gap:8px;align-items:center;min-width:0}.sp-call{font-size:15px;letter-spacing:.5px}.sp-t{color:#8a8473;font-size:12px}
+.sp-cat{font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 6px;border-radius:4px;background:#e9e3d2;color:#3d3a33;white-space:nowrap}
+.c-POTA{background:#1d5a3a;color:#fff}.c-SOTA{background:#8a4b14;color:#fff}.c-WWFF{background:#2a6f2a;color:#fff}.c-DX{background:#173a6b;color:#fff}.c-RBN{background:#5b5b66;color:#fff}.c-EVENT{background:#7a1d5a;color:#fff}.c-TAG{background:#0f5e66;color:#fff}
+.sp-b b{font-family:Georgia,serif;font-size:16px}.sp-m{font-weight:800}
+.sp-c{color:#3d3a33;min-width:0;overflow:hidden;text-overflow:ellipsis}.sp-ref{font-weight:800;color:#1d5a3a}.sp-cm{color:#8a8473}
+.sp-go{font-size:11px;font-weight:900;letter-spacing:1px;padding:9px 12px;min-height:38px;border-radius:6px;border:0;background:#171717;color:#f0c96b;cursor:pointer;white-space:nowrap}
+.sp-go:disabled{opacity:.35;cursor:not-allowed}
+.sp-d{grid-column:1/4;color:#3d3a33;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.sp-rx{border:1px solid #c9a44c;background:#fff;color:#171717;font-size:12px;font-weight:800;padding:5px 9px;min-height:32px;border-radius:999px;cursor:pointer}.sp-rx:hover{background:#171717;color:#f0c96b}.sp-mi{color:#8a8473}.sp-or{color:#8a8473;font-size:12px}.sp-rx.sp-alt{border-color:#d8cfbf;color:#6b6556;font-weight:700}
+.sp-more{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px}
+.sp-empty{padding:20px;color:#68635a;margin:0}
+@media(max-width:900px){.sp-row{grid-template-columns:minmax(0,1fr) auto}.sp-a,.sp-b,.sp-c,.sp-d{grid-column:1}.sp-go{grid-column:2;grid-row:1/span 4}#rx-frame{height:460px}}
+@media(max-width:640px){#sp-q{width:100%}.sp-tools label{flex:1 1 140px}.rx-top label{flex:1 1 100%}.rx-top select{max-width:none;width:100%}}
+/* radar extras */
+#lv-map.rain-pick{cursor:crosshair}
+#lv-rain{margin-top:12px;padding:14px 16px;border:1px solid #cfe0f0;border-left:5px solid #1f6fd1;border-radius:8px;background:#f3f8fd}
+#lv-rain-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#lv-rain-q{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #cbbf9f;border-radius:6px;min-height:42px;background:#fff;color:#171717}
+.rn-qw{position:relative;flex:1 1 240px;display:flex}.rn-qw #lv-rain-q{flex:1 1 auto;width:100%}
+.rn-sug{position:static;margin-top:8px;background:#fff;border:1px solid #cbbf9f;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.18);max-height:280px;overflow:auto}
+.rn-sug[hidden]{display:none}.rn-sug button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #eee5cf;background:#fff;color:#171717;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.rn-sug button:hover,.rn-sug button:focus{background:#fffaf0}.rn-sug small{display:block;color:#68635a;font-size:12px;margin-top:2px}
+.rn-lab{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#68635a;margin-top:10px}
+.rn-row{display:flex;gap:4px;margin-top:6px;overflow-x:auto}
+.rn-c{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;font-size:10px;color:#68635a}
+.rn-c i{display:block;width:100%;height:22px;border-radius:4px}
+.rn-c b{font-size:11px;color:#171717}
+.lv-src{font-size:12px;color:#68635a;margin:0 0 30px}
+#band-activity{padding:44px 24px}
+@media(max-width:900px){.lv-grid{grid-template-columns:1fr}.lv-best{margin-left:0;max-width:none}.lv-status .lv-w{gap:16px 22px}}
+@media(max-width:640px){.lv-hero{padding:26px 16px 20px;background-image:url('kpc-live-mobile.jpg');background-position:center top;min-height:500px;align-items:flex-end}.lv-hero::after{background:linear-gradient(180deg,rgba(4,4,4,.18) 0%,rgba(4,4,4,.60) 60%,rgba(4,4,4,.82) 100%)}.lv-w{padding:0 16px}.lv-spots .lv-w{flex-wrap:wrap}.lv-spots .lv-chips{order:3;flex-basis:100%}#lv-map{height:400px}.lv-scrub{margin-left:0;width:100%}.lv-scrub input{flex:1}.lv-card{padding:16px}.wx{grid-template-columns:repeat(2,1fr)}}
+footer.kpc-about-footer{padding:38px 24px;background:#070707;color:#fff;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px}footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}footer.kpc-about-footer .footer-actions a:hover{border-color:#e5c87b;color:#e5c87b}@media(max-width:600px){footer.kpc-about-footer{flex-direction:column;align-items:flex-start}}
+</style><link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+<style id="lv-utc-css">
+/* Live page only: UTC clock in the navbar */
+.site-nav .nav-utc{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 12px 6px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:rgba(255,255,255,.03);line-height:1;margin-left:auto}
+.site-nav .nav-utc small{color:#f0c96b;font:800 9px/1 Arial,Helvetica,sans-serif;letter-spacing:2px}
+.site-nav .nav-utc b{margin-top:3px;color:#fff;font:700 19px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.site-nav .nav-links{margin-left:0}
+@media(min-width:1001px) and (max-width:1180px){.site-nav .nav-utc{padding:4px 8px 5px}.site-nav .nav-utc b{font-size:16px}}
+@media(max-width:1000px){.site-nav .nav-utc{margin-right:4px}}
+@media(max-width:560px){.site-nav .nav-utc{padding:4px 7px 5px;margin-right:0}.site-nav .nav-utc b{font-size:14px}.site-nav .nav-utc small{font-size:8px;letter-spacing:1.5px}}
+@media(max-width:350px){.site-nav .nav-utc{display:none}}
+</style>
+<script id="kpc-embed">/* Oct 26 (release prep): ?embed=1 = Happening Now inside a Lounge tab: no site menu, footer or hero; tells the Lounge its height */
+(function(){if(!/[?&]embed=1/.test(location.search))return;document.documentElement.classList.add('kpc-embed');
+ var send=function(){try{parent.postMessage({kpcLiveH:document.documentElement.scrollHeight},'*')}catch(e){}};
+ addEventListener('load',function(){send();setInterval(send,1500)});addEventListener('resize',send);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!/^#/.test(a.getAttribute('href')))a.target='_top'},true);})();</script>
+<style id="kpc-embed-css">html.kpc-embed header.site-nav,html.kpc-embed footer,html.kpc-embed .lv-hero,html.kpc-embed .kpc-disclaim,html.kpc-embed #kpc-looks,html.kpc-embed .kpm-glint{display:none!important}html.kpc-embed body{padding-top:0!important;margin-top:0!important}html.kpc-embed .kcx{position:relative!important;top:0!important;margin-top:10px}</style>
+<style id="lv-where-css">.lv-wherebar{max-width:1180px;margin:10px auto 0;padding:9px 14px;border-radius:10px;background:#11251a;color:#e9f3ea;font:14px/1.4 Arial,sans-serif;border:1px solid #2c5a3c;box-sizing:border-box}.lv-wherebar b{color:#f0c96b}.lv-wherebar button{margin-left:6px;min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid #f0c96b;background:transparent;color:#f0c96b;font:900 11px Arial,sans-serif;letter-spacing:.8px;cursor:pointer}@media(max-width:700px){.lv-wherebar{margin:8px 10px 0}}</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" aria-current="page" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<style id="kpc-live-utc-phone">.lv-st.lv-utc{display:flex;flex-direction:column-reverse;align-items:flex-start}.lv-st.lv-utc b{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}.lv-st.lv-utc small{font-size:12px;opacity:.8}</style>
+<main>
+<section class="lv-hero"><div class="lv-w"><div class="k">KENTUCKY &bull; RIGHT NOW</div><h1>HAPPENING <span>NOW</span></h1><p>Bands, spots, space weather, field weather, radar and lightning for Kentucky, all in one place. Check it before you leave the house.</p><div class="lv-stamp"><span class="lv-dot"></span> Updated <span id="lv-stamp">--</span> &middot; refreshes about every 5 minutes</div></div></section>
+<div hidden id="lv-oldbars"><section class="lv-status-old" aria-label="Status"><div class="lv-w"><span class="lv-pill">STATUS</span><div class="lv-st" id="lv-sfi"><b>SFI --</b></div><div class="lv-st" id="lv-kp"><b>Kp --</b></div><div class="lv-st" id="lv-parks"><b>-- parks</b></div><div class="lv-best" id="lv-best">Checking conditions...</div></div></section>
+<section class="lv-spots" aria-label="POTA spots on the air now"><div class="lv-w"><span class="lv-pill"><span class="lv-dot off" id="lv-dot"></span> ON THE AIR NOW</span><span style="font-size:14px" id="lv-spotcount">Checking...</span><div class="lv-chips" id="lv-spotlist"></div><a class="lv-btn" href="kpc-spots.html">SEE ALL SPOTS &rarr;</a></div></section></div>
+<div class="lv-wherebar" id="lv-where">📍 Showing <b>Kentucky</b>.</div><div id="kpc-cx"></div><div id="kpc-looks"></div>
+<div class="lv-w">
+<div class="lv-grid">
+<div class="lv-card"><h2>Field Weather</h2><div class="sub">Current conditions across Kentucky (and at your spot, once you share it) &middot; Open-Meteo and the National Weather Service</div><div class="wx" id="lv-wx"><div class="w"><small>Loading weather...</small></div></div><div class="ok" id="lv-alerts">Checking NWS alerts...</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="lv-btn dk" id="lv-loc">&#128205; USE MY LOCATION</button><a class="lv-btn dk" href="kpc-weather.html">FIELD WEATHER SEARCH &rarr;</a></div></div>
+<div class="lv-card"><h2>Space Weather</h2><div class="sub">NOAA Space Weather Prediction Center</div><div class="sw"><div><b id="sw-sfi">--</b><span>SOLAR FLUX</span></div><div><b id="sw-kp">--</b><span>Kp INDEX</span></div><div><b id="sw-a">--</b><span>A-INDEX</span></div><div><b id="sw-ssn">--</b><span>SUNSPOTS</span></div><div><b id="sw-g">--</b><span>GEO STORM</span></div><div><b id="sw-r">--</b><span>RADIO BLACKOUT</span></div></div><p style="font-size:12px;color:#68635a;margin:10px 0 0">Higher solar flux and a lower Kp usually mean better HF. G, R and S scales run 0 (none) to 5 (extreme).</p><p style="margin:10px 0 0"><a class="lv-btn dk" href="kpc-space-weather.html">FULL RADIO CONDITIONS &rarr;</a></p></div>
+</div>
+<div class="lv-card" id="hunters" style="margin-top:20px"><h2>When Is POTA Busiest?</h2><div class="sub">Spots on US parks by day and hour (Central), and the best odds for an activator &middot; counted by KPC from POTA spots</div><div class="hu-body"><p class="hu-note">Loading the counts...</p></div></div>
+<style id="hu-css">.hu-grid{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px;margin:6px 0 10px}.hu-grid i{display:block;height:18px;border-radius:2px}.hu-h{font-size:9px;color:#68635a;white-space:nowrap;overflow:visible}.hu-d{font-size:11px;font-weight:800;color:#3b372f;line-height:18px}.hu-t{margin:6px 0 4px;font:900 12px Arial;letter-spacing:1.4px;color:#7a5410}.hu-top{margin:0 0 8px;padding-left:18px;font-size:14px}.hu-note{font-size:12.5px;color:#68635a;margin:6px 0}html[data-theme=dark] .hu-d{color:#e7dfcf}html[data-theme=dark] .hu-t{color:#f0c96b}</style>
+<div class="lv-card" style="margin-top:20px"><h2>Gray Line Map</h2><div class="sub">Live day and night across the world, calculated from the sun's position &middot; updates every minute</div>
+<div class="lv-gl-wrap">
+  <div>
+    <div id="lv-gl-map" role="img" aria-label="World map showing day, night and the gray line"></div>
+    <div class="lv-gl-caption"><span><i style="background:#0a0a2a;opacity:.7"></i>Night</span><span><i style="background:linear-gradient(90deg,#0a0a2a55,#f0c96b)"></i>Gray line (sunrise / sunset)</span><span>&#9728;&#65039; Sun overhead</span><span><i style="background:#d5a63a;border-radius:50%;width:10px"></i>Kentucky</span><span id="lv-gl-time"></span></div>
+    <div class="lv-gl-caption" style="margin-top:4px">Signals often travel farthest along the gray line, especially on 80m, 40m and 20m.</div>
+  </div>
+  <div class="lv-ham-tools">
+    <div class="lv-ht">
+      <div class="lv-ht-label">KENTUCKY SUN</div>
+      <div class="lv-ht-val" id="ht-sun">--</div>
+      <div class="lv-ht-sub" id="ht-sun-sub">Calculating...</div>
+    </div>
+    <div class="lv-ht">
+      <div class="lv-ht-label">MOON</div>
+      <div class="lv-moon"><svg id="lv-moon-svg" viewBox="-34 -34 68 68" aria-hidden="true"></svg>
+      <div><div class="lv-ht-val" id="lv-moon-name">--</div><div class="lv-ht-sub" id="lv-moon-pct">--</div><div class="lv-ht-sub" id="lv-moon-next"></div></div></div>
+    </div>
+    <div class="lv-ht">
+      <div class="lv-ht-label">SOLAR CYCLE 25</div>
+      <div class="lv-ht-val" style="font-size:16px">Past the peak, slowly declining</div>
+      <div class="lv-ht-sub">Cycle 25 peaked in late 2024. HF stays good through 2026&ndash;27, but 10m and 12m open less often than they did at the peak.</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="lv-card" id="rx-card" style="margin-top:20px"><h2>Listen Live: HF Receiver</h2><div class="sub">Hear the bands through a public WebSDR. Pick a receiver, a band and a mode, or tap LISTEN on any spot below.</div>
+<div id="rx-box">
+<div class="rx-top">
+<label>RECEIVER<select id="rx-sel" aria-label="Receiver"></select></label>
+<form id="rx-form" autocomplete="off"><label>FREQUENCY (kHz)<input id="rx-freq" type="number" inputmode="decimal" step="any" aria-label="Frequency in kilohertz"></label><button class="lv-chip" type="submit">TUNE</button></form>
+</div>
+<div class="rx-lab">BAND</div><div class="rx-row" id="rx-bands"></div>
+<div class="rx-lab">MODE</div><div class="rx-row" id="rx-modes"></div>
+<div id="rx-now"></div>
+<iframe id="rx-frame" title="WebSDR receiver" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+<div id="rx-blocked"><div id="rx-btext"></div><button type="button" class="lv-btn dk" id="rx-btn">&#127911; LISTEN IN NEW TAB &#8599;</button></div>
+<div class="rx-links"><a id="rx-open" href="#" target="kpc-websdr" rel="noopener">Open this receiver in its own tab &#8599;</a><button type="button" id="rx-add">Use a different receiver&hellip;</button><a href="http://rx.kiwisdr.com/" target="_blank" rel="noopener">Find KiwiSDRs &#8599;</a><a href="http://websdr.org/" target="_blank" rel="noopener">Find WebSDRs &#8599;</a></div>
+<p class="lv-src" style="margin:12px 0 0">Receivers are run by volunteers and can be busy or offline. If one won't connect, pick another. Tap the receiver's page once to start the audio.</p>
+</div></div>
+<div class="lv-card" id="spots-card" style="margin-top:20px"><h2>Spots: Who's On The Air</h2><div class="sub">Live POTA, SOTA, WWFF and DX cluster spots from around the world. Filter them, then tap LISTEN to tune the receiver.</div>
+<div class="sp-dds">
+<details class="sp-dd"><summary><small>CATEGORY</small><span id="sp-s-cats">ALL</span></summary><div class="sp-f" id="sp-cats"></div></details>
+<details class="sp-dd"><summary><small>BAND</small><span id="sp-s-bands">ALL</span></summary><div class="sp-f" id="sp-bands"></div></details>
+<details class="sp-dd"><summary><small>MODE</small><span id="sp-s-modes">ALL</span></summary><div class="sp-f" id="sp-modes"></div></details>
+</div>
+<div class="sp-tools"><label>AREA<select id="sp-area" aria-label="Area"></select></label><label>SEARCH<input id="sp-q" type="search" placeholder="Call, park, summit&hellip;" aria-label="Search spots"></label><button type="button" class="lv-chip" id="sp-reset">SHOW EVERYTHING</button></div>
+<div class="sp-head"><span id="sp-count"></span><span id="sp-note">Loading spots&hellip;</span></div>
+<div id="sp-list" aria-live="polite"></div>
+</div>
+<div class="lv-card" style="margin-top:4px"><h2>Radar &amp; Lightning</h2><div class="sub">Statewide NEXRAD radar with NOAA lightning strike density. Use the layers button on the map for terrain or satellite.</div>
+<div class="lv-ctl"><button type="button" class="lv-chip" id="lv-play">&#9654; PLAY LAST HOUR</button><button type="button" class="lv-chip" id="lv-c-radar" aria-pressed="true">RADAR</button><button type="button" class="lv-chip" id="lv-c-light" aria-pressed="true">&#9889; LIGHTNING</button><button type="button" class="lv-chip" id="lv-c-warn" aria-pressed="true">WARNINGS</button><button type="button" class="lv-chip" id="lv-c-spots" aria-pressed="true">PARKS ON AIR</button><button type="button" class="lv-chip" id="lv-c-all" aria-pressed="false" title="Show spots across the whole US">ALL US</button><button type="button" class="lv-chip" id="lv-c-sota" aria-pressed="true" title="SOTA activators on summits right now">&#9968;&#65039; SOTA</button><button type="button" class="lv-chip" id="lv-c-wwff" aria-pressed="true" title="WWFF activators right now">&#127794; WWFF</button><button type="button" class="lv-chip" id="lv-c-out" aria-pressed="false" title="Storm Prediction Center severe weather risk for today">SEVERE OUTLOOK</button><button type="button" class="lv-chip" id="lv-c-rain" aria-pressed="false" title="Rain timeline for a park or any spot you tap">&#9748; RAIN AT A PARK</button><button type="button" class="lv-chip" id="lv-c-wind" aria-pressed="false">WIND</button><button type="button" class="lv-chip" id="lv-c-counties" aria-pressed="false">COUNTIES</button><button type="button" class="lv-chip" id="lv-c-ky" aria-pressed="true">OUTLINE</button><span class="lv-scrub"><span id="lv-flabel">Now</span><input type="range" id="lv-slider" min="0" max="10" value="10" aria-label="Radar time"></span></div>
+<div id="lv-map" role="img" aria-label="Kentucky radar and lightning map"></div>
+<div id="lv-rain" style="display:none"><div class="rn-lab" style="margin:0 0 8px">RAIN AT A PARK</div><form id="lv-rain-form" autocomplete="off"><span class="rn-qw"><input id="lv-rain-q" placeholder="Kentucky park name or number, e.g. US-0724" aria-label="Park" autocomplete="off" spellcheck="false"></span><button type="submit" class="lv-chip">CHECK</button><button type="button" class="lv-chip" id="lv-rain-me">&#128205; MY LOCATION</button></form><div id="lv-rain-sug" class="rn-sug" role="listbox" hidden></div><p class="lv-src" style="margin:8px 0 0">Or tap anywhere on the map while this is open.</p><div id="lv-rain-out"></div></div>
+<div class="lv-leg"><span><i style="background:#2fbf4a"></i>light rain</span><span><i style="background:#f2d21b"></i>moderate</span><span><i style="background:#e5392d"></i>heavy</span><span>Lightning: brighter = more strikes</span><span id="lv-lnote" style="color:#b5452b"></span><span id="lv-rnote" style="color:#6b6556"></span><span id="lv-wnote"></span><span id="lv-snote"></span><span id="lv-xnote"></span><span id="lv-onote"></span><span id="lv-wdleg" style="display:none"><span id="lv-wdnote"></span> <i style="background:#6f9fd8"></i>light <i style="background:#2fa86a"></i>5+ <i style="background:#c99a00"></i>10+ <i style="background:#f07d1e"></i>15+ <i style="background:#d7191c"></i>25+ mph</span></div></div>
+<p class="lv-src" style="margin-top:14px">Sources: WSPR.live signal reports, POTA spots, NOAA SWPC, National Weather Service, Open-Meteo, Iowa Environmental Mesonet (NEXRAD) and NOAA nowCOAST (lightning). PSKReporter cannot be read by web pages, so signal reports come from WSPR. Live data is for planning, not safety. Check official warnings and shelter from lightning.</p>
+</div>
+<section class="section dark" id="band-activity"><div class="section-inner"><div class="section-heading"><div class="kicker">SIGNAL MAP</div><h2>Where Kentucky Is Being Heard</h2><p>Real signal reports from the last two hours, the day/night gray line, and a table of busy bands.</p></div><div id="kpc-bands" data-nosolar="1" data-where="me"></div></div></section>
+<div class="lv-w"><div class="lv-go" style="padding-top:28px"><a href="finder.html">KY PARK COMMANDER &rarr;</a><a href="kpc-planner.html">PLAN A TRIP &rarr;</a><a href="kpc-band-plan.html">BAND PLAN &rarr;</a><a href="kpc-park-sheet.html">PRINT A PARK SHEET &rarr;</a><a href="kpc-space-weather.html">FULL RADIO CONDITIONS &rarr;</a></div></div>
+<p class="kpc-infoline" style="max-width:1100px;margin:18px auto;padding:0 16px;font-size:14px;line-height:1.5;text-align:center;opacity:.9">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html">About our information</a></p>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script>
+/* Gray line map + ham tools (KPC). Everything here is calculated in the browser except the NOAA numbers. */
+(function(){
+var R=Math.PI/180,KY={lat:37.8,lon:-85.7};
+function $(id){return document.getElementById(id)}
+function sunPos(d){var jd=d.getTime()/864e5+2440587.5,n=jd-2451545.0;var L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*R;var lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*R,eps=(23.439-0.0000004*n)*R;var dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));var gmst=((280.46061837+360.98564736629*n)%360+360)%360;var sl=((ra/R-gmst)%360+540)%360-180;return{dec:dec,lon:sl,lat:dec/R,ra:ra,gmst:gmst}}
+function sunAlt(lat,lon,s){var H=((s.gmst+lon)*R)-s.ra;return Math.asin(Math.sin(lat*R)*Math.sin(s.dec)+Math.cos(lat*R)*Math.cos(s.dec)*Math.cos(H))/R}
+/* night = where the sun is below h degrees: a circle of radius (90+h) around the anti-sun point (same maths as the band map) */
+function nightPoly(s,h){var r=(90+h)*R,la=-s.dec,lo=(s.lon+180)*R,ring=[],prev=null,off=0;
+ for(var d=0;d<=360;d+=2){var th=d*R,lat=Math.asin(Math.sin(la)*Math.cos(r)+Math.cos(la)*Math.sin(r)*Math.cos(th));
+  var lon=(lo+Math.atan2(Math.sin(th)*Math.sin(r)*Math.cos(la),Math.cos(r)-Math.sin(la)*Math.sin(lat)))/R;
+  if(prev!==null){while(lon+off-prev>180)off-=360;while(lon+off-prev<-180)off+=360}lon+=off;prev=lon;ring.push([lat/R,lon])}
+ var span=ring[ring.length-1][1]-ring[0][1];
+ if(Math.abs(span)>300){var pole=s.dec<h*R?90:-90;ring.push([pole,ring[ring.length-1][1]],[pole,ring[0][1]])}
+ return[-360,0,360].map(function(k){return ring.map(function(p){return[p[0],p[1]+k]})})}
+
+/* ---------- gray line map ---------- */
+var map=null,night=null;
+function drawNight(){if(!map)return;var s=sunPos(new Date());
+ if(night)night.remove();night=L.layerGroup().addTo(map);
+ [[6,.10],[0,.22],[-6,.18],[-12,.16],[-18,.12]].forEach(function(x){try{nightPoly(s,x[0]).forEach(function(rg){L.polygon(rg,{stroke:false,fillColor:'#0a0a2a',fillOpacity:x[1],interactive:false}).addTo(night)})}catch(e){}});
+ try{nightPoly(s,0).forEach(function(rg){L.polyline(rg,{color:'#f0c96b',weight:1.5,opacity:.85,interactive:false}).addTo(night)})}catch(e){}
+ [-360,0,360].forEach(function(k){L.marker([s.lat,s.lon+k],{interactive:false,icon:L.divIcon({className:'',html:'<div class="lv-sunpin" role="img" aria-label="Sun position" title="Sun position"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(night)});
+ var t=$('lv-gl-time');if(t){var n=new Date();t.textContent='Updated '+n.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}}
+function initMap(){var el=$('lv-gl-map');if(!el)return;
+ if(!window.L){el.innerHTML='<p style="padding:20px;color:#ddd">The map could not load. Check your connection or try refreshing.</p>';return}
+ map=L.map(el,{worldCopyJump:true,scrollWheelZoom:false,zoomSnap:.25,minZoom:0,maxZoom:5,attributionControl:true});
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:8,attribution:'Imagery &copy; Esri'}).addTo(map);
+ map.fitBounds([[-58,-170],[75,170]]);
+ L.marker([KY.lat,KY.lon],{title:'Kentucky',icon:L.divIcon({className:'',html:'<div class="lv-kypin"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip('Kentucky').addTo(map);
+ drawNight();setInterval(drawNight,60000);
+ window.addEventListener('resize',function(){map.invalidateSize()})}
+
+/* ---------- Kentucky sunrise / sunset ---------- */
+function crossing(day,rising){/* minute-by-minute search for the sun crossing -0.833 deg over Kentucky on this local day */
+ var t0=new Date(day.getFullYear(),day.getMonth(),day.getDate()).getTime(),prev=null;
+ for(var m=0;m<=1440;m+=4){var t=new Date(t0+m*60000),a=sunAlt(KY.lat,KY.lon,sunPos(t))+.833;
+  if(prev!==null&&(rising?(prev<0&&a>=0):(prev>=0&&a<0))){var lo=t0+(m-4)*60000,hi=t0+m*60000;
+   for(var i=0;i<12;i++){var mid=(lo+hi)/2,am=sunAlt(KY.lat,KY.lon,sunPos(new Date(mid)))+.833;if(rising?(am<0):(am>=0))lo=mid;else hi=mid}return new Date(hi)}
+  prev=a}return null}
+function fmtT(d){return d?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'--'}
+function kySun(){var now=new Date(),a=sunAlt(KY.lat,KY.lon,sunPos(now)),up=crossing(now,true),dn=crossing(now,false);
+ var v=$('ht-sun'),sub=$('ht-sun-sub');if(!v)return;
+ v.textContent='↑ '+fmtT(up)+'   ↓ '+fmtT(dn);
+ var next='';if(up&&now<up)next='Gray line at sunrise starts about '+fmtT(new Date(up.getTime()-30*60000))+'.';else if(dn&&now<dn)next='Evening gray line starts about '+fmtT(new Date(dn.getTime()-30*60000))+'.';else next='Next gray line is around tomorrow’s sunrise.';
+ sub.textContent='Sunrise and sunset in central Kentucky (your local time). Sun is '+Math.abs(a).toFixed(0)+'° '+(a>=0?'above':'below')+' the horizon. '+next}
+
+/* ---------- moon ---------- */
+function moon(){var now=new Date(),jd=now.getTime()/864e5+2440587.5,syn=29.530588853;
+ var p=((jd-2451550.26)/syn)%1;if(p<0)p+=1;
+ var k=Math.cos(2*Math.PI*p),illum=Math.round((1-k)/2*100);
+ var names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+ var cut=[.0339,.216,.284,.466,.534,.716,.784,.966],idx=cut.findIndex(function(c){return p<c});var name=names[idx<0?0:idx];
+ var r=30,rx=Math.abs(k)*r,path;
+ if(p<.5)path='M0,-'+r+' A'+r+','+r+' 0 0 1 0,'+r+' A'+rx.toFixed(2)+','+r+' 0 0 '+(k>0?0:1)+' 0,-'+r+'Z';
+ else path='M0,-'+r+' A'+r+','+r+' 0 0 0 0,'+r+' A'+rx.toFixed(2)+','+r+' 0 0 '+(k>0?1:0)+' 0,-'+r+'Z';
+ var svg=$('lv-moon-svg');if(svg)svg.innerHTML='<circle r="'+r+'" fill="#2a2a33" stroke="#cbbf9f" stroke-width="1.5"/>'+(illum>0?'<path d="'+path+'" fill="#f3ead2"/>':'');
+ var n=$('lv-moon-name'),pc=$('lv-moon-pct'),nx=$('lv-moon-next');
+ if(n)n.textContent=name;if(pc)pc.textContent=illum+'% lit';
+ var dFull=((.5-p+1)%1)*syn,dNew=((1-p)%1)*syn;
+ function day(d){return new Date(now.getTime()+d*864e5).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}
+ if(nx)nx.textContent=dFull<dNew?'Full moon '+day(dFull):'New moon '+day(dNew)}
+
+/* ---------- NOAA numbers (same sources as the Space Weather page) ---------- */
+function rows(j){if(!Array.isArray(j)||!j.length)return[];if(Array.isArray(j[0])){var h=j[0];return j.slice(1).map(function(r){var o={};h.forEach(function(k,i){o[k]=r[i]});return o})}return j}
+function setTxt(ids,v){ids.forEach(function(id){var e=$(id);if(e&&v!=null&&isFinite(v))e.textContent=Math.round(v)})}
+var SW={sfi:null,kp:null};
+function hint(){var eh=$('ht-band-hint');if(!eh||SW.sfi==null)return;var sfi=SW.sfi,kp=SW.kp;
+ var t=sfi>=150?'Excellent HF: high bands (15m to 10m) should be open.':sfi>=120?'Good HF conditions on 20m and up.':sfi>=90?'Fair HF: 40m and 20m are your best bets.':'Low solar flux: stick to 40m and 80m.';
+ if(kp!=null&&kp>=5)t+=' Geomagnetic storm: HF may be noisy or fade out.';else if(kp!=null&&kp>=4)t+=' Unsettled: expect some fading.';
+ eh.textContent=t}
+function loadNOAA(){var api='https://services.swpc.noaa.gov/';
+ fetch(api+'products/noaa-planetary-k-index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var r=rows(j).filter(function(x){return x.Kp!=null&&x.Kp!==''});if(!r.length)return;var last=r[r.length-1];
+  var kp=Number(last.Kp);if(isFinite(kp)){SW.kp=kp;var e=$('ht-kp');if(e)e.textContent=kp%1?kp.toFixed(1):kp}
+  var a=Number(last.a_running);if(last.a_running!=null&&isFinite(a))setTxt(['ht-a','sw-a'],a);hint()}).catch(function(){});
+ fetch(api+'products/summary/10cm-flux.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(f){var v=Number((Array.isArray(f)?f[0]:f).flux);if(isFinite(v)){SW.sfi=v;setTxt(['ht-sfi'],v);hint()}}).catch(function(){});
+ fetch(api+'text/daily-solar-indices.txt',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var L=t.split('\n').filter(function(l){return/^\d{4} \d\d \d\d/.test(l)}).map(function(l){return l.trim().split(/\s+/)});if(!L.length)return;var ssn=Number(L[L.length-1][4]);if(isFinite(ssn))setTxt(['ht-ssn','sw-ssn'],ssn)}).catch(function(){})}
+window.addEventListener('kpc-bands',function(e){var d=e.detail||{};if(isFinite(d.sfi)&&d.sfi!=null){SW.sfi=Number(d.sfi);setTxt(['ht-sfi'],SW.sfi)}if(isFinite(d.kp)&&d.kp!=null){SW.kp=Number(d.kp);var k=$('ht-kp');if(k)k.textContent=SW.kp%1?SW.kp.toFixed(1):SW.kp}hint()});
+
+try{initMap()}catch(e){}
+kySun();moon();loadNOAA();
+setInterval(function(){kySun();moon()},60000);
+setInterval(loadNOAA,15*60000);
+})();
+</script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script src="kpc-looks.js?v=20261017p" defer></script><script src="kpc-cx.js?v=20261017c" defer></script><script src="kpc-band-maps.js?v=20261111a" defer></script><script src="kpc-live.js?v=20261111rule" defer></script><script src="kpc-hunters-card.js?v=20261028b" defer></script><script src="kpc-radio.js?v=20261015c" defer></script><script src="kpc-radar-plus.js?v=20261027a" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+<script>
+(function(){var ni=document.querySelector('.site-nav .nav-inner');if(!ni)return;
+var w=document.createElement('div');w.className='nav-utc';w.setAttribute('role','timer');w.setAttribute('aria-label','Current UTC time');w.innerHTML='<small>UTC</small><b>--:--:--</b>';
+var tg=ni.querySelector('.menu-toggle'),mq=window.matchMedia('(max-width:600px)');
+function place(){var sb=document.querySelector('.lv-status .lv-w'),pill=sb&&sb.querySelector('.lv-pill');
+if(mq.matches&&sb){w.className='lv-st lv-utc';w.querySelector('small').textContent='UTC time';sb.insertBefore(w,pill?pill.nextSibling:sb.firstChild)}
+else{w.className='nav-utc';w.querySelector('small').textContent='UTC';ni.insertBefore(w,tg||null)}}
+place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
+var c=w.querySelector('b'),p=function(n){return(n<10?'0':'')+n};
+function tick(){var n=new Date();c.textContent=p(n.getUTCHours())+':'+p(n.getUTCMinutes())+':'+p(n.getUTCSeconds())+'Z';w.title='UTC '+n.toISOString().slice(0,10);setTimeout(tick,1000-n.getMilliseconds()+5)}
+tick()})();
+</script>
+<script src="kpc-back.js?v=20261026a" defer></script>
+</body></html>

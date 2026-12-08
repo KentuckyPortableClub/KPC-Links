@@ -1,0 +1,26 @@
+{
+ "about": "US-KY website export build 2026-12-05-223858. The Release promotes that state only when sha is 54bf9c4d1fb274f88c726c4d3ec892d541338c7b (the commit that holds data/pc-export/US-KY.export.json and the outline files) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 6 Dec 2026: \"It can do it all\". The older KY map-pack YES stays in areas.KY.",
+ "sha": "54bf9c4d1fb274f88c726c4d3ec892d541338c7b",
+ "build": "2026-12-05-223858",
+ "areas": {
+  "US-KY": {
+   "RELEASE-READY": "YES",
+   "no_worse_than_live": true,
+   "parks": 195,
+   "parks_with_outline": 195,
+   "pin_only": 0,
+   "from": "PC website export build 2026-12-05-223858 (kpc_website_export 2), made 2026-12-05T23:35:07-06:00. Manifest sha256 8658d2cf20beffa97499d212285a254a751cc1d23930c56a81b0a4320708a2b8.",
+   "checked_by": "KPC owner (\"It can do it all\", 6 Dec 2026)"
+  },
+  "KY": {
+   "RELEASE-READY": "YES",
+   "no_worse_than_live": true,
+   "parks": 193,
+   "parks_with_outline": 193,
+   "from": "PC v2 key build 2026-12-03-194456, made by 6-TOOLS\\KY-RELEASE-FILES with KY-KEEP-LIVE.csv, then KY-FINISH-DEC4 (Kentucky Ridge State Forest gains the Kentucky Ridge Forest WMA tract)",
+   "checked": "KY-CHECK-ALL-193-DEC4.csv (193 parks one by one) and KY-FINISH-DEC4.csv (the 12 not-clean parks plus 3 the audit doubted, all settled: 14 keep their outline, 1 changes; none is the wrong land that we know of; 3 are the right land but only part of the park). Checked again by KY-FINISH-CHECK-DEC4.md.",
+   "changes_on_the_website": "4 parks change outline: US-4689 Kentucky Ridge State Forest (adds the Kentucky Ridge Forest WMA tract, also park US-10141; about 15,300 ac vs 15,251), US-1277 Cumberland Falls (park outline alone, 1,899 ac vs 1,895; owner 11:15), US-10104 Red River (adds the Forest Service lower-gorge outline; about 3,360 ac), US-10102 Pine Mountain State Trail (adds 4 state land fund trail tracts; about 2,300 ac vs 2,606.5). The added outlines ride in ky-padus-parks.geojson (5 new features). 189 keep their outlines. See KY-FINISH-SIDE-BY-SIDE-DEC4.csv.",
+   "checked_by": "KPC owner (yes in chat 4 Dec 2026 12:19 PM); checked twice by a second reader (KY-FINISH-CHECK and CHECK2)"
+  }
+ }
+}

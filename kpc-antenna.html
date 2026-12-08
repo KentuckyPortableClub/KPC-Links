@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261206c"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Antenna Calculator | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antenna Calculator | KPC">
+<meta property="og:description" content="Wire lengths for portable dipoles, end-fed half-waves and verticals, plus coax loss.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-antenna.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="Wire lengths for portable dipoles, end-fed half-waves and verticals, plus coax loss.">
+<link rel="stylesheet" href="kpc-tools.css?v=20261015a">
+<script src="kpc-tools.js?v=20261027a"></script>
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tool-head th-mast has-badge"><div class="wrap"><div class="th-text">
+<p class="eyebrow">KPC FIELD TOOL</p>
+<h1>ANTENNA <span>CALCULATOR</span></h1>
+<p class="sub">Starting wire lengths for portable dipoles, linked dipoles, end-fed half-waves and quarter-wave verticals, whip settings for 17-ft and 25-ft telescoping verticals, plus how much signal your coax eats before it reaches the antenna.</p>
+<div class="th-chips"><span>📐 Dipoles & EFHW</span><span>📡 Verticals & whips</span><span>🔌 Coax loss</span></div></div><img class="th-badge sign" src="badge-camp-antenna.jpg" alt="Portable ham station with a tripod mast antenna on a ridge above a Kentucky lake at sunset" loading="lazy"></div></section>
+<nav class="toolnav" aria-label="KPC tools"><div class="wrap"><a href="kpc-spots.html">On The Air</a><a href="kpc-tracker.html">Park Tracker</a><a href="kpc-sota.html">SOTA</a><a href="kpc-rare.html">Rare Parks</a><a href="kpc-planner.html">Kentucky Trip Planner</a><a href="kpc-lookup.html">Grid & County</a><a href="kpc-park-sheet.html">Park Sheet</a><a href="kpc-battery.html">Battery</a><a href="kpc-antenna.html" aria-current=page>Antenna</a><a href="parks.html">← Parks</a></div></nav>
+<section class="section"><div class="wrap">
+<div class="panel">
+<div class="chips" id="bands" style="margin-bottom:12px"></div>
+<div class="controls">
+<label class="field" style="flex:0 1 200px">FREQUENCY (MHz)<input id="f" type="number" min="1" max="60" step="0.001" value="14.2"></label>
+<label class="field" style="flex:0 1 160px">SHOW<select id="units"><option value="ft" selected>Feet</option></select></label>
+<label class="field" style="flex:1 1 240px">WIRE ADJUSTMENT (DIPOLES)<select id="adj"><option value="1">None — classic formula</option><option value="0.96">Inverted-V (about −4%)</option><option value="0.98">Insulated wire (about −2%)</option><option value="0.94">Inverted-V + insulated (about −6%)</option></select></label>
+</div>
+</div>
+<div class="stats" id="cards" style="margin-top:20px"></div>
+<p class="muted" id="adjnote" style="font-size:13px;margin:8px 0 0"></p>
+<p class="muted" style="font-size:14px;margin:10px 0 0">More calculators: <a href="kpc-loops.html#calc" style="color:var(--green);font-weight:800">delta &amp; full-wave loops</a> · <a href="kpc-doublets.html#check" style="color:var(--green);font-weight:800">doublet &amp; ladder-line feeder</a> · <a href="kpc-vhf-uhf.html#calc" style="color:var(--green);font-weight:800">J-pole, Slim Jim &amp; yagi</a> · <a href="kpc-transformers.html#designer" style="color:var(--green);font-weight:800">transformer builds</a> · <a href="kpc-loaded-verticals.html#calc" style="color:var(--green);font-weight:800">loading coil (short verticals)</a> · <a href="kpc-harmonics.html#antenna" style="color:var(--green);font-weight:800">harmonics &amp; multiband wire</a></p>
+<div class="grid2" style="margin-top:20px">
+<div class="panel"><b class="an-h">Telescoping whip (quarter-wave vertical)</b>
+<div class="stats" id="whip"></div>
+<p class="muted" style="font-size:13px;margin:10px 0 0" id="whipnote"></p>
+<p style="margin:10px 0 0;font-size:14px"><a href="kpc-whips.html"><b>Read: 17-Foot vs. 25-Foot Whips →</b></a></p><p style="margin:6px 0 0;font-size:14px"><a href="kpc-radials.html"><b>How many radials, and how long? →</b></a></p><p style="margin:6px 0 0;font-size:14px"><a href="kpc-loaded-verticals.html#calc"><b>Whip too short for 40 or 80 m? Loading coil calculator →</b></a></p></div>
+<div class="panel"><b class="an-h">Learn the antennas</b>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-antenna-model.html"><b>See the pattern, SWR &amp; coax loss →</b></a></p><p style="margin:6px 0;font-size:15px"><a href="kpc-radials.html"><b>Radials: how many &amp; how long →</b></a></p><p style="margin:6px 0;font-size:15px"><a href="kpc-loaded-verticals.html#calc"><b>Loading coil calculator (homebrew coils) →</b></a></p><p style="margin:6px 0 12px;font-size:15px"><a href="kpc-harmonics.html"><b>Harmonics Planner: one wire on many bands, random-wire lengths &amp; clean signals →</b></a></p><p class="muted" style="font-size:15px;margin:6px 0 10px">Short field guides that go with these numbers:</p>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-which-antenna.html"><b>Which antenna is right for me?</b></a> <span class="muted">(beginner)</span></p>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-first-dipole.html"><b>Build your first dipole</b></a> <span class="muted">(beginner)</span></p>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-linked-dipole.html"><b>Linked dipoles</b></a> <span class="muted">(intermediate)</span></p>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-swr-basics.html"><b>SWR basics &amp; fixing high SWR</b></a></p>
+<p style="margin:6px 0;font-size:15px"><a href="kpc-antenna-safety.html"><b>Antenna safety &amp; park manners</b></a></p>
+<p style="margin:10px 0 0;font-size:14px"><a href="antennas.html"><b>All antenna guides →</b></a></p></div>
+</div>
+<div class="panel" style="margin-top:20px"><b class="an-h">Linked dipole planner</b>
+<p class="muted" style="font-size:15px;margin:6px 0 10px">Tap the bands your linked dipole should cover (it uses the wire adjustment above). Highest band is built and tuned first.</p>
+<div class="chips" id="lbands" style="margin-bottom:12px"></div>
+<div id="lout"></div>
+<p class="muted" style="font-size:13px;margin:10px 0 0">Measure each leg from the center insulator to the <b>middle of the link</b>, and add a few inches at every link and end for connector loops and trimming. Set both legs alike. Start long and trim while watching SWR.</p></div>
+<div class="grid2" style="margin-top:20px">
+<div class="panel"><b class="an-h">Coax loss</b>
+<div class="controls">
+<label class="field" style="flex:1 1 150px">COAX<select id="coax"></select></label>
+<label class="field" style="flex:0 1 120px">LENGTH (FT)<input id="len" type="number" min="0" step="1" value="25"></label>
+<label class="field" style="flex:0 1 120px">POWER (W)<input id="pw" type="number" min="0" step="1" value="20"></label>
+</div>
+<div id="loss" style="margin-top:14px"></div>
+<p class="muted" style="font-size:13px;margin:10px 0 0">Matched-line loss from typical published figures (approximate). High SWR on the coax adds more loss.</p></div>
+<div class="panel"><b class="an-h">Random wire (9:1 unun)</b>
+<p class="muted" style="font-size:15px;margin:6px 0 10px">Non-resonant end-fed wires used with a 9:1 unun and a tuner. These commonly published lengths avoid a half-wave on the popular bands — good starting points, not guarantees:</p>
+<div class="chips" id="rw"></div>
+<p class="muted" style="font-size:13px;margin:10px 0 0">Run a counterpoise (17–25 ft is common) and use a tuner. Your height, ground and layout change what works best.</p></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="panel"><b class="an-h">Ladder-line doublets &amp; G5RV</b>
+<p class="muted" style="font-size:15px;margin:6px 0 10px">Center-fed wires that cover many bands with a tuner. Ladder line keeps the loss low even at high SWR.</p>
+<div class="tablewrap"><table class="list"><thead><tr><th>ANTENNA</th><th>WIRE</th><th>FEEDLINE</th><th>BANDS</th></tr></thead><tbody>
+<tr><td><b>88 ft doublet</b></td><td>2 × 44 ft</td><td>Ladder line to a tuner</td><td>80–10 m</td></tr>
+<tr><td><b>44 ft doublet</b></td><td>2 × 22 ft</td><td>Ladder line to a tuner</td><td>40–10 m (80 m with a good tuner)</td></tr>
+<tr><td><b>135 ft doublet</b></td><td>2 × 67.5 ft</td><td>Ladder line to a tuner</td><td>160–10 m</td></tr>
+<tr><td><b>G5RV</b></td><td>102 ft</td><td>~30.5 ft of 450 Ω window line, then coax</td><td>20 m without a tuner; others with one</td></tr>
+<tr><td><b>G5RV Jr</b></td><td>51 ft</td><td>~15.3 ft of window line, then coax</td><td>40–10 m with a tuner</td></tr>
+<tr><td><b>ZS6BKW</b></td><td>93.5 ft</td><td>~40–42 ft of 450 Ω window line, then coax</td><td>40/20/17/12/10 m often under 2:1</td></tr>
+</tbody></table></div>
+<p style="margin:10px 0 0;font-size:14px"><a href="kpc-doublets.html#check"><b>Check your feeder length for every band →</b></a></p><p style="margin:6px 0 0;font-size:14px"><a href="kpc-doublets.html"><b>Read: Ladder line, doublets &amp; the G5RV →</b></a></p></div>
+<div class="panel"><b class="an-h">VHF / UHF: J-pole, Slim Jim &amp; ground plane</b>
+<div class="controls"><label class="field" style="flex:1 1 160px">BAND<select id="vuB"><option value="52.525">6 m (52.525)</option><option value="146" selected>2 m (146.0)</option><option value="146.52">2 m simplex (146.52)</option><option value="223.5">1.25 m (223.5)</option><option value="446">70 cm (446.0)</option></select></label></div>
+<div class="stats" id="vuS" style="margin-top:14px"></div>
+<p class="muted" style="font-size:13px;margin:10px 0 0">Copper or aluminum (velocity factor 0.96). Feed points are starting spots: slide them for the lowest SWR. Cut long and trim.</p>
+<p style="margin:10px 0 0;font-size:14px"><a href="kpc-vhf-uhf.html#calc"><b>Full VHF/UHF calculator: Slim Jim from ladder line, roll-up J-pole, yagi →</b></a></p></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="panel"><b class="an-h">Loops</b><p class="muted" style="font-size:15px;margin:6px 0 10px">Full-wave loop and delta side are in the cards at the top and the table below. A delta needs a ¼-wave 75 Ω matching section or a 2:1.</p>
+<p style="margin:6px 0 0;font-size:14px"><a href="kpc-loops.html#calc"><b>Loop calculator: delta on your pole, matching section →</b></a></p><p style="margin:6px 0 0;font-size:14px"><a href="kpc-loops.html#magcalc"><b>Magnetic loop calculator →</b></a></p></div>
+<div class="panel"><b class="an-h">Receive-only antennas</b><p class="muted" style="font-size:15px;margin:6px 0 10px">A Loop on Ground is about 15 ft per side (60 ft of wire) on the grass, fed with a 3:9 turn transformer. It hears through low-band noise.</p>
+<p style="margin:6px 0 0;font-size:14px"><a href="kpc-receive-antennas.html"><b>Build a Loop on Ground →</b></a></p><p style="margin:6px 0 0;font-size:14px"><a href="kpc-transformers.html"><b>Transformers &amp; chokes →</b></a></p></div>
+</div>
+<div class="sec-head" style="margin-top:34px"><div><div class="kicker">QUICK REFERENCE</div><h2>All Bands At A Glance</h2></div></div>
+<div class="tablewrap"><table class="list"><thead><tr><th>BAND</th><th>FREQ</th><th>DIPOLE TOTAL</th><th>EACH DIPOLE LEG</th><th>EFHW WIRE</th><th>¼-WAVE VERTICAL</th><th>FULL-WAVE LOOP</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<div class="note">Lengths use the classic formulas — half-wave 468 ÷ MHz feet, quarter-wave 234 ÷ MHz feet — which already allow for typical wire end effects. Real antennas vary with wire, insulation, height and nearby objects, so <b>cut a little long and trim</b> while checking SWR. End-fed half-waves usually need a 49:1 (or 64:1) transformer. Transmit only within your license privileges.</div>
+</div></section>
+<style>#vuS.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#vuS .stat span{line-height:1.5}.an-h{display:block;font:700 19px Georgia,serif;margin-bottom:10px}.stat small{display:block;font-size:13px;color:#cfcabf;margin-top:4px;font-weight:400}footer.kpc-about-footer{padding:38px 24px;background:#070707;color:#fff;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px}footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}footer.kpc-about-footer .footer-actions a:hover{border-color:#e5c87b;color:#e5c87b}@media(max-width:600px){footer.kpc-about-footer{flex-direction:column;align-items:flex-start}}
+</style>
+<script>
+const $=id=>document.getElementById(id);
+const BANDS=[['160m',1.9],['80m',3.6],['60m',5.357],['40m',7.2],['30m',10.125],['20m',14.2],['17m',18.1],['15m',21.2],['12m',24.9],['10m',28.5],['6m',50.1],['2m',146.0],['1.25m',223.5],['70cm',446.0]];
+const COAX={'RG-174':[1.9,3.3,6.6,8.9],'RG-58':[0.4,1.4,3.3,4.9],'RG-8X':[0.3,1.0,2.5,3.7],'RG-213':[0.2,0.6,1.6,2.2],'LMR-400':[0.1,0.4,0.9,1.3]}; /* dB per 100 ft at 1, 10, 50, 100 MHz */
+const FQ=[1,10,50,100];
+const RW=[29,35.5,41,58,71,84,107,119];
+$('bands').innerHTML=BANDS.map(([b,f])=>`<button class="chip" type="button" data-f="${f}" aria-pressed="${f===14.2}">${b}</button>`).join('');
+$('bands').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('f').value=b.dataset.f;mark();calc()};
+$('coax').innerHTML=Object.keys(COAX).map(k=>`<option${k==='RG-8X'?' selected':''}>${k}</option>`).join('');
+const fmtFt=ft=>{const f=Math.floor(ft),i=Math.round((ft-f)*12);return i===12?`${f+1}′ 0″`:`${f}′ ${i}″`};
+const L=ft=>{const u=$('units').value,m=(ft*0.3048).toFixed(2)+' m';return u==='ft'?fmtFt(ft):u==='m'?m:`${fmtFt(ft)} <span class="muted">(${m})</span>`};
+const Ls=ft=>{const u=$('units').value,m=(ft*0.3048).toFixed(2)+' m';return u==='ft'?fmtFt(ft):u==='m'?m:`${fmtFt(ft)}<small>${m}</small>`};
+function mark(){const f=parseFloat($('f').value);[...$('bands').children].forEach(x=>x.setAttribute('aria-pressed',Math.abs(parseFloat(x.dataset.f)-f)<0.001))}
+function lossPer100(t,f){const v=COAX[t];if(f<=FQ[0])return v[0];for(let i=1;i<FQ.length;i++)if(f<=FQ[i]){const a=Math.log(FQ[i-1]),b=Math.log(FQ[i]),x=(Math.log(f)-a)/(b-a);return Math.exp(Math.log(v[i-1])+x*(Math.log(v[i])-Math.log(v[i-1])))}return v[3]}
+function vu(){const f=parseFloat($('vuB').value),lam=29979.2458/f,vf=0.96,i=c=>{const n=c/2.54;return `${n.toFixed(n>=10?1:2)}″ <small>${c.toFixed(c>=100?0:1)} cm</small>`},st=(v,t)=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`;
+ $('vuS').innerHTML=st(i(.75*lam*vf),'J-POLE • LONG ELEMENT')+st(i(.25*lam*vf),'J-POLE • STUB')+st(i(lam/40*vf),'J-POLE • FEED (UP FROM BOTTOM)')+st(i(.75*lam*vf+lam/100),'SLIM JIM • OVERALL')+st(i(lam/100),'SLIM JIM • GAP')+st(i(.25*lam*.95),'GROUND PLANE • VERTICAL')+st(i(.25*lam),'GROUND PLANE • 4 RADIALS, EACH')+st(i(.25*lam*.83+2.5*146/f+.5*lam*.93),'ROLL-UP J • TOTAL')}
+function calc(){const f=parseFloat($('f').value);if(!(f>0)){return}
+ const adj=parseFloat($('adj').value)||1,half=468/f*adj,dl=234/f*adj,q=234/f,wl=984/f;
+ $('cards').innerHTML=`<div class="stat"><b>${Ls(half)}</b><span>HALF-WAVE DIPOLE • TOTAL</span></div><div class="stat"><b>${Ls(dl)}</b><span>EACH DIPOLE LEG</span></div><div class="stat"><b>${Ls(468/f)}</b><span>END-FED HALF-WAVE WIRE</span></div><div class="stat"><b>${Ls(q)}</b><span>¼-WAVE VERTICAL &amp; EACH RADIAL</span></div><div class="stat"><b>${Ls(1005/f)}</b><span>FULL-WAVE LOOP • TOTAL</span></div><div class="stat"><b>${Ls(335/f)}</b><span>DELTA LOOP • EACH SIDE</span></div>`;
+ $('adjnote').textContent=adj===1?'':`Dipole lengths include the ${Math.round((1-adj)*100)}% wire adjustment. End-fed and vertical figures use the classic formula. Always cut long and trim.`;
+ whip(q);linked();
+ const t=$('coax').value,len=Math.max(0,parseFloat($('len').value)||0),pw=Math.max(0,parseFloat($('pw').value)||0),db=lossPer100(t,f)*len/100,frac=Math.pow(10,-db/10);
+ $('loss').innerHTML=`<div class="stats"><div class="stat"><b>${db.toFixed(2)} dB</b><span>${t} • ${len} FT @ ${f} MHZ</span></div><div class="stat"><b>${Math.round(frac*100)}%</b><span>POWER REACHING ANTENNA</span></div><div class="stat"><b>${(pw*frac).toFixed(1)} W</b><span>OF YOUR ${pw} W</span></div></div>`;
+ $('rw').innerHTML=RW.map(x=>`<span class="chip">${L(x)}</span>`).join('');
+ $('tbl').innerHTML=BANDS.map(([b,fr])=>`<tr${Math.abs(fr-f)<0.001?' style="background:#fff7df"':''}><td><b>${b}</b></td><td>${fr} MHz</td><td>${L(468/fr)}</td><td>${L(234/fr)}</td><td>${L(468/fr)}</td><td>${L(234/fr)}</td><td>${L(1005/fr)}</td></tr>`).join('');
+}
+function whip(q){const w=(n)=>q<=n?`<div class="stat"><b>${Ls(q)}</b><span>${n}-FT WHIP: EXTEND TO</span></div>`:`<div class="stat"><b>Needs loading</b><span>${n}-FT WHIP TOO SHORT</span></div>`;
+ $('whip').innerHTML=w(17)+w(25);
+ $('whipnote').textContent=q>25?`A quarter-wave here is ${fmtFt(q)}, longer than either whip. Use a loading coil, a matching arrangement or another antenna.`:`Lay out radials too. Thick telescoping sections usually tune a few percent shorter than this, so start here and trim to the analyzer.`}
+const LSEL=new Set([7.2,14.2,28.5]);
+$('lbands').innerHTML=BANDS.filter(x=>x[1]>=3&&x[1]<=30).map(([b,f])=>`<button class="chip" type="button" data-f="${f}" aria-pressed="${LSEL.has(f)}">${b}</button>`).join('');
+$('lbands').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=parseFloat(b.dataset.f);LSEL.has(f)?LSEL.delete(f):LSEL.add(f);b.setAttribute('aria-pressed',LSEL.has(f));linked()};
+function linked(){const adj=parseFloat($('adj').value)||1,fs=[...LSEL].sort((a,b)=>b-a);
+ if(!fs.length){$('lout').innerHTML='<p class="muted">Pick at least one band.</p>';return}
+ let prev=0,rows='',seq='Center';
+ fs.forEach((fr,i)=>{const band=BANDS.find(x=>x[1]===fr)[0],cum=234/fr*adj,add=cum-prev;
+  rows+=`<tr><td><b>${band}</b></td><td>${L(cum)}</td><td>${i?'+ ':''}${L(add)}</td><td>${L(cum*2)}</td></tr>`;
+  seq+=` → <b>${fmtFt(cum)}</b>`+(i<fs.length-1?' → link':' → end');prev=cum});
+ $('lout').innerHTML=`<div class="tablewrap"><table class="list"><thead><tr><th>BAND</th><th>EACH LEG, CENTER TO ${'LINK / END'}</th><th>WIRE FOR THIS SECTION</th><th>TIP TO TIP (LINKS CLOSED)</th></tr></thead><tbody>${rows}</tbody></table></div><p style="margin:12px 0 0;font-size:15px"><b>Each leg:</b> ${seq}</p><p class="muted" style="font-size:13px;margin:6px 0 0">For the highest band open every link; for each lower band close the links up to its section. The last row is the full length with every link closed.</p>`}
+$('f').addEventListener('input',()=>{mark();calc()});['units','coax','len','pw','adj'].forEach(i=>$(i).addEventListener('input',calc));calc();
+;$('vuB').addEventListener('change',vu);vu();
+</script>
+
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+</body></html>
