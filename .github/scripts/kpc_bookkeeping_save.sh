@@ -58,12 +58,16 @@ if [ "$to_main" = yes ]; then
   done
   echo "::error title=Save::the bookkeeping save to main did not land after 4 tries; the next run tries again"; exit 1
 fi
-# The branch: copy the changed files onto the newest 'kpc-bookkeeping' (made from main the first time)
+# The branch: copy the changed files onto the newest 'kpc-bookkeeping' (an orphan carrying only these notes the first time)
 tmp=$(mktemp -d); files=$(git diff --cached --name-only)
 for f in $files; do mkdir -p "$tmp/$(dirname "$f")"; cp "$f" "$tmp/$f"; done
 git reset -q
 for i in 1 2 3 4; do
-  if git fetch -q origin "$BR" 2>/dev/null; then git checkout -q -f -B "$BR" FETCH_HEAD; else git checkout -q -f -B "$BR" "$(git rev-parse HEAD)"; fi
+  if git fetch -q origin "$BR" 2>/dev/null; then git checkout -q -f -B "$BR" FETCH_HEAD
+  else   # first save: an orphan branch that carries only these notes, never a copy of main
+    git checkout -q -f --detach; git branch -q -D "$BR" 2>/dev/null || true
+    git checkout -q -f --orphan "$BR" && git rm -rfq --cached . 2>/dev/null
+  fi
   for f in $files; do mkdir -p "$(dirname "$f")"; cp "$tmp/$f" "$f"; git add -- "$f"; done
   git diff --cached --quiet && { echo "bookkeeping: '$BR' already has these notes"; exit 0; }
   git commit -qm "$MSG (bookkeeping, not main)"
