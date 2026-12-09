@@ -2,8 +2,9 @@
 """Nov 8 (Brandon 4:31 PM CST, t764u: "for example GA it searches pad and state level that way it dont miss many").
 Builds data/maprep-state-layers.json: the state / province layers the Tool Box searches next to PAD-US / CPCAD.
 Source = the layers the answer keys already use (KPC-Data data/us-key/layers.json 'sg<st>?' rows, data/ca-key/layers.json).
-Only layers whose host robots.txt allows the query path (a 401/403 robots answer counts as a disallow, so every
-services*.arcgis.com layer is left out), never a banned host, never a hub portal. Each kept layer is asked once
+Only layers whose host robots.txt allows the query path (RFC 9309, exact: any 4xx, 401 / 403 / 429 too, = no rules = allowed;
+5xx or no answer = skip the host this run), never a banned host, never a hub portal. services*.arcgis.com is left out by the
+separate never-contact rule (robots_ok below), not by robots. Each kept layer is asked once
 (returnCountOnly) with an Origin header to see if a browser may read it (CORS). Run by hand only:
   DATA=<KPC-Data checkout> [VERIFIED=<verified-layers csv>] python3 .github/scripts/kpc_maprep_state_layers.py
   python3 .github/scripts/kpc_maprep_state_layers.py --verified-only <verified-layers csv>   (no requests)
@@ -33,9 +34,9 @@ def robots_ok(u):
         try:
             st, h, b = get(host + '/robots.txt'); rp.parse(b.decode('utf-8', 'replace').splitlines()); RB[host] = ('ok', rp)
         except urllib.error.HTTPError as e:
-            RB[host] = ('deny', None) if e.code in (401, 403) else ('none', None)
+            RB[host] = ('none', None) if 400 <= e.code < 500 else ('deny', None)   # 4xx = no rules; 5xx = skip this run
         except Exception as e:
-            RB[host] = ('none', None)
+            RB[host] = ('deny', None)   # timeout, connection or certificate failure = skip this run
         time.sleep(1)
     k, rp = RB[host]
     if k == 'deny': return False, 'not available for this tool'

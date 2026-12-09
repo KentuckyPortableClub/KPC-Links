@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kpc_ca_key.py and kpc_world_key.py follow the US key's live-read rule (owner rule, 2026-11-10): every live read goes through
 checked_open: host rules first (a saved-only / never-contact host gets NO request, robots.txt included), then robots.txt
-(kpc_master.robots_allows, club rule R-NET1 since 24 Nov: 401 / 403 / 404 / 410 = no rules, allowed; 429 / 5xx = no) for the first address AND every redirect hop,
+(kpc_master.robots_allows, club rule R-NET1 since 24 Nov: any 4xx incl. 401 / 403 / 404 / 410 / 429 = no rules, allowed; 5xx = no) for the first address AND every redirect hop,
 paced per host. Offline: an in-process stand-in server (an https handler); sockets are switched off."""
 import io, json, os, pathlib, socket, sys, types, urllib.error, urllib.parse, urllib.request, urllib.response
 import email.message
@@ -61,7 +61,7 @@ CA_GET = lambda u: ca.get(u, {'where': '1=1', 'f': 'json'}, tries=3)
 W_GET = lambda u: wk['fetch'](u + '?where=1%3D1&f=json', tries=3)
 
 for name, ns, read in (('Canada', ca.__dict__, CA_GET), ('world', wk, W_GET)):
-    for st, allowed in ((403, True), (401, True), (429, False), (503, False), (404, True), (410, True), (200, True)):
+    for st, allowed in ((403, True), (401, True), (429, True), (503, False), (404, True), (410, True), (200, True)):
         setup(ns); LOG.clear(); PACED.clear(); ROBOTS.clear(); MOVE.clear(); SLEPT.clear()
         host = f'gis{st}.example.gc.ca'; ROBOTS[host] = st
         try: read(f'https://{host}/arcgis/rest/services/x/MapServer/0/query'); err = None
