@@ -143,6 +143,16 @@ function inside(L, p) {                                  // point in polygon
 function Solid() { this.t = []; this.shells = []; }
 Solid.prototype.tri = function (a, b, c) { this.t.push(a, b, c); };
 Solid.prototype.mark = function (n) { this.shells.push([n, this.t.length]); return this; };
+Solid.prototype.turn = function (fn) {             // move every corner; fn must be a pure rotation or shift
+  for (var i = 0; i < this.t.length; i++) this.t[i] = fn(this.t[i]);
+  return this;
+};
+Solid.prototype.prismX = function (profYZ, x0, x1) {   // a [y, z] outline pushed along x
+  var tmp = new Solid(), n = this.t.length, i;
+  tmp.loops([profYZ], x0, x1);
+  for (i = 0; i < tmp.t.length; i++) this.t.push([tmp.t[i][2], tmp.t[i][0], tmp.t[i][1]]);
+  return this.mark(n);
+};
 
 /* Raise a set of loops between two heights. The top and bottom are cut into bands at every
    corner height so their corners land on the wall corners and the solid closes up. */
@@ -175,6 +185,19 @@ Solid.prototype.loops = function (loops, z0, z1) {
   for (i = 0; i < oriented.length; i++) {
     L = oriented[i]; n = L.length;
     for (j = 0; j < n; j++) L[j] = [L[j][0], snap(L[j][1])];
+    /* Snapping can leave a corner in the middle of a level run. Nothing above or below
+       knows about that corner, so take it out. Doubled corners go too. */
+    var tidy = true;
+    while (tidy && L.length > 3) {
+      tidy = false;
+      for (j = 0; j < L.length; j++) {
+        var pv = L[(j + L.length - 1) % L.length], cu = L[j], nx = L[(j + 1) % L.length];
+        var same = Math.abs(cu[0] - nx[0]) < 1e-9 && Math.abs(cu[1] - nx[1]) < 1e-9;
+        if (same || (pv[1] === cu[1] && cu[1] === nx[1])) { L.splice(j, 1); tidy = true; break; }
+      }
+    }
+    if (L.length < 3) continue;
+    n = L.length;
     for (j = 0; j < n; j++) {
       p = L[j]; q = L[(j + 1) % n];
       if (Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9) continue;
@@ -251,8 +274,12 @@ Solid.prototype.loops = function (loops, z0, z1) {
 /* Raise a field between two heights. */
 Solid.prototype.field = function (f, box, z0, z1, h) {
   var loops = outline(f, box[0], box[1], box[2], box[3], h), i, n = this.t.length;
-  for (i = 0; i < loops.length; i++) loops[i] = simplify(loops[i], 0.02);
-  this.loops(loops, z0, z1);
+  var keep = [];
+  for (i = 0; i < loops.length; i++) {
+    var L = simplify(loops[i], 0.02);
+    if (Math.abs(signedArea(L)) > 0.03) keep.push(L);      // drop specks far too small to print
+  }
+  this.loops(keep, z0, z1);
   return this.mark(n);
 };
 /* Spin a closed [radius, height] profile around the middle. */
@@ -387,6 +414,20 @@ var N = function (v, d) { v = parseFloat(v); return isFinite(v) ? v : d; };
 var D2R = Math.PI / 180;
 var PARTS = {};
 
+/* Is there clear, solid room for a label here? Samples the spot against the part. */
+function fits(body, cx, cy, w, h) {
+  var i, j;
+  for (i = 0; i <= 8; i++) for (j = 0; j <= 4; j++) {
+    if (body(cx - w / 2 + w * i / 8, cy - h / 2 + h * j / 4) > -0.5) return false;
+  }
+  return true;
+}
+function labelWidth(s, size) { return String(s).length * size * 0.72 - size * 0.22 + size * 0.2; }
+Solid.prototype.tag = function (s, size, cx, cy, z, body) {      // a raised label, only where it fits cleanly
+  if (!fits(body, cx, cy, labelWidth(s, size) + 1, size + 1.2)) return this;
+  return this.label(s, size, cx, cy, z, z + 0.6, body);
+};
+
 PARTS.spreader = {
   name: 'Spreader plate', file: 'KPC_spreader',
   note: 'Slides down the pole and holds the wires apart. Measure the pole where you want the plate to stop, and it will wedge there.',
@@ -399,20 +440,24 @@ PARTS.spreader = {
     { k: 'guy', t: 'Guy rope holes', v: 1, opts: [[1, 'Yes, three'], [0, 'No']] }
   ],
   build: function (p) {
-    var R = N(p.od, 112) / 2, hole = N(p.pole, 20) / 2 + 0.25, th = N(p.th, 5),
-        ns = Math.round(N(p.slots, 12)), wr = N(p.wire, 3.8) / 2, i, a, s = new Solid();
-    var cuts = [circ(0, 0, hole)], rw = R - 6;
+    var hole = N(p.pole, 20) / 2 + 0.25, th = N(p.th, 5), wr = N(p.wire, 3.8) / 2, i, a, s = new Solid();
+    var R = Math.max(N(p.od, 112) / 2, hole + wr * 2 + 12);          // always leave a solid ring round the pole
+    var rw = R - wr - 4.1;
+    var ns = Math.round(N(p.slots, 12));
+    ns = Math.max(3, Math.min(ns, Math.floor(2 * Math.PI * rw / (2 * wr + 6))));
+    var step = 2 * Math.PI / ns, cuts = [circ(0, 0, hole)];
     for (i = 0; i < ns; i++) {                                    // wire hole and the slit it drops in through
-      a = 2 * Math.PI * i / ns;
+      a = step * i;
       var cx = rw * Math.cos(a), cy = rw * Math.sin(a), b = a + 50 * D2R;
       cuts.push(circ(cx, cy, wr));
       cuts.push(cap(cx, cy, cx + 12 * Math.cos(b), cy + 12 * Math.sin(b), 1.0));
     }
-    if (p.guy != 0) for (i = 0; i < 3; i++) {
-      a = (15 + 120 * i) * D2R;
-      cuts.push(circ((R - 10) * Math.cos(a), (R - 10) * Math.sin(a), 2.75));
+    var rg = rw - wr - 4.6, guys = p.guy != 0 && rg - 2.75 > hole + 3;
+    if (guys) for (i = 0; i < 3; i++) {                           // guy holes sit midway between wire slots
+      a = (Math.round((120 * i * D2R) / step - 0.5) + 0.5) * step;
+      cuts.push(circ(rg * Math.cos(a), rg * Math.sin(a), 2.75));
     }
-    var rin = hole + 5, rout = R - 16, gap = rout - rin;
+    var rin = hole + 5, rout = (guys ? rg - 2.75 : rw - wr) - 3, gap = rout - rin;
     if (gap >= 9) {
       var dia = Math.min(gap, 2 * Math.PI * (rin + gap / 2) / 6 - 7);
       if (dia >= 7) for (i = 0; i < 6; i++) {
@@ -422,8 +467,9 @@ PARTS.spreader = {
     }
     var body = cut.apply(null, [circ(0, 0, R)].concat(cuts));
     s.field(body, [-R - 1, -R - 1, R + 1, R + 1], 0, th);
-    s.label('KPC', 4.2, -(R - 11), 0, th, th + 0.6, body);
-    s.label(String(Math.round(N(p.pole, 20))), 4.2, R - 11, 0, th, th + 0.6, body);
+    var rl = rw - wr - 3.6;
+    s.tag('KPC', 3.6, 0, rl, th, body);
+    s.tag(String(Math.round(N(p.pole, 20))), 3.6, 0, -rl, th, body);
     return s;
   }
 };
@@ -444,7 +490,7 @@ PARTS.guyring = {
     }
     var body = cut.apply(null, [uni.apply(null, lugs)].concat(holes)), R = ro + 16;
     s.field(body, [-R, -R, R, R], 0, th);
-    s.label(String(Math.round(d)), 4.5, 0, -(d / 2 + 4), th, th + 0.6, body);
+    s.tag(String(Math.round(d)), 4.2, 0, -(d / 2 + 4.1), th, body);
     return s;
   }
 };
@@ -459,13 +505,13 @@ PARTS.clip = {
   ],
   build: function (p) {
     var d = N(p.pole, 16), th = N(p.th, 8), wr = N(p.wire, 3.6) / 2, s = new Solid(),
-        ro = d / 2 + 2.6, ex = -(ro + 2.6);
-    var body = cut(uni(ring(0, 0, d / 2 + 0.15, ro), circ(ex, 0, 5.4)),
-                   circ(ex, 0, wr),
+        ro = d / 2 + 2.6, er = wr + 3.4, ex = -(ro + er - 2.8);
+    var body = cut(uni(ring(0, 0, d / 2 + 0.15, ro), circ(ex, 0, er)),
+                   circ(0, 0, d / 2 + 0.15), circ(ex, 0, wr),
                    both(wedge(0, 46 * D2R), circ(0, 0, ro + 1)),           // the snap opening
-                   cap(ex - 1.2, 1.2, ex - 8, 8, 0.75));                   // slit to drop the wire in
-    var R = ro + 14;
-    s.field(body, [ex - 8, -R, R, R], 0, th);
+                   cap(ex - wr * 0.6, wr * 0.6, ex - er - 3, er + 3, 0.75)); // slit to drop the wire in
+    var R = ro + 2;
+    s.field(body, [ex - er - 2, -Math.max(R, er + 2), R, Math.max(R, er + 2)], 0, th);
     return s;
   }
 };
@@ -481,7 +527,6 @@ PARTS.tipeye = {
     var d = N(p.tip, 8), th = N(p.th, 5), rb = d / 2 + 4.5, cy = rb + 7, s = new Solid();
     var body = cut(uni(circ(0, 0, rb), circ(0, cy, 6.5), cap(0, 0, 0, cy, 4.2)),
                    circ(0, 0, d / 2 + 0.15), circ(0, cy, 2.25));
-    var R = Math.max(rb, cy + 8) + 2;
     s.field(body, [-rb - 2, -rb - 2, rb + 2, cy + 9], 0, th);
     return s;
   }
@@ -498,18 +543,21 @@ PARTS.radial = {
     { k: 'th', t: 'Thickness', u: 'mm', v: 6, min: 4, max: 10 }
   ],
   build: function (p) {
-    var R = N(p.od, 90) / 2, th = N(p.th, 6), np = Math.round(N(p.posts, 8)), pr = N(p.post, 4.4) / 2,
-        s = new Solid(), i, a, cuts = [circ(0, 0, N(p.bolt, 10.2) / 2)], rp = R - 15;
+    var th = N(p.th, 6), pr = N(p.post, 4.4) / 2, br = N(p.bolt, 10.2) / 2, s = new Solid(), i, a;
+    var rp = Math.max(N(p.od, 90) / 2 - 15, br + pr + 6);            // posts clear the middle bolt and its washer
+    var R = Math.max(N(p.od, 90) / 2, rp + pr + 9.5);
+    var np = Math.round(N(p.posts, 8));
+    np = Math.max(3, Math.min(np, Math.floor(2 * Math.PI * rp / (2 * pr + 6))));
+    var cuts = [circ(0, 0, br)], rs = R - 4.4, da = Math.atan(3.2 / rs);
     for (i = 0; i < np; i++) {
-      a = 2 * Math.PI * i / np + Math.PI / np;
+      a = Math.PI / 2 + Math.PI / np + 2 * Math.PI * i / np;        // keeps the top of the plate free for the name
       cuts.push(circ(rp * Math.cos(a), rp * Math.sin(a), pr));
-      var b1 = a - 6.5 * D2R, b2 = a + 6.5 * D2R, rs = R - 5.2;
-      cuts.push(circ(rs * Math.cos(b1), rs * Math.sin(b1), 1.4));
-      cuts.push(circ(rs * Math.cos(b2), rs * Math.sin(b2), 1.4));
+      cuts.push(circ(rs * Math.cos(a - da), rs * Math.sin(a - da), 1.4));
+      cuts.push(circ(rs * Math.cos(a + da), rs * Math.sin(a + da), 1.4));
     }
     var body = cut.apply(null, [circ(0, 0, R)].concat(cuts));
     s.field(body, [-R - 1, -R - 1, R + 1, R + 1], 0, th);
-    s.label('KPC', 4.5, 0, (R + rp) / 2, th, th + 0.6, body);
+    s.tag('KPC', 4.2, 0, rp, th, body);
     return s;
   }
 };
@@ -523,20 +571,22 @@ PARTS.winder = {
     { k: 'th', t: 'Thickness', u: 'mm', v: 6, min: 4, max: 10 }
   ],
   build: function (p) {
-    var L = N(p.len, 150), W = N(p.wid, 76), th = N(p.th, 6), s = new Solid(), sg, sy;
-    var dn = 0.21 * L, wn = 0.42 * W, cuts = [circ(0, W / 2 - 7, 1.3)];
+    var L = N(p.len, 150), th = N(p.th, 6), s = new Solid(), sg, sy;
+    var W = Math.min(N(p.wid, 76), 0.62 * L);                      // a winder wider than it is long has no room to wind
+    var dn = 0.21 * L, wn = 0.42 * W, cuts = [circ(0, W / 2 - 6, 1.3)];
+    var sl = Math.max(4, Math.min(0.075 * L, (0.16 * W - 2) / 0.574));   // slits stay inside the horns
     for (sg = -1; sg <= 1; sg += 2) {
       cuts.push(cap(sg * (L / 2 + wn), 0, sg * (L / 2 - dn + wn / 2), 0, wn / 2));
       for (sy = -1; sy <= 1; sy += 2) {
         var x0 = sg * (L / 2 - 3), y0 = sy * (wn / 2 + (W / 2 - wn / 2) * 0.55), a = 35 * D2R;
-        cuts.push(cap(x0 + sg * 2, y0, x0 - sg * 0.075 * L * Math.cos(a), y0 - sy * 0.075 * L * Math.sin(a), 0.8));
+        cuts.push(cap(x0 + sg * 4, y0, x0 - sg * sl * Math.cos(a), y0 - sy * sl * Math.sin(a), 0.8));
       }
-      var fw = Math.max(10, (L / 2 - dn - 0.23 * W) - 9);
-      cuts.push(ellipse(sg * (0.23 * W + (L / 2 - dn - 0.23 * W) / 2), 0, fw, 0.36 * W));
+      var room = (L / 2 - dn) - 0.2 * W - 14;                      // space between the middle and the notch
+      if (room >= 12) cuts.push(ellipse(sg * (0.2 * W + 7 + room / 2), 0, Math.min(room, 0.9 * W), 0.36 * W));
     }
     var body = cut.apply(null, [rbox(0, 0, L, W, 10)].concat(cuts));
     s.field(body, [-L / 2 - 1, -W / 2 - 1, L / 2 + 1, W / 2 + 1], 0, th);
-    s.label('KPC', Math.min(9, 0.12 * W), 0, 0, th, th + 0.7, body);
+    s.tag('KPC', Math.min(9, 0.12 * W), 0, 0, th, body);
     return s;
   }
 };
@@ -550,11 +600,11 @@ PARTS.cap = {
     { k: 'pins', t: 'Slots for BNC jack pins', v: 0, opts: [[0, 'No'], [1, 'Yes']] }
   ],
   build: function (p) {
-    var id = N(p.id, 16.1), H = N(p.deep, 13), od = id + 4.6, s = new Solid(), tx = od / 2 + 6;
+    var id = N(p.id, 16.1), H = N(p.deep, 13), od = id + 4.6, s = new Solid(), tx = od / 2 + 5;
     var wall = ring(0, 0, id / 2, od / 2);
     if (p.pins != 0) wall = cut(wall, rbox(0, id / 2 + 0.55, 2.7, 1.6, 0.2), rbox(0, -(id / 2 + 0.55), 2.7, 1.6, 0.2));
     s.field(wall, [-od, -od, od, od], 1.55, H);
-    var base = cut(uni(circ(0, 0, od / 2), circ(tx, 0, 7), rbox((od / 2 + tx) / 2, 0, tx - od / 2 + 2, 7, 1)), circ(tx + 2, 0, 1.6));
+    var base = cut(uni(circ(0, 0, od / 2), circ(tx, 0, 7), rbox(od / 2 + 1, 0, 8, 9, 1)), circ(tx + 2, 0, 1.6));
     s.field(base, [-od, -od, tx + 10, od], 0, 1.6);
     return s;
   }
@@ -562,7 +612,7 @@ PARTS.cap = {
 
 PARTS.mic = {
   name: 'Mic holder', file: 'KPC_mic_holder',
-  note: 'For a hand mic with a round hanger button on the back. Measure the button with a ruler: across the head, how thick the head is, and the little neck under it.',
+  note: 'For a hand mic with a round hanger button on the back. Measure the button: across the head, how thick the head is, and the little neck under it. It prints standing on end, as shown, so add a brim in your slicer.',
   fields: [
     { k: 'head', t: 'Button head across', u: 'mm', v: 16, min: 8, max: 34 },
     { k: 'thick', t: 'Button head thickness', u: 'mm', v: 2.6, min: 1, max: 9 },
@@ -571,23 +621,26 @@ PARTS.mic = {
     { k: 'bolt', t: 'Mounting bolt', u: 'mm', v: 6.6, min: 3, max: 10 }
   ],
   build: function (p) {
-    var hd = N(p.head, 16) + 0.8, ht = N(p.thick, 2.6) + 0.5, nk = N(p.neck, 10) + 0.6,
-        lip = Math.max(1.2, N(p.nlen, 2) - 0.3), bolt = N(p.bolt, 6.6) / 2,
-        PT = 5, W = Math.max(40, hd + 20), L = Math.max(74, hd + 56), yb = -(L / 2 - 26), s = new Solid();
-    var box = [-W / 2 - 1, -L / 2 - 1, W / 2 + 1, L / 2 + 1];
-    var plate = cut(rbox(0, 0, W, L, 8),
-                    cap(0, L / 2 - 13, 0, L / 2 - 7, bolt), cap(0, -(L / 2 - 13), 0, -(L / 2 - 7), bolt),
-                    cap(-(W / 2 - 4.5), L / 2 - 24, -(W / 2 - 4.5), L / 2 - 15, 1.75),
-                    cap(W / 2 - 4.5, L / 2 - 24, W / 2 - 4.5, L / 2 - 15, 1.75),
-                    cap(-(W / 2 - 4.5), -(L / 2 - 24), -(W / 2 - 4.5), -(L / 2 - 15), 1.75),
-                    cap(W / 2 - 4.5, -(L / 2 - 24), W / 2 - 4.5, -(L / 2 - 15), 1.75));
+    var head = N(p.head, 16), hd = head + 0.8, ht = N(p.thick, 2.6) + 0.5,
+        nk = Math.min(N(p.neck, 10), head - 3) + 0.6,                  // the neck is always narrower than the head
+        lip = Math.max(1.2, N(p.nlen, 2) - 0.3), bolt = N(p.bolt, 6.6) / 2, PT = 5, s = new Solid();
+    var rise = ht + lip, bw = hd + 12, W = Math.max(44, bw + 15.5);
+    var L = Math.max(80, 47 + 1.5 * hd + rise + 2 * bolt);
+    var bb = -L / 2 + 10.4 + 2 * bolt + rise,                           // bottom of the raised block
+        bt = L / 2 - 10.4 - 2 * bolt,                                   // top of it: the slot is open here
+        yb = bb + 5 + hd / 2;                                           // where the button comes to rest
+    var box = [-W / 2 - 1, -L / 2 - 1, W / 2 + 1, L / 2 + 1], sx = W / 2 - 4.5;
+    var plate = cut(rbox(0, 0, W, L, 3),
+                    cap(0, L / 2 - 7 - bolt, 0, L / 2 - 4 - bolt, bolt), cap(0, -(L / 2 - 7 - bolt), 0, -(L / 2 - 4 - bolt), bolt),
+                    cap(-sx, L / 2 - 26, -sx, L / 2 - 16, 1.75), cap(sx, L / 2 - 26, sx, L / 2 - 16, 1.75),
+                    cap(-sx, -(L / 2 - 26), -sx, -(L / 2 - 16), 1.75), cap(sx, -(L / 2 - 26), sx, -(L / 2 - 16), 1.75));
     s.field(plate, box, 0, PT);
-    var blk = rbox(0, (yb + L / 2 - 16) / 2, Math.min(W - 6, hd + 12), (L / 2 - 16) - yb + 14, 6);
-    var slotTop = L / 2 - 10;
-    s.field(cut(blk, uni(circ(0, yb, hd / 2), rbox(0, (yb + slotTop) / 2, hd, slotTop - yb, 0))), box, PT - 0.05, PT + ht);
-    s.field(cut(blk, uni(circ(0, yb, nk / 2), rbox(0, (yb + slotTop) / 2, nk, slotTop - yb, 0))), box, PT + ht - 0.05, PT + ht + lip);
-    s.label('N4KPC', 4.2, 0, -(L / 2 - 8.5), PT, PT + 0.6, plate);
-    return s;
+    var blk = rbox(0, (bb + bt) / 2, bw, bt - bb, 1);
+    s.field(cut(blk, uni(circ(0, yb, hd / 2), rbox(0, (yb + bt) / 2 + 2, hd, bt - yb + 4, 0))), box, PT - 0.05, PT + ht);
+    s.field(cut(blk, uni(circ(0, yb, nk / 2), rbox(0, (yb + bt) / 2 + 2, nk, bt - yb + 4, 0))), box, PT + ht - 0.05, PT + rise);
+    /* a 45 degree ramp under the block, so nothing starts in mid air when it prints standing up */
+    s.prismX([[bb - rise, PT - 0.05], [bb + 0.05, PT - 0.05], [bb + 0.05, PT + rise]], -bw / 2, bw / 2);
+    return s.turn(function (q) { return [q[0], -q[2], q[1] + L / 2]; });   // stand it on its end
   }
 };
 
@@ -602,8 +655,8 @@ PARTS.former = {
   build: function (p) {
     var id = N(p.id, 40), w = N(p.wall, 2.5), wl = N(p.len, 40), s = new Solid();
     var ri = id / 2 + 0.3, ro = ri + w, H = wl + 20, prof = [];
-    prof.push([ri, 0], [ro, 0], [ro, 8], [ro + 1.4, 9.2], [ro + 1.4, 10.6], [ro, 11.8],
-              [ro, H - 11.8], [ro + 1.4, H - 10.6], [ro + 1.4, H - 9.2], [ro, H - 8], [ro, H], [ri, H]);
+    prof.push([ri, 0], [ro, 0], [ro, 8], [ro + 1.4, 9.7], [ro + 1.4, 10.7], [ro, 11.8],
+              [ro, H - 11.8], [ro + 1.4, H - 10.1], [ro + 1.4, H - 9.1], [ro, H - 8], [ro, H], [ri, H]);
     s.revolve(prof, 120);
     return s;
   }
@@ -619,14 +672,14 @@ function Preview(canvas) {
   function move(e) {
     if (!self.drag) return;
     var p = at(e);
-    self.rz += (p[0] - self.drag[0]) * 0.01; self.rx += (p[1] - self.drag[1]) * 0.01;
-    self.rx = Math.max(-2.6, Math.min(-0.05, self.rx));
-    self.drag = p; self.draw();
-    if (e.cancelable) e.preventDefault();
+    self.rz += (p[0] - self.drag[0]) * 0.01;
+    if (!e.touches) { self.rx += (p[1] - self.drag[1]) * 0.01; self.rx = Math.max(-2.6, Math.min(-0.05, self.rx)); }
+    self.drag = p;
+    if (!self.wait) { self.wait = true; (window.requestAnimationFrame || setTimeout)(function () { self.wait = false; self.draw(); }); }
   }
   function up() { self.drag = null; }
   canvas.addEventListener('mousedown', down); canvas.addEventListener('touchstart', down, { passive: true });
-  window.addEventListener('mousemove', move); canvas.addEventListener('touchmove', move, { passive: false });
+  window.addEventListener('mousemove', move); canvas.addEventListener('touchmove', move, { passive: true });
   window.addEventListener('mouseup', up); canvas.addEventListener('touchend', up);
 }
 Preview.prototype.set = function (tris) {
@@ -723,7 +776,7 @@ function ui(host) {
       wrap.appendChild(inp); form.appendChild(wrap);
     }
     var bs = pick.querySelectorAll('[data-p]');
-    for (i = 0; i < bs.length; i++) bs[i].className = bs[i].getAttribute('data-p') === cur ? 'pbtn on' : 'pbtn';
+    for (i = 0; i < bs.length; i++) { var on = bs[i].getAttribute('data-p') === cur; bs[i].className = on ? 'pbtn on' : 'pbtn'; bs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
     build();
   }
   form.addEventListener('input', function (e) {
@@ -731,6 +784,16 @@ function ui(host) {
     if (!f) return;
     vals[f] = e.target.value;
     clearTimeout(timer); timer = setTimeout(build, 260);
+  });
+  form.addEventListener('change', function (e) {                // typed past the limit? show the number really used
+    var f = e.target.getAttribute('data-f'), i, d = PARTS[cur].fields;
+    for (i = 0; i < d.length; i++) if (d[i].k === f && !d[i].opts) {
+      var v = parseFloat(e.target.value);
+      if (!isFinite(v)) v = d[i].v;
+      v = Math.max(d[i].min, Math.min(d[i].max, v));
+      if (d[i].step === 1) v = Math.round(v);
+      e.target.value = v; vals[f] = v;
+    }
   });
   function build() {
     var def = PARTS[cur], i, f, v;
@@ -749,9 +812,9 @@ function ui(host) {
       prev.set(solid.t);
       var r = checkSolid(solid), kb = (84 + solid.t.length / 3 * 50) / 1048576;
       out.innerHTML = '<b>' + prev.size[0].toFixed(1) + ' × ' + prev.size[1].toFixed(1) + ' × ' + prev.size[2].toFixed(1) + ' mm</b>' +
-        '<br>About ' + (r.vol / 1000 * 1.27).toFixed(0) + ' g of PETG at 40% infill, ' + kb.toFixed(1) + ' MB file' +
+        '<br>About ' + Math.max(1, Math.round(r.vol / 1000 * 1.27 * 0.7)) + ' g of PETG, ' + kb.toFixed(1) + ' MB file' +
         (r.bad ? '<br><span style="color:#ff8a65">This shape did not come out closed. Please tell us the numbers you used.</span>'
-               : '<br><small>Closed and ready to slice. Drag the picture to turn it.</small>');
+               : '<br><small>Ready to slice. Drag the picture sideways to turn it.</small>');
       dl.disabled = false;
     }, 16);
   }

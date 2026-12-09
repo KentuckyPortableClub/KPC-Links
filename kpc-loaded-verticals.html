@@ -413,9 +413,9 @@ function draw(){
  var rows='',maxn=0,list=BANDS.map(function(bd){var x=calc(bd[1],o);if(!x.over)maxn=Math.max(maxn,x.n);return [bd,x]});
  list.forEach(function(it){var bd=it[0],x=it[1];
   rows+=x.over?'<tr><td>'+bd[0]+'</td><td colspan="4">No coil · whip ~'+(C/(bd[1]*1e6)/4/0.3048*0.95).toFixed(1)+' ft</td></tr>':
-  '<tr><td>'+bd[0]+'</td><td>'+fmt(x.LuH)+' µH</td><td><b>'+Math.max(1,Math.round(x.n))+'</b></td><td>'+x.len.toFixed(1)+'"</td><td>'+Math.round(x.eff*100)+'%</td></tr>';});
+  '<tr><td>'+bd[0]+'</td><td>'+fmt(x.LuH)+' µH</td><td><b>'+Math.max(1,Math.round(x.n))+'</b>'+(o.max&&Math.round(x.n)>o.max?' (too many)':'')+'</td><td>'+x.len.toFixed(1)+'"</td><td>'+Math.round(x.eff*100)+'%</td></tr>';});
  $('lvTaps').innerHTML=rows;
- $('lvTapSub').textContent='Turns counted from the bottom of the coil. Wind about '+Math.ceil(maxn+3)+' turns total to cover every band listed.';
+ $('lvTapSub').textContent=o.max?'Turns counted from the bottom of the '+o.kpc+', which has '+o.max+'. A band marked too many needs a longer whip or a bigger coil.':'Turns counted from the bottom of the coil. Wind about '+Math.ceil(maxn+3)+' turns total to cover every band listed.';
 }
 ['lvBand','lvMHz','lvAbove','lvBelow','lvDia','lvForm','lvWire','lvWind','lvRad'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
 draw();

@@ -180,7 +180,7 @@ body.field .page-jump-nav{display:none!important}
 .pform input,.pform select{width:100%;min-height:44px;padding:8px 10px;border-radius:7px;border:1px solid #5a5244;font:700 16px Arial,sans-serif;background:#1d1d1d;color:#fff}
 .pform input:focus,.pform select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .pnote{font-size:13px;color:#b9b3a6;line-height:1.6;margin:0 0 14px}
-.pcanvas{width:100%;height:300px;display:block;background:#141414;border-radius:10px;border:1px solid #2f2f2f;touch-action:none;cursor:grab}
+.pcanvas{width:100%;height:300px;display:block;background:#141414;border-radius:10px;border:1px solid #2f2f2f;touch-action:pan-y;cursor:grab}
 .pout{margin-top:12px;background:var(--black);color:#fff;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.65}
 .pout b{color:var(--gold-light);font-size:16px}
 .pout small{color:#a8a296}
@@ -256,7 +256,7 @@ body.field .page-jump-nav{display:none!important}
  </div>
  <div class="xd-in">
   <canvas class="pcanvas" data-kpc="canvas" aria-label="Preview of the part"></canvas>
-  <div class="pout" data-kpc="out"></div>
+  <div class="pout" data-kpc="out" aria-live="polite"></div>
   <button type="button" class="pdl" data-kpc="dl" disabled>DOWNLOAD THE STL FILE</button>
  </div>
 </div>
@@ -268,7 +268,7 @@ body.field .page-jump-nav{display:none!important}
 <div class="section-heading"><div class="kicker" style="color:var(--gold-light)">HOW TO PRINT IT</div><h2>From File To Part</h2></div>
 <div class="x3">
  <article class="xc"><span class="k">1. SAVE IT</span><h3>Download</h3><p>Press the button and the STL lands in your downloads folder. The name has the size in it, so you can tell them apart later.</p></article>
- <article class="xc"><span class="k">2. SLICE IT</span><h3>Open in any slicer</h3><p>Orca, Cura, PrusaSlicer or Creality Print all open an STL. Every part here is drawn to sit flat on the bed, so no supports are needed.</p></article>
+ <article class="xc"><span class="k">2. SLICE IT</span><h3>Open in any slicer</h3><p>Orca, Cura, PrusaSlicer or Creality Print all open an STL. Each part comes turned the way it should print, so leave it as it loads. No supports are needed. The mic holder prints standing on end: give that one a brim.</p></article>
  <article class="xc"><span class="k">3. PRINT IT</span><h3>PETG settings</h3><p>0.2 mm layers, 4 walls, 40% infill. On our CR-10S Pro V2 we use 240&nbsp;°C (245 for the first layer) and an 80&nbsp;°C bed. PLA works indoors, but PETG holds up in the sun.</p></article>
 </div>
 <p class="hint" style="text-align:center;margin-top:18px">Ready-made versions of these parts, with build instructions, are in the <a href="https://github.com/KentuckyPortableClub/KPC-Archive/tree/main/projects" style="color:var(--gold-light);font-weight:800" target="_blank" rel="noopener">KPC Projects folder</a>. Winding a loading coil? The <a href="kpc-loaded-verticals.html" style="color:var(--gold-light);font-weight:800">loading coil calculator</a> works out the turns and the tap points.</p>
@@ -282,7 +282,7 @@ body.field .page-jump-nav{display:none!important}
 <footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
 
 <script src="kpc-translate.js?v=20261028a" defer></script>
-<script src="kpc-parts.js?v=20261209a"></script>
+<script src="kpc-parts.js?v=20261209b"></script>
 <script>KPCParts.ui(document);</script>
 <script src="kpc-search.js?v=20261206a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
