@@ -411,8 +411,14 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
   h=`<div class="meta" style="margin:6px 0 2px">${typ?esc(typ):''}${how.length?(typ?' · ':'')+'activate by '+esc(how.join(', ')):''}</div>`+
    `<div class="acts">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">OFFICIAL WEBSITE ↗</a>`:''}${d.stateSite&&/State Park|State Forest|State Recreation/i.test(typ)?`<a href="${esc(d.stateSite)}" target="_blank" rel="noopener">${esc(st)} STATE PARKS SITE (CAMPING, MAPS) ↗</a>`:''}</div>`;break}
  /* Oct 25 (Brandon: 'parking / entrance layer is weak'): the state agencies' own parking, entrance, gate and ramp points (data/access, kpc_us_access.py) */
- if(P==='POTA'&&pre==='US')for(const st of sts){if(st==='KY')continue;const k='acc'+st;if(!(k in PINFO))PINFO[k]=dfetch('data/access/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
-  const d=await PINFO[k],a=d&&d.parks&&d.parks[s.c];if(!a||!a.length)continue;
+ if(P==='POTA'&&pre==='US')for(const st of sts){let a;
+  if(st==='KY'){/* Dec 9: Kentucky's access points are in kpc-ky-data.json (parks[].ap), not data/access; shelters, campgrounds and docks go last */
+   if(!PINFO.kyap)PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);
+   const kd=await PINFO.kyap,kp=kd&&kd.parks&&kd.parks.find(x=>x.c===s.c);a=kp&&Array.isArray(kp.ap)?kp.ap.filter(q=>isFinite(q[0])&&isFinite(q[1])):null;
+   if(a)a=a.map((q,i)=>[q,i]).sort((x,y)=>(/^(Picnic shelter|Campground|Marina|Road bridge)/.test(x[0][2]||'')-/^(Picnic shelter|Campground|Marina|Road bridge)/.test(y[0][2]||''))||x[1]-y[1]).map(x=>x[0])}
+  else{const k='acc'+st;if(!(k in PINFO))PINFO[k]=dfetch('data/access/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+   const d=await PINFO[k];a=d&&d.parks&&d.parks[s.c]}
+  if(!a||!a.length)continue;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),dir=q=>ios?`https://maps.apple.com/?daddr=${q[0]},${q[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${q[0]},${q[1]}`;
   h+=`<div class="meta" style="margin-top:8px"><b>&#127359; PARKING &amp; ACCESS (THE AGENCY'S OWN MAP)</b></div>`+a.slice(0,6).map(q=>`<div class="meta">&bull; ${esc(q[2])} &middot; <a href="${dir(q)}" target="_blank" rel="noopener">DIRECTIONS ↗</a></div>`).join('')+
    (a.length>6?`<div class="meta">+${a.length-6} more points on file.</div>`:'')+`<div class="meta" style="opacity:.8">Gates and seasons change: check the agency's map before you go.</div>`;break}

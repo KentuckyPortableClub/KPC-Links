@@ -290,7 +290,7 @@ function setTab(k,o){o=o||{};if(!FTABS.includes(k))k='where';fTab=k;
  FTABS.forEach(t=>{const b=$('ftab-'+t),p=fPanel(t),on=t===k;if(!b||!p)return;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;p.hidden=!on});
  if(!o.nosave)try{localStorage.setItem('kpcCmdTab',k)}catch(_){}
  setTimeout(()=>{if(map)map.invalidateSize()},0);setTimeout(()=>{if(map)map.invalidateSize()},250)}   /* the page under the panel moved: the map re-measures itself */
-function updCounts(){const a=$('ftab-near-n'),b=$('ftab-trip-n');if(a)a.textContent='';if(b)b.textContent='';
+function updCounts(){const a=$('ftab-near-n'),b=$('ftab-trip-n'),t=stops().length;if(a)a.textContent='';if(b)b.textContent='';   /* Dec 9: t was never set (ReferenceError on every load) */
  if(fTripN!==null&&t>fTripN)flashTab('trip');fTripN=t}
 function flashTab(k){const b=$('ftab-'+k);if(!b||fTab===k)return;b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');clearTimeout(fFlashT);fFlashT=setTimeout(()=>b.classList.remove('flash'),1500)}
 function fHdr(){const h=document.querySelector('header.site-nav'),v=h&&getComputedStyle(h).position==='sticky'?Math.round(h.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--fp-hdr',v+'px');return v}
