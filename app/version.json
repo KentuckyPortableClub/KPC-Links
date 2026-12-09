@@ -1,6 +1,6 @@
 {
- "ver": "0.9.16",
- "when": "2026-11-20",
+ "ver": "0.9.17",
+ "when": "2026-12-09",
  "where": "https://github.com/KentuckyPortableClub/KPC-App/releases/tag/test-build",
- "notes": "0.9.16: CW decoder reads real radios better (Brandon's IC-7300 recordings): no more strings of T's after a noisy pause in a pile-up, W1AW-style slow code (Farnsworth) comes out as words, and much less junk from noise on weak stations 0.9.15: WHO DOES THE TALKING? (HYBRID or ALL FROM THE APP) is now in set-up, above CONNECT, and a chip by the voice keyer and on the CW screen; WWFF and SOTA can be s"
+ "notes": "0.9.17: FT8 no longer warns \"no sound coming in\" while you transmit; tap a spot's frequency to jump straight there; offline park maps now use the KPC website's live (released) maps, starting with Kentucky, and the park list follows POTA's own list from the KPC website's nightly copy (new parks in, retired ones out), both updating by themselves about once a day; a Band manners heads-up (ARRL Consid"
 }
