@@ -8,7 +8,7 @@
     {
      "id": "barren-river-lake-state-resort-park-campground",
      "name": "Barren River Lake State Resort Park Campground",
-     "url": "https://parks.ky.gov/parks/find-a-park/barren-river-lake-campground-7834",
+     "url": "https://parks.ky.gov/explore/barren-river-lake-campground-7834",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/barren-river-lake-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91901",
      "sites": "101 (99 electric, 2 tent)",
      "hookups": "Sites 1-9: 50 amp full hookup; most others 30 amp + water; 2 tent sites no hookups",
@@ -52,7 +52,7 @@
     {
      "id": "big-bone-lick-campground",
      "name": "Big Bone Lick Campground",
-     "url": "https://parks.ky.gov/union/parks/historic/big-bone-lick-state-historic-site",
+     "url": "https://parks.ky.gov/explore/big-bone-lick-state-historic-site-7807",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/big-bone-lick-state-historic-site/r/campgroundDetails.do?contractCode=KY&parkId=91803",
      "sites": 62,
      "hookups": "30 amp electric + water; back-in sites",
@@ -170,7 +170,7 @@
     {
      "id": "blue-licks-battlefield-campground",
      "name": "Blue Licks Battlefield Campground",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park",
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/blue-licks-battlefield-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91917",
      "sites": "55 (49 electric, 6 primitive tent)",
      "hookups": "Electric + water; tent sites none; no water hookup Oct 31 - Mar 15",
@@ -188,7 +188,7 @@
      "id": "blue-licks-battlefield-lodge",
      "kind": "lodge",
      "name": "Blue Licks Battlefield lodge",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park",
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782",
      "reserve": "https://guestrez.megasyshms.com/JN39V/blue-licks-battlefield-state-resort-park",
      "notes": "One of the 17 resort parks with online lodge booking",
      "source": "https://parks.ky.gov/parks/reservelodgecottage/",
@@ -257,7 +257,7 @@
     {
      "id": "carter-caves-campground",
      "name": "Carter Caves Campground",
-     "url": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park",
+     "url": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/carter-caves-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91903",
      "sites": "128 (89 electric, 31 tent, 8 equestrian)",
      "hookups": "15/20/30/50 amp electric + water",
@@ -312,7 +312,7 @@
     }
    ],
    "lodging_links": {
-    "cabins": "https://parks.ky.gov/columbus/parks/historic/columbus-belmont-state-park"
+    "cabins": "https://parks.ky.gov/explore/columbus-belmont-state-park-7809"
    }
   },
   {
@@ -321,7 +321,7 @@
     {
      "id": "ridgeline-clifty-campgrounds",
      "name": "Ridgeline & Clifty Campgrounds",
-     "url": "https://parks.ky.gov/parks/find-a-park/cumberland-falls-state-resort-park-7786",
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/cumberland-falls-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91904",
      "sites": "50 (21 electric, 29 tent)",
      "hookups": "Ridgeline: 30 amp, many with water; Clifty 40-47: 20 amp tent sites; some no electric",
@@ -386,7 +386,7 @@
     {
      "id": "dale-hollow-lake-campground",
      "name": "Dale Hollow Lake Campground",
-     "url": "https://parks.ky.gov/burkesville/parks/resort/dale-hollow-lake-state-resort-park",
+     "url": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/dale-hollow-lake-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91916",
      "sites": "151 listed (121 electric, 24 equestrian, 6 cabin); park says 144",
      "hookups": "50 amp electric, most with water; some full hookup (B, C loops)",
@@ -636,7 +636,7 @@
     {
      "id": "general-burnside-island-campground",
      "name": "General Burnside Island Campground",
-     "url": "https://parks.ky.gov/burnside/parks/recreation/general-burnside-island-state-park",
+     "url": "https://parks.ky.gov/explore/general-burnside-island-state-park-7812",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/general-burnside-state-park/r/campgroundDetails.do?contractCode=KY&parkId=91811",
      "sites": "101 (74 electric + water, 18 full service, 9 tent)",
      "hookups": "Electric + water; 18 full hookup",
@@ -656,7 +656,7 @@
     {
      "id": "general-butler-campground",
      "name": "General Butler Campground",
-     "url": "https://parks.ky.gov/carrollton/parks/historic/general-butler-state-resort-park",
+     "url": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/general-butler-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91905",
      "sites": 104,
      "hookups": "Electric + water at most sites; some pull-through",
@@ -769,7 +769,7 @@
     {
      "id": "jenny-wiley-campground",
      "name": "Jenny Wiley Campground",
-     "url": "https://parks.ky.gov/parks/find-a-park/jenny-wiley-state-resort-park-7791",
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/jenny-wiley-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91907",
      "sites": "118 listed (park says 121)",
      "hookups": "Electric + water",
@@ -789,7 +789,7 @@
      "id": "jenny-wiley-lodge-may-lodge",
      "kind": "lodge",
      "name": "Jenny Wiley lodge (May Lodge)",
-     "url": "https://parks.ky.gov/prestonsburg/parks/resort/jenny-wiley-state-resort-park",
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791",
      "reserve": "https://guestrez.megasyshms.com/SMS3R/jenny-wiley-state-resort-park",
      "notes": "Closed for structural renovations; reopening now expected about May 2027 (WEKU, Jul 2026)",
      "status": "closed",
@@ -814,7 +814,7 @@
     {
      "id": "john-james-audubon-campground",
      "name": "John James Audubon Campground",
-     "url": "https://parks.ky.gov/henderson/parks/historic/john-james-audubon-state-park",
+     "url": "https://parks.ky.gov/explore/john-james-audubon-state-park-7815",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/john-james-audubon-state-park/r/campgroundDetails.do?contractCode=KY&parkId=91801",
      "sites": "83 (65 electric, 3 no electric, 15 tent)",
      "hookups": "Electric + water; some tent sites 20 amp",
@@ -844,7 +844,7 @@
     {
      "id": "kenlake-campground",
      "name": "Kenlake Campground",
-     "url": "https://parks.ky.gov/hardin/parks/resort/kenlake-state-resort-park",
+     "url": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/kenlake-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91908",
      "sites": "63 (28 full service, 35 electric)",
      "hookups": "Full hookup or electric + water; shared pedestals; long cord/hose needed",
@@ -928,7 +928,7 @@
     {
      "id": "kincaid-lake-campground",
      "name": "Kincaid Lake Campground",
-     "url": "https://parks.ky.gov/falmouth/parks/recreation/kincaid-lake-state-park",
+     "url": "https://parks.ky.gov/explore/kincaid-lake-state-park-7816",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/kincaid-lake-state-park/r/campgroundDetails.do?contractCode=KY&parkId=91815",
      "sites": "159 (84 electric, 75 tent)",
      "hookups": "Electric at 84 sites; tent sites none",
@@ -947,7 +947,7 @@
     {
      "id": "lake-barkley-campground",
      "name": "Lake Barkley Campground",
-     "url": "https://parks.ky.gov/parks/find-a-park/lake-barkley-campground-8066",
+     "url": "https://parks.ky.gov/explore/lake-barkley-campground-8066",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/lake-barkley-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91910",
      "sites": "79 (73 electric, 6 no electric)",
      "hookups": "30 amp + water (some sites without power, see notice)",
@@ -975,7 +975,7 @@
      "id": "little-river-lodge",
      "kind": "other",
      "name": "Little River Lodge",
-     "url": "https://parks.ky.gov/cadiz/parks/resort/lake-barkley-state-resort-park",
+     "url": "https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794",
      "reserve": "https://guestrez.megasyshms.com/8Z6QL/lake-barkley-state-resort-park",
      "notes": "Open while main lodge is rebuilt",
      "source": "https://parks.ky.gov/improvements",
@@ -999,7 +999,7 @@
     {
      "id": "lake-cumberland-campground",
      "name": "Lake Cumberland Campground",
-     "url": "https://parks.ky.gov/parks/find-a-park/lake-cumberland-campground-8084",
+     "url": "https://parks.ky.gov/explore/lake-cumberland-campground-8084",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/lake-cumberland-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91911",
      "sites": "87 (11 full service, 76 tent)",
      "hookups": "Full hookup at 11; some tent sites water only; water off Nov 1 - Mar 15",
@@ -1039,7 +1039,7 @@
      "id": "lake-cumberland-cottages",
      "kind": "cottages",
      "name": "Lake Cumberland cottages",
-     "url": "https://parks.ky.gov/jamestown/parks/resort/lake-cumberland-state-resort-park",
+     "url": "https://parks.ky.gov/explore/lake-cumberland-state-resort-park-7795",
      "reserve": "https://guestrez.megasyshms.com/SLDF9/lake-cumberland-state-resort-park",
      "units": "29 cottages",
      "notes": "Cottages remain available during lodge renovation; up to 2 pets",
@@ -1361,7 +1361,7 @@
     {
      "id": "nolin-lake-campground",
      "name": "Nolin Lake Campground",
-     "url": "https://parks.ky.gov/parks/find-a-park/nolin-lake-campground-8135",
+     "url": "https://parks.ky.gov/explore/nolin-lake-campground-8135",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/nolin-lake-state-park/r/campgroundDetails.do?contractCode=KY&parkId=91832",
      "sites": "65 (32 'electric', 32 tent, 1 group)",
      "hookups": "Page says no electric available on sites",
@@ -1423,7 +1423,7 @@
     {
      "id": "pennyrile-forest-campground",
      "name": "Pennyrile Forest Campground",
-     "url": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park",
+     "url": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/pennyrile-forest-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91913",
      "sites": "63 (25 full service, 10 electric, 20 primitive, 8 equestrian)",
      "hookups": "Full hookup or electric + water; primitive none",
@@ -1552,7 +1552,7 @@
     {
      "id": "yatesville-lake-campground",
      "name": "Yatesville Lake Campground",
-     "url": "https://parks.ky.gov/louisa/parks/recreation/yatesville-lake-state-park",
+     "url": "https://parks.ky.gov/explore/yatesville-lake-state-park-7828",
      "reserve": "https://kentuckystateparks.reserveamerica.com/camping/yatesville-lake-state-park/r/campgroundDetails.do?contractCode=KY&parkId=91831",
      "sites": "47 (27 electric, 16 boat-in, 4 tent)",
      "hookups": "Electric + water at 27; boat-in/tent/hike-in none",
@@ -1751,7 +1751,7 @@
     {
      "id": "kingdom-come-primitive-campsites",
      "name": "Kingdom Come primitive campsites",
-     "url": "https://parks.ky.gov/cumberland/parks/recreation/kingdom-come-state-park",
+     "url": "https://parks.ky.gov/explore/kingdom-come-state-park-7817",
      "sites": "Not stated",
      "hookups": "Primitive only",
      "season": "Year-round",

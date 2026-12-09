@@ -5,11 +5,11 @@
  "updated": "2026-10-25",
  "parks": {
   "US-1273": {
-   "link": "https://parks.ky.gov/parks/find-a-park/barren-river-lake-state-resort-park-7781",
+   "link": "https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781",
    "night": "Yes—campground mid-March through mid-November; lodge/cottage availability affected by renovations"
   },
   "US-1274": {
-   "link": "https://parks.ky.gov/parks/find-a-park/blue-licks-battlefield-state-resort-park-7782",
+   "link": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782",
    "night": "Yes—lodge/cottages and campground; campground mid-March through mid-November",
    "extra": "Museum/tours/lodging/camping may cost"
   },
@@ -31,16 +31,16 @@
    "done": 1
   },
   "US-1276": {
-   "link": "https://parks.ky.gov/parks/find-a-park/carter-caves-state-resort-park-7785",
+   "link": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785",
    "night": "Yes—campground and backcountry campsites available; check current reservations",
    "extra": "Cave tours and camping cost extra"
   },
   "US-1277": {
-   "link": "https://parks.ky.gov/parks/find-a-park/cumberland-falls-state-resort-park-7786",
+   "link": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786",
    "night": "Yes—campgrounds and cabins; check current lodging status"
   },
   "US-1278": {
-   "link": "https://parks.ky.gov/parks/find-a-park/dale-hollow-lake-state-resort-park-7787",
+   "link": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787",
    "night": "Yes—campground and cabins/cottages; availability seasonal"
   },
   "US-1254": {
@@ -55,11 +55,11 @@
    "extra": "Golf/camping fees apply"
   },
   "US-1279": {
-   "link": "https://parks.ky.gov/parks/find-a-park/general-butler-state-resort-park-7789",
+   "link": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789",
    "night": "Yes—lodge, cottages, and campground; campground open year-round"
   },
   "US-1258": {
-   "link": "https://parks.ky.gov/olive-hill/parks/recreation/grayson-lake-state-park",
+   "link": "https://parks.ky.gov/explore/grayson-lake-state-park-7813",
    "extra": "Golf/camping/amenity fees may apply"
   },
   "US-1280": {
@@ -71,22 +71,22 @@
    "night": "Campground closed for renovations; state notice says reopening April 2027. Lodge also closed for structural renovations."
   },
   "US-1282": {
-   "link": "https://parks.ky.gov/parks/find-a-park/kenlake-state-resort-park-7792",
+   "link": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792",
    "night": "Lodge/cottages available; campground reopening date TBD per current state notice"
   },
   "US-1283": {
-   "link": "https://parks.ky.gov/gilbertsville/parks/resort/kentucky-dam-village-state-resort-park",
+   "link": "https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793",
    "night": "Yes—lodge/cottages and campground listed; confirm current campground and marina status"
   },
   "US-1261": {
-   "link": "https://parks.ky.gov/falmouth/parks/recreation/kincaid-lake-state-park",
+   "link": "https://parks.ky.gov/explore/kincaid-lake-state-park-7816",
    "night": "Yes—campground listed by Kentucky State Parks; verify current operating status"
   },
   "US-1262": {
-   "link": "https://parks.ky.gov/cumberland/parks/recreation/kingdom-come-state-park"
+   "link": "https://parks.ky.gov/explore/kingdom-come-state-park-7817"
   },
   "US-1284": {
-   "link": "https://parks.ky.gov/parks/find-a-park/lake-barkley-campground-8066",
+   "link": "https://parks.ky.gov/explore/lake-barkley-campground-8066",
    "night": "Yes—campground and cottages; lodging currently available in Little River Lodge and cottages per state notice"
   },
   "US-1285": {
@@ -111,12 +111,12 @@
    "extra": "Mansion tours and golf may cost"
   },
   "US-1286": {
-   "link": "https://parks.ky.gov/parks/find-a-park/natural-bridge-state-resort-park-7796",
+   "link": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796",
    "night": "Yes—lodge/cottages and campgrounds",
    "extra": "Sky lift, mini-golf, lodging/camping may cost"
   },
   "US-1268": {
-   "link": "https://parks.ky.gov/parks/find-a-park/nolin-lake-campground-8135",
+   "link": "https://parks.ky.gov/explore/nolin-lake-campground-8135",
    "night": "Yes—primitive campsites currently reported open; other campground services may be limited"
   },
   "US-1270": {
@@ -125,7 +125,7 @@
    "extra": "Camping/rentals may cost"
   },
   "US-1287": {
-   "link": "https://parks.ky.gov/parks/find-a-park/pennyrile-forest-state-resort-park-7798",
+   "link": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798",
    "night": "Yes—campground mid-March to mid-November; equestrian campsites year-round"
   },
   "US-1288": {
@@ -133,7 +133,7 @@
    "night": "Yes—lodge/cottages; verify campground status from current official page"
   },
   "US-1289": {
-   "link": "https://parks.ky.gov/parks/find-a-park/rough-river-dam-state-resort-park-7800",
+   "link": "https://parks.ky.gov/explore/rough-river-dam-state-resort-park-7800",
    "night": "Yes—lodge/cottages and an air-camp site; air camp listed open year-round"
   },
   "US-1271": {
@@ -141,7 +141,7 @@
    "night": "Yes—campground; equestrian-friendly sites; verify current availability"
   },
   "US-1272": {
-   "link": "https://parks.ky.gov/parks/find-a-park/yatesville-lake-state-park-7828",
+   "link": "https://parks.ky.gov/explore/yatesville-lake-state-park-7828",
    "night": "Yes—campground open mid-March through mid-November",
    "extra": "Camping/golf/amenities may cost"
   },
@@ -323,13 +323,13 @@
    "link": "https://fw.ky.gov/More/Documents/MarrowboneStateForestandWMA_ALL.pdf"
   },
   "US-4692": {
-   "link": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park"
+   "link": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
   },
   "US-4693": {
    "link": "https://eec.ky.gov/Natural-Resources/Forestry/ky-state-forests/Pages/Tygarts-State-Forest.aspx"
   },
   "US-3779": {
-   "link": "https://parks.ky.gov/parks/find-a-park/big-bone-lick-state-historic-site-7807",
+   "link": "https://parks.ky.gov/explore/big-bone-lick-state-historic-site-7807",
    "hours": "Park grounds open year-round; close at dark daily. Museum: mid-March–mid-November daily 9 a.m.–4 p.m.; mid-November–mid-March Thursday–Sunday 10 a.m.–3 p.m. Discovery Trail open dawn to dusk.",
    "night": "Campground is available for overnight stays; general park grounds close at dark.",
    "done": 1
@@ -347,7 +347,7 @@
    "done": 1
   },
   "US-3784": {
-   "link": "https://parks.ky.gov/parks/find-a-park/old-mulkey-meetinghouse-state-historic-site-7803",
+   "link": "https://parks.ky.gov/explore/old-mulkey-meetinghouse-state-historic-site-7803",
    "hours": "Apr 1–Nov 15: daily 9 a.m.–5 p.m. Nov 16–Mar 31: 8 a.m.–4 p.m. Thursdays, Fridays, first Saturday, and other days by appointment.",
    "done": 1
   },
@@ -373,7 +373,7 @@
    "night": "No overnight use confirmed"
   },
   "US-3788": {
-   "link": "https://parks.ky.gov/parks/find-a-park/wickliffe-mounds-state-historic-site-7806",
+   "link": "https://parks.ky.gov/explore/wickliffe-mounds-state-historic-site-7806",
    "hours": "Apr 1–Oct 31: park gates 9 a.m.–5 p.m., Wed–Sun. Nov 1–Mar 31: gates 9 a.m.–5 p.m., Fri–Sun; may close for weather/events. Museum/welcome center 9 a.m.–4:30 p.m.",
    "fee": "Mounds and Museum: adults $8; seniors 62+ $6; veterans $6; children ages 5–15 $5.",
    "done": 1
@@ -383,7 +383,7 @@
    "night": "No overnight use confirmed"
   },
   "US-10102": {
-   "link": "https://parks.ky.gov/parks/find-a-park/pine-mountain-state-scenic-trail-7826"
+   "link": "https://parks.ky.gov/explore/pine-mountain-state-scenic-trail-7826"
   },
   "US-11181": {
    "link": "https://www.fs.usda.gov/r08/danielboone/recreation/trails/sheltowee-trace-national-recreation-trail",
@@ -758,7 +758,7 @@
    "night": "No overnight use indicated"
   },
   "US-1256": {
-   "link": "https://parks.ky.gov/parks/find-a-park/fort-boonesborough-state-park-7811",
+   "link": "https://parks.ky.gov/explore/fort-boonesborough-state-park-7811",
    "hours": "Year-round to Dark",
    "night": "Campground listed but currently closed indefinitely due to flood damage; do not plan overnight stay without rechecking",
    "extra": "Fort tour/activity fees may apply"
@@ -768,7 +768,7 @@
    "night": "Yes—campground; current restrictions limit use to some primitive/self-contained units"
   },
   "US-1260": {
-   "link": "https://parks.ky.gov/parks/find-a-park/john-james-audubon-state-park-7815",
+   "link": "https://parks.ky.gov/explore/john-james-audubon-state-park-7815",
    "hours": "Dawn to Dusk",
    "night": "Yes—campground and cottages; seasonal availability",
    "extra": "Museum admission charged"
@@ -780,7 +780,7 @@
    "extra": "Some tours/programs may charge"
   },
   "US-1269": {
-   "link": "https://parks.ky.gov/parks/find-a-park/old-fort-harrod-state-park-7823",
+   "link": "https://parks.ky.gov/explore/old-fort-harrod-state-park-7823",
    "hours": "Dawn to Dusk",
    "night": "No overnight use confirmed; historic site is a day-use destination",
    "extra": "Fort/museum admission charged"
