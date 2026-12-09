@@ -130,7 +130,7 @@ with cf.ThreadPoolExecutor(max_workers=12) as ex:
             blocked.append((u, info, sorted(refs[u])))
 
 # ---- pictures named in CSS / JavaScript (backgrounds, heroes) and file sizes
-IMG = re.compile(r'''(?<![\w./-])((?:[\w-]+/)*[\w.-]+\.(?:jpe?g|png|gif|webp|svg))(?=[\s'"\)?#,])''', re.I)
+IMG = re.compile(r'''(?<![\w./%-])((?:[\w-]+/)*[\w.-]+\.(?:jpe?g|png|gif|webp|svg))(?=[\s'"\)?#,])''', re.I)
 PIC_EXT = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg')
 BIG_PIC, HEAVY_PAGE = 800_000, 4_000_000
 pics = collections.defaultdict(set)

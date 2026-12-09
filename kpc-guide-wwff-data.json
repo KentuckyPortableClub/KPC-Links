@@ -181,14 +181,14 @@
    "counties": "Hickman",
    "type": "State Park",
    "potaName": "Columbus Belmont State Park",
-   "nameUrl": "https://parks.ky.gov/columbus/parks/historic/columbus-belmont-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/columbus-belmont-state-park-7809",
    "pota": [
     "US-1252"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/columbus/parks/historic/columbus-belmont-state-park"
+     "url": "https://parks.ky.gov/explore/columbus-belmont-state-park-7809"
     },
     {
      "k": "camp",
@@ -196,7 +196,7 @@
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/columbus/parks/historic/columbus-belmont-state-park"
+     "url": "https://parks.ky.gov/explore/columbus-belmont-state-park-7809"
     }
    ],
    "gps": [
@@ -217,7 +217,7 @@
    "counties": "Johnson",
    "type": "State Park",
    "potaName": "Dawkins Line Rail Trail State Park",
-   "nameUrl": "https://parks.ky.gov/swamp-branch/parks/recreation/dawkins-line-rail-trail",
+   "nameUrl": "https://parks.ky.gov/explore/dawkins-line-rail-trail-7831",
    "pota": [
     "US-1253"
    ],
@@ -228,7 +228,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/swamp-branch/parks/recreation/dawkins-line-rail-trail"
+     "url": "https://parks.ky.gov/explore/dawkins-line-rail-trail-7831"
     }
    ],
    "gps": [
@@ -336,14 +336,14 @@
    "counties": "Madison",
    "type": "State Park",
    "potaName": "Fort Boonesborough State Park",
-   "nameUrl": "https://parks.ky.gov/richmond/parks/historic/fort-boonesborough-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/fort-boonesborough-state-park-7811",
    "pota": [
     "US-1256"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/richmond/parks/historic/fort-boonesborough-state-park"
+     "url": "https://parks.ky.gov/explore/fort-boonesborough-state-park-7811"
     },
     {
      "k": "camp",
@@ -368,7 +368,7 @@
    "counties": "Pulaski",
    "type": "State Park",
    "potaName": "General Burnside State Park",
-   "nameUrl": "https://parks.ky.gov/burnside/parks/recreation/general-burnside-island-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/general-burnside-island-state-park-7812",
    "pota": [
     "US-1257"
    ],
@@ -379,7 +379,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/burnside/parks/recreation/general-burnside-island-state-park"
+     "url": "https://parks.ky.gov/explore/general-burnside-island-state-park-7812"
     },
     {
      "k": "camp",
@@ -404,14 +404,14 @@
    "counties": "Carter",
    "type": "State Park",
    "potaName": "Grayson Lake State Park",
-   "nameUrl": "https://parks.ky.gov/olive-hill/parks/recreation/grayson-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/grayson-lake-state-park-7813",
    "pota": [
     "US-1258"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/olive-hill/parks/recreation/grayson-lake-state-park"
+     "url": "https://parks.ky.gov/explore/grayson-lake-state-park-7813"
     },
     {
      "k": "camp",
@@ -436,7 +436,7 @@
    "counties": "Taylor",
    "type": "State Park",
    "potaName": "Green River Lake State Park",
-   "nameUrl": "https://parks.ky.gov/campbellsville/parks/recreation/green-river-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/green-river-lake-state-park-7814",
    "pota": [
     "US-1259"
    ],
@@ -447,7 +447,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/campbellsville/parks/recreation/green-river-lake-state-park"
+     "url": "https://parks.ky.gov/explore/green-river-lake-state-park-7814"
     },
     {
      "k": "entrance",
@@ -476,14 +476,14 @@
    "counties": "Henderson",
    "type": "State Park",
    "potaName": "John James Audubon State Park",
-   "nameUrl": "https://parks.ky.gov/henderson/parks/historic/john-james-audubon-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/john-james-audubon-state-park-7815",
    "pota": [
     "US-1260"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/henderson/parks/historic/john-james-audubon-state-park"
+     "url": "https://parks.ky.gov/explore/john-james-audubon-state-park-7815"
     },
     {
      "k": "camp",
@@ -508,14 +508,14 @@
    "counties": "Pendleton",
    "type": "State Park",
    "potaName": "Kincaid Lake State Park",
-   "nameUrl": "https://parks.ky.gov/falmouth/parks/recreation/kincaid-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/kincaid-lake-state-park-7816",
    "pota": [
     "US-1261"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/falmouth/parks/recreation/kincaid-lake-state-park"
+     "url": "https://parks.ky.gov/explore/kincaid-lake-state-park-7816"
     },
     {
      "k": "entrance",
@@ -544,14 +544,14 @@
    "counties": "Letcher",
    "type": "State Park",
    "potaName": "Kingdom Come State Park",
-   "nameUrl": "https://parks.ky.gov/cumberland/parks/recreation/kingdom-come-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/kingdom-come-state-park-7817",
    "pota": [
     "US-1262"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/cumberland/parks/recreation/kingdom-come-state-park"
+     "url": "https://parks.ky.gov/explore/kingdom-come-state-park-7817"
     }
    ],
    "gps": [
@@ -572,14 +572,14 @@
    "counties": "Muhlenberg",
    "type": "State Park",
    "potaName": "Lake Malone State Park",
-   "nameUrl": "https://parks.ky.gov/dunmor/parks/recreation/lake-malone-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/lake-malone-state-park-7818",
    "pota": [
     "US-1263"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/dunmor/parks/recreation/lake-malone-state-park"
+     "url": "https://parks.ky.gov/explore/lake-malone-state-park-7818"
     },
     {
      "k": "camp",
@@ -630,14 +630,14 @@
    "counties": "Washington",
    "type": "State Park",
    "potaName": "Lincoln Homestead State Park",
-   "nameUrl": "https://parks.ky.gov/springfield/parks/historic/lincoln-homestead-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/lincoln-homestead-state-park-7819",
    "pota": [
     "US-1265"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/springfield/parks/historic/lincoln-homestead-state-park"
+     "url": "https://parks.ky.gov/explore/lincoln-homestead-state-park-7819"
     }
    ],
    "gps": [
@@ -652,14 +652,14 @@
    "counties": "Lyon",
    "type": "State Park",
    "potaName": "Mineral Mounds State Park",
-   "nameUrl": "https://parks.ky.gov/eddyville/parks/recreation/mineral-mound-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/mineral-mound-state-park-7820",
    "pota": [
     "US-1266"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/eddyville/parks/recreation/mineral-mound-state-park"
+     "url": "https://parks.ky.gov/explore/mineral-mound-state-park-7820"
     }
    ],
    "gps": [
@@ -674,14 +674,14 @@
    "counties": "Nelson",
    "type": "State Park",
    "potaName": "My Old Kentucky Home State Park",
-   "nameUrl": "https://parks.ky.gov/bardstown/parks/historic/my-old-kentucky-home-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/my-old-kentucky-home-state-park-7821",
    "pota": [
     "US-1267"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/bardstown/parks/historic/my-old-kentucky-home-state-park"
+     "url": "https://parks.ky.gov/explore/my-old-kentucky-home-state-park-7821"
     },
     {
      "k": "camp",
@@ -700,18 +700,18 @@
    "counties": "Edmonson",
    "type": "State Park",
    "potaName": "Nolin Lake State Park",
-   "nameUrl": "https://parks.ky.gov/mammoth-cave/parks/recreation/nolin-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/nolin-lake-state-park-7822",
    "pota": [
     "US-1268"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/mammoth-cave/parks/recreation/nolin-lake-state-park"
+     "url": "https://parks.ky.gov/explore/nolin-lake-state-park-7822"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/nolin-lake-campground-8135"
+     "url": "https://parks.ky.gov/explore/nolin-lake-campground-8135"
     }
    ],
    "gps": [
@@ -732,14 +732,14 @@
    "counties": "Mercer",
    "type": "State Park",
    "potaName": "Old Fort Harrod State Park",
-   "nameUrl": "https://parks.ky.gov/harrodsburg/parks/historic/old-fort-harrod-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/old-fort-harrod-state-park-7823",
    "pota": [
     "US-1269"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/harrodsburg/parks/historic/old-fort-harrod-state-park"
+     "url": "https://parks.ky.gov/explore/old-fort-harrod-state-park-7823"
     }
    ],
    "gps": [
@@ -754,14 +754,14 @@
    "counties": "Johnson",
    "type": "State Park",
    "potaName": "Paintsville Lake State Park",
-   "nameUrl": "https://parks.ky.gov/staffordsville/parks/recreation/paintsville-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/paintsville-lake-state-park-7824",
    "pota": [
     "US-1270"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/staffordsville/parks/recreation/paintsville-lake-state-park"
+     "url": "https://parks.ky.gov/explore/paintsville-lake-state-park-7824"
     },
     {
      "k": "camp",
@@ -786,14 +786,14 @@
    "counties": "Spencer",
    "type": "State Park",
    "potaName": "Taylorsville Lake State Park",
-   "nameUrl": "https://parks.ky.gov/mount-eden/parks/recreation/taylorsville-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/taylorsville-lake-state-park-7827",
    "pota": [
     "US-1271"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/mount-eden/parks/recreation/taylorsville-lake-state-park"
+     "url": "https://parks.ky.gov/explore/taylorsville-lake-state-park-7827"
     },
     {
      "k": "camp",
@@ -818,14 +818,14 @@
    "counties": "Lawrence",
    "type": "State Park",
    "potaName": "Yatesville Lake State Park",
-   "nameUrl": "https://parks.ky.gov/louisa/parks/recreation/yatesville-lake-state-park",
+   "nameUrl": "https://parks.ky.gov/explore/yatesville-lake-state-park-7828",
    "pota": [
     "US-1272"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/louisa/parks/recreation/yatesville-lake-state-park"
+     "url": "https://parks.ky.gov/explore/yatesville-lake-state-park-7828"
     },
     {
      "k": "entrance",
@@ -854,7 +854,7 @@
    "counties": "Barren",
    "type": "State Park",
    "potaName": "Barren River Lake State Park",
-   "nameUrl": "https://parks.ky.gov/lucas/parks/resort/barren-river-lake-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781",
    "pota": [
     "US-1273"
    ],
@@ -865,19 +865,19 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/lucas/parks/resort/barren-river-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/barren-river-lake-campground-7834"
+     "url": "https://parks.ky.gov/explore/barren-river-lake-campground-7834"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/lucas/parks/resort/barren-river-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/lucas/parks/resort/barren-river-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781"
     }
    ],
    "gps": [
@@ -898,26 +898,26 @@
    "counties": "Nicholas",
    "type": "State Park",
    "potaName": "Blue Licks Battlefield State Park",
-   "nameUrl": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782",
    "pota": [
     "US-1274"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park"
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park"
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park"
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park"
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782"
     }
    ],
    "gps": [
@@ -949,11 +949,11 @@
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/buckhorn-lake-state-resort-park-7784"
+     "url": "https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/parks/find-a-park/buckhorn-lake-state-resort-park-7784"
+     "url": "https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784"
     },
     {
      "k": "cabins",
@@ -988,7 +988,7 @@
    "counties": "Carter",
    "type": "State Park",
    "potaName": "Carter Caves State Park",
-   "nameUrl": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785",
    "pota": [
     "US-1276"
    ],
@@ -999,19 +999,19 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park"
+     "url": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park"
+     "url": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park"
+     "url": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/olive-hill/parks/resort/carter-caves-state-resort-park"
+     "url": "https://parks.ky.gov/explore/carter-caves-state-resort-park-7785"
     }
    ],
    "gps": [
@@ -1036,30 +1036,30 @@
    "counties": "Mccreary",
    "type": "State Park",
    "potaName": "Cumberland Falls State Park",
-   "nameUrl": "https://parks.ky.gov/corbin/parks/resort/cumberland-falls-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786",
    "pota": [
     "US-1277"
    ],
    "links": [
     {
      "k": "map",
-     "url": "https://parks.ky.gov/parks/find-a-park/cumberland-falls-state-resort-park-7786"
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/corbin/parks/resort/cumberland-falls-state-resort-park"
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/cumberland-falls-state-resort-park-7786"
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/corbin/parks/resort/cumberland-falls-state-resort-park"
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/corbin/parks/resort/cumberland-falls-state-resort-park"
+     "url": "https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
     }
    ],
    "gps": [
@@ -1084,14 +1084,14 @@
    "counties": "Clinton / Cumberland",
    "type": "State Park",
    "potaName": "Dale Hollow State Park",
-   "nameUrl": "https://parks.ky.gov/burkesville/parks/resort/dale-hollow-lake-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787",
    "pota": [
     "US-1278"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/burkesville/parks/resort/dale-hollow-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787"
     },
     {
      "k": "entrance",
@@ -1103,11 +1103,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/burkesville/parks/resort/dale-hollow-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/burkesville/parks/resort/dale-hollow-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787"
     }
    ],
    "gps": [
@@ -1128,14 +1128,14 @@
    "counties": "Carroll",
    "type": "State Park",
    "potaName": "General Butler State Park",
-   "nameUrl": "https://parks.ky.gov/carrollton/parks/historic/general-butler-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789",
    "pota": [
     "US-1279"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/carrollton/parks/historic/general-butler-state-resort-park"
+     "url": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789"
     },
     {
      "k": "camp",
@@ -1143,11 +1143,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/carrollton/parks/historic/general-butler-state-resort-park"
+     "url": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/carrollton/parks/historic/general-butler-state-resort-park"
+     "url": "https://parks.ky.gov/explore/general-butler-state-resort-park-7789"
     }
    ],
    "gps": [
@@ -1168,14 +1168,14 @@
    "counties": "Greenup",
    "type": "State Park",
    "potaName": "Greenbo Lake State Park",
-   "nameUrl": "https://parks.ky.gov/ashland/parks/historic/greenbo-lake-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/greenbo-lake-state-resort-park-7790",
    "pota": [
     "US-1280"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/ashland/parks/historic/greenbo-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/greenbo-lake-state-resort-park-7790"
     },
     {
      "k": "entrance",
@@ -1187,11 +1187,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/ashland/parks/historic/greenbo-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/greenbo-lake-state-resort-park-7790"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/ashland/parks/historic/greenbo-lake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/greenbo-lake-state-resort-park-7790"
     }
    ],
    "gps": [
@@ -1212,14 +1212,14 @@
    "counties": "Floyd",
    "type": "State Park",
    "potaName": "Jenny Wiley State Park",
-   "nameUrl": "https://parks.ky.gov/prestonsburg/parks/resort/jenny-wiley-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791",
    "pota": [
     "US-1281"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/prestonsburg/parks/resort/jenny-wiley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791"
     },
     {
      "k": "entrance",
@@ -1227,15 +1227,15 @@
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/jenny-wiley-state-resort-park-7791"
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/prestonsburg/parks/resort/jenny-wiley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/prestonsburg/parks/resort/jenny-wiley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/jenny-wiley-state-resort-park-7791"
     }
    ],
    "gps": [
@@ -1274,14 +1274,14 @@
    "counties": "Calloway / Marshall",
    "type": "State Park",
    "potaName": "Kenlake State Park",
-   "nameUrl": "https://parks.ky.gov/hardin/parks/resort/kenlake-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792",
    "pota": [
     "US-1282"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/hardin/parks/resort/kenlake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792"
     },
     {
      "k": "entrance",
@@ -1293,11 +1293,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/hardin/parks/resort/kenlake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/hardin/parks/resort/kenlake-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kenlake-state-resort-park-7792"
     }
    ],
    "gps": [
@@ -1318,14 +1318,14 @@
    "counties": "Marshall",
    "type": "State Park",
    "potaName": "Kentucky Dam Village State Park",
-   "nameUrl": "https://parks.ky.gov/gilbertsville/parks/resort/kentucky-dam-village-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793",
    "pota": [
     "US-1283"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/gilbertsville/parks/resort/kentucky-dam-village-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793"
     },
     {
      "k": "camp",
@@ -1333,11 +1333,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/gilbertsville/parks/resort/kentucky-dam-village-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/gilbertsville/parks/resort/kentucky-dam-village-state-resort-park"
+     "url": "https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793"
     }
    ],
    "gps": [
@@ -1358,26 +1358,26 @@
    "counties": "Trigg",
    "type": "State Park",
    "potaName": "Lake Barkley State Park",
-   "nameUrl": "https://parks.ky.gov/cadiz/parks/resort/lake-barkley-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794",
    "pota": [
     "US-1284"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/cadiz/parks/resort/lake-barkley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/lake-barkley-campground-8066"
+     "url": "https://parks.ky.gov/explore/lake-barkley-campground-8066"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/cadiz/parks/resort/lake-barkley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/cadiz/parks/resort/lake-barkley-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794"
     }
    ],
    "gps": [
@@ -1398,26 +1398,26 @@
    "counties": "Russell",
    "type": "State Park",
    "potaName": "Lake Cumberland State Park",
-   "nameUrl": "https://parks.ky.gov/jamestown/parks/resort/lake-cumberland-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/lake-cumberland-state-resort-park-7795",
    "pota": [
     "US-1285"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/jamestown/parks/resort/lake-cumberland-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-cumberland-state-resort-park-7795"
     },
     {
      "k": "camp",
-     "url": "https://parks.ky.gov/parks/find-a-park/lake-cumberland-campground-8084"
+     "url": "https://parks.ky.gov/explore/lake-cumberland-campground-8084"
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/jamestown/parks/resort/lake-cumberland-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-cumberland-state-resort-park-7795"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/jamestown/parks/resort/lake-cumberland-state-resort-park"
+     "url": "https://parks.ky.gov/explore/lake-cumberland-state-resort-park-7795"
     }
    ],
    "gps": [
@@ -1438,7 +1438,7 @@
    "counties": "Powell / Wolfe",
    "type": "State Park",
    "potaName": "Natural Bridge State Park",
-   "nameUrl": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796",
    "pota": [
     "US-1286"
    ],
@@ -1449,7 +1449,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park"
+     "url": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796"
     },
     {
      "k": "camp",
@@ -1457,11 +1457,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park"
+     "url": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park"
+     "url": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796"
     }
    ],
    "gps": [
@@ -1482,7 +1482,7 @@
    "counties": "Caldwell / Christian / Hopkins",
    "type": "State Park",
    "potaName": "Pennyrile Forest State Park",
-   "nameUrl": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798",
    "pota": [
     "US-1287"
    ],
@@ -1493,7 +1493,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
     },
     {
      "k": "camp",
@@ -1501,11 +1501,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
     }
    ],
    "gps": [
@@ -1590,14 +1590,14 @@
    "counties": "Grayson",
    "type": "State Park",
    "potaName": "Rough River Dam State Park",
-   "nameUrl": "https://parks.ky.gov/falls-rough/parks/resort/rough-river-dam-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/rough-river-dam-state-resort-park-7800",
    "pota": [
     "US-1289"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/falls-rough/parks/resort/rough-river-dam-state-resort-park"
+     "url": "https://parks.ky.gov/explore/rough-river-dam-state-resort-park-7800"
     },
     {
      "k": "camp",
@@ -1605,11 +1605,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/falls-rough/parks/resort/rough-river-dam-state-resort-park"
+     "url": "https://parks.ky.gov/explore/rough-river-dam-state-resort-park-7800"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/falls-rough/parks/resort/rough-river-dam-state-resort-park"
+     "url": "https://parks.ky.gov/explore/rough-river-dam-state-resort-park-7800"
     }
    ],
    "gps": [
@@ -1630,14 +1630,14 @@
    "counties": "Boone",
    "type": "State Historic Site",
    "potaName": "Big Bone Lick State Historic Site",
-   "nameUrl": "https://parks.ky.gov/union/parks/historic/big-bone-lick-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/big-bone-lick-state-historic-site-7807",
    "pota": [
     "US-3779"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/union/parks/historic/big-bone-lick-state-historic-site"
+     "url": "https://parks.ky.gov/explore/big-bone-lick-state-historic-site-7807"
     },
     {
      "k": "camp",
@@ -1722,14 +1722,14 @@
    "counties": "Todd",
    "type": "State Historic Site",
    "potaName": "Jefferson Davis State Historic Site",
-   "nameUrl": "https://parks.ky.gov/fairview/parks/historic/jefferson-davis-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/jefferson-davis-state-historic-site-7802",
    "pota": [
     "US-3783"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/fairview/parks/historic/jefferson-davis-state-historic-site"
+     "url": "https://parks.ky.gov/explore/jefferson-davis-state-historic-site-7802"
     }
    ],
    "gps": [
@@ -1744,14 +1744,14 @@
    "counties": "Monroe",
    "type": "State Historic Site",
    "potaName": "Old Mulkey Meetinghouse State Historic Site",
-   "nameUrl": "https://parks.ky.gov/tompkinsville/parks/historic/old-mulkey-meetinghouse-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/old-mulkey-meetinghouse-state-historic-site-7803",
    "pota": [
     "US-3784"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/tompkinsville/parks/historic/old-mulkey-meetinghouse-state-historic-site"
+     "url": "https://parks.ky.gov/explore/old-mulkey-meetinghouse-state-historic-site-7803"
     }
    ],
    "gps": [
@@ -3774,11 +3774,11 @@
    "pdfName": "Natural Bridge",
    "counties": "Powell",
    "type": "Nature Preserve",
-   "nameUrl": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796",
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/slade/parks/resort/natural-bridge-state-resort-park"
+     "url": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796"
     }
    ],
    "gps": [
@@ -3938,7 +3938,7 @@
    "counties": "Caldwell / Hopkins",
    "type": "State Forest",
    "potaName": "Pennyrile State Forest",
-   "nameUrl": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798",
    "pota": [
     "US-4692"
    ],
@@ -3949,7 +3949,7 @@
     },
     {
      "k": "web",
-     "url": "https://parks.ky.gov/dawson-springs/parks/resort/pennyrile-forest-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
     },
     {
      "k": "entrance",
@@ -4225,11 +4225,11 @@
    "pdfName": "Blue Licks",
    "counties": "Robertson",
    "type": "State Nature Preserve",
-   "nameUrl": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782",
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/carlisle/parks/historic/blue-licks-battlefield-state-resort-park"
+     "url": "https://parks.ky.gov/explore/blue-licks-battlefield-state-resort-park-7782"
     }
    ],
    "gps": [
