@@ -1,5 +1,5 @@
 {
- "about": "Official pages for US and Canadian parks POTA lists with no website (HQ worklist, Oct 25 2026: KPC_Park_OfficialPages_done.xlsx). web = the park's own page (filled into data/parkinfo by kpc_state_links.py when POTA has none); agency_page = a general agency list reused for several parks (not the park's own page); map = official map link. NOT FOUND parks are left for later; Canada added Oct 25 from HQ round 10 (KPC_Round10_done.xlsx tab 3). Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26 (HQ): official maps for the 300 busiest US parks outside KY, two research files merged (KPC_Official_Maps_done + KPC_Round12_park_maps_done): map = the park's map (a PDF wins when the two files differ), map_page = the other file's link, map_confirmed = both files gave the same link, map_note 'map on the park page' when the map link is the park page, agency_map = a general agency map page used for 3+ parks (agency-level). Oct 26 11:30 (research desk verdict): 12 fixes applied (map_fix); group_site = the managing group's / support group's own site (not an agency); map_hold = do not show until kpc_map_linkcheck.py says the link loads (it clears the hold itself); map_check = {status, date} for every map / map_page / agency_map link. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed.",
+ "about": "Official pages for US and Canadian parks POTA lists with no website (HQ worklist, Oct 25 2026: KPC_Park_OfficialPages_done.xlsx). web = the park's own page (filled into data/parkinfo by kpc_state_links.py when POTA has none); agency_page = a general agency list reused for several parks (not the park's own page); map = official map link. NOT FOUND parks are left for later; Canada added Oct 25 from HQ round 10 (KPC_Round10_done.xlsx tab 3). Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26 (HQ): official maps for the 300 busiest US parks outside KY, two research files merged (KPC_Official_Maps_done + KPC_Round12_park_maps_done): map = the park's map (a PDF wins when the two files differ), map_page = the other file's link, map_confirmed = both files gave the same link, map_note 'map on the park page' when the map link is the park page, agency_map = a general agency map page used for 3+ parks (agency-level). Oct 26 11:30 (research desk verdict): 12 fixes applied (map_fix); group_site = the managing group's / support group's own site (not an agency); map_hold = do not show until kpc_map_linkcheck.py says the link loads (it clears the hold itself); map_check = {status, date} for every map / map_page / agency_map link. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed. Oct 26: the LINK HARVESTER (kpc_link_harvest.py, monthly) adds 'web' / 'map' from official sources with '<kind>_by': 'bot: …'; a value without a bot tag was filled by a person and is never changed.",
  "parks": {
   "CA-0016": {
    "web": "https://www.canada.ca/en/environment-climate-change/services/national-wildlife-areas/locations/chignecto.html",
@@ -3271,7 +3271,7 @@
   },
   "US-0788": {
    "map": "https://mdc.mo.gov/media/area/map/4629",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -4620,22 +4620,22 @@
    "map_read": "2026-11-09"
   },
   "US-10110": {
-   "map": "https://mdc.mo.gov/media/area/map/8307",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8309",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10116": {
-   "map": "https://mdc.mo.gov/media/area/map/8116",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8118",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1012": {
    "map": "https://s7d1.scene7.com/is/image/isp/morainehillsmap2026",
@@ -4646,13 +4646,13 @@
    "map_what": "map image (linked from dnr.illinois.gov page; image host scene7)"
   },
   "US-10135": {
-   "map": "https://mdc.mo.gov/media/area/map/7918",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7920",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10143": {
    "map": "https://mdc.mo.gov/media/area/map/7802",
@@ -4664,148 +4664,148 @@
    "map_read": "2026-11-09"
   },
   "US-10147": {
-   "map": "https://mdc.mo.gov/media/area/map/7106",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7107",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10165": {
-   "map": "https://mdc.mo.gov/media/area/map/9133",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9134",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10207": {
-   "map": "https://mdc.mo.gov/media/area/map/9524",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9526",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10208": {
-   "map": "https://mdc.mo.gov/media/area/map/9732",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9734",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10209": {
-   "map": "https://mdc.mo.gov/media/area/map/7904",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7905",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10210": {
-   "map": "https://mdc.mo.gov/media/area/map/9729",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9730",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10211": {
-   "map": "https://mdc.mo.gov/media/area/map/9511",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9512",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10213": {
-   "map": "https://mdc.mo.gov/media/area/map/9725",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9726",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10214": {
-   "map": "https://mdc.mo.gov/media/area/map/6514",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6519",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10215": {
-   "map": "https://mdc.mo.gov/media/area/map/9908",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9909",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10216": {
-   "map": "https://mdc.mo.gov/media/area/map/8037",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8039",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10218": {
-   "map": "https://mdc.mo.gov/media/area/map/201302",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/201604",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10219": {
-   "map": "https://mdc.mo.gov/media/area/map/8306",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8307",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10220": {
-   "map": "https://mdc.mo.gov/media/area/map/6808",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6809",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10221": {
-   "map": "https://mdc.mo.gov/media/area/map/7705",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7707",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10222": {
-   "map": "https://mdc.mo.gov/media/area/map/7610",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7611",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10247": {
    "map": "https://www.in.gov/dnr/nature-preserves/files/np-Lawrence_Creek.pdf",
@@ -4819,31 +4819,31 @@
    "map_what": "PDF map / preserve document (official Indiana DNR PDF)"
   },
   "US-10264": {
-   "map": "https://mdc.mo.gov/media/area/map/7724",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7725",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10265": {
-   "map": "https://mdc.mo.gov/media/area/map/8250",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8252",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10266": {
-   "map": "https://mdc.mo.gov/media/area/map/8213",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8214",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10267": {
    "map": "https://mdc.mo.gov/media/area/map/6815",
@@ -4855,22 +4855,22 @@
    "map_read": "2026-11-09"
   },
   "US-10269": {
-   "map": "https://mdc.mo.gov/media/area/map/8605",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8606",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10270": {
-   "map": "https://mdc.mo.gov/media/area/map/201201",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/201301",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10309": {
    "map": "https://mdc.mo.gov/media/area/map/9530",
@@ -4882,22 +4882,22 @@
    "map_read": "2026-11-09"
   },
   "US-10310": {
-   "map": "https://mdc.mo.gov/media/area/map/9337",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9338",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10312": {
-   "map": "https://mdc.mo.gov/media/area/map/9128",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9129",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1034": {
    "map": "https://conservationgis.alabama.gov/Documents/NoHunting.pdf",
@@ -4935,31 +4935,31 @@
    "web": "https://www.blm.gov/programs/national-conservation-lands/idaho"
   },
   "US-10386": {
-   "map": "https://mdc.mo.gov/media/area/map/6527",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6528",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10387": {
-   "map": "https://mdc.mo.gov/media/area/map/6511",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6512",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10392": {
-   "map": "https://mdc.mo.gov/media/area/map/8708",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8710",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10403": {
    "map": "http://www.spn.usace.army.mil/Missions/Recreation/LakeSonoma.aspx",
@@ -5000,13 +5000,13 @@
    "map_read": "2026-11-09"
   },
   "US-10458": {
-   "map": "https://mdc.mo.gov/media/area/map/8415",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8416",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1048": {
    "map": "https://www.alapark.com/maps-directory",
@@ -5062,40 +5062,40 @@
    "map_what": "park's official maps page (newer maps than the 2024 PDF)"
   },
   "US-10555": {
-   "map": "https://mdc.mo.gov/media/area/map/6121",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6122",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10556": {
-   "map": "https://mdc.mo.gov/media/area/map/7940",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7941",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10557": {
-   "map": "https://mdc.mo.gov/media/area/map/200615",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200616",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10573": {
-   "map": "https://mdc.mo.gov/media/area/map/9239",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/4634",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10574": {
    "map": "https://mdc.mo.gov/media/area/map/9713",
@@ -5107,13 +5107,13 @@
    "map_read": "2026-11-09"
   },
   "US-10577": {
-   "map": "https://mdc.mo.gov/media/area/map/8905",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8907",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10578": {
    "map": "https://mdc.mo.gov/media/area/map/7607",
@@ -5125,31 +5125,31 @@
    "map_read": "2026-11-09"
   },
   "US-10579": {
-   "map": "https://mdc.mo.gov/media/area/map/200006",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200009",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10580": {
-   "map": "https://mdc.mo.gov/media/area/map/9241",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9243",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10581": {
-   "map": "https://mdc.mo.gov/media/area/map/9020",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9021",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10583": {
    "map": "https://mdc.mo.gov/media/area/map/200702",
@@ -5170,34 +5170,43 @@
    "map_read": "2026-11-09"
   },
   "US-10586": {
-   "map": "https://mdc.mo.gov/media/area/map/8330",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8331",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10587": {
-   "map": "https://mdc.mo.gov/media/area/map/9301",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9302",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10589": {
-   "map": "https://mdc.mo.gov/media/area/map/7849",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7853",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10595": {
-   "map": "https://mdc.mo.gov/media/area/map/9120",
+   "map": "https://mdc.mo.gov/media/area/map/9121",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10596": {
+   "map": "https://mdc.mo.gov/media/area/map/4644",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
@@ -5205,50 +5214,41 @@
    },
    "map_read": "2026-11-09"
   },
-  "US-10596": {
-   "map": "https://mdc.mo.gov/media/area/map/4644",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
   "US-10597": {
-   "map": "https://mdc.mo.gov/media/area/map/9119",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9120",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10598": {
-   "map": "https://mdc.mo.gov/media/area/map/8815",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8816",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10599": {
-   "map": "https://mdc.mo.gov/media/area/map/8913",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8914",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10600": {
-   "map": "https://mdc.mo.gov/media/area/map/9111",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9112",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10633": {
    "map": "https://ohv.parks.ca.gov/pages/1170/files/Resource Management Areas in Carnegie SVRA.pdf",
@@ -5279,49 +5279,49 @@
    "map_what": "Official Illinois DNR I&M Canal area map PDF showing the canal towpath, trail access points, locks, and nearby state rec"
   },
   "US-10698": {
-   "map": "https://mdc.mo.gov/media/area/map/9521",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10699": {
-   "map": "https://mdc.mo.gov/media/area/map/9518",
+   "map": "https://mdc.mo.gov/media/area/map/9522",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
+  },
+  "US-10699": {
+   "map": "https://mdc.mo.gov/media/area/map/9519",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
   },
   "US-10700": {
-   "map": "https://mdc.mo.gov/media/area/map/9010",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9011",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10701": {
-   "map": "https://mdc.mo.gov/media/area/map/6719",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6801",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10702": {
-   "map": "https://mdc.mo.gov/media/area/map/200402",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200403",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10703": {
    "map": "https://mdc.mo.gov/media/area/map/6128",
@@ -5413,16 +5413,52 @@
    "web": "https://www.arkansasstateparks.com/parks/hampson-archeological-museum-state-park"
   },
   "US-10866": {
-   "map": "https://mdc.mo.gov/media/area/map/9023",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9101",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10867": {
-   "map": "https://mdc.mo.gov/media/area/map/6902",
+   "map": "https://mdc.mo.gov/media/area/map/6903",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10868": {
+   "map": "https://mdc.mo.gov/media/area/map/8242",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10869": {
+   "map": "https://mdc.mo.gov/media/area/map/8507",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10870": {
+   "map": "https://mdc.mo.gov/media/area/map/7838",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10871": {
+   "map": "https://mdc.mo.gov/media/area/map/4711",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
@@ -5430,68 +5466,32 @@
    },
    "map_read": "2026-11-09"
   },
-  "US-10868": {
-   "map": "https://mdc.mo.gov/media/area/map/8241",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10869": {
-   "map": "https://mdc.mo.gov/media/area/map/8506",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10870": {
-   "map": "https://mdc.mo.gov/media/area/map/7837",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10871": {
-   "map": "https://mdc.mo.gov/media/area/map/4711",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
   "US-10873": {
-   "map": "https://mdc.mo.gov/media/area/map/8917",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8918",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10874": {
-   "map": "https://mdc.mo.gov/media/area/map/200105",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200107",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10903": {
-   "map": "https://mdc.mo.gov/media/area/map/9610",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9612",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1091": {
    "map": "http://www.swl.usace.army.mil/Missions/Recreation/ArkansasRiver/Dardanelle.aspx",
@@ -5502,13 +5502,13 @@
    }
   },
   "US-10950": {
-   "map": "https://mdc.mo.gov/media/area/map/8322",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8327",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10952": {
    "map": "https://portal.ct.gov/-/media/deep/wildlife/pdf_files/maps/maps_hunting_area/map372.pdf",
@@ -5520,40 +5520,40 @@
    "map_read": "2026-11-09"
   },
   "US-10954": {
-   "map": "https://mdc.mo.gov/media/area/map/9127",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10955": {
-   "map": "https://mdc.mo.gov/media/area/map/8504",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-10956": {
-   "map": "https://mdc.mo.gov/media/area/map/7712",
+   "map": "https://mdc.mo.gov/media/area/map/9128",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
-  "US-10957": {
-   "map": "https://mdc.mo.gov/media/area/map/9108",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+  "US-10955": {
+   "map": "https://mdc.mo.gov/media/area/map/8506",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
+  },
+  "US-10956": {
+   "map": "https://mdc.mo.gov/media/area/map/7713",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-10957": {
+   "map": "https://mdc.mo.gov/media/area/map/9109",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
   },
   "US-10958": {
    "map": "https://mdc.mo.gov/media/area/map/5708",
@@ -5565,13 +5565,13 @@
    "map_read": "2026-11-09"
   },
   "US-10959": {
-   "map": "https://mdc.mo.gov/media/area/map/200519",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200520",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-10961": {
    "map": "https://portal.ct.gov/-/media/deep/wildlife/pdf_files/maps/maps_hunting_area/map289.pdf",
@@ -5619,13 +5619,13 @@
    "map_refind": "2026-11-09"
   },
   "US-11021": {
-   "map": "https://mdc.mo.gov/media/area/map/8108",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8109",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11026": {
    "map": "https://www.alabamaforeverwild.com/sites/default/files/Indian-Mountain-Complex-Permit-Map-2025-2026.pdf",
@@ -5655,31 +5655,31 @@
    "map_read": "2026-11-09"
   },
   "US-11029": {
-   "map": "https://mdc.mo.gov/media/area/map/9617",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9618",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11030": {
-   "map": "https://mdc.mo.gov/media/area/map/8042",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8043",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11031": {
-   "map": "https://mdc.mo.gov/media/area/map/8420",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8422",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11032": {
    "map": "https://www.alabamaforeverwild.com/sites/default/files/Old-Cahawba-Prairie-Tract-Permit-Map-2025-2026.pdf",
@@ -5699,49 +5699,49 @@
    }
   },
   "US-11034": {
-   "map": "https://mdc.mo.gov/media/area/map/8503",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8504",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11035": {
-   "map": "https://mdc.mo.gov/media/area/map/9243",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9301",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11036": {
-   "map": "https://mdc.mo.gov/media/area/map/9236",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9237",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11038": {
-   "map": "https://mdc.mo.gov/media/area/map/8736",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8737",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11039": {
-   "map": "https://mdc.mo.gov/media/area/map/8702",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8703",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1104": {
    "agency": "Arkansas Department of Parks, Heritage and Tourism — Arkansas State Parks",
@@ -5754,49 +5754,49 @@
    "web": "https://www.arkansasstateparks.com/parks/mount-magazine-state-park"
   },
   "US-11041": {
-   "map": "https://mdc.mo.gov/media/area/map/3600",
+   "map": "https://mdc.mo.gov/media/area/map/6507",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11042": {
-   "map": "https://mdc.mo.gov/media/area/map/8111",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8112",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11052": {
-   "map": "https://mdc.mo.gov/media/area/map/6917",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6918",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11053": {
-   "map": "https://mdc.mo.gov/media/area/map/7942",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7943",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11054": {
-   "map": "https://mdc.mo.gov/media/area/map/8013",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8014",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11055": {
    "map": "https://mdc.mo.gov/media/area/map/9403",
@@ -5808,31 +5808,31 @@
    "map_read": "2026-11-09"
   },
   "US-11056": {
-   "map": "https://mdc.mo.gov/media/area/map/9226",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9227",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11057": {
-   "map": "https://mdc.mo.gov/media/area/map/9018",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9020",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11058": {
-   "map": "https://mdc.mo.gov/media/area/map/8608",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8609",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11059": {
    "map": "https://mdc.mo.gov/media/area/map/201701",
@@ -5844,58 +5844,58 @@
    "map_read": "2026-11-09"
   },
   "US-11061": {
-   "map": "https://mdc.mo.gov/media/area/map/8115",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8116",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11062": {
-   "map": "https://mdc.mo.gov/media/area/map/9132",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9133",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11064": {
-   "map": "https://mdc.mo.gov/media/area/map/201602",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6601",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11065": {
-   "map": "https://mdc.mo.gov/media/area/map/8417",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8420",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11066": {
-   "map": "https://mdc.mo.gov/media/area/map/7838",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7840",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11067": {
-   "map": "https://mdc.mo.gov/media/area/map/7934",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7935",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1107": {
    "agency": "Arkansas Department of Parks, Heritage and Tourism — Arkansas State Parks",
@@ -5907,76 +5907,76 @@
    "web": "https://www.arkansasstateparks.com/parks/ozark-folk-center-state-park"
   },
   "US-11070": {
-   "map": "https://mdc.mo.gov/media/area/map/9229",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9230",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11071": {
-   "map": "https://mdc.mo.gov/media/area/map/9334",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9335",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11072": {
-   "map": "https://mdc.mo.gov/media/area/map/9015",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9016",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11073": {
-   "map": "https://mdc.mo.gov/media/area/map/9504",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9505",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11074": {
-   "map": "https://mdc.mo.gov/media/area/map/8732",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8733",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11075": {
-   "map": "https://mdc.mo.gov/media/area/map/8706",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8707",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11076": {
-   "map": "https://mdc.mo.gov/media/area/map/7829",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7830",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11077": {
-   "map": "https://mdc.mo.gov/media/area/map/7843",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7846",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1108": {
    "agency": "Arkansas Department of Parks, Heritage and Tourism — Arkansas State Parks",
@@ -5988,35 +5988,35 @@
    "web": "https://www.arkansasstateparks.com/parks/parkin-archeological-state-park"
   },
   "US-11080": {
-   "map": "https://mdc.mo.gov/media/area/map/9728",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9729",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11081": {
-   "map": "https://mdc.mo.gov/media/area/map/201711",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/3600",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11082": {
-   "map": "https://mdc.mo.gov/media/area/map/7010",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7011",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11083": {
    "map": "https://mdc.mo.gov/media/area/map/5909",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -6024,31 +6024,31 @@
    "map_read": "2026-11-09"
   },
   "US-11084": {
-   "map": "https://mdc.mo.gov/media/area/map/8249",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8250",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11085": {
-   "map": "https://mdc.mo.gov/media/area/map/200504",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200505",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11086": {
-   "map": "https://mdc.mo.gov/media/area/map/6523",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6524",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11087": {
    "map": "https://www.azgfd.com/wildlife/viewing/wheretogo/upperverde/",
@@ -6068,130 +6068,130 @@
    }
   },
   "US-11128": {
-   "map": "https://mdc.mo.gov/media/area/map/6316",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6320",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11129": {
-   "map": "https://mdc.mo.gov/media/area/map/200405",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200406",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11130": {
-   "map": "https://mdc.mo.gov/media/area/map/7728",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7730",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11131": {
-   "map": "https://mdc.mo.gov/media/area/map/8121",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8122",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11132": {
-   "map": "https://mdc.mo.gov/media/area/map/8036",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8037",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11133": {
-   "map": "https://mdc.mo.gov/media/area/map/201916",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8845",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11134": {
-   "map": "https://mdc.mo.gov/media/area/map/6406",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6407",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11135": {
-   "map": "https://mdc.mo.gov/media/area/map/7308",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7309",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11137": {
-   "map": "https://mdc.mo.gov/media/area/map/9007",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9008",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11138": {
-   "map": "https://mdc.mo.gov/media/area/map/8623",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8702",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11139": {
-   "map": "https://mdc.mo.gov/media/area/map/6610",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6612",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11140": {
-   "map": "https://mdc.mo.gov/media/area/map/6616",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6617",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11141": {
-   "map": "https://mdc.mo.gov/media/area/map/8512",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8513",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11156": {
-   "map": "https://mdc.mo.gov/media/area/map/8252",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8253",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11157": {
    "agency": "Idaho Department of Parks and Recreation",
@@ -6242,49 +6242,49 @@
    "map_read": "2026-11-09"
   },
   "US-11224": {
-   "map": "https://mdc.mo.gov/media/area/map/8611",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8612",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11226": {
-   "map": "https://mdc.mo.gov/media/area/map/6308",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6311",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11227": {
-   "map": "https://mdc.mo.gov/media/area/map/9620",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9621",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11228": {
-   "map": "https://mdc.mo.gov/media/area/map/8516",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8517",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11229": {
-   "map": "https://mdc.mo.gov/media/area/map/9424",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9425",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1123": {
    "map": "https://www.parks.ca.gov/pages/468/files/AngelIslandSPSpanishWebLayout2016.pdf",
@@ -6296,13 +6296,13 @@
    "map_read": "2026-11-09"
   },
   "US-11235": {
-   "map": "https://mdc.mo.gov/media/area/map/7901",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7902",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11237": {
    "map": "https://www.nps.gov/tule/planyourvisit/maps.htm",
@@ -6340,13 +6340,13 @@
    "map_read": "2026-11-09"
   },
   "US-11266": {
-   "map": "https://mdc.mo.gov/media/area/map/9724",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9725",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1127": {
    "map": "https://www.parks.ca.gov/pages/634/files/Rare Juniper Trail Brochure 16 2.pdf",
@@ -6395,13 +6395,13 @@
    "map_read": "2026-11-09"
   },
   "US-11329": {
-   "map": "https://mdc.mo.gov/media/area/map/9606",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9607",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1133": {
    "map": "https://www.parks.ca.gov/pages/536/files/ButanoSPCampgroundMap102516.pdf",
@@ -6450,22 +6450,22 @@
    "map_read": "2026-11-09"
   },
   "US-11358": {
-   "map": "https://mdc.mo.gov/media/area/map/8106",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8107",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11359": {
-   "map": "https://mdc.mo.gov/media/area/map/9503",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9504",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1136": {
    "map": "https://www.parks.ca.gov/pages/538/files/CastleRockSPFinalWebLayout082117.pdf",
@@ -6477,85 +6477,85 @@
    "map_read": "2026-11-09"
   },
   "US-11360": {
-   "map": "https://mdc.mo.gov/media/area/map/6705",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-11361": {
-   "map": "https://mdc.mo.gov/media/area/map/8740",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-11363": {
-   "map": "https://mdc.mo.gov/media/area/map/8332",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-11364": {
-   "map": "https://mdc.mo.gov/media/area/map/200518",
+   "map": "https://mdc.mo.gov/media/area/map/6706",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
+  },
+  "US-11361": {
+   "map": "https://mdc.mo.gov/media/area/map/8741",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-11363": {
+   "map": "https://mdc.mo.gov/media/area/map/8333",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-11364": {
+   "map": "https://mdc.mo.gov/media/area/map/200519",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
   },
   "US-11365": {
-   "map": "https://mdc.mo.gov/media/area/map/200612",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200613",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11366": {
-   "map": "https://mdc.mo.gov/media/area/map/200801",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200803",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11367": {
-   "map": "https://mdc.mo.gov/media/area/map/7831",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7832",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11368": {
-   "map": "https://mdc.mo.gov/media/area/map/7853",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7901",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11369": {
-   "map": "https://mdc.mo.gov/media/area/map/6412",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6413",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1137": {
    "map": "https://www.parks.ca.gov/pages/557/files/CaswellMemorialSP_CampMap021015.pdf",
@@ -6567,49 +6567,49 @@
    "map_read": "2026-11-09"
   },
   "US-11370": {
-   "map": "https://mdc.mo.gov/media/area/map/8423",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8424",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11371": {
-   "map": "https://mdc.mo.gov/media/area/map/9232",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9233",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11372": {
-   "map": "https://mdc.mo.gov/media/area/map/9333",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9334",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11373": {
-   "map": "https://mdc.mo.gov/media/area/map/6503",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6504",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11374": {
-   "map": "https://mdc.mo.gov/media/area/map/7203",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7205",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1138": {
    "map": "https://www.parks.ca.gov/pages/466/files/ChinaCampSPWebLayout2015.pdf",
@@ -6966,67 +6966,67 @@
    "map_read": "2026-11-09"
   },
   "US-11771": {
-   "map": "https://mdc.mo.gov/media/area/map/9225",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9226",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11772": {
-   "map": "https://mdc.mo.gov/media/area/map/200813",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200814",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11773": {
-   "map": "https://mdc.mo.gov/media/area/map/200102",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200103",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11774": {
-   "map": "https://mdc.mo.gov/media/area/map/200004",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200005",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11775": {
-   "map": "https://mdc.mo.gov/media/area/map/7833",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7835",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11776": {
-   "map": "https://mdc.mo.gov/media/area/map/7704",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7705",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-11777": {
-   "map": "https://mdc.mo.gov/media/area/map/6909",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6914",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1178": {
    "map": "https://www.parks.ca.gov/pages/471/files/MountTamalpaisSPFinalWebLayout110816.pdf",
@@ -7108,13 +7108,13 @@
    "map_read": "2026-11-09"
   },
   "US-11845": {
-   "map": "https://mdc.mo.gov/media/area/map/8804",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8806",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1185": {
    "map": "https://www.parks.ca.gov/pages/507/files/PlumasEurWebPDF.pdf",
@@ -7126,13 +7126,13 @@
    "map_read": "2026-11-09"
   },
   "US-11857": {
-   "map": "https://mdc.mo.gov/media/area/map/7928",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7929",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1186": {
    "map": "https://www.parks.ca.gov/pages/630/files/PtMaguCampgroundHIPDF051111.pdf",
@@ -7194,7 +7194,7 @@
   },
   "US-11901": {
    "map": "https://mdc.mo.gov/media/area/map/5506",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -7645,22 +7645,22 @@
    "map_what": "Official Colorado Parks & Wildlife brochure and map (PDF)"
   },
   "US-12116": {
-   "map": "https://mdc.mo.gov/media/area/map/8014",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8020",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12117": {
-   "map": "https://mdc.mo.gov/media/area/map/9327",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9328",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1212": {
    "map": "https://cpw.state.co.us/sites/default/files/dam/tskv7n0amk/chatfield-state-park-brochure.pdf",
@@ -7702,13 +7702,13 @@
    "map_read": "2026-11-09"
   },
   "US-12158": {
-   "map": "https://mdc.mo.gov/media/area/map/9407",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9408",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12168": {
    "map": "https://www.state.nj.us/dep/fgw/pdf/wmamaps/medford.pdf",
@@ -7720,13 +7720,13 @@
    "map_read": "2026-11-09"
   },
   "US-12209": {
-   "map": "https://mdc.mo.gov/media/area/map/9707",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9710",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12245": {
    "map": "https://www.blm.gov/sites/blm.gov/files/documents/files/spo_twinlakesrecarea_brochure.pdf",
@@ -7737,22 +7737,22 @@
    }
   },
   "US-12310": {
-   "map": "https://mdc.mo.gov/media/area/map/6908",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6909",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12319": {
-   "map": "https://mdc.mo.gov/media/area/map/6528",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6529",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12320": {
    "map": "https://trails.nc.gov/maps/map-pdfs-yadkin-river-state-trail/open",
@@ -7763,31 +7763,31 @@
    "map_what": "PDF map"
   },
   "US-12346": {
-   "map": "https://mdc.mo.gov/media/area/map/6807",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6808",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12350": {
-   "map": "https://mdc.mo.gov/media/area/map/9901",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9903",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12351": {
-   "map": "https://mdc.mo.gov/media/area/map/6413",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6415",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12356": {
    "map": "https://mdc.mo.gov/media/area/map/4638",
@@ -7799,22 +7799,22 @@
    "map_read": "2026-11-09"
   },
   "US-12357": {
-   "map": "https://mdc.mo.gov/media/area/map/8511",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8512",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12359": {
-   "map": "https://mdc.mo.gov/media/area/map/8107",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8108",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12376": {
    "agency": "Iowa Department of Natural Resources",
@@ -7826,13 +7826,13 @@
    "web": "https://www.iowadnr.gov/places-go/wildlife-management-areas"
   },
   "US-12406": {
-   "map": "https://mdc.mo.gov/media/area/map/6529",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8930",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1241": {
    "map": "https://cpw.state.co.us/sites/default/files/dam/c2osani8ac/st.pdf",
@@ -7854,13 +7854,13 @@
    "web": "https://www.tva.com/environment/recreation/recreation-areas/rockpile-recreation-area"
   },
   "US-12415": {
-   "map": "https://mdc.mo.gov/media/area/map/200306",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200402",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12459": {
    "map": "https://portal.ct.gov/-/media/deep/wildlife/pdf_files/maps/maps_hunting_area/map9147.pdf",
@@ -7890,22 +7890,22 @@
    "web": "https://www.blm.gov/visit"
   },
   "US-12571": {
-   "map": "https://mdc.mo.gov/media/area/map/8305",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8306",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12579": {
-   "map": "https://mdc.mo.gov/media/area/map/8424",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8425",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12580": {
    "map": "https://mdc.mo.gov/media/area/map/7946",
@@ -7917,40 +7917,40 @@
    "map_read": "2026-11-09"
   },
   "US-12581": {
-   "map": "https://mdc.mo.gov/media/area/map/8405",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8406",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12582": {
-   "map": "https://mdc.mo.gov/media/area/map/9422",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9423",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12583": {
-   "map": "https://mdc.mo.gov/media/area/map/8006",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8007",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12584": {
-   "map": "https://mdc.mo.gov/media/area/map/8212",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8213",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12601": {
    "web": "https://www.fws.gov/locations/hackmatack-national-wildlife-refuge",
@@ -8010,40 +8010,40 @@
    "map_read": "2026-11-09"
   },
   "US-12665": {
-   "map": "https://mdc.mo.gov/media/area/map/9522",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9523",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12666": {
-   "map": "https://mdc.mo.gov/media/area/map/9112",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9113",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12667": {
-   "map": "https://mdc.mo.gov/media/area/map/9201",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9202",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12668": {
-   "map": "https://mdc.mo.gov/media/area/map/201501",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/4905",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12669": {
    "map": "https://mdc.mo.gov/media/area/map/7507",
@@ -8055,67 +8055,67 @@
    "map_read": "2026-11-09"
   },
   "US-12670": {
-   "map": "https://mdc.mo.gov/media/area/map/6508",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6511",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12671": {
-   "map": "https://mdc.mo.gov/media/area/map/7605",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7607",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12672": {
-   "map": "https://mdc.mo.gov/media/area/map/9325",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9326",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12673": {
-   "map": "https://mdc.mo.gov/media/area/map/200514",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200515",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12674": {
-   "map": "https://mdc.mo.gov/media/area/map/8211",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8212",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12675": {
-   "map": "https://mdc.mo.gov/media/area/map/8113",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8114",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12676": {
-   "map": "https://mdc.mo.gov/media/area/map/6920",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7003",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12681": {
    "agency": "California Department of Fish and Wildlife",
@@ -8150,13 +8150,13 @@
    "map_read": "2026-11-09"
   },
   "US-12779": {
-   "map": "https://mdc.mo.gov/media/area/map/8509",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8510",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-12834": {
    "map": "https://www.blm.gov/sites/default/files/docs/2026-04/orwa-park-creek-map.pdf",
@@ -8246,13 +8246,13 @@
    "map_read": "2026-11-09"
   },
   "US-12975": {
-   "map": "https://mdc.mo.gov/media/area/map/7301",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7302",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1298": {
    "map": "https://www.dcr.virginia.gov/state-parks/document/fc-campground-map.pdf",
@@ -8501,13 +8501,13 @@
    "map_read": "2026-11-09"
   },
   "US-13160": {
-   "map": "https://mdc.mo.gov/media/area/map/202006",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/201303",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-1318": {
    "map": "https://www.dcr.virginia.gov/state-parks/document/sk-camping-map.pdf",
@@ -9597,13 +9597,13 @@
    "map_read": "2026-11-09"
   },
   "US-2019": {
-   "map": "https://parks.ny.gov/documents/parks/BrookhavenStateParkBrookhavenHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/BrookhavenStateParkBrookhavenHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Brookhaven Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2020": {
    "map": "https://parks.ny.gov/sites/default/files/BuckhornIslandWestRiverShorelineTrailWaterfowlHuntingAccessInformation.pdf",
@@ -9669,31 +9669,31 @@
    "map_read": "2026-11-09"
   },
   "US-2056": {
-   "map": "https://parks.ny.gov/documents/parks/FranklinDRooseveltPicnicAreaandShelterGuide.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/FranklinDRooseveltPicnicAreaandShelterGuide.pdf",
    "map_by": "bot: New York State Parks park page (\"Picnic Map & Shelter Guide\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2065": {
-   "map": "https://parks.ny.gov/sites/default/files/2026-06/OPRHP_Dunham%20Dam_Brochure_lowres%20%282%29_0.pdf",
-   "map_by": "bot: New York State Parks park page (\"here\")",
+   "map": "https://parks.ny.gov/sites/default/files/2026-09/Grafton_Hunting_Map.pdf",
+   "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2069": {
-   "map": "https://parks.ny.gov/documents/parks/HarrimanSebagoHydrillaTreatmentBrochure.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/HarrimanSebagoHydrillaTreatmentBrochure.pdf",
    "map_by": "bot: New York State Parks park page (\"project brochure\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2072": {
    "map": "https://parks.ny.gov/documents/parks/HempsteadLakeTrailMap.pdf",
@@ -9732,13 +9732,13 @@
    "map_read": "2026-11-09"
   },
   "US-2085": {
-   "map": "https://parks.ny.gov/documents/parks/ThacherThacherStateParkHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/ThacherThacherStateParkHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2087": {
    "map": "https://parks.ny.gov/sites/default/files/2026-09/JosephDavis_HuntingTabloid.pdf",
@@ -9759,13 +9759,13 @@
    "map_read": "2026-11-09"
   },
   "US-2094": {
-   "map": "https://parks.ny.gov/documents/parks/LakeTaghkanic2023CampingandCabinBrochure.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/LakeTaghkanic2023CampingandCabinBrochure.pdf",
    "map_by": "bot: New York State Parks park page (\"Camping and Cabins Information & Rates brochure\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2096": {
    "map": "https://parks.ny.gov/sites/default/files/2026-02/2026%20Letchworth%20Camping%20Brochure.pdf",
@@ -9813,31 +9813,31 @@
    "map_read": "2026-11-09"
   },
   "US-2118": {
-   "map": "https://parks.ny.gov/documents/parks/LongPointTIWaterfowlBlindMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/LongPointTIWaterfowlBlindMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Waterfowl Blind Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2122": {
-   "map": "https://parks.ny.gov/documents/parks/PixleyFallsHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/PixleyFallsHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2127": {
-   "map": "https://parks.ny.gov/documents/parks/RobertHTremanRobertTremanHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/RobertHTremanRobertTremanHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2133": {
    "map": "https://parks.ny.gov/system/files/file-visibility/2026-11/Sampson_Hunting_Map.pdf",
@@ -9885,13 +9885,13 @@
    "map_read": "2026-11-09"
   },
   "US-2146": {
-   "map": "https://parks.ny.gov/documents/parks/StormKingHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/StormKingHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2148": {
    "map": "https://parks.ny.gov/sites/default/files/2026-10/Taconic_Hunting_Map.pdf",
@@ -9903,13 +9903,13 @@
    "map_read": "2026-11-09"
   },
   "US-2154": {
-   "map": "https://parks.ny.gov/documents/parks/VeronaBeachHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/VeronaBeachHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2157": {
    "map": "https://staffportal.parks.ny.gov/parks/wellesleyisland/maps.aspx",
@@ -9940,13 +9940,13 @@
    "map_read": "2026-11-09"
   },
   "US-2161": {
-   "map": "https://parks.ny.gov/documents/parks/WildwoodWildwoodHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/WildwoodWildwoodHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Wildwood Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2162": {
    "map": "https://parks.ny.gov/sites/default/files/2026-09/WilsonTuscarora_HuntingTabloid.pdf",
@@ -9958,13 +9958,13 @@
    "map_read": "2026-11-09"
   },
   "US-2163": {
-   "map": "https://parks.ny.gov/sites/default/files/2025-10/WonderLakeHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/WonderLakeHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2165": {
    "map": "https://gastateparks.org/sites/default/files/parks/pdf/trailmaps/AHStephens_TrailMap.pdf",
@@ -10236,13 +10236,13 @@
    "map_refind": "2026-11-09"
   },
   "US-2198": {
-   "map": "https://gastateparks.org/sites/default/files/parks/pdf/trailmaps/parkmaps/SkidawayIsland_ParkMap.pdf",
+   "map": "https://gastateparks.org/sites/default/files/parks/pdf/trailmaps/parkmaps/skidaway_island_state_park_map_59.jpg",
    "map_by": "bot: Georgia State Parks park page (\"Park Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-2199": {
    "map": "https://gastateparks.org/sites/default/files/parks/pdf/trailmaps/SmithgallWoods_TrailMap.pdf",
@@ -12654,6 +12654,11 @@
    },
    "map_read": "2026-11-09"
   },
+  "US-3494": {
+   "map": "https://tpwd.texas.gov/publications/pwdpubs/media/park_maps/pwd_mp_p4505_0181g.pdf",
+   "map_by": "bot: Texas Parks and Wildlife park page (\"Park Map | PDF\")",
+   "map_read": "2026-12-09"
+  },
   "US-3501": {
    "map": "https://tpwd.texas.gov/publications/pwdpubs/media/park_maps/pwd_mp_p4501_0152aa.pdf",
    "map_by": "bot: Texas Parks and Wildlife park page (\"Big Bend Ranch Complex Map\")",
@@ -12684,13 +12689,13 @@
    "map_what": "PDF trails map (official Texas Parks & Wildlife)"
   },
   "US-3521": {
-   "map": "https://mdc.mo.gov/media/area/map/8739",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8740",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-3522": {
    "map": "https://www.parks.ca.gov/pages/542/files/NewBrightonSB_CampMap2019.pdf",
@@ -13179,13 +13184,13 @@
    "map_what": "Official Florida State Parks page with Park Map download"
   },
   "US-3674": {
-   "map": "https://mdc.mo.gov/media/area/map/8144",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8145",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-3675": {
    "map": "https://www.nps.gov/chic/planyourvisit/maps.htm",
@@ -14046,13 +14051,13 @@
    "map_what": "map page (USFS Maps & Guides)"
   },
   "US-4520": {
-   "map": "https://parks.ny.gov/documents/parks/HallockStateParkPreserveTrailMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/HallockStateParkPreserveTrailMap.pdf",
    "map_by": "bot: New York State Parks park page (\"park map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-4522": {
    "map": "https://www.fs.usda.gov/scnfs/maps-pubs",
@@ -14438,16 +14443,25 @@
    }
   },
   "US-4838": {
-   "map": "https://mdc.mo.gov/media/area/map/8109",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8110",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-4839": {
-   "map": "https://mdc.mo.gov/media/area/map/6821",
+   "map": "https://mdc.mo.gov/media/area/map/6823",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-4840": {
+   "map": "https://mdc.mo.gov/media/area/map/5805",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
@@ -14455,32 +14469,23 @@
    },
    "map_read": "2026-11-09"
   },
-  "US-4840": {
-   "map": "https://mdc.mo.gov/media/area/map/5805",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
   "US-4842": {
-   "map": "https://mdc.mo.gov/media/area/map/8915",
+   "map": "https://mdc.mo.gov/media/area/map/8916",
    "map_by": "bot: MDC Lands (forest, state GIS table) (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-4843": {
-   "map": "https://mdc.mo.gov/media/area/map/8130",
+   "map": "https://mdc.mo.gov/media/area/map/8131",
    "map_by": "bot: MDC Lands (forest, state GIS table) (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-4858": {
    "map": "https://www.ncagr.gov/divisions/nc-forest-service/NCFS%20-%20Mountain%20Island%20Trail%20Map.pdf/open",
@@ -14783,22 +14788,22 @@
    "map_read": "2026-11-09"
   },
   "US-5636": {
-   "map": "https://mdc.mo.gov/media/area/map/6501",
+   "map": "https://mdc.mo.gov/media/area/map/6503",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5637": {
-   "map": "https://mdc.mo.gov/media/area/map/9011",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9012",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5640": {
    "map": "https://www.nps.gov/lewi/planyourvisit/maps.htm",
@@ -14839,44 +14844,44 @@
    "web": "https://dec.ny.gov/places/balsam-lake-mountain-wild-forest"
   },
   "US-5696": {
-   "map": "https://mdc.mo.gov/media/area/map/9512",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9513",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5697": {
-   "map": "https://mdc.mo.gov/media/area/map/6116",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6117",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5698": {
-   "map": "https://mdc.mo.gov/media/area/map/6512",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6514",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5700": {
-   "map": "https://mdc.mo.gov/media/area/map/8010",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8012",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5701": {
    "map": "https://mdc.mo.gov/media/area/map/4601",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -14884,17 +14889,17 @@
    "map_read": "2026-11-09"
   },
   "US-5702": {
-   "map": "https://mdc.mo.gov/media/area/map/200001",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/202306",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5703": {
    "map": "https://mdc.mo.gov/media/area/map/5302",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -14902,17 +14907,17 @@
    "map_read": "2026-11-09"
   },
   "US-5704": {
-   "map": "https://mdc.mo.gov/media/area/map/6201",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6202",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5705": {
    "map": "https://mdc.mo.gov/media/area/map/4702",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -14921,15 +14926,6 @@
   },
   "US-5706": {
    "map": "https://mdc.mo.gov/media/area/map/5904",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-5707": {
-   "map": "https://mdc.mo.gov/media/area/map/8930",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
@@ -14937,9 +14933,18 @@
    },
    "map_read": "2026-11-09"
   },
+  "US-5707": {
+   "map": "https://mdc.mo.gov/media/area/map/8931",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
   "US-5708": {
    "map": "https://mdc.mo.gov/media/area/map/5604",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -14947,17 +14952,17 @@
    "map_read": "2026-11-09"
   },
   "US-5710": {
-   "map": "https://mdc.mo.gov/media/area/map/7929",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7930",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-5711": {
    "map": "https://mdc.mo.gov/media/area/map/6101",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15288,13 +15293,13 @@
    "map_read": "2026-11-09"
   },
   "US-6469": {
-   "map": "https://mdc.mo.gov/media/area/map/9723",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9724",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6470": {
    "map": "https://mdc.mo.gov/sites/default/files/2022-12/7812map_0.pdf",
@@ -15306,13 +15311,13 @@
    "map_what": "PDF map"
   },
   "US-6471": {
-   "map": "https://mdc.mo.gov/media/area/map/8234",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8235",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6472": {
    "map": "https://mdc.mo.gov/media/area/map/9706",
@@ -15324,71 +15329,71 @@
    "map_read": "2026-11-09"
   },
   "US-6474": {
-   "map": "https://mdc.mo.gov/media/area/map/9428",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9501",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6475": {
-   "map": "https://mdc.mo.gov/media/area/map/9608",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9610",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6476": {
-   "map": "https://mdc.mo.gov/media/area/map/7945",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7946",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6477": {
-   "map": "https://mdc.mo.gov/media/area/map/8310",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8311",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6478": {
-   "map": "https://mdc.mo.gov/discover-nature/places/maple-leaf-lake-conservation-area",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Sum_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8927",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6479": {
-   "map": "https://mdc.mo.gov/media/area/map/8314",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8315",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6481": {
-   "map": "https://mdc.mo.gov/media/area/map/8206",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8208",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6482": {
    "map": "https://mdc.mo.gov/media/area/map/5701",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15396,31 +15401,31 @@
    "map_read": "2026-11-09"
   },
   "US-6483": {
-   "map": "https://mdc.mo.gov/media/area/map/8428",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8430",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6484": {
-   "map": "https://mdc.mo.gov/media/area/map/8304",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8305",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6485": {
-   "map": "https://mdc.mo.gov/media/area/map/8025",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8026",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6486": {
    "map": "https://mdc.mo.gov/media/area/map/7824",
@@ -15432,13 +15437,13 @@
    "map_read": "2026-11-09"
   },
   "US-6487": {
-   "map": "https://mdc.mo.gov/media/area/map/8612",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8613",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6488": {
    "map": "https://mdc.mo.gov/media/area/map/5001",
@@ -15450,17 +15455,17 @@
    "map_read": "2026-11-09"
   },
   "US-6489": {
-   "map": "https://mdc.mo.gov/media/area/map/7808",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7809",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6490": {
    "map": "https://mdc.mo.gov/media/area/map/4603",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15469,7 +15474,7 @@
   },
   "US-6491": {
    "map": "https://mdc.mo.gov/media/area/map/5203",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15477,44 +15482,44 @@
    "map_read": "2026-11-09"
   },
   "US-6492": {
-   "map": "https://mdc.mo.gov/media/area/map/7404",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7408",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6493": {
-   "map": "https://mdc.mo.gov/media/area/map/7903",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7904",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6494": {
-   "map": "https://mdc.mo.gov/media/area/map/9736",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9801",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6495": {
-   "map": "https://mdc.mo.gov/media/area/map/7110",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7111",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6496": {
    "map": "https://mdc.mo.gov/media/area/map/5004",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15522,26 +15527,26 @@
    "map_read": "2026-11-09"
   },
   "US-6497": {
-   "map": "https://mdc.mo.gov/media/area/map/7943",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7944",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6498": {
-   "map": "https://mdc.mo.gov/media/area/map/9515",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9516",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6499": {
    "map": "https://mdc.mo.gov/media/area/map/5702",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15549,247 +15554,247 @@
    "map_read": "2026-11-09"
   },
   "US-6500": {
-   "map": "https://mdc.mo.gov/media/area/map/6202",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6203",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6501": {
-   "map": "https://mdc.mo.gov/media/area/map/6203",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6207",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6502": {
-   "map": "https://mdc.mo.gov/media/area/map/7842",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7843",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6503": {
-   "map": "https://mdc.mo.gov/media/area/map/8508",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8509",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6504": {
-   "map": "https://mdc.mo.gov/media/area/map/8210",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8211",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6506": {
-   "map": "https://mdc.mo.gov/media/area/map/7601",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7602",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6507": {
-   "map": "https://mdc.mo.gov/media/area/map/7944",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7945",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6508": {
-   "map": "https://mdc.mo.gov/media/area/map/8233",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8234",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6509": {
-   "map": "https://mdc.mo.gov/media/area/map/8145",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8147",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6510": {
-   "map": "https://mdc.mo.gov/media/area/map/8517",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8518",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6511": {
-   "map": "https://mdc.mo.gov/media/area/map/7912",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7914",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6512": {
-   "map": "https://mdc.mo.gov/media/area/map/8235",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8236",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6513": {
-   "map": "https://mdc.mo.gov/media/area/map/7935",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7936",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6514": {
-   "map": "https://mdc.mo.gov/media/area/map/6315",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6316",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6515": {
-   "map": "https://mdc.mo.gov/media/area/map/8142",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8143",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6516": {
-   "map": "https://mdc.mo.gov/media/area/map/8101",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8103",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6517": {
-   "map": "https://mdc.mo.gov/media/area/map/9710",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9713",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6518": {
-   "map": "https://mdc.mo.gov/media/area/map/8103",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8105",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6519": {
-   "map": "https://mdc.mo.gov/media/area/map/6404",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6405",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6520": {
-   "map": "https://mdc.mo.gov/media/area/map/7938",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7940",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6521": {
-   "map": "https://mdc.mo.gov/media/area/map/9016",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9018",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6523": {
-   "map": "https://mdc.mo.gov/media/area/map/6415",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6419",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6524": {
-   "map": "https://mdc.mo.gov/media/area/map/8931",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8932",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6525": {
-   "map": "https://mdc.mo.gov/media/area/map/8733",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8734",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6526": {
-   "map": "https://mdc.mo.gov/media/area/map/6214",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6215",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6527": {
-   "map": "https://mdc.mo.gov/media/area/map/6504",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6505",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6528": {
-   "map": "https://mdc.mo.gov/media/area/map/8024",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8025",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-6529": {
    "map": "https://mdc.mo.gov/media/area/map/200207",
@@ -15802,7 +15807,7 @@
   },
   "US-6530": {
    "map": "https://mdc.mo.gov/media/area/map/5801",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -15811,7 +15816,7 @@
   },
   "US-6531": {
    "map": "https://mdc.mo.gov/media/area/map/5703",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
@@ -17231,31 +17236,31 @@
    }
   },
   "US-7496": {
-   "map": "https://mdc.mo.gov/media/area/map/8004",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8006",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7497": {
-   "map": "https://mdc.mo.gov/media/area/map/9601",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9602",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7498": {
-   "map": "https://mdc.mo.gov/media/area/map/6507",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/201704",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7499": {
    "map": "https://www.nps.gov/ddem/planyourvisit/maps.htm",
@@ -17266,31 +17271,31 @@
    }
   },
   "US-7500": {
-   "map": "https://mdc.mo.gov/media/area/map/7915",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7916",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7501": {
-   "map": "https://mdc.mo.gov/media/area/map/8925",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8926",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7503": {
-   "map": "https://mdc.mo.gov/media/area/map/7823",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7824",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7504": {
    "map": "https://www.state.nj.us/dep/fgw/pdf/wmamaps/assunpink.pdf",
@@ -17330,40 +17335,40 @@
    "web": "https://riparks.ri.gov/parks/pulaski-state-park"
   },
   "US-7512": {
-   "map": "https://mdc.mo.gov/media/area/map/8620",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8622",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7513": {
-   "map": "https://mdc.mo.gov/media/area/map/6112",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6113",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7514": {
-   "map": "https://mdc.mo.gov/media/area/map/6408",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6409",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7517": {
-   "map": "https://mdc.mo.gov/media/area/map/8515",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8516",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7518": {
    "web": "https://rigov.sharepoint.com/sites/DEM-NR-PD-Team/Shared%20Documents/LandAcquisition/Legal_Records/7141%20Kimball%20Refuge%20Survey.pdf",
@@ -17379,13 +17384,13 @@
    "map_read": "2026-11-09"
   },
   "US-7521": {
-   "map": "https://mdc.mo.gov/media/area/map/7403",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7404",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7530": {
    "map": "https://portal.ct.gov/-/media/deep/wildlife/pdf_files/maps/maps_hunting_area/map9148.pdf",
@@ -17495,22 +17500,22 @@
    }
   },
   "US-7586": {
-   "map": "https://mdc.mo.gov/media/area/map/8616",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6812",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7604": {
-   "map": "https://mdc.mo.gov/media/area/map/6307",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6308",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7610": {
    "map": "http://www.lrn.usace.army.mil/Locations/Lakes/OldHickoryLake/Maps.aspx",
@@ -17530,34 +17535,70 @@
    "map_read": "2026-11-09"
   },
   "US-7657": {
-   "map": "https://mdc.mo.gov/media/area/map/7803",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7804",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7658": {
-   "map": "https://mdc.mo.gov/media/area/map/8406",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8407",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7659": {
-   "map": "https://mdc.mo.gov/media/area/map/6314",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6315",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7660": {
-   "map": "https://mdc.mo.gov/media/area/map/6510",
+   "map": "https://mdc.mo.gov/media/area/map/202304",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-7661": {
+   "map": "https://mdc.mo.gov/media/area/map/9005",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-7662": {
+   "map": "https://mdc.mo.gov/media/area/map/9402",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-7663": {
+   "map": "https://mdc.mo.gov/media/area/map/6314",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-7664": {
+   "map": "https://mdc.mo.gov/media/area/map/4604",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
@@ -17565,176 +17606,140 @@
    },
    "map_read": "2026-11-09"
   },
-  "US-7661": {
-   "map": "https://mdc.mo.gov/media/area/map/9003",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-7662": {
-   "map": "https://mdc.mo.gov/media/area/map/9401",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-7663": {
-   "map": "https://mdc.mo.gov/media/area/map/6311",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-7664": {
-   "map": "https://mdc.mo.gov/media/area/map/4604",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
   "US-7665": {
-   "map": "https://mdc.mo.gov/media/area/map/7011",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7012",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7666": {
-   "map": "https://mdc.mo.gov/media/area/map/8229",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8233",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7667": {
-   "map": "https://mdc.mo.gov/media/area/map/6125",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6127",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7668": {
-   "map": "https://mdc.mo.gov/media/area/map/8030",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8031",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7669": {
-   "map": "https://mdc.mo.gov/media/area/map/8333",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8401",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7670": {
-   "map": "https://mdc.mo.gov/media/area/map/8430",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8433",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7671": {
-   "map": "https://mdc.mo.gov/media/area/map/7916",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7917",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7672": {
-   "map": "https://mdc.mo.gov/media/area/map/9626",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9627",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7673": {
-   "map": "https://mdc.mo.gov/media/area/map/9726",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9727",
+   "map_by": "bot: Missouri Department of Conservation (conservation area bound (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7674": {
-   "map": "https://mdc.mo.gov/discover-nature/places/maple-woods-natural-area",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Sum_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7910",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7675": {
-   "map": "https://mdc.mo.gov/media/area/map/9012",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9015",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7676": {
-   "map": "https://mdc.mo.gov/media/area/map/9618",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9619",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7677": {
-   "map": "https://mdc.mo.gov/media/area/map/6304",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6305",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7678": {
-   "map": "https://mdc.mo.gov/media/area/map/9228",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9229",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7679": {
-   "map": "https://mdc.mo.gov/media/area/map/9735",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9736",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7680": {
    "map": "https://mdc.mo.gov/media/area/map/6131",
@@ -17746,13 +17751,13 @@
    "map_read": "2026-11-09"
   },
   "US-7681": {
-   "map": "https://mdc.mo.gov/media/area/map/6607",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6609",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7714": {
    "agency": "Rhode Island Department of Environmental Management, Division of Fish and Wildlife",
@@ -17839,13 +17844,13 @@
    }
   },
   "US-7837": {
-   "map": "https://mdc.mo.gov/media/area/map/6124",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6125",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7839": {
    "map": "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/inpc/publishingimages/topographic-maps/santa-fe.jpg",
@@ -17856,22 +17861,22 @@
    "map_what": "map image (topographic)"
   },
   "US-7840": {
-   "map": "https://mdc.mo.gov/media/area/map/7926",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7928",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7846": {
-   "map": "https://mdc.mo.gov/media/area/map/6903",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6904",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7850": {
    "map": "https://ohiodnr.gov/static/documents/wildlife/wildlife-area-maps/caesarcreek.pdf",
@@ -17883,13 +17888,13 @@
    "map_what": "Official Ohio DNR Caesar Creek Lake Wildlife Area map PDF"
   },
   "US-7851": {
-   "map": "https://mdc.mo.gov/media/area/map/7902",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7903",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7858": {
    "map": "https://gastateparks.org/sites/default/files/parks/pdf/trailmaps/parkmaps/dames-ferry-sitemap.jpg",
@@ -17901,22 +17906,22 @@
    "map_read": "2026-11-09"
   },
   "US-7863": {
-   "map": "https://mdc.mo.gov/media/area/map/7936",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7937",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7864": {
-   "map": "https://mdc.mo.gov/media/area/map/7832",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7833",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7865": {
    "web": "https://riparks.ri.gov/beaches/east-beach",
@@ -17924,13 +17929,13 @@
    "web_read": "2026-11-23"
   },
   "US-7868": {
-   "map": "https://mdc.mo.gov/media/area/map/9631",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9632",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7870": {
    "web": "https://www.nhstateparks.org/find-parks-trails/daniel-webster-birthplace",
@@ -17938,22 +17943,22 @@
    "web_read": "2026-11-23"
   },
   "US-7873": {
-   "map": "https://mdc.mo.gov/media/area/map/9238",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9239",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7875": {
-   "map": "https://mdc.mo.gov/media/area/map/201301",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/201302",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-7882": {
    "map": "https://www.exploregeorgia.org/sites/default/files/listing_documents/Doerun-PP-Bog-wma-map.pdf",
@@ -18507,76 +18512,76 @@
    }
   },
   "US-8229": {
-   "map": "https://mdc.mo.gov/media/area/map/6301",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6302",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8230": {
-   "map": "https://mdc.mo.gov/media/area/map/200222",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200224",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8231": {
-   "map": "https://mdc.mo.gov/media/area/map/9615",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9616",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8232": {
-   "map": "https://mdc.mo.gov/media/area/map/9911",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9912",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8233": {
-   "map": "https://mdc.mo.gov/media/area/map/200103",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200104",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8234": {
-   "map": "https://mdc.mo.gov/media/area/map/8928",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8929",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8235": {
-   "map": "https://mdc.mo.gov/media/area/map/200512",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200514",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8237": {
-   "map": "https://mdc.mo.gov/media/area/map/200108",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200109",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8238": {
    "map": "https://mdc.mo.gov/media/area/map/9702",
@@ -18588,112 +18593,112 @@
    "map_read": "2026-11-09"
   },
   "US-8239": {
-   "map": "https://mdc.mo.gov/media/area/map/200013",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7006",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8240": {
-   "map": "https://mdc.mo.gov/media/area/map/6805",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6807",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8241": {
-   "map": "https://mdc.mo.gov/media/area/map/9240",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9241",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8243": {
-   "map": "https://mdc.mo.gov/media/area/map/8331",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8332",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8245": {
-   "map": "https://mdc.mo.gov/media/area/map/8919",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8920",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8246": {
-   "map": "https://mdc.mo.gov/media/area/map/8801",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8802",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8247": {
-   "map": "https://mdc.mo.gov/media/area/map/8513",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8514",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8248": {
-   "map": "https://mdc.mo.gov/media/area/map/6519",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6520",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8249": {
-   "map": "https://mdc.mo.gov/media/area/map/8614",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8617",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8251": {
-   "map": "https://mdc.mo.gov/media/area/map/6127",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6128",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8252": {
-   "map": "https://mdc.mo.gov/media/area/map/7602",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7604",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8253": {
-   "map": "https://mdc.mo.gov/media/area/map/8329",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8330",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8255": {
    "map": "https://mdc.mo.gov/media/area/map/9106",
@@ -18705,211 +18710,211 @@
    "map_read": "2026-11-09"
   },
   "US-8256": {
-   "map": "https://mdc.mo.gov/media/area/map/7805",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7806",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8257": {
-   "map": "https://mdc.mo.gov/media/area/map/6130",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6131",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8258": {
-   "map": "https://mdc.mo.gov/media/area/map/9131",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9132",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8259": {
-   "map": "https://mdc.mo.gov/media/area/map/9630",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9122",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8260": {
-   "map": "https://mdc.mo.gov/media/area/map/6710",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6711",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8261": {
-   "map": "https://mdc.mo.gov/media/area/map/8826",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8827",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8262": {
-   "map": "https://mdc.mo.gov/media/area/map/8114",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8115",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8264": {
-   "map": "https://mdc.mo.gov/media/area/map/8425",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8426",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8265": {
-   "map": "https://mdc.mo.gov/media/area/map/7910",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7912",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8266": {
-   "map": "https://mdc.mo.gov/media/area/map/8802",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8804",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8268": {
-   "map": "https://mdc.mo.gov/media/area/map/200010",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/200011",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8274": {
-   "map": "https://mdc.mo.gov/media/area/map/8617",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8618",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8275": {
-   "map": "https://mdc.mo.gov/media/area/map/8839",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8840",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8276": {
-   "map": "https://mdc.mo.gov/media/area/map/8131",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8132",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8277": {
-   "map": "https://mdc.mo.gov/media/area/map/9101",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9103",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8278": {
-   "map": "https://mdc.mo.gov/media/area/map/6531",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6532",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8279": {
-   "map": "https://mdc.mo.gov/media/area/map/9632",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9701",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8280": {
-   "map": "https://mdc.mo.gov/media/area/map/8315",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8316",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8281": {
-   "map": "https://mdc.mo.gov/media/area/map/7727",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7728",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8282": {
-   "map": "https://mdc.mo.gov/media/area/map/8850",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8852",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8284": {
-   "map": "https://mdc.mo.gov/media/area/map/8043",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8101",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8285": {
-   "map": "https://mdc.mo.gov/media/area/map/9326",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9327",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8286": {
-   "map": "https://mdc.mo.gov/media/area/map/8237",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8238",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8295": {
    "map": "https://www.nps.gov/grsa/planyourvisit/maps.htm",
@@ -18929,58 +18934,58 @@
    "web": "https://www.blm.gov/programs/national-conservation-lands/california/alabama-hills-national-scenic-area"
   },
   "US-8301": {
-   "map": "https://mdc.mo.gov/media/area/map/8618",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-8302": {
-   "map": "https://mdc.mo.gov/media/area/map/8416",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
-   "map_check": {
-    "date": "2026-11-09",
-    "map": "ok"
-   },
-   "map_read": "2026-11-09"
-  },
-  "US-8304": {
-   "map": "https://mdc.mo.gov/media/area/map/201120",
+   "map": "https://mdc.mo.gov/media/area/map/8620",
    "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
+  },
+  "US-8302": {
+   "map": "https://mdc.mo.gov/media/area/map/8417",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
+  },
+  "US-8304": {
+   "map": "https://mdc.mo.gov/media/area/map/201201",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
+   "map_check": {
+    "date": "2026-11-09",
+    "map": "ok"
+   },
+   "map_read": "2026-12-09"
   },
   "US-8308": {
-   "map": "https://mdc.mo.gov/media/area/map/9909",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9911",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8309": {
-   "map": "https://mdc.mo.gov/media/area/map/201917",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/9339",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8310": {
-   "map": "https://mdc.mo.gov/media/area/map/6407",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/6408",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8312": {
    "map": "https://www.blm.gov/documents/arizona/public-room/map/gila-box-riparian-national-conservation-area",
@@ -19001,13 +19006,13 @@
    "map_what": "NC State Trails map PDFs page (official)"
   },
   "US-8314": {
-   "map": "https://mdc.mo.gov/media/area/map/7809",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7812",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8315": {
    "map": "https://mdc.mo.gov/media/area/map/5405",
@@ -19067,49 +19072,49 @@
    "web": "https://www.mass.gov/locations/nashua-river-rail-trail"
   },
   "US-8502": {
-   "map": "https://mdc.mo.gov/media/area/map/8422",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8423",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8503": {
-   "map": "https://mdc.mo.gov/media/area/map/8932",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8933",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8504": {
-   "map": "https://mdc.mo.gov/media/area/map/7307",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/7308",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8505": {
-   "map": "https://mdc.mo.gov/media/area/map/8622",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8623",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8506": {
-   "map": "https://mdc.mo.gov/media/area/map/8510",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8511",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8507": {
    "map": "https://mdc.mo.gov/media/area/map/200608",
@@ -19121,40 +19126,40 @@
    "map_read": "2026-11-09"
   },
   "US-8508": {
-   "map": "https://mdc.mo.gov/media/area/map/8041",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8042",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8509": {
-   "map": "https://mdc.mo.gov/media/area/map/8927",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8928",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8510": {
-   "map": "https://mdc.mo.gov/media/area/map/8208",
-   "map_by": "bot: Missouri Dept. of Conservation lands (MSDIS) (Map_Link field)",
+   "map": "https://mdc.mo.gov/media/area/map/8209",
+   "map_by": "bot: Missouri Department of Conservation (gisblue.mdc.mo.gov) (la (Map_Link field)",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8623": {
-   "map": "https://parks.ny.gov/documents/parks/HarrietHollisterHuntingMap.pdf",
+   "map": "https://parks.ny.gov/sites/default/files/HarrietHollisterHuntingMap.pdf",
    "map_by": "bot: New York State Parks park page (\"Harriet Hollister Hunting Map\")",
    "map_check": {
     "date": "2026-11-09",
     "map": "ok"
    },
-   "map_read": "2026-11-09"
+   "map_read": "2026-12-09"
   },
   "US-8664": {
    "map": "https://www.blm.gov/sites/blm.gov/files/documents/files/spo_fishtraprecarea_brochure.pdf",
