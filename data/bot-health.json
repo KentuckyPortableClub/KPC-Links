@@ -1,23 +1,10 @@
 {
  "open": [
-  "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
-  "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-pages-sync.yml",
   "KPC-Data/kpc-storage.yml",
-  "KPC-Data/kpc-watchdog.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
-  "kpc-band-alerts.yml",
-  "kpc-boards.yml",
-  "kpc-bot-queue.yml",
-  "kpc-discord-relay.yml",
-  "kpc-fb-comments.yml",
-  "kpc-hunters.yml",
-  "kpc-park-alerts.yml",
-  "kpc-pota-discord.yml",
-  "kpc-watchdog.yml",
+  "kpc-hunters.json",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
@@ -368,7 +355,6 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
   "links:https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11",
   "out:missing:D:data/truth",
-  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-NV:US-13465,US-13477,US-13479",
@@ -378,7 +364,7 @@
   "site:jserr:finder.html:phone",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-08T10:46+00:00",
+ "checked": "2026-12-09T10:21+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3378,7 +3364,7 @@
    "b": 684
   },
   "D:data/leaders": {
-   "b": 557318
+   "b": 557391
   },
   "D:data/sota-land": {
    "b": 1697496
@@ -3408,7 +3394,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 169150
+   "b": 166421
   },
   "D:data/intake": {
    "b": 39695215,
