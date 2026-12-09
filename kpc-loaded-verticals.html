@@ -250,7 +250,9 @@ body.field .page-jump-nav{display:none!important}
   <p class="hint">Base-loaded (coil at the bottom): set the mast to 0. Center-loaded: put the coil height here.</p>
   <label for="lvDia">WHIP / MAST</label>
   <select id="lvDia"><option value="0.375" selected>Telescoping whip (~⅜" average)</option><option value="0.5">½" tubing</option><option value="1">1" tubing / thick mast</option><option value="0.08">Wire up a fiberglass pole</option></select>
-  <div class="row"><div><label for="lvForm">COIL FORM</label><select id="lvForm"><option value="1.315">1" PVC (1.32" OD)</option><option value="1.66">1¼" PVC (1.66" OD)</option><option value="1.9">1½" PVC (1.90" OD)</option><option value="2.375" selected>2" PVC (2.38" OD)</option><option value="3.5">3" PVC (3.50" OD)</option></select></div>
+  <div class="row"><div><label for="lvForm">COIL FORM</label><select id="lvForm"><option value="1.315">1" PVC (1.32" OD)</option><option value="1.66">1¼" PVC (1.66" OD)</option><option value="1.9">1½" PVC (1.90" OD)</option><option value="2.375" selected>2" PVC (2.38" OD)</option><option value="3.5">3" PVC (3.50" OD)</option>
+<option value="4.0" data-pitch="0.1575" data-exact="1" data-max="35">KPC simple coil (printed, 35 turns)</option>
+<option value="4.243" data-pitch="0.125" data-exact="1" data-max="34">KPC short coil v2 (printed, 34 turns)</option></select></div>
   <div><label for="lvWire">WIRE</label><select id="lvWire"><option value="0.0641">14 AWG</option><option value="0.0508" selected>16 AWG</option><option value="0.0403">18 AWG</option><option value="0.032">20 AWG</option></select></div></div>
   <div class="row"><div><label for="lvWind">WINDING</label><select id="lvWind"><option value="1.05">Close-wound (enameled)</option><option value="2" selected>Spaced one wire width</option></select></div>
   <div><label for="lvRad">RADIALS</label><select id="lvRad"><option value="35">2 on the ground</option><option value="25">4 on the ground</option><option value="18" selected>8 on the ground</option><option value="12">16 on the ground</option><option value="7">32 on the ground</option><option value="10">2 raised, tuned</option><option value="6">4 raised, tuned</option></select></div></div>
@@ -371,12 +373,16 @@ function calc(fMHz,o){
 }
 function opts(){
  var ftm=0.3048,wire=+$('lvWire').value,wind=+$('lvWind').value;
+ var fo=$('lvForm').selectedOptions[0],fixed=fo.getAttribute('data-pitch'),exact=fo.getAttribute('data-exact');
  return {h1:(+$('lvBelow').value||0)*ftm,h2:Math.max(0.3,(+$('lvAbove').value||17)*ftm),a:(+$('lvDia').value)*0.0254/2,
-  d:(+$('lvForm').value)+wire,p:wire*wind,wire:wire,wind:wind,rg:+$('lvRad').value};
+  d:exact?(+fo.value):(+fo.value)+wire,p:fixed?+fixed:wire*wind,wire:wire,wind:wind,rg:+$('lvRad').value,
+  kpc:exact?fo.text.replace(/ \(.*/,''):'',max:+fo.getAttribute('data-max')||0};
 }
 function fmt(x){return x>=10?x.toFixed(1):x.toFixed(2)}
 function draw(){
  var b=$('lvBand').value;$('lvCustomW').hidden=b!=='c';
+ var fx=$('lvForm').selectedOptions[0].getAttribute('data-pitch');
+ $('lvWind').disabled=!!fx;$('lvWind').title=fx?'The printed coil has its own groove, so the spacing is fixed.':'';
  var f=b==='c'?(+$('lvMHz').value||7.15):+b,o=opts(),c=calc(f,o),out;
  var hft=(o.h1+o.h2)/0.3048,qw=C/(f*1e6)/4/0.3048;
  if(c.over){
@@ -392,6 +398,12 @@ function draw(){
    ['ROUGH EFFICIENCY','<b>'+Math.round(c.eff*100)+'%</b> ('+(10*Math.log10(c.eff)).toFixed(1)+' dB)'],
    ['FEEDPOINT ≈',Math.round(c.R)+' Ω → best SWR about '+(Math.max(c.R,50)/Math.min(c.R,50)).toFixed(1)+':1 without a match']];
   out='<h3>'+Math.round(c.n)+' turns · '+fmt(c.LuH)+' µH</h3><p class="sub">'+f+' MHz · '+(o.h1>0?'center-loaded, coil '+(o.h1/0.3048).toFixed(1)+' ft up':'base-loaded')+'</p><table class="xd-t"><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</tbody></table>';
+  if(o.max){
+   var t=Math.round(c.n);
+   out+=t>o.max
+    ? '<div class="xd-warn">That is '+t+' turns, more than the '+o.max+' on the '+o.kpc+'. This band needs a longer whip, a top hat, or a bigger coil.</div>'
+    : '<div class="xd-ok">On the '+o.kpc+', clip the tap at <b>turn '+t+'</b> of '+o.max+', counting from the bottom. Try a turn or two either side and keep the lowest SWR.</div>';
+  }
   if(c.len>o.d*4)out+='<div class="xd-warn">That coil is long and skinny ('+c.len.toFixed(1)+'" on a '+(o.d).toFixed(2)+'" form). A bigger-diameter form will be more efficient and shorter.</div>';
   if(c.eff<0.15)out+='<div class="xd-warn">Very short for this band. It will still make contacts (great for CW and FT8), but a taller whip, a top hat, center loading or more radials will help a lot.</div>';
   out+='<p class="sub" style="margin:12px 0 0">Efficiency is a ballpark estimate (±30%). Real ground, nearby objects and coil construction all move it.</p>';
@@ -401,9 +413,9 @@ function draw(){
  var rows='',maxn=0,list=BANDS.map(function(bd){var x=calc(bd[1],o);if(!x.over)maxn=Math.max(maxn,x.n);return [bd,x]});
  list.forEach(function(it){var bd=it[0],x=it[1];
   rows+=x.over?'<tr><td>'+bd[0]+'</td><td colspan="4">No coil · whip ~'+(C/(bd[1]*1e6)/4/0.3048*0.95).toFixed(1)+' ft</td></tr>':
-  '<tr><td>'+bd[0]+'</td><td>'+fmt(x.LuH)+' µH</td><td><b>'+Math.max(1,Math.round(x.n))+'</b></td><td>'+x.len.toFixed(1)+'"</td><td>'+Math.round(x.eff*100)+'%</td></tr>';});
+  '<tr><td>'+bd[0]+'</td><td>'+fmt(x.LuH)+' µH</td><td><b>'+Math.max(1,Math.round(x.n))+'</b>'+(o.max&&Math.round(x.n)>o.max?' (too many)':'')+'</td><td>'+x.len.toFixed(1)+'"</td><td>'+Math.round(x.eff*100)+'%</td></tr>';});
  $('lvTaps').innerHTML=rows;
- $('lvTapSub').textContent='Turns counted from the bottom of the coil. Wind about '+Math.ceil(maxn+3)+' turns total to cover every band listed.';
+ $('lvTapSub').textContent=o.max?'Turns counted from the bottom of the '+o.kpc+', which has '+o.max+'. A band marked too many needs a longer whip or a bigger coil.':'Turns counted from the bottom of the coil. Wind about '+Math.ceil(maxn+3)+' turns total to cover every band listed.';
 }
 ['lvBand','lvMHz','lvAbove','lvBelow','lvDia','lvForm','lvWire','lvWind','lvRad'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
 draw();
