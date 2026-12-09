@@ -14,8 +14,8 @@ The sure test (= the sure rule, the same as kpc_problem_solver.py / the Nov 9 tr
   - not an overlay (Natura 2000 / Ramsar / UNESCO / Emerald / SSSI ...) unless the park's own name says so;
   - no person said otherwise (overrides 'no', 'none', blocked_ids) and the park has no saved id already (else REJECTED: nothing to add).
 Outlines: the saved copy first (RESEARCH_CACHE, default cache/research/<host-layer>.json), then an ALLOWED live read with the store
-engine's manners (kpc_inbox_manners.py, KPC owner 2026-11-14): robots.txt once per host per run (400-499 except 429 = no restrictions;
-429 / 5xx / no answer = no reads from that host this run; 200 = obeyed, Crawl-delay over 30 s = host skipped this run), at least 2 s
+engine's manners (kpc_inbox_manners.py, KPC owner 2026-11-14): robots.txt once per host per run (any 400-499, 429 too, = no restrictions;
+5xx / no answer = no reads from that host this run; 200 = obeyed, Crawl-delay over 30 s = host skipped this run), at least 2 s
 between requests to one host, at most 200 per host per hour and 1,500 per day (counts kept in <cache>/_fetch-counts.json across runs;
 past a cap the park stays on the retry list). Hosts on KPC_SAVED_ONLY_HOSTS are never read live (the sure rule); honest User-Agent.
 Every live read is saved to the cache (saved outlines first next time).

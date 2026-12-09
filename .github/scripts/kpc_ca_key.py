@@ -75,8 +75,8 @@ def cload():
 def notice(t, m): print('::notice title=%s::%s' % (t, str(m).replace('%', '%25').replace('\n', '%0A')), flush=True)
 
 
-# Nov 9 (Brandon t939u, 6:20 PM CST: "4 saved copies"): no live read from a host whose robots.txt answers 403; its layers come from the
-# saved copy (the 'a layer that did not answer keeps its saved records' path). Remove a host (kpc_master) only when its robots.txt allows us again.
+# Nov 9 (Brandon t939u, 6:20 PM CST: "4 saved copies"): saved-copy-only hosts get no live read; their layers come from the
+# saved copy (the 'a layer that did not answer keeps its saved records' path). A robots.txt answering 403 = no rules = allowed (RFC 9309). Remove a host (kpc_master) only when its robots.txt allows us again.
 # One set of host rules (owner rule, 2026-11-10): kpc_master.live_ok over kpc_net_guard. Its saved-copy list starts as
 # services.arcgis.com,services1.arcgis.com,apps.fs.usda.gov; KPC_SAVED_ONLY_HOSTS only adds hosts. No copy of the rules here.
 SAVED_ONLY_HOSTS = None   # the list is kpc_master.SAVED_ONLY_HOSTS

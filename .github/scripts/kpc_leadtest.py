@@ -17,7 +17,7 @@ LAST = {}
 STOPPED = {}   # host -> why it was left for this run (R-NET1: a data request answered 401 / 403 / 429)
 # Nov 11 2026 (host rules, review package A): every request of the discovery bot goes through polite_open(): the host rules first
 # (kpc_net_guard: services*.arcgis.com and the never-contact hosts get no request of any kind, robots.txt included), then robots.txt
-# of that host (club rule R-NET1: any 4xx but 429 = no rules; 429 / 5xx / no answer = not this run; a Disallow line = no; a data
+# of that host (RFC 9309, exact: any 4xx, 429 too, = no rules; 5xx / no answer = not this run; a Disallow line = no; a data
 # request answering 401 / 403 / 429 = that host is left for the run), then pacing: 60 s between requests on ArcGIS Online / Hub
 # portals (www.arcgis.com sharing search, *.maps.arcgis.com, hub.arcgis.com, *.opendata.arcgis.com), 2 s on every other host.
 import kpc_net_guard, urllib.robotparser  # noqa: E402,E401
@@ -44,7 +44,7 @@ def robots_ok(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(key + '/robots.txt', headers=UA), timeout=15) as r:
                 rp = urllib.robotparser.RobotFileParser(); rp.parse(r.read(512_000).decode('utf-8', 'replace').splitlines())
-        except urllib.error.HTTPError as e: rp = None if (400 <= e.code < 500 and e.code != 429) else False   # club rule R-NET1: a robots 4xx (403 too) = no rules; 429 / 5xx = not this run
+        except urllib.error.HTTPError as e: rp = None if 400 <= e.code < 500 else False   # RFC 9309, exact: a robots 4xx (403 and 429 too) = no rules; 5xx = not this run
         except Exception: rp = False  # noqa: BLE001
         ROBOTS[key] = rp
     rp = ROBOTS[key]

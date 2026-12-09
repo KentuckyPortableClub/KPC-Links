@@ -11,8 +11,8 @@ robots_hop_problem, Net.cap_problem / wait / spend; fetch-settings.json):
                                      host, every redirect hop too) with NO robots line, that is not a sign-in or bot-challenge page,
                                      is "no rules"; a page holding robots directives is parsed as a robots file; anything else
                                      (a sign-in page, another site, a password form, WWW-Authenticate) = no reads from that host this run;
-       400-499 except 429          = "unavailable" = no restrictions;
-       429, any 5xx, no answer     = no reads from that host this run (tried again next run; a Retry-After is kept for next run).
+       any 400-499 (429 too)       = "unavailable" = no restrictions (RFC 9309 2.3.1.3, exact);
+       any 5xx, no answer          = no reads from that host this run (tried again next run; a Retry-After is kept for next run).
      A robots.txt redirect is followed like the engine: at most 5 steps, https only, the same site (the same host, its www. twin
      or the same registered domain); each step passes the never-contact rules (kpc_net_guard), is paced, counted and capped.
   2. at least 2 s between two requests to one host (longer when Crawl-delay or Retry-After asks for more; Retry-After at most 300 s).
@@ -214,7 +214,6 @@ def robots_verdict(status, body, ua, headers=None, final_url='', first_url='', c
         if ROBOTS_ANY_RX.search(txt) and not rb.groups and re.search(r'\b(dis)?allow\s*:', txt, re.I):
             return 'unreadable', None, 'robots.txt holds rules that could not be parsed (no User-agent group): nothing read from this host this run'
         return 'parsed', rb, f'robots.txt read ({rb.group})'
-    if status == 429: return 'unreadable', None, 'robots.txt answered 429 (the server asks us to back off): nothing read from this host this run, tried next run'
     if 400 <= status < 500: return 'yes', None, f'robots.txt answered {status}: "unavailable" = no restrictions (RFC 9309 2.3.1.3)'
     return 'unreadable', None, f'robots.txt could not be read ({status or "no answer"}): nothing read from this host this run, tried next run'
 

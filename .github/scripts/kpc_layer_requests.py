@@ -7,7 +7,7 @@ stays OFF until the licence allows our use and robots.txt allows the path. This 
 
 Rules (each one a check):
   - 'on' only for a keeper or intake row with licence_ok true, a licence line, a terms address, and robots.txt read as allowed
-    with a date. robots.txt answering 403, unreadable or a parse error counts as no.
+    with a date. robots.txt answering 403 (or any 4xx) = no rules = allowed (RFC 9309); unreadable or a parse error counts as no.
   - a keeper or intake row never points at a saved-copies-only or never-contact host (kpc_net_guard: services*.arcgis.com,
     apps.fs.usda.gov, ncnhde.natureserve.org, and KPC_SAVED_ONLY_HOSTS), and never at WDPA / Protected Planet.
   - a hand row is links only (an official page, no fetch address); a fix row names the file already on the box.
@@ -72,7 +72,7 @@ def problems(doc):
             if not (r.get('licence_ok') is True and r.get('licence') and r.get('terms_url')):
                 out.append(f'{i}: on, but the licence is not read and allowed (licence, licence_ok, terms_url)')
             if rb.get('result') != ROBOTS_OK or not rb.get('date'):
-                out.append(f'{i}: on, but robots.txt is not read as allowed with a date (403, unreadable or a parse error = no)')
+                out.append(f'{i}: on, but robots.txt is not read as allowed with a date (unreadable or a parse error = no; a robots 4xx such as 403 = no rules = allowed)')
         if st in ('off', 'hold') and not r.get('why_off'):
             out.append(f'{i}: off with no one-line reason (why_off)')
         if t == 'hand':
@@ -120,7 +120,7 @@ def selftest():
     on = copy.deepcopy(base); on['rows'][0]['status'] = 'on'
     ok('on without robots read as allowed is refused', any('robots.txt' in p for p in problems(on)))
     on['rows'][0]['robots'] = {'result': '403', 'date': '2026-11-21'}
-    ok('robots.txt answering 403 counts as no', any('robots.txt' in p for p in problems(on)))
+    ok('a robots result that is not "allowed" is refused', any('robots.txt' in p for p in problems(on)))
     on['rows'][0]['robots'] = {'result': 'allowed', 'date': '2026-11-21'}
     ok('on with licence and robots allowed passes', problems(on) == [])
     nl = copy.deepcopy(on); nl['rows'][0]['licence_ok'] = False
