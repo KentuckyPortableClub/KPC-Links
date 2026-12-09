@@ -38,8 +38,20 @@ try:
     touch_ok, touch_note = not far, f', {len(far)} neither filed under nor touching Kentucky' if far else ', every spot filed under or touching Kentucky'
 except ImportError:
     touch_note = ', shapely not installed: patch check skipped'
-ok = ok and sha_ok and count_ok and touch_ok
-print(('PASS ' if ok else 'FAIL ') + f"Kentucky 2-fer extract: {len(ky)} spots, source {str(ex.get('source_sha256'))[:12]}{touch_note}")
+# the guard itself: a spot filed under US-KY, or with a point inside Kentucky, that was not kept is found; a kept or far one is not
+guard_ok, guard_note = True, ''
+try:
+    kx_line = kx.ky_line()
+    far = {'id': 'far', 'home': 'US-OH', 'areas': ['US-OH'], 'center': [41.5, -82.0], 'shape': []}
+    filed_lost = {'id': 'f', 'home': 'US-IL US-KY US-MO', 'areas': ['US-IL', 'US-KY', 'US-MO'], 'center': [38.0, -90.0], 'shape': []}
+    inside = {'id': 'in', 'home': 'US-TN', 'areas': ['US-TN'], 'center': [37.8, -85.0], 'shape': []}
+    guard_ok = kx.dropped([far, filed_lost, inside], set(), kx_line) == [1, 2] and kx.dropped([far, filed_lost, inside], {1, 2}, kx_line) == []
+    guard_note = ', the drop guard works' if guard_ok else ', the drop guard does NOT catch a dropped spot'
+except NameError:
+    guard_note = ', drop guard check skipped'
+ids_ok = len({s.get('id') for s in ky}) == len(ky)
+ok = ok and sha_ok and count_ok and touch_ok and guard_ok and ids_ok
+print(('PASS ' if ok else 'FAIL ') + f"Kentucky 2-fer extract: {len(ky)} spots, source {str(ex.get('source_sha256'))[:12]}{touch_note}{guard_note}{'' if ids_ok else ', DUPLICATE spot ids'}")
 js = (ROOT / 'kpc-overlap-finder.js').read_text()
 ok = ok and "j('kpc-fers-v2-ky.json')" in js and 'notice_full' not in js
 print(('PASS ' if "j('kpc-fers-v2-ky.json')" in js else 'FAIL ') + 'overlap page reads the Kentucky extract')

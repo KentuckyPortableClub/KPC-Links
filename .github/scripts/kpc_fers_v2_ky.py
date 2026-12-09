@@ -69,6 +69,27 @@ def patch_of(spot):
     return None
 
 
+def filed_under_ky(spot):
+    return 'US-KY' in (spot.get('areas') or []) or 'US-KY' in str(spot.get('home') or '').split()
+
+
+def dropped(source, kept, line):
+    """The guard (9 Dec 2026, so a Kentucky spot is never lost quietly again). Checked apart from the keep rule, by plain tests only:
+    a spot filed under US-KY, or with its centre or any point of its patch inside Kentucky, that is not in kept (a set of positions
+    in source). -> the positions of the spots that were dropped."""
+    from shapely.geometry import Point
+    ky, kyp, (x0, y0, x1, y1) = line
+    out = []
+    for i, s in enumerate(source):
+        if i in kept or not isinstance(s, dict): continue
+        if filed_under_ky(s): out.append(i); continue
+        pts = [(p[0], p[1]) for p in (s.get('shape') or []) if isinstance(p, list) and len(p) >= 2 and isinstance(p[0], (int, float))]
+        c = s.get('center')
+        if isinstance(c, (list, tuple)) and len(c) >= 2: pts.append((c[1], c[0]))
+        if any(x0 <= x <= x1 and y0 <= y <= y1 and kyp.contains(Point(x, y)) for x, y in pts): out.append(i)
+    return out
+
+
 def touches_ky(spot, line):
     ky, kyp, (x0, y0, x1, y1) = line
     g = patch_of(spot)
@@ -98,17 +119,22 @@ def main():
     except ImportError:
         print('this script needs shapely (pip install shapely)', file=sys.stderr)
         return 1
-    spots, filed_in, filed_out, other_in = [], 0, 0, 0
-    for s in doc['spots']:
+    spots, kept, filed_in, filed_out, other_in = [], set(), 0, 0, 0
+    for i, s in enumerate(doc['spots']):
         if not isinstance(s, dict):
             continue
-        filed = 'US-KY' in (s.get('areas') or []) or 'US-KY' in str(s.get('home') or '').split()
+        filed = filed_under_ky(s)
         touch = touches_ky(s, line)
         if filed or touch:
-            spots.append(s)
+            spots.append(s); kept.add(i)
             filed_in += filed
             other_in += not filed
             filed_out += filed and not touch
+    lost = dropped(doc['spots'], kept, line)
+    if lost:
+        print(f'GUARD FAILED: {len(lost)} spot(s) filed under US-KY or with a point inside Kentucky were dropped; nothing was written. First: '
+              + ', '.join(str(doc['spots'][i].get('id')) for i in lost[:5]), file=sys.stderr)
+        return 1
     out = {
         'about': 'Kentucky spots copied unchanged from the public kpc-fers-v2.json. The nationwide file is not on the website.',
         'source_sha256': hashlib.sha256(data).hexdigest(),
