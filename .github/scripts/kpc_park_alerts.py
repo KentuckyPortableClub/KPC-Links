@@ -20,7 +20,7 @@ SOURCES
   1. Kentucky State Parks: https://parks.ky.gov/api/default/alerts  (official, structured, no key needed)
   2. National Park Service: https://developer.nps.gov/api/v1/alerts?stateCode=KY  (needs the free key NPS_API_KEY;
      skipped quietly when there is no key, so adding the key later is the only thing needed to turn it on)
-  3. US Forest Service: https://www.fs.usda.gov/alerts/dbnf/alerts-notices  (plain HTML, no key)
+  3. US Forest Service: https://www.fs.usda.gov/r08/danielboone/alerts  (plain HTML, no key)
 
 STATE: data/park-alerts-state.json. Secrets: KPC_DISCORD_WEBHOOK, FB_PAGE_ID, FB_PAGE_TOKEN, NPS_API_KEY (optional).
 Run with DRY_RUN=1 to see what it would say and change nothing.
@@ -244,11 +244,13 @@ def forest_alerts():
     """US Forest Service alerts for Kentucky's national forests. Their alerts page is plain HTML: each alert is a
     <li class="usa-card … wfs-alert-flag LEVEL"> with the title in an <h3><a><span> and the text in usa-card__body.
     Levels: critical, caution (real problems) and information, fire-restriction (routine, grouped)."""
-    FORESTS = [('dbnf', 'Daniel Boone National Forest')]
+    # Dec 9 2026: the old /alerts/dbnf/alerts-notices address now goes through a plain-http hop (refused), so read the
+    # forest's new page directly. Same page design (usa-card alerts).
+    FORESTS = [('r08/danielboone/alerts', 'Daniel Boone National Forest')]
     out, ok = {}, False
     for code, who in FORESTS:
         try:
-            html = fetch(f'https://www.fs.usda.gov/alerts/{code}/alerts-notices', timeout=90)
+            html = fetch(f'https://www.fs.usda.gov/{code}', timeout=90)
         except Exception as e:  # noqa: BLE001
             notice('Park alerts', f'{who} did not answer: {clip(e, 160)}')
             continue
@@ -294,7 +296,7 @@ def lbl_alerts():
     # and is not in the page source, so it finds nothing (checked 21 Oct 2026).
     for code in ('lbl', 'landbetweenthelakes'):
         try:
-            fshtml = fetch(f'https://www.fs.usda.gov/alerts/{code}/alerts-notices', timeout=90)
+            fshtml = fetch(f'https://www.fs.usda.gov/{code}', timeout=90)
         except Exception:  # noqa: BLE001
             continue
         n = 0
