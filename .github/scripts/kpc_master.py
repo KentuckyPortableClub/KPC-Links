@@ -94,8 +94,8 @@ class Pacer:
 
 def robots_allows(url, get_robots, cache=None):
     """get_robots(host_url) -> (status, text). The club rule (owner, R-NET1; RFC 9309 2.3.1.3; the same as the keeper, the page
-    reader and kpc_inbox_manners.robots_verdict): a robots.txt answering 401 / 403 / 404 / 410 or any other 4xx except 429 =
-    "unavailable" = no rules = allowed. 429 / 5xx / no answer = not this run. A real Disallow line = no.
+    reader and kpc_inbox_manners.robots_verdict): a robots.txt answering 401 / 403 / 404 / 410 / 429 or any other 4xx =
+    "unavailable" = no rules = allowed (RFC 9309 2.3.1.3, exact). 5xx / no answer = not this run. A real Disallow line = no.
     (Before 24 Nov this said "a robots 403 is a no": that Nov 10 reading was replaced on Nov 15.) A data request that itself answers
     401 / 403 / 429 stops that host for the run (http_fetcher does it). A robots.txt that cannot be read as rules = not this run."""
     u = urllib.parse.urlsplit(url); base = f'{u.scheme}://{u.netloc}'
@@ -103,7 +103,7 @@ def robots_allows(url, get_robots, cache=None):
     if base not in cache:
         try: st, txt = get_robots(base + '/robots.txt')
         except Exception: st, txt = 599, ''   # noqa: BLE001
-        if isinstance(st, int) and 400 <= st < 500 and st != 429: cache[base] = True
+        if isinstance(st, int) and 400 <= st < 500: cache[base] = True
         elif st == 200:
             try: rp = robotparser.RobotFileParser(); rp.parse(str(txt).splitlines()); cache[base] = rp
             except Exception: cache[base] = False   # noqa: BLE001  (a robots.txt that cannot be read = not this run)

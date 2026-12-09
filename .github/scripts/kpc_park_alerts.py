@@ -99,7 +99,7 @@ def ky_now():
 # Nov 14: robots + pacing gate, the store engine's manners in small (that class lives only in KPC-Data). robots.txt is read once
 # per host per run. Nov 15: ONE rule everywhere = the store engine 3.6.2 rule (kpc_inbox_manners.robots_verdict, the engine's own
 # matcher): 200 = its rules (a web page with no robots line from the site's own address = no rules; a sign-in page = not read);
-# 404/410 = no file; 401/403 and any other 4xx but 429 = "unavailable" = no rules (RFC 9309 2.3.1.3); 429, 5xx, timeout,
+# 404/410 = no file; 401/403/429 and any other 4xx = "unavailable" = no rules (RFC 9309 2.3.1.3, exact); 5xx, timeout,
 # unreachable = that host is not read this run. At least 2 s between requests to a host (its Crawl-delay if longer; over 30 s = not read this run). The keyed
 # Park Service API skips robots (house rule) but keeps the gap. A skipped read raises Skipped, so each source handles it like a
 # failed read, and main() leaves that source's alerts and counters exactly as they were.
@@ -131,12 +131,8 @@ def _read_robots(host):
             hdr = dict(r.headers.items()) if getattr(r, 'headers', None) else {}
             final = r.geturl() if callable(getattr(r, 'geturl', None)) else first
     except urllib.error.HTTPError as e:
-        if e.code in (404, 410):
-            _robots[host] = None
-        elif e.code == 429:
-            _no_host[host] = 'robots.txt answered 429 (the server asks us to back off), not read this run'
-        elif 400 <= e.code < 500:
-            _robots[host] = None   # Nov 15: 401 / 403 / other 4xx = "unavailable" = no rules (the store engine 3.6.2 rule, RFC 9309 2.3.1.3)
+        if 400 <= e.code < 500:
+            _robots[host] = None   # 401 / 403 / 404 / 410 / 429 / other 4xx = "unavailable" = no rules (RFC 9309 2.3.1.3, exact)
         else:
             _no_host[host] = f'robots.txt answered {e.code} (unreadable, not read this run)'
         return

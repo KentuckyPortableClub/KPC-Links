@@ -84,9 +84,9 @@ def allowed(url):
             with urllib.request.urlopen(req, timeout=20) as r:
                 rp.parse(r.read(200000).decode('utf-8', 'replace').splitlines())
         except urllib.error.HTTPError as e:
-            rp.parse([] if e.code >= 404 or e.code < 400 else ['User-agent: *', 'Disallow: /'])   # 401/403 = keep out
+            rp.parse([] if 400 <= e.code < 500 else ['User-agent: *', 'Disallow: /'])   # RFC 9309: any 4xx = no rules; 5xx = skip this run
         except Exception:  # noqa: BLE001
-            rp.parse([])                     # no robots.txt reachable: the page itself will say if we are welcome
+            rp.parse(['User-agent: *', 'Disallow: /'])   # no answer (timeout, connection, certificate): skip this run
         _robots[root] = rp
     return _robots[root].can_fetch(UA, url)
 

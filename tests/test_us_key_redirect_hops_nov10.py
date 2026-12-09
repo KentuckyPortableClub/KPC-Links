@@ -95,9 +95,9 @@ check('count_query: a 302 to an allowed host passes after that host\'s robots.tx
 st = Stand({first_url(CQ, True): (302, {'Location': OK2}, b''), 'https://gis2.example.gov/robots.txt': (200, {}, b'User-agent: *\nDisallow: /arcgis/\n')})
 ns['HOP_HANDLERS'] = (st,); ns['HOP_ROBOTS'].clear()
 check('count_query: a 302 to a path the landing host\'s robots.txt disallows is refused', ns['count_query'](LAY, CQ) is None and OK2 not in st.calls)
-st = Stand({first_url(CQ, True): (302, {'Location': OK2}, b''), 'https://gis2.example.gov/robots.txt': (403, {}, b'')})
+st = Stand({first_url(CQ, True): (302, {'Location': OK2}, b''), 'https://gis2.example.gov/robots.txt': (403, {}, b''), OK2: (200, {}, b'{"count": 42}')})
 ns['HOP_HANDLERS'] = (st,); ns['HOP_ROBOTS'].clear()
-check('count_query: a robots.txt 403 on the landing host is a no', ns['count_query'](LAY, CQ) is None and OK2 not in st.calls)
+check('count_query: a robots.txt 403 on the landing host = no rules = allowed, the hop is followed (RFC 9309)', ns['count_query'](LAY, CQ) == 42 and OK2 in st.calls)
 # fetch_geo through an allowed hop returns the page
 PG = 'https://gis2.example.gov/arcgis/rest/services/y/MapServer/0/query?page=1'
 class Hop(Stand):

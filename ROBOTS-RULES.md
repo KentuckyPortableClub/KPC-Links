@@ -14,8 +14,8 @@ Check `robots.txt` first on every host.
 
 **When robots.txt answers:**
 
-- **401, 403, 404, or any other 4xx except 429:** no rules are posted. Fetching is allowed. Only a real `Disallow` line that matches our user agent and path is a no.
-- **429 or 5xx, or no answer at all** (timeout, connection refused or reset, DNS failure): treat the host as unreachable for this run, per [RFC 9309 section 2.3.1.4](https://www.rfc-editor.org/rfc/rfc9309#section-2.3.1.4). Skip that host this run. Try again next run.
+- **Any 4xx (400-499, including 401, 403, 404 and 429):** no rules are posted. Fetching is allowed, per [RFC 9309 section 2.3.1.3](https://www.rfc-editor.org/rfc/rfc9309#section-2.3.1.3). Only a real `Disallow` line that matches our user agent and path is a no.
+- **5xx, or no answer at all** (timeout, connection refused or reset, DNS or certificate failure): treat the host as unreachable for this run, per [RFC 9309 section 2.3.1.4](https://www.rfc-editor.org/rfc/rfc9309#section-2.3.1.4). Skip that host this run. Try again next run.
 - Some government GIS firewalls silently drop `/robots.txt` while the data endpoint still works. If a host repeatedly times out on `robots.txt` only, but its data endpoint works, flag it to the owner. Do not guess.
 - **The file loads but cannot be parsed:** do not fetch from that host.
 - **Redirects:** follow up to 5 hops (RFC 9309).

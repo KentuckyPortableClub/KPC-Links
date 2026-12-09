@@ -115,7 +115,7 @@ OUT = 'data/state-gis-found.json'
 # Nov 11 2026 (host rules, review package A): every request goes through get() below, in this order, before anything is sent:
 #   1. the host rules (kpc_net_guard): services*.arcgis.com, apps.fs.usda.gov, never-contact layers = Blocked, no request of any kind
 #      (robots.txt included). A blocked layer is listed as BLOCKED (saved copy only), never as 'not found' or 'did not answer';
-#   2. robots.txt of that host (read once, through the same pacing; 401 / 403 / 5xx / no answer = no; 404 / 410 = no rules);
+#   2. robots.txt of that host (read once, through the same pacing; RFC 9309, exact: any 4xx, 401 / 403 / 429 too, = no rules; 5xx / no answer = no);
 #   3. pacing per host: 60 s between requests on ArcGIS Online / Hub portals (www.arcgis.com sharing search, *.maps.arcgis.com,
 #      hub.arcgis.com, *.opendata.arcgis.com and the state hub sites in HUBS), 2 s on every other host; one request at a time per host;
 #   4. a time budget (KPC_STATE_GIS_MINUTES, 50): past it nothing more is asked; what was not read keeps last time's layers (stale).
@@ -157,7 +157,7 @@ def robots_ok(url):
             with _paced_open(urllib.request.Request(key + '/robots.txt', headers={'User-Agent': UA}), host, 15) as r:
                 rp = urllib.robotparser.RobotFileParser(); rp.parse(r.read(512_000).decode('utf-8', 'replace').splitlines())
         except NotThisRun: raise
-        except urllib.error.HTTPError as e: rp = None if e.code in (404, 410) else False
+        except urllib.error.HTTPError as e: rp = None if 400 <= e.code < 500 else False   # 4xx = no rules; 5xx = not this run
         except Exception: rp = False  # noqa: BLE001  (rules we cannot read = not this run)
         _ROBOTS[key] = rp
     rp = _ROBOTS[key]
