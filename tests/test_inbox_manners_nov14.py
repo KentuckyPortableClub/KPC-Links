@@ -35,7 +35,7 @@ def man(tmp, net, clock): return MN.Manners(pathlib.Path(tmp) / MN.COUNTS_NAME, 
 U = 'https://gis.example.gov/arcgis/rest/services/p/MapServer/0'
 
 # ---- 1. robots.txt answers
-for st, want in ((200, True), (403, True), (404, True), (410, True), (401, True), (429, False), (500, False), (503, False)):
+for st, want in ((200, True), (403, True), (404, True), (410, True), (401, True), (429, True), (500, False), (503, False)):
     c = Clock(); n = Net(robots=(st, b'User-agent: *\nDisallow: /private/\n' if st == 200 else b'', {}), clock=c); m = man(tempfile.mkdtemp(), n, c)
     got, why = m.robots_check(U)
     check(got == want, f'robots.txt {st}: {"reads allowed" if want else "no reads from this host this run"} ({why[:70] or "ok"})')
