@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:03:51Z",
+ "updated": "2026-12-09T13:22:35Z",
  "stations": [
   {
    "title": "W2W Pearl Harbor Day Commemoration",
@@ -340,6 +340,23 @@
    "qsl": "QSL",
    "url": "http://k3cal.club",
    "note": ", Prince Frederick, MD. Calvert Amateur Radio Assoc.. 14.250 14.275 14.300 14.325. QSL. Calvert Amateur Radio Assoc., P.O. Box 306, Huntingtown, MD 20639."
+  },
+  {
+   "title": "Antarctic Activity Week",
+   "start": "2027-02-21",
+   "end": "2027-02-27",
+   "times": "0000Z-0000Z",
+   "call": "K4C",
+   "calls": [
+    "K4C"
+   ],
+   "where": "McDonough, GA",
+   "st": "GA",
+   "by": "World Antarctic Program",
+   "freqs": "14.270 21.270 28.470",
+   "qsl": "QSL",
+   "url": "http://k4mzu.net",
+   "note": ", McDonough, GA. World Antarctic Program. 14.270 21.270 28.470. QSL. Robert Hines, 1978 Snapping Shoals Rd, McDonough, GA 30252."
   }
  ],
  "yearly": [
@@ -399,6 +416,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (20)"
+  "ARRL": "ok (21)"
  }
 }
