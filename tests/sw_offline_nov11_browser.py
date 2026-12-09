@@ -51,10 +51,10 @@ def main():
         b = pw.chromium.launch(proxy={'server': 'http://127.0.0.1:9', 'bypass': '127.0.0.1,localhost'})
         # --- 1. registrations: same script, same scope, one registration, from every page that registers ---
         c = ctx(b)
-        for pg in ['finder.html', 'kpc-kit.html', 'kpc-planner-us.html', 'kpc-planner.html', 'kpc-logger.html?old=1']:
+        for pg in ['finder.html', 'kpc-kit.html', 'kpc-planner-us.html', 'kpc-logger.html?old=1']:
             p = load(c, pg); sw_ready(p); p.close()
         p = c.new_page(); p.goto(BASE + '404.html'); regs = p.evaluate("navigator.serviceWorker.getRegistrations().then(r=>r.map(x=>[x.scope,x.active&&x.active.scriptURL]))")
-        ok(len(regs) == 1 and regs[0][0] == BASE and regs[0][1] == BASE + 'kpc-finder-sw.js', f'finder, kit, both planners and the old logger register ONE worker, same address, same scope: {regs}')
+        ok(len(regs) == 1 and regs[0][0] == BASE and regs[0][1] == BASE + 'kpc-finder-sw.js', f'finder, kit, the US planner and the old logger register ONE worker, same address, same scope: {regs}')
         names = sorted(p.evaluate("caches.keys()")); ok(set(names) <= {'kpc-finder-v1', 'kpc-tiles-v1'}, f'only the two named caches exist after using every page: {names}'); c.close()
         # --- 2. the two caches survive activation of a new worker ---
         c = ctx(b); p = c.new_page(); p.goto(BASE + '404.html')

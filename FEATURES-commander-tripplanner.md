@@ -59,13 +59,13 @@ files; `tests/test_feature_inventory_nov8.py` fails if any item below disappears
 
 ## US Trip Planner
 
-### `kpc-planner-us.html` (123 items)
+### `kpc-planner-us.html` (121 items)
 
 - **DOM ids (controls, panels, layers, legend)** (59): `km-bar`, `kpc-data-url`, `kpc-main-nav`, `kpc-rules`, `kpc-wrap-pics`, `kpcNavMore`, `near`, `near-body`, `near-empty`, `near-h`, `near-th2`, `plan`, `t-clear`, `t-fromme`, `t-fromme-l`, `t-gpx`, `t-off`, `t-offmsg`, `t-order`, `t-road`, `t-share`, `trip`, `trip-acts`, `trip-empty`, `trip-legs`, `trip-list`, `trip-sum`, `uppanel-find`, `uppanel-near`, `uppanel-trip`, `uptab-find`, `uptab-near`, `uptab-near-n`, `uptab-trip`, `uptab-trip-n`, `uptab-where`, `urf`, `urf-form`, `urt`, `urw`, `us-big`, `us-drop`, `us-go`, `us-go-row`, `us-hits`, `us-maphint`, `us-me`, `us-modes`, `us-mtab-place`, `us-mtab-route`, `us-progs`, `us-status`, `usf`, `usmap`, `usp-look`, `usp-tabs`, `usp-tabwrap`, `usq`, `usr`
 - **Button labels** (14): `&#128204; DROP A PIN`, `&#128205; NEAR A PLACE`, `&#128205; NEAR ME`, `&#128663; ALONG A ROUTE`, `&#9776;`, `BEST ORDER`, `CLEAR`, `DRAW DRIVING ROUTE`, `FIND SPOTS ALONG THE WAY`, `GPX &#8595;`, `SEARCH`, `SHARE LINK`, `⬤ BIGGER DOTS`, `📴 SAVE TRIP FOR NO SIGNAL`
 - **aria-labels** (9): `KPC Home`, `KPC tools`, `Main navigation`, `Open navigation`, `Search type`, `Show`, `Translate this page`, `Trip planner steps`, `US Trip Planner map`
 - **Tooltips (title=)** (3): `KPC photo album (opens Google Photos)`, `Make the map dots bigger`, `Translate (opens Google Translate)`
-- **Internal page links** (38): `about.html`, `antennas.html`, `campout.html`, `contact.html`, `events.html`, `find.html`, `index.html`, `join.html`, `kpc-about-info.html`, `kpc-activators-lounge.html`, `kpc-antenna.html`, `kpc-battery.html`, `kpc-campgrounds.html`, `kpc-club.html`, `kpc-community.html`, `kpc-guestbook.html`, `kpc-hunters.html`, `kpc-kids.html`, `kpc-learning.html`, `kpc-live.html`, `kpc-lookup.html`, `kpc-park-control.html`, `kpc-park-sheet.html`, `kpc-planner-us.html`, `kpc-planner.html`, `kpc-pota-room.html`, `kpc-privacy.html`, `kpc-rare.html`, `kpc-sota-room.html`, `kpc-sota.html`, `kpc-spots.html`, `kpc-tracker.html`, `kpc-wwff-room.html`, `news.html`, `parks.html`, `resources.html`, `toolbox.html`, `videos.html`
+- **Internal page links** (36): `about.html`, `antennas.html`, `campout.html`, `contact.html`, `events.html`, `find.html`, `index.html`, `join.html`, `kpc-about-info.html`, `kpc-activators-lounge.html`, `kpc-antenna.html`, `kpc-battery.html`, `kpc-campgrounds.html`, `kpc-club.html`, `kpc-community.html`, `kpc-guestbook.html`, `kpc-hunters.html`, `kpc-kids.html`, `kpc-learning.html`, `kpc-live.html`, `kpc-lookup.html`, `kpc-park-control.html`, `kpc-park-sheet.html`, `kpc-planner-us.html`, `kpc-planner.html`, `kpc-pota-room.html`, `kpc-privacy.html`, `kpc-rare.html`, `kpc-sota-room.html`, `kpc-sota.html`, `kpc-spots.html`, `kpc-tracker.html`, `kpc-wwff-room.html`, `news.html`, `parks.html`, `resources.html`, `toolbox.html`, `videos.html`
 
 ### `kpc-us-planner.js` (119 items)
 

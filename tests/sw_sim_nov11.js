@@ -56,7 +56,7 @@ const ok200 = (body, extra) => new Response(body, Object.assign({ status: 200 },
     r = await e.fire(BASE + 'finder.js?v=20261111'); ok(await e.text(r) === 'V2', 'finder.js changed on the site: the next load is V2 (not the saved V1)');
     await new Promise(r => setTimeout(r, 20)); e.net = async () => { throw new TypeError('offline'); };
     r = await e.fire(BASE + 'finder.js'); ok(await e.text(r) === 'V2', 'no signal: finder.js answers with the newest saved copy (V2)');
-    const nav = await e.fire(BASE + 'kpc-planner.html', { mode: 'navigate' });
+    const nav = await e.fire(BASE + 'kpc-planner-us.html', { mode: 'navigate' });
     const navT = await e.text(nav);
     ok(nav.res.status === 503 && /No signal/.test(navT), 'no signal, page never saved: an honest "No signal" page, not a browser error');
     ok(/Save my trip for no signal/.test(navT) && /Save for offline/.test(navT), 'that page names the right save button for the planners as well as Park Commander');
@@ -67,7 +67,7 @@ const ok200 = (body, extra) => new Response(body, Object.assign({ status: 200 },
     e.net = async () => new Response('down', { status: 503 });
     let r = await e.fire(BASE + 'finder.js'); ok(await e.text(r) === 'GOOD', 'site answers 503 but a saved copy exists: the saved copy is used (listed file)');
     r = await e.fire(BASE + 'kpc-notlisted.js'); ok(r.res.status === 503, 'site answers 503, nothing saved: the 503 is passed on honestly');
-    e.net = async () => ok200('OTHER'); await e.fire(BASE + 'kpc-planner.html', { mode: 'navigate' });   /* not in the list: not saved by the worker */
+    e.net = async () => ok200('OTHER'); await e.fire(BASE + 'kpc-planner-us.html', { mode: 'navigate' });   /* not in the list: not saved by the worker */
     e.net = async () => new Response('gone', { status: 404 });
     r = await e.fire(BASE + 'finder.js'); ok(r.res.status === 404, 'a 404 is passed on (a removed file is not served from the old copy forever)'); }
   { const e = env(); e.net = async () => new Response('nope', { status: 404 }); await e.fire(BASE + 'finder.js'); await new Promise(r => setTimeout(r, 20));

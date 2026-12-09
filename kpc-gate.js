@@ -14,12 +14,12 @@
 (function () {
   var MH = 'ed00a12021b4460be189b4120e93d5f740408d2f769e108d332dcc4aa528ca61', KEY = 'kpcMember';
   var PUBLIC = ['index.html', 'videos.html', 'campout.html', 'events.html', 'news.html', 'photos.html', 'kpc-guestbook.html', 'join.html', 'about.html',
-    'contact.html', 'contact-card.html', 'kpc-privacy.html', 'kentucky-parks.html', 'kpc-park-control.html', 'kpc-guide-pota.html',
+    'contact.html', 'contact-card.html', 'kpc-privacy.html', 'kentucky-parks.html', 'kpc-guide-pota.html',
     'kpc-guide-wwff.html', 'kpc-guide-sota.html', 'kpc-park-notes.html', 'kpc-park-notes-us.html', 'kpc-campgrounds.html',
     'kpc-community.html', 'kpc-spots.html', '404.html', 'kpc-planner-us.html', 'kpc-hunters.html', 'kpc-hunters-need.html',
     'kpc-beta-room.html', 'kpc-beta-need.html', 'kpc-beta-cat.html',
-    /* release Oct 29 2026 (Plan A) */ 'kpc-activators-lounge.html', 'kpc-log-checker.html', 'kpc-about-info.html', 'find.html', 'kpc-rare.html', 'kpc-guide-top25.html', 'kpc-tracker.html', 'kpc-sota.html', 'kpc-sota-az.html', 'kpc-park-info.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-sheet.html', 'kpc-access-finder.html', 'kpc-weather.html', 'kpc-space-weather.html', 'kpc-band-plan.html',
-    /* Nov 19 2026: the maintenance notice */ 'kpc-maintenance.html', 'kpc-rules-you-should-know.html', 'kpc-new-to-pota.html', 'kpc-new-to-wwff.html', 'kpc-new-to-sota.html', 'kpc-pota-room.html', 'kpc-wwff-room.html', 'kpc-sota-room.html', 'finder.html', 'kpc-planner.html', 'kpc-lookup.html', 'kpc-checker.html', 'parks.html', 'kpc-activations.html', 'kpc-live.html', 'kpc-map-room.html',
+    /* release Oct 29 2026 (Plan A) */ 'kpc-activators-lounge.html', 'kpc-log-checker.html', 'kpc-about-info.html', 'find.html', 'kpc-rare.html', 'kpc-guide-top25.html', 'kpc-tracker.html', 'kpc-sota.html', 'kpc-sota-az.html', 'kpc-park-info.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-sheet.html', 'kpc-weather.html', 'kpc-space-weather.html', 'kpc-band-plan.html',
+    /* Nov 19 2026: the maintenance notice */ 'kpc-maintenance.html', 'kpc-rules-you-should-know.html', 'kpc-new-to-pota.html', 'kpc-new-to-wwff.html', 'kpc-new-to-sota.html', 'kpc-pota-room.html', 'kpc-wwff-room.html', 'kpc-sota-room.html', 'finder.html', 'kpc-lookup.html', 'kpc-checker.html', 'parks.html', 'kpc-activations.html', 'kpc-live.html', 'kpc-map-room.html',
     /* Dec 6 2026: Park Overlap Finder is open to guests (Kentucky overlaps) */ 'kpc-overlap-finder.html'];   /* beta test room: its own password (kpc-vip.js data-lock="room") */
   var SWAP = { };
   var LABEL = { }; /* menu wording for guests when the target is swapped */
@@ -31,22 +31,31 @@
   /* Dec 4 2026 (KPC owner): Park Commander (finder.html) is back: Kentucky's map files were checked park by park and released. */
   /* Dec 6 2026 (Brandon): Map Rep Tool Box (club room card) and the Map Rep password page are open again. */
   /* Dec 6 2026: US Trip Planner and Park Overlap Finder are open again. They read the Kentucky website-export files. */
-  var MAINT = ['kpc-park-control.html', 'kpc-planner.html',
+  /* RETIRED Dec 9 2026 (Brandon: 'retire the others', Park Commander and the US Trip Planner are the Kentucky map tools): these four pages
+     are no longer pages. Anyone who opens one (old bookmark, old post) lands on the tool that replaced it; a park ref in the old
+     address (?ref=US-0019 or #US-0019) is passed on as ?q=. The page files stay in the repo, redirected, not deleted. They are
+     deliberately not in PUBLIC, and links and cards that still name them are hidden, so no page shows a dead card. */
+  var RETIRED = { 'kpc-planner.html': 'kpc-planner-us.html', 'kpc-park-control.html': 'finder.html',
+    'kpc-access-finder.html': 'finder.html', 'kpc-access-finder-classic.html': 'finder.html' };
+  var MAINT = [
     /* Brandon Nov 20 2026 7:56 AM: 'hide every card or tool that uses the maps'. Every tool that draws the park maps (the released
        outlines, the land layer, the key or 2-fers) is down for guests AND members, and every link or card to it is hidden (locked()
        and fix() below). Bringing one back = take its name out of this list. */
-    'kpc-access-finder.html', 'kpc-access-finder-classic.html', 'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-info.html', 'kpc-park-sheet.html',
+    'kpc-in-park.html', 'kpc-kit.html', 'kpc-park-info.html', 'kpc-park-sheet.html',
     'kpc-overlap-preview.html', 'kpc-multi-park-spots.html',
     'kpc-rare.html', 'kpc-sota.html', 'kpc-lookup.html', 'kpc-map-coverage.html'];
   /* Two members' map tools that no site file may name (they are shared by hand; their own tests check it) are matched by pattern. */
   var MAINT_RX = /^kpc-map-placer\.html$/;
-  function isDown(f) { return MAINT.indexOf(f) >= 0 || MAINT_RX.test(f); }
+  function isDown(f) { return MAINT.indexOf(f) >= 0 || MAINT_RX.test(f) || !!RETIRED[f]; }
   /* The same order, for what sits INSIDE a page that stays up (Brandon Nov 20 8:12 AM: 'hide'): hidden outright, no note. The maps in
      the Club Room and the POTA guide, and every 2-fer note, badge, list and index (campground and park-note cards, the guide, the Club
      Room). Only for real visitors: test browsers and the PDF printer (navigator.webdriver) still get everything. */
   if (!navigator.webdriver) document.documentElement.classList.add('kpc-nomap');
   var NOMAP = '.kpc-nomap .p-2fer,.kpc-nomap .g-2fer,.kpc-nomap .g-line:has(a[href="#fers"]),.kpc-nomap #fers,.kpc-nomap a[href="#fers"],.kpc-nomap li:has(> a[href="#fers"]),' +
     '.kpc-nomap #kentucky-2fers,.kpc-nomap a[href="#kentucky-2fers"],.kpc-nomap #gWildMap,.kpc-nomap div:has(> #clubMap),.kpc-nomap div:has(> #cMap){display:none!important}';
+  if (RETIRED[page]) { /* before anything else on the page runs; replace() keeps the retired address out of the back button */
+    var rq = new URLSearchParams(location.search), rr = rq.get('ref') || rq.get('q') || (location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1).replace(/%(?![0-9a-f]{2})/gi, '%25')) : '');
+    location.replace(RETIRED[page] + (/^[A-Za-z0-9-]{2,20}$/.test(rr) ? '?q=' + encodeURIComponent(rr) : '')); return; }
   if (isDown(page) && !navigator.webdriver) { location.replace('kpc-maintenance.html?from=' + page.replace(/\.html?$/, '')); return; }
   var ok = false; try { ok = localStorage.getItem(KEY) === MH; } catch (e) {}
   if (navigator.webdriver) ok = true; /* the guide PDF printer */

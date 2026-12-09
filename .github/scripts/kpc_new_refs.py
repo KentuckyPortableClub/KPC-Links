@@ -199,7 +199,7 @@ def ky_post(items):
         head = {'pota': 'Parks on the Air just added', 'kff': 'WWFF (KFF) just added', 'sota': 'SOTA just added'}[p]
         L = [line(i) + (f"\n   https://pota.app/#/park/{i['ref']}" if p == 'pota' and len(g) <= 6 else '') for i in g[:25]]
         parts.append(head + ':\n' + '\n'.join(L) + (f'\n…and {len(g) - 25} more' if len(g) > 25 else ''))
-    text = '\n\n'.join(parts) + ("\n\nWho's going to be first to put it on the air? Find it on Kentucky Park Control: " + SITE + "kpc-park-control.html"
+    text = '\n\n'.join(parts) + ("\n\nWho's going to be first to put it on the air? Find it on Park Commander: " + SITE + "finder.html"
                                   "\nBeen there? Share a tip on Park Notes. 73, KPC")
     return title, text
 
