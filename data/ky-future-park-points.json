@@ -1,0 +1,178 @@
+{
+ "about": "Access points removed from kpc-ky-data.json on 2026-12-09 because their source WMA/site is not the park they were filed under and is not a POTA park (or was too far to move). Kept here in case these places become parks. Not loaded by any page.",
+ "removed": "2026-12-09",
+ "count": 12,
+ "by_site": {
+  "Shillalah Creek WMA": [
+   {
+    "lat": 36.66781,
+    "lon": -83.5827,
+    "label": "KDFWR trailhead: Trailhead 1096 (just outside the line, 2 m)",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Shillalah Creek WMA",
+    "source_attributes": {
+     "Name": "Trailhead 1096",
+     "Type": "Trailhead",
+     "WMANAME": "Shillalah Creek WMA"
+    },
+    "previous_park": "US-0019 Cumberland Gap National Historical Park",
+    "reason": "Source site is \"Shillalah Creek WMA\", a different place from the park it was filed under. It is a POTA park (US-10164) but the point is 545 m, outside the 100 m limit, so it was not moved."
+   }
+  ],
+  "Paintsville Lake WMA": [
+   {
+    "lat": 37.83849,
+    "lon": -82.86704,
+    "label": "KDFWR horseback trailhead: Horseback Trailhead 896 (just outside the line, 46 m)",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Paintsville Lake WMA",
+    "source_attributes": {
+     "Name": "Horseback Trailhead 896",
+     "Type": "Horseback Trailhead",
+     "WMANAME": "Paintsville Lake WMA"
+    },
+    "previous_park": "US-1270 Paintsville Lake State Park",
+    "reason": "Source site is \"Paintsville Lake WMA\", a different place from the park it was filed under, and it is not a POTA park yet."
+   }
+  ],
+  "Taylorsville Lake WMA": [
+   {
+    "lat": 38.01251,
+    "lon": -85.29804,
+    "label": "KDFWR gate: Taylorsville Lake WMA (just outside the line, 51 m)",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Taylorsville Lake WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Taylorsville Lake WMA"
+    },
+    "previous_park": "US-1271 Taylorsville Lake State Park",
+    "reason": "Source site is \"Taylorsville Lake WMA\", a different place from the park it was filed under, and it is not a POTA park yet."
+   }
+  ],
+  "Pioneer Weapons WMA": [
+   {
+    "lat": 38.09887,
+    "lon": -83.58385,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.09972,
+    "lon": -83.57908,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.09323,
+    "lon": -83.583,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.09002,
+    "lon": -83.57944,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.03217,
+    "lon": -83.52527,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.05055,
+    "lon": -83.58894,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   },
+   {
+    "lat": 38.03682,
+    "lon": -83.58448,
+    "label": "KDFWR gate",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Pioneer Weapons WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Pioneer Weapons WMA"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Pioneer Weapons WMA\", a different place from the park it was filed under. It is a POTA park (US-10158) but the point is 1697 m, outside the 100 m limit, so it was not moved."
+   }
+  ],
+  "Minor Clark Fish Hatchery": [
+   {
+    "lat": 38.12163,
+    "lon": -83.53973,
+    "label": "KDFWR access point: Entrance (just outside the line, 9 m)",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Minor Clark Fish Hatchery",
+    "source_attributes": {
+     "Name": "Entrance",
+     "Type": "Access Point",
+     "WMANAME": "Minor Clark Fish Hatchery"
+    },
+    "previous_park": "US-4484 Daniel Boone National Forest",
+    "reason": "Source site is \"Minor Clark Fish Hatchery\", a different place from the park it was filed under, and it is not a POTA park yet."
+   }
+  ],
+  "Fortner-Davis WMA": [
+   {
+    "lat": 36.70078,
+    "lon": -83.71431,
+    "label": "KDFWR gate: Fortner-Davis WMA (just outside the line, 5 m)",
+    "source_layer": "KDFWR WMA Map Points (WMA_Map_Points/0)",
+    "source_site": "Fortner-Davis WMA",
+    "source_attributes": {
+     "Type": "Gate",
+     "WMANAME": "Fortner-Davis WMA"
+    },
+    "previous_park": "US-4689 Kentucky Ridge State Forest",
+    "reason": "Source site is \"Fortner-Davis WMA\", a different place from the park it was filed under, and it is not a POTA park yet."
+   }
+  ]
+ }
+}
