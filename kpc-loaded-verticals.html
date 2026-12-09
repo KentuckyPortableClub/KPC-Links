@@ -243,13 +243,14 @@ body.field .page-jump-nav{display:none!important}
 <div class="xd">
  <div class="xd-in" style="color:#fff">
   <label for="lvBand">BAND</label>
-  <select id="lvBand"><option value="3.6">80 m</option><option value="5.35">60 m</option><option value="7.15" selected>40 m</option><option value="10.12">30 m</option><option value="14.2">20 m</option><option value="18.1">17 m</option><option value="21.2">15 m</option><option value="24.94">12 m</option><option value="28.4">10 m</option><option value="c">Other frequency…</option></select>
+  <select id="lvBand"><option value="1.85">160 m</option>
+<option value="3.6">80 m</option><option value="5.35">60 m</option><option value="7.15" selected>40 m</option><option value="10.12">30 m</option><option value="14.2">20 m</option><option value="18.1">17 m</option><option value="21.2">15 m</option><option value="24.94">12 m</option><option value="28.4">10 m</option><option value="c">Other frequency…</option></select>
   <div id="lvCustomW" hidden><label for="lvMHz">FREQUENCY (MHz)</label><input id="lvMHz" type="number" step="0.001" min="1.8" max="54" value="7.15" inputmode="decimal"></div>
-  <div class="row"><div><label for="lvAbove">WHIP ABOVE COIL (ft)</label><input id="lvAbove" type="number" step="0.5" min="1" max="40" value="17" inputmode="decimal"></div>
+  <div class="row"><div><label for="lvAbove">WHIP OR WIRE ABOVE COIL (ft)</label><input id="lvAbove" type="number" step="0.5" min="1" max="100" value="17" inputmode="decimal"></div>
   <div><label for="lvBelow">MAST BELOW COIL (ft)</label><input id="lvBelow" type="number" step="0.5" min="0" max="40" value="0" inputmode="decimal"></div></div>
   <p class="hint">Base-loaded (coil at the bottom): set the mast to 0. Center-loaded: put the coil height here.</p>
   <label for="lvDia">WHIP / MAST</label>
-  <select id="lvDia"><option value="0.375" selected>Telescoping whip (~⅜" average)</option><option value="0.5">½" tubing</option><option value="1">1" tubing / thick mast</option><option value="0.08">Wire up a fiberglass pole</option></select>
+  <select id="lvDia"><option value="0.375" selected>Telescoping whip (~⅜" average)</option><option value="0.5">½" tubing</option><option value="1">1" tubing / thick mast</option><option value="0.08">Wire up a fiberglass pole</option><option value="0.04">Thin antenna wire (18 to 22 AWG)</option></select>
   <div class="row"><div><label for="lvForm">COIL FORM</label><select id="lvForm"><option value="1.315">1" PVC (1.32" OD)</option><option value="1.66">1¼" PVC (1.66" OD)</option><option value="1.9">1½" PVC (1.90" OD)</option><option value="2.375" selected>2" PVC (2.38" OD)</option><option value="3.5">3" PVC (3.50" OD)</option>
 <option value="4.0" data-pitch="0.1575" data-exact="1" data-max="35">KPC simple coil (printed, 35 turns)</option>
 <option value="4.243" data-pitch="0.125" data-exact="1" data-max="34">KPC short coil v2 (printed, 34 turns)</option></select></div>
@@ -351,7 +352,7 @@ body.field .page-jump-nav{display:none!important}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var C=299792458,BANDS=[['80 m',3.6],['60 m',5.35],['40 m',7.15],['30 m',10.12],['20 m',14.2],['17 m',18.1],['15 m',21.2],['12 m',24.94],['10 m',28.4]];
+var C=299792458,B160=['160 m',1.85],BANDS=[['80 m',3.6],['60 m',5.35],['40 m',7.15],['30 m',10.12],['20 m',14.2],['17 m',18.1],['15 m',21.2],['12 m',24.94],['10 m',28.4]];
 // reactance the coil must supply: X = Z0 [cot(b*h2) - tan(b*h1)], Z0 = 60(ln(2h/a)-1)
 function need(fMHz,h1,h2,a){
  var f=fMHz*1e6,b=2*Math.PI*f/C,h=h1+h2,Z0=60*(Math.log(2*h/a)-1);
@@ -379,6 +380,14 @@ function opts(){
   kpc:exact?fo.text.replace(/ \(.*/,''):'',max:+fo.getAttribute('data-max')||0};
 }
 function fmt(x){return x>=10?x.toFixed(1):x.toFixed(2)}
+// The short coil v2 has band marks on four of its eight ribs, one rib for each antenna it was drawn for.
+var RIBS=[[17,1,'17 ft whip'],[25,5,'25 ft whip'],[60,3,'60 ft wire'],[75,7,'75 ft wire']];
+function rib(o){ // each rib sits an eighth of a turn further round, so its mark can be one lower
+ if(!/v2/.test(o.kpc)||o.h1>0)return null;
+ var ft=o.h2/0.3048,i;
+ for(i=0;i<RIBS.length;i++)if(Math.abs(ft-RIBS[i][0])<=0.5)return {n:RIBS[i][1],off:(RIBS[i][1]-1)/8,txt:' Read it on <b>rib '+RIBS[i][1]+'</b>, the one marked for the '+RIBS[i][2]+'.'};
+ return {n:1,off:0,txt:' Count it on rib 1.'};
+}
 function draw(){
  var b=$('lvBand').value;$('lvCustomW').hidden=b!=='c';
  var fx=$('lvForm').selectedOptions[0].getAttribute('data-pitch');
@@ -399,18 +408,19 @@ function draw(){
    ['FEEDPOINT ≈',Math.round(c.R)+' Ω → best SWR about '+(Math.max(c.R,50)/Math.min(c.R,50)).toFixed(1)+':1 without a match']];
   out='<h3>'+Math.round(c.n)+' turns · '+fmt(c.LuH)+' µH</h3><p class="sub">'+f+' MHz · '+(o.h1>0?'center-loaded, coil '+(o.h1/0.3048).toFixed(1)+' ft up':'base-loaded')+'</p><table class="xd-t"><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</tbody></table>';
   if(o.max){
-   var t=Math.round(c.n);
+   var rb=rib(o),t=Math.max(1,Math.round(c.n-(rb?rb.off:0)));
    out+=t>o.max
     ? '<div class="xd-warn">That is '+t+' turns, more than the '+o.max+' on the '+o.kpc+'. This band needs a longer whip, a top hat, or a bigger coil.</div>'
-    : '<div class="xd-ok">On the '+o.kpc+', clip the tap at <b>turn '+t+'</b> of '+o.max+', counting from the bottom. Try a turn or two either side and keep the lowest SWR.</div>';
+    : '<div class="xd-ok">On the '+o.kpc+', clip the tap at <b>turn '+t+'</b> of '+o.max+', counting from the bottom.'+(rb?rb.txt:'')+' Try a turn or two either side and keep the lowest SWR.</div>';
   }
+  if((o.h1+o.h2)/0.3048>40&&+$('lvDia').value>0.1)out+='<div class="xd-warn">For a wire this long, set WHIP / MAST to one of the wire choices. A thin wire needs a few more turns than a whip.</div>';
   if(c.len>o.d*4)out+='<div class="xd-warn">That coil is long and skinny ('+c.len.toFixed(1)+'" on a '+(o.d).toFixed(2)+'" form). A bigger-diameter form will be more efficient and shorter.</div>';
   if(c.eff<0.15)out+='<div class="xd-warn">Very short for this band. It will still make contacts (great for CW and FT8), but a taller whip, a top hat, center loading or more radials will help a lot.</div>';
   out+='<p class="sub" style="margin:12px 0 0">Efficiency is a ballpark estimate (±30%). Real ground, nearby objects and coil construction all move it.</p>';
  }
  $('lvOut').innerHTML=out;
  // tap chart
- var rows='',maxn=0,list=BANDS.map(function(bd){var x=calc(bd[1],o);if(!x.over)maxn=Math.max(maxn,x.n);return [bd,x]});
+ var rows='',maxn=0,list=((o.h1+o.h2)/0.3048>=40?[B160].concat(BANDS):BANDS).map(function(bd){var x=calc(bd[1],o);if(!x.over)maxn=Math.max(maxn,x.n);return [bd,x]});
  list.forEach(function(it){var bd=it[0],x=it[1];
   rows+=x.over?'<tr><td>'+bd[0]+'</td><td colspan="4">No coil · whip ~'+(C/(bd[1]*1e6)/4/0.3048*0.95).toFixed(1)+' ft</td></tr>':
   '<tr><td>'+bd[0]+'</td><td>'+fmt(x.LuH)+' µH</td><td><b>'+Math.max(1,Math.round(x.n))+'</b>'+(o.max&&Math.round(x.n)>o.max?' (too many)':'')+'</td><td>'+x.len.toFixed(1)+'"</td><td>'+Math.round(x.eff*100)+'%</td></tr>';});
