@@ -142,7 +142,7 @@
   const OVER = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Nov 11 (job 3, house rules): hosts we never contact live. A key / layers.json entry that points at one is skipped (saved copies only) */
-  const NOLIVE = /^https?:\/\/(?:[^\/?#]*\.)?(?:services\d*\.arcgis\.com|apps\.fs\.usda\.gov|ncnhde\.natureserve\.org)(?:[:\/?#]|$)|33TOOklri9xpic7U/i;
+  const NOLIVE = /(?!x)x/;   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (matches nothing; was services*.arcgis.com, apps.fs.usda.gov, ncnhde, the old Grant County server) */
   async function jget(u, opt, ms) { if (NOLIVE.test(String(u))) throw new Error('saved copies only for this host'); const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 25000); try { const r = await fetch(u, Object.assign({ signal: c.signal }, opt || {})); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j && Array.isArray(j.features) && /maxAllowableOffset=/.test(u)) j.features.forEach(f => { if (f && !f._url) { f._url = u; f._pk = JSON.stringify(f.properties || {}); } }); return j; } finally { clearTimeout(t); } }
   /* Storage plan Step B (Oct 27): the answer-key / outline folders below live on KentuckyPortableClub/KPC-Data now.
      dfetch/dget try that address first and fall back to this site's own copy, same as window.KPC.dataUrl (used

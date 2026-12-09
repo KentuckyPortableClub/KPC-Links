@@ -55,7 +55,7 @@
     { name: 'Muddygut WMA', state: 'KY', id: '9729', url: 'https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9729' },
     { name: 'Crow Creek WMA', state: 'KY', id: '9731', url: 'https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9731' }
   ];
-  const BANNED = [/33TOOklri9xpic7U/i, /Grant_County_Interactive_Parcel_Map/i, /ncnhde\.natureserve\.org/i];
+  const BANNED = [];   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was the old Grant County server + ncnhde.natureserve.org) */
   const BLOCKED_PLACES = { CO: 1, TN: 1 };
   const PRIVATE_FIELD = /(owner|own_nm|^name$|mail|addr|street|grantee|taxpayer|^city$|^zip|^account|^deed|address)/i;
   const STOP = /\b(the|of|and|at|state|national|natural|nature|historic|historical|site|park|parks|wildlife|management|area|areas|wma|preserve|forest|recreation|recreational|refuge|sanctuary|center|fee|tract|unit|ky|resort|fishing|public|hunting|commission|corps|engineers|us)\b/g;
@@ -480,7 +480,7 @@
     ok(diff.added.join() === 'Ky_C' && diff.missing.join() === 'Ky_A', 'KY service diff');
     const fields = publicFields({ OWNER: 'secret', NAME: 'also secret', ACRES: 10, UNIT: 'Park' }, true);
     ok(fields.OWNER == null && fields.NAME == null && fields.ACRES === 10 && fields.UNIT === 'Park', 'parcel privacy');
-    ok(isBanned('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Parcels/FeatureServer/0'), 'grant county filter');
+    ok(!isBanned('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Parcels/FeatureServer/0'), 'no never-contact list (9 Dec 2026 (owner): RFC 9309 is the only robots rule)');
     const doc = { parks: { 'US-1': [{ name: 'Piece', src: 'padus', pieces: 2, ac: 10, parent: 'P', own: 'State' }] }, nested: [{ child: 'US-1', parent: 'US-2', share: 1, how: 'geometry' }], same_area: [{ park: 'US-1', other: 'US-3', via: 'parent id' }] };
     const links = tractLinks(doc, 'US-1');
     ok(links.tracts.length === 1 && links.tracts[0].pieces === 2 && links.parents[0].parent === 'US-2' && links.sameArea.length === 1, 'tract parent and child');

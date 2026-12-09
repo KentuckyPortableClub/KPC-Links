@@ -3,8 +3,8 @@
 Builds data/maprep-state-layers.json: the state / province layers the Tool Box searches next to PAD-US / CPCAD.
 Source = the layers the answer keys already use (KPC-Data data/us-key/layers.json 'sg<st>?' rows, data/ca-key/layers.json).
 Only layers whose host robots.txt allows the query path (RFC 9309, exact: any 4xx, 401 / 403 / 429 too, = no rules = allowed;
-5xx or no answer = skip the host this run), never a banned host, never a hub portal. services*.arcgis.com is left out by the
-separate never-contact rule (robots_ok below), not by robots. Each kept layer is asked once
+5xx or no answer = skip the host this run), never a banned host, never a hub portal. 9 Dec 2026 (owner): RFC 9309 is the only
+robots rule: services*.arcgis.com is no longer left out. Each kept layer is asked once
 (returnCountOnly) with an Origin header to see if a browser may read it (CORS). Run by hand only:
   DATA=<KPC-Data checkout> [VERIFIED=<verified-layers csv>] python3 .github/scripts/kpc_maprep_state_layers.py
   python3 .github/scripts/kpc_maprep_state_layers.py --verified-only <verified-layers csv>   (no requests)
@@ -12,7 +12,7 @@ Without VERIFIED a rebuild keeps the last verified rulings."""
 import csv, json, os, re, sys, time, urllib.request, urllib.robotparser, urllib.parse, gzip
 import kpc_net_guard; kpc_net_guard.install()
 D = os.environ.get('DATA', '../KPC-Data'); OUT = 'data/maprep-state-layers.json'
-BANNED = re.compile(r'ncnhde\.natureserve\.org|services\.arcgis\.com/33TOOklri9xpic7U|maps\.gov\.bc\.ca', re.I)
+BANNED = re.compile(r'maps\.gov\.bc\.ca', re.I)   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (ncnhde + the old Grant County server removed)
 UA = 'KPC-Links maprep layer check (https://kentuckyportableclub.github.io)'
 PROV = [('AB', r'\bAB\b|alberta'), ('BC', r'\bBC\b|british columbia'), ('SK', r'\bSK\b|saskatchewan'), ('MB', r'\bMB\b|manitoba'), ('ON', r'\bON\b|ontario'),
         ('QC', r'\bQC\b|qu[eé]bec'), ('NB', r'\bNB\b|new brunswick'), ('NS', r'\bNS\b|nova scotia'), ('PE', r'\bPE\b|\bPEI\b|prince edward'), ('NL', r'\bNL\b|newfoundland'),
@@ -28,7 +28,7 @@ def get(u, hdr=None, t=20):
 RB = {}
 def robots_ok(u):
     p = urllib.parse.urlparse(u); host = p.scheme + '://' + p.netloc
-    if re.match(r'services(?:\d+|-[a-z0-9]+)?\.arcgis\.com$', p.netloc, re.I): return False, 'not available for this tool'
+    # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (the services*.arcgis.com 'not available' line is gone)
     if host not in RB:
         rp = urllib.robotparser.RobotFileParser()
         try:
