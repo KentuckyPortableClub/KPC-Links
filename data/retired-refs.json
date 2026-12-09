@@ -180,6 +180,11 @@
    "d": "2026-10-26",
    "src": "world"
   },
+  "CN-1610": {
+   "n": "浙江嘉兴石臼漾湿地公园 Wetland Reserve",
+   "d": "2026-12-09",
+   "src": "world"
+  },
   "CN-1611": {
    "n": "浙江湖州吴兴西山漾城市湿地公园 Wetland Reserve",
    "d": "2026-10-26",
@@ -545,6 +550,11 @@
    "d": "2026-10-23",
    "src": "world"
   },
+  "FR-14085": {
+   "n": "LENTILLE CALCAIRE DE CHAMPLECY Biological Reserve",
+   "d": "2026-12-09",
+   "src": "world"
+  },
   "FR-14231": {
    "n": "Jardins de l'Hotel de Ville Recreation Park",
    "d": "2026-10-23",
@@ -700,6 +710,11 @@
    "d": "2026-10-23",
    "src": "world"
   },
+  "FR-15542": {
+   "n": "la raie de buis Biological Reserve",
+   "d": "2026-12-09",
+   "src": "world"
+  },
   "FR-16162": {
    "n": "deves et montagne des vaux Biological Reserve",
    "d": "2026-11-24",
@@ -808,6 +823,11 @@
   "FR-4391": {
    "n": "l'etang de l'usine roclaine Natura 2000",
    "d": "2026-11-11",
+   "src": "world"
+  },
+  "FR-4416": {
+   "n": "Cote de Champvermol Natura 2000",
+   "d": "2026-12-09",
    "src": "world"
   },
   "FR-4491": {
@@ -1788,6 +1808,11 @@
   "FR-5156": {
    "n": "BIEF D'ENFER Biological Reserve",
    "d": "2026-11-11",
+   "src": "world"
+  },
+  "FR-5157": {
+   "n": "Ecrevisse a Pattes Blanches Et Faune Patrimoniale Associee - 39 Biological Reserve",
+   "d": "2026-12-09",
    "src": "world"
   },
   "FR-5158": {
@@ -3640,6 +3665,11 @@
    "d": "2026-11-13",
    "src": "world"
   },
+  "FR-5874": {
+   "n": "Mine de lignites a Flangebouche Conservation Area",
+   "d": "2026-12-09",
+   "src": "world"
+  },
   "FR-5875": {
    "n": "BOIS DE LA CHENALAIE Biological Reserve",
    "d": "2026-11-13",
@@ -5413,6 +5443,11 @@
   "FR-6693": {
    "n": "FALAISES DE SCEY-EN-VARAIS ET ROCHER DE COLONNE Biological Reserve",
    "d": "2026-11-13",
+   "src": "world"
+  },
+  "FR-6694": {
+   "n": "Estavelle du Puits de la Breme a Scey-Maisieres Biological Reserve",
+   "d": "2026-12-09",
    "src": "world"
   },
   "FR-6695": {
@@ -7268,6 +7303,11 @@
   "FR-7528": {
    "n": "Promontoire rocheux du Faurupt au Bonhomme Biological Reserve",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "FR-7529": {
+   "n": "La peridotite de Faurupt, Le Bonhomme Conservation Area",
+   "d": "2026-12-09",
    "src": "world"
   },
   "FR-7530": {
@@ -10800,6 +10840,11 @@
    "d": "2026-12-03",
    "src": "world"
   },
+  "FR-9843": {
+   "n": "LES ROCHES DE SAINT-BERAIN-SUR-DHEUNE Biological Reserve",
+   "d": "2026-12-09",
+   "src": "world"
+  },
   "GB-0761": {
    "n": "Bridgewater Bay Site of Significant Scientific Interest",
    "d": "2026-11-19",
@@ -10898,6 +10943,11 @@
   "RU-10394": {
    "n": "Феллодендроновая роща на острове Шикотан ( роща на острове Шикотан) Natural Monument",
    "d": "2026-12-01",
+   "src": "world"
+  },
+  "RU-1304": {
+   "n": "Insular (Островной) State Natural Reserve",
+   "d": "2026-12-09",
    "src": "world"
   },
   "RU-3426": {
@@ -12837,5 +12887,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-07"
+ "updated": "2026-12-09"
 }

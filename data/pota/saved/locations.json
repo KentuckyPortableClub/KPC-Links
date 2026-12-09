@@ -582,7 +582,7 @@
 },
 {
 "locationDesc":"BE-VWV",
-"parks":118
+"parks":119
 },
 {
 "locationDesc":"BE-WBR",
@@ -1518,11 +1518,11 @@
 },
 {
 "locationDesc":"CL-BI",
-"parks":33
+"parks":34
 },
 {
 "locationDesc":"CL-CO",
-"parks":32
+"parks":34
 },
 {
 "locationDesc":"CL-EI",
@@ -1566,7 +1566,7 @@
 },
 {
 "locationDesc":"CL-VS",
-"parks":53
+"parks":54
 },
 {
 "locationDesc":"CM-AD",
@@ -1670,7 +1670,7 @@
 },
 {
 "locationDesc":"CN-JS",
-"parks":128
+"parks":129
 },
 {
 "locationDesc":"CN-JX",
@@ -1734,7 +1734,7 @@
 },
 {
 "locationDesc":"CN-ZJ",
-"parks":107
+"parks":106
 },
 {
 "locationDesc":"CO-AMA",
@@ -2842,7 +2842,7 @@
 },
 {
 "locationDesc":"FR-BFC",
-"parks":1055
+"parks":1048
 },
 {
 "locationDesc":"FR-BRE",
@@ -2862,7 +2862,7 @@
 },
 {
 "locationDesc":"FR-GES",
-"parks":1140
+"parks":1139
 },
 {
 "locationDesc":"FR-HDF",
@@ -8358,7 +8358,7 @@
 },
 {
 "locationDesc":"RU-SL",
-"parks":51
+"parks":50
 },
 {
 "locationDesc":"RU-SM",
@@ -11065,6 +11065,6 @@
 "parks":8
 }
 ],
-"saved":1796726818,
+"saved":1796822487,
 "source":"all_parks_ext.csv"
 }
