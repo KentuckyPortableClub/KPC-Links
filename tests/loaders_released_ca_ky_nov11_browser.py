@@ -55,13 +55,11 @@ ACT = {
                 "document.querySelectorAll('input[id^=gis-]').forEach(c=>{if(!/^gis-b/.test(c.id)){c.checked=true;c.dispatchEvent(new Event('change'))}});"
                 "const ix=window.KPCX?await KPCX.overlapIndex().catch(()=>null):null;const k=window.kpcAnswerKey?await kpcAnswerKey.loadKey():null;"
                 "return {overlaps:ix?ix.size:-1,key:k?k.size:-1}}",
- 'kpc-planner.html': "async()=>{const ix=window.KPCX?await KPCX.overlapIndex().catch(()=>null):null;const k=window.kpcAnswerKey?await kpcAnswerKey.loadKey():null;return {overlaps:ix?ix.size:-1,key:k?k.size:-1}}",
  'kpc-planner-us.html': "async()=>{const fs=window.KPCB&&KPCB.canada?await KPCB.canada('" + CA + "'):null;const o=window.kpcKeyOutlines?await kpcKeyOutlines.loadCanada('" + CA + "'):null;"
                         "const n=window.KPCB&&KPCB.canada?await KPCB.canada('CA-0000'):null;return {canada:fs?fs.length:-1,canadaLayer:o?o.features.length:-1,none:n?n.length:-1}}",
  'kpc-in-park.html': "async()=>{for(let i=0;i<40&&!window.KPCB;i++)await new Promise(r=>setTimeout(r,100));const fs=await KPCB.kyFor('US-1274');return {kyFor:fs?fs.length:-1}}",
  'kpc-guide-pota.html': "async()=>{await new Promise(r=>setTimeout(r,1500));const w=document.getElementById('wild');return {wildText:w?w.innerText.length:-1}}",
  'kpc-maprep.html': "async()=>{for(let i=0;i<40&&!window.KPCB;i++)await new Promise(r=>setTimeout(r,100));const fs=await KPCB.kyFor('US-1274');const c=await KPCB.canada('" + CA + "');return {kyFor:fs?fs.length:-1,canada:c?c.length:-1}}",   # Map Rep: working copies on purpose
- 'kpc-park-control.html': "async()=>{for(let i=0;i<40&&!window.KPCB;i++)await new Promise(r=>setTimeout(r,100));const fs=await KPCB.kyFor('US-1274');return {kyFor:fs?fs.length:-1}}",
 }
 KYCA = re.compile(r'(canada-bounds|ky-[a-z0-9-]+(?:\.p\d+)?\.geojson|ky-answer-key\.json|ky-overlaps)')
 def main():

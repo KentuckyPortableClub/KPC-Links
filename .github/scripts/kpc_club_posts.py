@@ -159,7 +159,7 @@ def park_of_the_week(state):
     if c:
         L.append(f"⚠️ **Before you go:** {str(c.get('details'))[:200]}")
     L.append('')
-    L.append(f"[Map, boundary and parking]({SITE}kpc-park-control.html?ref={pick['ref']}) · "
+    L.append(f"[Map, boundary and parking]({SITE}finder.html?q={pick['ref']}) · "
              f"[What people have noted]({SITE}kpc-park-notes.html?ref={pick['ref']})"
              + (f" · [The park's own page]({p['web']})" if p.get('web') else ''))
     body = '\n'.join(L)
@@ -169,13 +169,13 @@ def park_of_the_week(state):
         print(f'--- {title} ---\n{body}\n')
         return True
     ok = to_discord(('KPC_PARKS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'),
-                    title, body, 0x2E7D32, f"{SITE}kpc-park-control.html?ref={pick['ref']}")
+                    title, body, 0x2E7D32, f"{SITE}finder.html?q={pick['ref']}")
     fb = [title, '', pick['story'], '']
     if bits:
         fb.append(' · '.join(bits))
     fb.append('')
     fb.append('Map, boundary and parking on our Park Control page.')
-    to_facebook('\n'.join(fb), f"{SITE}kpc-park-control.html?ref={pick['ref']}")
+    to_facebook('\n'.join(fb), f"{SITE}finder.html?q={pick['ref']}")
     if ok:
         state['featured'] = (done + [pick['ref']])[-40:]
     return ok
@@ -449,13 +449,13 @@ def lonely_parks(state):
                  + ('never activated' if not a else f"{a} activation{'s' if a != 1 else ''}")
                  + (f" · {p.get('t')}" if p.get('t') else ''))
     L.append('')
-    L.append(f"Boundaries, parking and access notes for every one of them: {SITE}kpc-park-control.html")
+    L.append(f"Boundaries, parking and access notes for every one of them: {SITE}finder.html")
     body = '\n'.join(L)
     if DRY:
         print(f'--- The quiet ones ---\n{body}\n')
         return True
     return to_discord(('KPC_PARKS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'),
-                      'The quiet ones', body, 0x6D4C41, f'{SITE}kpc-park-control.html')
+                      'The quiet ones', body, 0x6D4C41, f'{SITE}finder.html')
 
 
 # ------------------------------------------------------------------ weather for a club event

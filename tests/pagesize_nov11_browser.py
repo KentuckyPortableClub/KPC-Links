@@ -157,20 +157,7 @@ def main():
         keys = P.p.evaluate("()=>caches.open('kpc-finder-v1').then(c=>c.keys()).then(k=>k.map(r=>new URL(r.url).pathname))")
         ok(all(f in keys for f in BIG_US), 'US planner: SAVE FOR NO SIGNAL first reads the park list, so the saved copy has locations.json, data/canada.json and data/northam.json: ' + str([f for f in BIG_US if f not in keys]))
         P.close()
-        # ---------- Kentucky Trip Planner ----------
-        P = Page(b, 'kpc-planner.html')
-        fb = [P.first('/' + f + '.geojson') for f in KYF]
-        ok(all(x is not None for x in fb), 'KY planner: all 13 boundary files still load without any tap (layers on by default, same end state)')
-        ok(all(x is not None and x >= P.load - 50 for x in fb), f'KY planner: none of them is asked for before the page has loaded (load {P.load:.0f} ms, first boundary ask {min(x for x in fb if x is not None):.0f} ms)')
-        ok(all(P.dl('/' + f + '.geojson') == 1 for f in KYF), 'KY planner: each boundary file read once')
-        pt = inside_point('ky-state-parks.geojson')
-        w = P.p.evaluate("([a,b])=>{const w=kpcPlanner.where(a,b);return {ready:kpcPlanner.ready(),hits:w.hits.map(h=>h.name)}}", [pt[0], pt[1]])
-        ok(w['ready'] and pt[2] in w['hits'], f'KY planner: "where is this spot" finds {pt[2]} for a point inside it (fixture from the file): {w["hits"][:3]}')
-        P.close()
-        P = Page(b, 'kpc-planner.html', wait=False)
-        P.p.evaluate("()=>{const b=document.getElementById('addSpot');if(b)b.click()}"); P.settle()
-        ok(all(P.dl('/' + f + '.geojson') == 1 for f in KYF), 'KY planner: ADD A SPOT right away starts the boundary files at once (each read once)')
-        P.close()
+        # Dec 9 2026: the Kentucky Trip Planner (kpc-planner.html) is retired; the page redirects to the US Trip Planner, so its checks are gone
         # ---------- Park Commander ----------
         pt = inside_point('ky-state-parks.geojson')
         P = Page(b, 'finder.html', geo={'latitude': pt[0], 'longitude': pt[1]})
@@ -193,11 +180,11 @@ def main():
         P.p.click('#gis-inside-btn'); P.settle(); txt = P.p.inner_text('#gis-inside')
         ok('INSIDE' in txt and pt[2] in txt and all(P.dl('/' + f + '.geojson') == 1 for f in ['ky-hunting-areas', 'ky-state-parks', 'ky-nature-preserves']), 'Park Commander: the inside check right at load waits for the files, same answer, each file once')
         P.close()
-        # ---------- one address for every page: Park Commander, both planners, the Kentucky Park Map ----------
+        # ---------- one address: Park Commander (the KY planner and the Kentucky Park Map are retired, Dec 9 2026) ----------
         addr = set()
-        for pg in ['finder.html', 'kpc-planner.html', 'kpc-park-control.html']:
+        for pg in ['finder.html']:
             P = Page(b, pg); addr |= set(P.urls('/ky-usace.geojson')); P.close()
-        ok(addr == {ADDR('ky-usace')}, f'ky-usace.geojson (2.2 MB) has ONE address on Park Commander, the KY planner and the Kentucky Park Map: {sorted(addr)}')
+        ok(addr == {ADDR('ky-usace')}, f'ky-usace.geojson (2.2 MB) has ONE address on Park Commander: {sorted(addr)}')
         # ---------- About / Events: photos far down the page wait until scrolled to ----------
         for pg, img in [('about.html', '/KPC_Founders_Group.jpg'), ('events.html', '/KPC26-Group-Photo.jpg')]:
             for w_, h_ in [(1280, 900), (390, 844)]:

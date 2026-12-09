@@ -109,7 +109,7 @@ FAQ = [
      "Everything about joining is here: " + SITE + "join.html"),
     (r'(?i)\b(park control|which parks|what parks|park map|boundar|where are the parks)\b',
      "Park Control has every POTA park, KFF reference and SOTA summit in Kentucky on one map, with boundaries "
-     "and parking: " + SITE + "kpc-park-control.html"),
+     "and parking: " + SITE + "finder.html"),
     (r'(?i)\bpark notes?\b|\bwhere do i set up\b|\bparking at\b|\bgate\b.*\bpark\b',
      "Park notes are the practical stuff from people who have been there — parking, where to set up, gates, "
      "cell signal: " + SITE + "kpc-park-notes.html"),
@@ -173,7 +173,7 @@ def park_card(num_refs):
             L.append(f"🏕 Camping: {names}")
         if p.get('web'):
             L.append(f"[The park's own page]({p['web']})")
-        L.append(f"[Map and boundary]({SITE}kpc-park-control.html?ref={ref}) · "
+        L.append(f"[Map and boundary]({SITE}finder.html?q={ref}) · "
                  f"[Park notes]({SITE}kpc-park-notes.html?ref={ref}) · "
                  f"[Activation kit]({SITE}kpc-kit.html?ref={ref})")
         out.append('\n'.join(L))
@@ -206,7 +206,7 @@ def near_a_town(text):
                 L.append(f"• **{p['c']}** {p['n']}" + (f" · {p.get('t')}" if p.get('t') else ''))
             if len(inco) > 8:
                 L.append(f"• …and {len(inco) - 8} more")
-            L.append(f"\nOn the map: {SITE}kpc-park-control.html")
+            L.append(f"\nOn the map: {SITE}finder.html")
             return '\n'.join(L)
 
     towns = load('kpc-ky-towns.json', []) + EXTRA_TOWNS
@@ -227,7 +227,7 @@ def near_a_town(text):
     for d, p in near:
         extra = f" · {p['ft']} ft" if p.get('ft') else (f" · {p.get('t')}" if p.get('t') else '')
         L.append(f"• **{p['c']}** {p['n']} — {round(d * 0.621, 1)} miles{extra}")
-    L.append(f"\nAll of them on the map: {SITE}kpc-park-control.html")
+    L.append(f"\nAll of them on the map: {SITE}finder.html")
     return '\n'.join(L)
 
 
@@ -248,7 +248,7 @@ def rare_parks():
         L.append(f"• **{p['c']}** {p['n']} ({p.get('co')} Co.) — "
                  + ('never been activated' if not n else f"{n} activation{'s' if n != 1 else ''}"))
     L.append(f"\nFigures from POTA, updated {str(d.get('updated'))[:10]}. "
-             f"Pick one and you may well be the first: {SITE}kpc-park-control.html")
+             f"Pick one and you may well be the first: {SITE}finder.html")
     return '\n'.join(L)
 
 
@@ -278,7 +278,7 @@ def busy_parks():
         L.append(f"\n_Left out: {names} — those run through several states and POTA counts every activation "
                  f"anywhere, so the numbers are not Kentucky's._")
     L.append(f"\nFigures from POTA, updated {str(d.get('updated'))[:10]}. "
-             f"Busy is not always better — the quiet ones are at {SITE}kpc-park-control.html")
+             f"Busy is not always better — the quiet ones are at {SITE}finder.html")
     return '\n'.join(L)
 
 
@@ -287,7 +287,7 @@ def how_many():
     ky = load('kpc-ky-data.json', {})
     return (f"Kentucky has **{len(ky.get('parks') or [])} POTA park references**, "
             f"**{len(ky.get('kff') or [])} KFF references** and **{len(ky.get('summits') or [])} SOTA summits**.\n"
-            f"Every one of them, with boundaries and parking: {SITE}kpc-park-control.html")
+            f"Every one of them, with boundaries and parking: {SITE}finder.html")
 
 
 def contests_soon():
@@ -357,7 +357,7 @@ def call_parks(text, who=''):
     tot = len(live)
     if not done:
         L = [f"**{c}** has no Kentucky park activations in POTA's records yet (an activation counts at 10 contacts). "
-             f"That leaves all {tot} to go — plenty of choice: {SITE}kpc-park-control.html"]
+             f"That leaves all {tot} to go — plenty of choice: {SITE}finder.html"]
     elif not need:
         L = [f"**{c}** has activated **every one** of Kentucky's {tot} POTA parks. 🎉"]
     else:
@@ -365,7 +365,7 @@ def call_parks(text, who=''):
         quiet = {r.get('c'): (r.get('a') or 0) for r in (load('kpc-top25.json', {}).get('acts') or [])}
         pick = sorted(need, key=lambda r: (quiet.get(r, 999), r))[:5]
         L.append('A few still to do: ' + ', '.join(f"**{r}** {live[r]['n']}" for r in pick))
-        L.append(f"Map of every park: {SITE}kpc-park-control.html")
+        L.append(f"Map of every park: {SITE}finder.html")
     L.append(f"_From POTA's activation lists, updated {str(d.get('updated'))[:10]}. Activations only: POTA does not share who hunted each park._")
     return '\n'.join(L)
 
@@ -415,7 +415,7 @@ def on_air():
         if k in seen: continue
         seen.add(k); rows.append(x)
     if not rows:
-        return f"Nobody is spotted at a Kentucky park right now. Be the first: {SITE}kpc-park-control.html"
+        return f"Nobody is spotted at a Kentucky park right now. Be the first: {SITE}finder.html"
     L = ["**On the air in Kentucky right now**"]
     for x in rows[:10]:
         f = str(x.get('frequency') or '')
@@ -636,7 +636,7 @@ def welcome(name):
     return (f"Welcome to the Kentucky Portable Club, {name}! 👋\n\n"
             f"A few things worth having:\n"
             f"• New to parks on the air? Start here: {SITE}kpc-guide-pota.html\n"
-            f"• Every Kentucky park, reference and summit on one map: {SITE}kpc-park-control.html\n"
+            f"• Every Kentucky park, reference and summit on one map: {SITE}finder.html\n"
             f"• Who is on the air right now: {SITE}kpc-spots.html\n"
             f"• The big one — our campout, 24–26 September 2027: {SITE}campout.html\n\n"
             f"Ask away in the rooms; somebody usually knows. You can ask me things too — a park number "

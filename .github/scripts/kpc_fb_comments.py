@@ -71,7 +71,7 @@ ANSWERS = [
      "We'd love to have you. Everything about joining is on this page: " + SITE + "join.html"),
     (r'\bmap\b|where (is|are) the park|what parks|park control|boundar',
      "Our park map shows every POTA park, KFF reference and SOTA summit in Kentucky on one map, with boundaries "
-     "and parking: " + SITE + "kpc-park-control.html"),
+     "and parking: " + SITE + "finder.html"),
     (r'park note|access|gate|parking|where do i set up|cell signal',
      "Park notes have the practical stuff - parking, where to set up, gates and cell signal - written by people "
      "who have been there: " + SITE + "kpc-park-notes.html"),
