@@ -41,6 +41,7 @@
     const dflt = re ? 'TU' : word === 'QRT' ? 'QRT, thanks all' : word === 'QSY' ? 'QSY' : word === 'QRV' ? 'QRV' : '';
     AP.sheet(re ? '📣 Re-spot ' + esc(act) : '📣 Spot me', `
       ${bad ? `<p class="bad">${esc(bad)}</p>` : `<p><b>${esc(act)}</b> · ${esc((khz / 1000).toFixed(3))} MHz ${esc(mode)} · ${esc(refs.join(' + '))}</p>`}
+      ${!bad && !re && G.KPCConop ? KPCConop.line(khz, mode) : ''}
       ${near.length ? `<p class="bad">⚠ Someone else is close: ${near.slice(0, 3).map(s => `<b>${esc(s.call)}</b> ${esc((s.khz / 1000).toFixed(3))} ${esc(s.mode || '')} (${esc(s.refs.join('+'))}, ${Math.round((Date.now() - s.t) / 60000)} min ago)`).join(' · ')}. Move a little before you spot, or spot anyway.</p>` : ''}
       <div class="grid2"><label class="e">FREQUENCY (kHz)<input id="smKhz" inputmode="decimal" value="${esc(String(khz || ''))}"></label><label class="e">MODE<input id="smMode" autocapitalize="characters" value="${esc(mode)}"></label></div>
       <label class="e wide">COMMENT<input id="smCom" maxlength="60" value="${esc(dflt)}" placeholder="optional: QRV, QRT, 2-fer…"></label>
@@ -113,6 +114,7 @@
     const near = pr.length ? qrmNear(khz, mode, me) : [];
     AP.sheet('📣 Spot me?', `
       <p><b>${esc(me)}</b> · ${esc((khz / 1000).toFixed(3))} MHz ${esc(mode)} · ${esc(myRefsAll().join(' + '))}</p>
+      ${G.KPCConop ? KPCConop.line(khz, mode) : ''}
       ${near.length ? `<p class="bad">⚠ Someone else is close: ${near.slice(0, 3).map(x => `<b>${esc(x.call)}</b> ${esc((x.khz / 1000).toFixed(3))} ${esc(x.mode || '')}`).join(' · ')}.</p>` : ''}
       ${pr.length ? `<label class="e wide">COMMENT<input id="asCom" maxlength="60" value="" placeholder="optional: QRV, 2-fer…"></label>
       <label class="e wide">KEEP ME SPOTTED<select id="asKeep">${[0, 10, 15, 20].map(m => `<option value="${m}"${+AS.keep === m ? ' selected' : ''}>${m ? 'every ' + m + ' min while I keep logging here' : 'OFF (just this once)'}</option>`).join('')}</select></label>` : ''}
