@@ -1,98 +1,6 @@
 {
- "updated": "2026-12-09T13:22:43Z",
+ "updated": "2026-12-10T01:07:34Z",
  "week": [
-  {
-   "name": "A1Club AWT",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkjqz",
-   "when": "1145Z-1300Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T11:45Z",
-     "2026-12-09T13:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8r76",
-   "when": "1300Z-1400Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T13:00Z",
-     "2026-12-09T14:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "VHF-UHF FT8 Activity Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2raa",
-   "when": "1700Z-2100Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T17:00Z",
-     "2026-12-09T21:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 40",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlmbr",
-   "when": "1700Z-1759Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T17:00Z",
-     "2026-12-09T17:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 80",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmowo",
-   "when": "1800Z-1859Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T18:00Z",
-     "2026-12-09T18:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9ts2",
-   "when": "1900Z-2000Z, Dec 9",
-   "segs": [
-    [
-     "2026-12-09T19:00Z",
-     "2026-12-09T20:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "VHF-UHF FT8 Activity Contest-NA",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3eio",
@@ -434,6 +342,146 @@
     ]
    ],
    "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NAQCC CW Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h11ba",
+   "when": "0130Z-0330Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T01:30Z",
+     "2026-12-16T03:30Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gygue",
+   "when": "0200Z-0330Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T02:00Z",
+     "2026-12-16T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Phone Weekly Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hjosh",
+   "when": "0230Z-0300Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T02:30Z",
+     "2026-12-16T03:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "A1Club AWT",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkrgr",
+   "when": "1145Z-1300Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T11:45Z",
+     "2026-12-16T13:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8ywy",
+   "when": "1300Z-1400Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T13:00Z",
+     "2026-12-16T14:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2z02",
+   "when": "1700Z-2100Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T17:00Z",
+     "2026-12-16T21:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 40",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlu1j",
+   "when": "1700Z-1759Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T17:00Z",
+     "2026-12-16T17:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 80",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmwmg",
+   "when": "1800Z-1859Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T18:00Z",
+     "2026-12-16T18:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ha1hu",
+   "when": "1900Z-2000Z, Dec 16",
+   "segs": [
+    [
+     "2026-12-16T19:00Z",
+     "2026-12-16T20:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
    "kinds": [],
    "src": "WA7BNM"
   }
@@ -1653,7 +1701,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (29)",
+  "WA7BNM": "ok (32)",
   "CORRAL": "ok (26)"
  }
 }

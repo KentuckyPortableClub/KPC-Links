@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:22:35Z",
+ "updated": "2026-12-10T01:07:25Z",
  "stations": [
   {
    "title": "W2W Pearl Harbor Day Commemoration",
@@ -209,12 +209,11 @@
   {
    "title": "Gray Whale Watch Festival",
    "start": "2027-01-09",
-   "end": "2027-01-09",
+   "end": "2027-01-10",
    "times": "1600Z-2300Z",
    "call": "K6W",
    "calls": [
-    "K6W",
-    "K2W"
+    "K6W"
    ],
    "where": "San Diego, CA",
    "st": "CA",
@@ -222,7 +221,7 @@
    "freqs": "146.52 28.074 14.074",
    "qsl": "QSL",
    "url": "https://www.qrz.com/db/K6W",
-   "note": ", San Diego, CA. Wildlife Signals Society. 146.52 28.074 14.074. QSL. K2W Whale Migration Festival SES, c/o Gregory Chapelle WA6YLR, 13309 Trailhead Place, San Diego, CA 92129."
+   "note": ", San Diego, CA. Wildlife Signals Society. 146.52 28.074 14.074. QSL. K6W Whale Migration Festival SES, c/o Gregory Chapelle WA6YLR, 13309 Trailhead Place, San Diego, CA 92129."
   },
   {
    "title": "MRAC 110th Anniversary",
