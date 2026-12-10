@@ -22,7 +22,7 @@
    (all parts, with ?v=), the sub-index and RELEASED.json a saved offline copy needs. A 'kpcrel' event says KPCREL is ready. */
 (function (w) {
   if (!w || w.KPCREL || typeof w.fetch !== 'function') return;
-  var P = null, AREA = [[/^(outlines\/US-|us-key\/)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
+  var P = null, AREA = [[/^(outlines\/US-|us-key\/|bands\/US-)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
   function relOf(path) { return String(path).replace(/^data\//, '').replace(/\?.*$/, '').replace(/^(ky-[a-z0-9-]+\.geojson|ky-answer-key\.json)$/, 'ky/$1'); }   /* Kentucky files are released as ky/<name> */
   function subOf(d, rel) { var s = d && d.subs && typeof d.subs === 'object' ? d.subs : {}, k = Object.keys(s).filter(function (p) { return rel.indexOf(p) === 0 && s[p] && typeof s[p].file === 'string'; })[0]; return k ? [k, s[k]] : null; }
   function subIndex(d, ks) {   /* the sub-index of this release: one shared read per page; a failed read is tried again after a minute */

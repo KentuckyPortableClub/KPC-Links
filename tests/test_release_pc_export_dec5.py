@@ -19,6 +19,8 @@ def check(name, cond):
 def sh(d, *a): return subprocess.run(a, cwd=d, capture_output=True, text=True)
 
 KY = sorted((ROOT / 'data/outlines').glob('US-KY*.geojson.gz')) + [ROOT / 'data/us-key/US-KY.json', ROOT / 'data/pc-export/US-KY.export.json']
+# Dec 10 2026: the export's manifest also lists its band and lake strips files (data/bands, data/strips): copied when they are here
+KY += sorted((ROOT / 'data/bands').glob('US-KY*.geojson.gz')) + sorted((ROOT / 'data/strips').glob('US-KY*.geojson.gz'))
 if not all(p.is_file() for p in KY):
     print('SKIP: the Kentucky export files are not in this checkout'); sys.exit(0)
 
@@ -48,7 +50,7 @@ with tempfile.TemporaryDirectory() as t:
     check('US-KY is promoted through the PC-export lane (no key index row, no key-check file)',
           [p['unit'] for p in r['promoted']] == ['US-KY'] and not r['kept'])
     check('its outline file (all 4 parts) and key are listed in RELEASED.json',
-          len(after['files'].get('outlines/US-KY.geojson.gz') or []) == len([p for p in KY if p.name.startswith('US-KY') and p.suffix == '.gz'])
+          len(after['files'].get('outlines/US-KY.geojson.gz') or []) == len([p for p in KY if p.parent.name == 'outlines'])
           and 'us-key/US-KY.json' in after['files'])
     check('the live record names the PC build', after['live']['US-KY']['build'] == man['build'] and after['live']['US-KY']['from'].startswith('PC export'))
     check('another state\'s row is kept as it was', after['files']['us-key/US-TN.json'] == [['us-key/US-TN.json', 'aaaaaaaaaaaa']])
