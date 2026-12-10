@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Nov 10: the master step (the one writer of the saved copies), the ONE needs-download list, the host rules (services-eu1 and
 any services-<region>.arcgis.com count as services*.arcgis.com; ncnhde is never contacted), and the PC helper.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: services*.arcgis.com (services-eu1 included), apps.fs.usda.gov, ncnhde and the
+Grant County server are now ordinary hosts (robots.txt decides); the host-rule checks below are now 'is now ordinary' checks.
 
 Nothing here contacts any server: robots and reads are stand-ins or refused before a request.
 """
@@ -29,30 +31,31 @@ EU = ['services-eu1', 'services-ap1', 'services-uk1']
 SO = {'kpc_us_key.py': key_fn('kpc_us_key.py', 'SAVED_ONLY_HOSTS = ', 'def notice('),
       'kpc_ca_key.py': key_fn('kpc_ca_key.py', 'SAVED_ONLY_HOSTS = ', 'def get('),
       'kpc_world_key.py': key_fn('kpc_world_key.py', 'SAVED_ONLY_HOSTS = ', 'def fetch_bytes(')}
-# 1. services-eu1 (and any services-<region>) = services*.arcgis.com in every host check
+# 1. services-eu1 (and any services-<region>) and every services*.arcgis.com host: now ordinary in every host check  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 for fn, so in SO.items():
     for h in EU + ['services', 'services1', 'services8']:
-        check(f'{fn}: {h}.arcgis.com is saved-copy only', so(f'https://{h}.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0/query'))
-    check(f'{fn}: ncnhde.natureserve.org is never read live', so('https://ncnhde.natureserve.org/arcgis/rest/services/x/MapServer/0'))
+        check(f'{fn}: {h}.arcgis.com is now ordinary (not saved-copy only)', not so(f'https://{h}.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0/query'))
+    check(f'{fn}: ncnhde.natureserve.org is now ordinary (read live)', not so('https://ncnhde.natureserve.org/arcgis/rest/services/x/MapServer/0'))
     check(f'{fn}: www / hub / an agency server are not caught by the rule', not so('https://www.arcgis.com/sharing/rest/x') and not so('https://hub.arcgis.com/search')
           and not so('https://gis.blm.gov/arcgis/rest/services/x/MapServer/0') and not so('https://servicesx.arcgis.com.evil.example/x'))
 for h in EU:
     okk, why = M.live_ok(f'https://{h}.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0')
-    check(f'kpc_master.live_ok refuses {h}.arcgis.com, robots.txt included', not okk and 'services' in why)
-    check(f'kpc_master.live_ok refuses {h} robots.txt itself', not M.live_ok(f'https://{h}.arcgis.com/robots.txt')[0])
-check('kpc_master.is_arcgis_services_host: services-eu1 yes, www no', M.is_arcgis_services_host('services-eu1.arcgis.com') and not M.is_arcgis_services_host('www.arcgis.com'))
-check('kpc_maprep_state_layers uses the same host rule', 'services(?:\\d+|-[a-z0-9]+)?' in (ROOT / '.github/scripts/kpc_maprep_state_layers.py').read_text(encoding='utf-8'))
-check('the world layers on services-eu1 exist (8 or more) and every one is saved-copy only',
-      (lambda us: len(us) >= 8 and all(SO['kpc_world_key.py'](u) for u in us))(
+    check(f'kpc_master.live_ok: {h}.arcgis.com is now ordinary', okk and why == '')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+    check(f'kpc_master.live_ok: {h} robots.txt is now ordinary', M.live_ok(f'https://{h}.arcgis.com/robots.txt')[0])
+check('kpc_master.is_arcgis_services_host matches no host now (services-eu1 no, www no)', not M.is_arcgis_services_host('services-eu1.arcgis.com') and not M.is_arcgis_services_host('www.arcgis.com'))
+check('kpc_maprep_state_layers no longer carries the services*.arcgis.com host rule', 'services(?:\\d+|-[a-z0-9]+)?' not in (ROOT / '.github/scripts/kpc_maprep_state_layers.py').read_text(encoding='utf-8'))
+check('the world layers on services-eu1 exist (8 or more) and every one is now ordinary (read live)',
+      (lambda us: len(us) >= 8 and not any(SO['kpc_world_key.py'](u) for u in us))(
           sorted(set(re.findall(r'https://services-eu1\.arcgis\.com/[^"\'\s]+', ''.join(p.read_text(encoding='utf-8', errors='replace') for p in (ROOT / 'data/world-key/layers.json', ROOT / 'data/world-key/extra-layers.json')))))))
 
 # 2. who_for: never / person / bot; robots asked only after the host rules, a 403 counts as no
 asked = []
 rb = lambda u: (asked.append(u), False)[1]
-check('who_for: Grant County NM parcel server = never', M.who_for('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/P/FeatureServer/0')[0] == 'never')
-check('who_for: ncnhde = never', M.who_for('https://ncnhde.natureserve.org/x')[0] == 'never')
-check('who_for: services-eu1 = person (no robots asked)', M.who_for('https://services-eu1.arcgis.com/x/FeatureServer/0', rb)[0] == 'person' and not asked)
-check('who_for: apps.fs.usda.gov = person', M.who_for('https://apps.fs.usda.gov/arcx/rest/services/EDW/x/MapServer/0', rb)[0] == 'person' and not asked)
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: the old never / saved-only hosts are now ordinary: robots.txt is asked and decides
+check('who_for: Grant County NM parcel server is now ordinary (bot)', M.who_for('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/P/FeatureServer/0')[0] == 'bot')
+check('who_for: ncnhde is now ordinary (bot)', M.who_for('https://ncnhde.natureserve.org/x')[0] == 'bot')
+check('who_for: services-eu1 is now ordinary (robots.txt asked; it says no here = person)', M.who_for('https://services-eu1.arcgis.com/x/FeatureServer/0', rb)[0] == 'person' and len(asked) == 1)
+check('who_for: apps.fs.usda.gov is now ordinary (robots.txt asked; yes = bot)', M.who_for('https://apps.fs.usda.gov/arcx/rest/services/EDW/x/MapServer/0', lambda u: True)[0] == 'bot')
 check('who_for: robots says no (403) = person', M.who_for('https://gis.example.gov/arcgis/rest/services/x/MapServer/0', rb)[0] == 'person' and asked)
 check('who_for: allowed = bot', M.who_for('https://gis.example.gov/arcgis/rest/services/x/MapServer/0', lambda u: True)[0] == 'bot')
 get = lambda u: (403, '')
@@ -60,8 +63,9 @@ check('robots_allows: a robots.txt 403 = no rules = allowed (club rule R-NET1, 2
 
 # 3. the ONE needs list: schema, merge by area|layer, done stays done, no change = no save
 r1 = M.needs_row('US-AZ', 'fsod', 'https://apps.fs.usda.gov/arcx/rest/services/EDW/X/MapServer/0/query', 'short', 'master', expected=12, have=12, date='2026-11-10')
-check('needs row has exactly the schema fields', set(r1) == set(M.NEEDS_FIELDS) and r1['who'] == 'person' and r1['id'] == 'US-AZ|fsod' and r1['status'] == 'open')
-check('needs row page for a hosted layer is the hub search, not the services host', M.needs_row('US-AZ', 'x', 'https://services2.arcgis.com/a/arcgis/rest/services/AZ_Parks/FeatureServer/0', 'w', 'm')['page'].startswith('https://hub.arcgis.com/search?q=AZ%20Parks'))
+check('needs row has exactly the schema fields', set(r1) == set(M.NEEDS_FIELDS) and r1['who'] == 'bot' and r1['id'] == 'US-AZ|fsod' and r1['status'] == 'open')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (apps.fs.usda.gov: was who=person)
+check('needs row page for a services2 layer is now its own REST page (services*.arcgis.com is ordinary; was the hub search)',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+      M.needs_row('US-AZ', 'x', 'https://services2.arcgis.com/a/arcgis/rest/services/AZ_Parks/FeatureServer/0', 'w', 'm')['page'] == 'https://services2.arcgis.com/a/arcgis/rest/services/AZ_Parks/FeatureServer/0')
 doc = M.load_needs(None)
 doc, a1, u1 = M.merge_needs(doc, [r1, dict(r1)])
 check('merge: one row per area|layer', a1 == 1 and len(doc['rows']) == 1)
@@ -125,11 +129,15 @@ with tempfile.TemporaryDirectory() as t:
     F.fill(A)
     check('fill: a short copy whose missing records sit in no joined layer lists nothing', json.load(open(t / 'rows.json'))['rows'] == [])
     json.dump({'parks': {'US-9999': {'m': [['sgzzb2', 'B'], ['sgzzc7', 'C']]}}}, open(uk / 'US-ZZ.json', 'w'))
-    F.fill(A)
+    # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: services-eu1 and ncnhde are now ordinary hosts, so only a robots.txt "no" sends them to a person:
+    # a stand-in robots check that says no for every host (no request is made)
+    rc0 = F.robots_checker; F.robots_checker = lambda offline=False: (lambda u: False)
+    try: F.fill(A)
+    finally: F.robots_checker = rc0
     rows = {r['id']: r for r in json.load(open(t / 'rows.json'))['rows']}
     check('fill: the joined-but-missing layer is listed with how many records are missing', rows.get('US-ZZ|sgzzb', {}).get('expected') == 2 and 'joins 1 record' in rows.get('US-ZZ|sgzzb', {}).get('why', ''))
-    check('fill: services-eu1 layer with a missing joined record -> who=person', rows.get('US-ZZ|sgzzb', {}).get('who') == 'person')
-    check('fill: ncnhde layer with a missing joined record -> who=never', rows.get('US-ZZ|sgzzc', {}).get('who') == 'never')
+    check('fill: services-eu1 layer with a missing joined record, robots.txt says no -> who=person', rows.get('US-ZZ|sgzzb', {}).get('who') == 'person')
+    check('fill: ncnhde is now ordinary: missing joined record, robots.txt says no -> who=person (was never)', rows.get('US-ZZ|sgzzc', {}).get('who') == 'person')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
     check('fill: every row has the one schema', all(set(r) == set(M.NEEDS_FIELDS) for r in rows.values()))
 
 # 6. kpc_us_key: the master's reader modes; the build only reads
@@ -170,7 +178,7 @@ except SystemExit: refused = True
 check('PC helper: refuses to fetch any host but GitHub', refused)
 nd = {'rows': [dict(r1, who='person'), dict(r1, id='US-NM|g', layer='g', who='person', url='https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/P/FeatureServer/0'),
                dict(r1, id='US-NC|n', layer='n', who='never', url='https://ncnhde.natureserve.org/x')]}
-check('PC helper: only person rows, never the Grant County server or a never row', [r['id'] for r in H.rows_for_person(nd)] == ['US-AZ|fsod'])
+check('PC helper: only person rows, never a never row (the Grant County server is now ordinary)', [r['id'] for r in H.rows_for_person(nd)] == ['US-AZ|fsod', 'US-NM|g'])   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t); dl = t / 'dl'; dl.mkdir()
     sq = [[[-86.6, 36.4], [-86.4, 36.4], [-86.4, 36.6], [-86.6, 36.6], [-86.6, 36.4]]]

@@ -8,6 +8,8 @@ host. The checked opener does not go through urllib.request.urlopen, so the impo
 2. With the real kpc_host_pace on a virtual clock: the first request waits, a redirect hop to the same host waits a full 2 s,
    a hop to a new host is paced after its robots.txt (also paced), and a refused hop (services*.arcgis.com) is never paced or asked.
 3. get() (PAD-US) goes through the checked opener and the pacer, and a refused host is not retried.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: services*.arcgis.com, the Grant County org and ncnhde are now ordinary hosts:
+a hop or first address there is paced and asked like any other (checks 2 and 3 below say so).
 
 Offline: execs the helpers from kpc_us_key.py (importing it would run the builder) with a stand-in http(s) handler.
 """
@@ -115,22 +117,24 @@ d = dict((u, t) for t, u in LOG)
 check('redirect hop, new host: its robots.txt then the hop, 2 s apart (the hop is paced)',
       j == {'count': 3} and d[B] - d['https://gis2.example.gov/robots.txt'] >= 2.0 and set(kpc_host_pace._last) == {'gis.example.gov', 'gis2.example.gov'})
 
-# a refused hop: never paced, never asked
+# a hop to services*.arcgis.com: now ordinary (9 Dec 2026 (owner): RFC 9309 is the only robots rule): its robots.txt then the hop, both paced
 BAD = 'https://services7.arcgis.com/AbC/arcgis/rest/services/x/FeatureServer/0/query?f=json'
 reset({A: (302, {'Location': BAD}, b'')})
 try:
     ns['checked_open'](urllib.request.Request(A, headers=UA), 30); refused = False
 except KMASTER.LiveNotAllowed: refused = True
-check('a hop to services*.arcgis.com is refused, never paced, never asked (robots.txt included)',
-      refused and [u for _, u in LOG] == [A] and 'services7.arcgis.com' not in kpc_host_pace._last)
+except urllib.error.HTTPError: refused = False   # the stand-in answers 404
+check('a hop to services*.arcgis.com is now ordinary: its robots.txt then the hop are asked, paced',
+      not refused and [u for _, u in LOG] == [A, 'https://services7.arcgis.com/robots.txt', BAD] and 'services7.arcgis.com' in kpc_host_pace._last)
 
-# a refused FIRST address: never paced, never asked
+# the old refused FIRST addresses: now ordinary, paced and asked (9 Dec 2026 (owner): RFC 9309 is the only robots rule)
 for bad in (BAD, 'https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/P/FeatureServer/0/query', 'https://ncnhde.natureserve.org/x?f=json'):
     reset({})
     try:
         ns['checked_open'](urllib.request.Request(bad, headers=UA), 30); refused = False
     except KMASTER.LiveNotAllowed: refused = True
-    check(f'first address {urllib.parse.urlsplit(bad).netloc}: refused before any request or pace', refused and not LOG and not kpc_host_pace._last)
+    except urllib.error.HTTPError: refused = False   # the stand-in answers 404
+    check(f'first address {urllib.parse.urlsplit(bad).netloc}: now ordinary, paced and asked', not refused and [u for _, u in LOG] == [bad] and urllib.parse.urlsplit(bad).netloc in kpc_host_pace._last)
 
 # a windowed walk: ten count/page reads to one host are paced 2 s each (the FL DEP case: ~400 reads, now >= 800 s, not 200 s)
 reset({A: (200, {}, b'{"count": 1}')})
@@ -148,7 +152,8 @@ reset({}); n_sleep = len(clk.slept)
 try:
     ns['get']({'f': 'json'}); refused = False
 except KMASTER.LiveNotAllowed: refused = True
-check('get(): a refused host is not retried (no 8 s retry sleeps) and never asked', refused and not LOG and not clk.slept)
+except Exception: refused = False  # noqa: BLE001  (the stand-in answers 404)
+check('get(): services3.arcgis.com is now ordinary: asked through checked_open', not refused and LOG and LOG[0][1].startswith(ns['Q']))   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 
 if __name__ == '__main__':
     sys.exit(0 if ok else 1)

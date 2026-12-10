@@ -3,6 +3,8 @@
 checked-redirect opener (kpc_master.checked_opener / _CheckedRedirect). Every redirect hop gets saved_only (saved-copy-only and
 never-contact hosts), live_ok, and that host's robots.txt before it is requested. A hop to a services*.arcgis.com host, the
 Grant County NM org, or ncnhde.natureserve.org is refused and never asked; a hop to an allowed host passes.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: those hosts (and apps.fs.usda.gov) are now ordinary: a hop onto them is
+checked like any other (its robots.txt first, then the hop).
 
 Offline: execs the helpers from kpc_us_key.py (importing it would run the builder) with a stand-in http(s) handler.
 """
@@ -48,7 +50,8 @@ check('count_query and fetch_geo use checked_open (no plain urlopen left in them
       and 'KMASTER.checked_opener(_hop_ok' in chunk('def checked_open', 'def count_query'))
 
 LAY = 'https://gis.example.gov/arcgis/rest/services/x/MapServer/0/query'
-BAD = (('services2.arcgis.com', 'https://services2.arcgis.com/AbC/arcgis/rest/services/x/FeatureServer/0/query'),
+BAD = (   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: these are now ordinary hosts (the name BAD is kept)
+('services2.arcgis.com', 'https://services2.arcgis.com/AbC/arcgis/rest/services/x/FeatureServer/0/query'),
        ('services-eu1.arcgis.com', 'https://services-eu1.arcgis.com/AbC/arcgis/rest/services/x/FeatureServer/0/query'),
        ('the Grant County NM org', 'https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Parcels/FeatureServer/0/query'),
        ('ncnhde.natureserve.org', 'https://ncnhde.natureserve.org/arcgis/rest/services/x/MapServer/0/query'),
@@ -69,8 +72,8 @@ for name, target in BAD:
     st = Stand({'https://gis.example.gov/robots.txt': (404, {}, b''), first_url(CQ, True): (302, {'Location': target + '?returnCountOnly=true&f=json'}, b'')})
     ns['HOP_HANDLERS'] = (st,); ns['HOP_ROBOTS'].clear()
     c = ns['count_query'](LAY, CQ)
-    check(f'count_query: a 302 to {name} is refused (no count) and {host} is never asked, robots.txt included',
-          c is None and not any(host in u for u in st.calls) and len(st.calls) == 1)
+    check(f'count_query: a 302 to {name} is now ordinary: {host}/robots.txt is asked, then the hop (404 here: no count)',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+          c is None and f'https://{host}/robots.txt' in st.calls and any(u.startswith(target) for u in st.calls))
     # fetch_geo: every page address gets the same 302
     class Redir(Stand):
         def https_open(self, req):
@@ -81,8 +84,8 @@ for name, target in BAD:
     try: ns['fetch_geo'](LAY, GQ); refused = False
     except KMASTER.LiveNotAllowed: refused = True
     except Exception as e: refused = 'redirect refused' in str(e)  # noqa: BLE001
-    check(f'fetch_geo: a 302 to {name} is refused (both outline tries) and {host} is never asked, robots.txt included',
-          refused and not any(host in u for u in st.calls if not u.startswith(LAY)) and not any(host in u for u in st.calls))
+    check(f'fetch_geo: a 302 to {name} is now ordinary: {host}/robots.txt is asked, then the hop',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+          not refused and f'https://{host}/robots.txt' in st.calls and any(u.startswith(target) for u in st.calls))
 
 # an allowed host passes: its robots.txt is read first, then the hop is followed
 OK2 = 'https://gis2.example.gov/arcgis/rest/services/y/MapServer/0/query?returnCountOnly=true&f=json'
@@ -108,10 +111,10 @@ st = Hop({'__302__': (302, {'Location': PG}, b''), 'https://gis2.example.gov/rob
 ns['HOP_HANDLERS'] = (st,); ns['HOP_ROBOTS'].clear()
 j, pg = ns['fetch_geo'](LAY, GQ)
 check('fetch_geo: a 302 to an allowed host passes after that host\'s robots.txt', len(j['features']) == 1 and 'https://gis2.example.gov/robots.txt' in st.calls)
-# a robots.txt that itself redirects to a forbidden host is refused, never asked
+# a robots.txt that itself redirects to services9.arcgis.com: now an ordinary hop (9 Dec 2026 (owner): RFC 9309 is the only robots rule)
 st = Stand({first_url(CQ, True): (302, {'Location': OK2}, b''), 'https://gis2.example.gov/robots.txt': (302, {'Location': 'https://services9.arcgis.com/robots.txt'}, b'')})
 ns['HOP_HANDLERS'] = (st,); ns['HOP_ROBOTS'].clear()
-check('robots.txt of a hop that redirects to a services*.arcgis.com host: refused, never asked', ns['count_query'](LAY, CQ) is None and not any('services9' in u for u in st.calls))
+check('robots.txt of a hop that redirects to a services*.arcgis.com host: now ordinary, the robots redirect is followed', ns['count_query'](LAY, CQ) is None and 'https://services9.arcgis.com/robots.txt' in st.calls)
 
 if __name__ == '__main__':
     sys.exit(0 if ok else 1)

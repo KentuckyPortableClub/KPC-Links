@@ -135,7 +135,8 @@ cat = RS.catalog()
 check(cat, 'catalog has the sources that passed the live robots check')
 check(all(r.get('robots_csv') == 'ok' for r in cat), 'every catalog row was robots_status ok in the pack')
 check(all(not RS._banned(r.get('url') or '') for r in cat), 'banned and do_not_ingest urls are not in the catalog')
-check(all('33TOOklri9xpic7U' not in (r.get('url') or '') for r in cat), 'Grant County NM server is absent')
+check(not RS._banned('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/P/FeatureServer/0') and not RS._banned('https://ncnhde.natureserve.org/x'),
+      'the Grant County NM server and ncnhde are now ordinary (not banned; was: Grant County absent)')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 wa = [r for r in cat if 'CC BY-NC' in (r.get('licence') or '') or r.get('area') == 'AU-WA']
 check(all(r.get('use') == 'matching_only' and r.get('republish') is False for r in wa), 'WA CC BY-NC is matching-only and is not republished')
 check(all(r.get('republish') is False for r in cat), 'no research source is marked for republish into the repo')

@@ -10,10 +10,10 @@ def check(c, m):
 js = (ROOT / 'kpc-maprep-research.js').read_text(encoding='utf-8')
 reg = json.loads((ROOT / 'data/maprep-state-layers.json').read_text(encoding='utf-8'))['areas']
 L = [x for a in reg.values() for x in a]
-BAN = re.compile(r'ncnhde\.natureserve\.org|services\.arcgis\.com/33TOOklri9xpic7U|maps\.gov\.bc\.ca', re.I)
 check(len(L) > 100 and any(x['ok'] for x in L), 'layer list built (%d layers, %d usable)' % (len(L), sum(x['ok'] for x in L)))
 check(not any(x['ok'] and not x.get('verified') and re.match(r'https://services\d*\.arcgis\.com/', x['url'], re.I) for x in L), 'no services*.arcgis.com layer is used (not used)')
-check(not any(x['ok'] and BAN.search(x['url']) for x in L), 'no banned host is used')
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: ncnhde, the old Grant County server and maps.gov.bc.ca are now ordinary hosts (was: 'no banned host is used')
+check('const BANNED = /(?!x)x/;' in js, 'the research page bans no host now (ncnhde / Grant County are ordinary)')
 check(not any(x['ok'] and re.search(r'hub\.arcgis\.com|opendata\.arcgis\.com', x['url']) for x in L), 'no hub portal is read live')
 check(all(x['ok'] is False or (x['field'] and (x['url'].startswith('https://') or (x.get('local') in ('ky','hand') and x['url'].endswith('.geojson')))) for x in L), 'every usable layer has a name field and https (or is our own Kentucky / hand-download file)')
 check(all(x.get('why') for x in L), 'every layer says why it is used or skipped')

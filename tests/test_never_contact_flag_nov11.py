@@ -1,4 +1,5 @@
-"""layers.json never_contact is read by the host guard (kpc_net_guard.host_ok and kpc_master.live_ok). KPC owner, 2026-11-11."""
+"""layers.json never_contact is read by the host guard (kpc_net_guard.host_ok and kpc_master.live_ok). KPC owner, 2026-11-11.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: the flag no longer refuses anything, so these are now 'is now ordinary' checks."""
 import json, os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / '.github' / 'scripts'))
 import kpc_net_guard as G
@@ -9,14 +10,14 @@ def _lj(tmp_path, rows):
     p = tmp_path / 'layers.json'; p.write_text(json.dumps({'layers': rows})); return str(p)
 
 
-def test_flagged_layer_refused(tmp_path, monkeypatch):
+def test_flagged_layer_is_now_ordinary(tmp_path, monkeypatch):   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was test_flagged_layer_refused)
     monkeypatch.setenv('KPC_LAYERS_JSON', _lj(tmp_path, {
         'x1': {'url': 'https://gis.example.org/arcgis/rest/services/Secret/Lands/MapServer/3', 'never_contact': True},
         'x2': {'url': 'https://gis.example.org/arcgis/rest/services/Open/Lands/MapServer/0'}}))
     ok, why = G.host_ok('https://gis.example.org/arcgis/rest/services/Secret/Lands/MapServer/0/query?where=1=1')
-    assert not ok and 'never_contact' in why
-    assert not M.live_ok('https://GIS.example.org./arcgis/rest/services/secret/lands/MapServer/3')[0]
-    assert not M.live_ok('https://gis.example.org/arcgis/rest/services/Secret/Lands/MapServer')[0]
+    assert ok and why == ''
+    assert M.live_ok('https://GIS.example.org./arcgis/rest/services/secret/lands/MapServer/3')[0]
+    assert M.live_ok('https://gis.example.org/arcgis/rest/services/Secret/Lands/MapServer')[0]
     assert M.live_ok('https://gis.example.org/arcgis/rest/services/Open/Lands/MapServer/0/query')[0]
     assert M.live_ok('https://gis.example.org/arcgis/rest/services/Secret/LandsOther/MapServer/0')[0]
 
@@ -28,18 +29,16 @@ def test_flag_false_or_missing_is_allowed(tmp_path, monkeypatch):
     assert G.host_ok('https://a.example.org/s/MapServer/0')[0]
 
 
-def test_malformed_layers_json_fails_closed(tmp_path, monkeypatch):
+def test_malformed_layers_json_is_now_ignored(tmp_path, monkeypatch):   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was test_malformed_layers_json_fails_closed)
     p = tmp_path / 'layers.json'; p.write_text('{not json')
     monkeypatch.setenv('KPC_LAYERS_JSON', str(p))
     ok, why = G.host_ok('https://a.example.org/s/MapServer/0')
-    assert not ok and 'fail closed' in why
+    assert ok and why == ''
 
 
-def test_repo_flags_cover_ncnhde():
-    flags = G.never_contact_flags(G.LAYERS_JSON)
-    assert ('ncnhde.natureserve.org', '/arcgis/rest/services/nc_public/managed_areas') in flags
+def test_repo_flags_are_now_ordinary():   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was test_repo_flags_cover_ncnhde: the flagged layers, ncnhde included, are ordinary)
     for k, r in json.load(open(G.LAYERS_JSON))['layers'].items():
-        if r.get('never_contact'): assert not G.host_ok(r['url'])[0], k
+        if r.get('never_contact'): assert G.host_ok(r['url'])[0] and M.live_ok(r['url'])[0], k
 
 
 class _MP:

@@ -32,7 +32,7 @@ check('padExact' in chk[chk.find('async function areaLayers'):] and "'ALREADY'" 
 hosts = set(re.findall(r'https://([a-z0-9.-]+)', js))
 # Nov 8 t768u/t769u: Near a spot address lookup uses the same two services Check a place uses (kpc-maprep.js)
 check(hosts <= {'edits.nationalmap.gov', 'maps-cartes.ec.gc.ca', 'tile.openstreetmap.org', 'nominatim.openstreetmap.org', 'geo.fcc.gov'}, f'only approved hosts in the research script {sorted(hosts)}')
-check('ncnhde' not in js.replace('ncnhde\\.natureserve', '') and 'BANNED' in js, 'banned hosts are refused, never requested')
+check('const BANNED = /(?!x)x/;' in js, 'the banned-host list matches nothing now (ncnhde / Grant County are ordinary hosts)')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 check(not re.search(r'(api[_-]?key|token|secret|password)\s*[:=]', js, re.I), 'no keys or secrets')
 check(not re.search(r'\b(bot|AI|agent)\b', re.sub(r'<[^>]+>', ' ', html[html.find('id="mrResearch"'):html.find('id="mrCheckCard"')])), 'no bot wording in the new section')
 # 4. logic, under node

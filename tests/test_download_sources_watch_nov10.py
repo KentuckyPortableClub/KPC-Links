@@ -27,7 +27,7 @@ check('sources file: no licence flags and no finder notes in public (terms = see
       all(f not in blob for f in ('resale', 'non-commercial', 'noncommercial', 'all rights reserved', 'wdpa', 'protected planet', 'finder_notes', 'license_or_terms'))
       and {e['terms'] for e in S.values()} == {'see the source page'})
 check('sources file: small (no layers, no zips)', SRC.stat().st_size < 400_000)
-check('sources file: a services*.arcgis.com or never-contact file is never check=bot',
+check('sources file: a file the host guard refuses is never check=bot (services*.arcgis.com / never-contact hosts are ordinary now)',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
       all(e['check'] == 'person' for e in S.values() if e.get('file') and not M.live_ok(e['file'])[0] and not W.catalog_url(e.get('page'))))
 check('sources file: the fingerprint is only what a check read (seeded empty)', all(not (e.get('fp') or {}) or e.get('fp_seen') for e in S.values()))
 
@@ -60,17 +60,18 @@ state = {'size': '1000', 'ver': '2026-10-01'}
 o1 = W.watch(sp, np_, head=head, getj=getj, date='2026-11-10')
 d1 = json.loads(sp.read_text())['sources']
 check(f'first check sets the baseline, asks nobody ({o1})', o1['changed'] == [] and d1['h900']['fp']['size'] == '1000' and d1['h900']['fp_seen'] == '2026-11-10')
-check('the services-eu1 file is refused before any request (never contacted)', not any('arcgis.com' in c for c in calls) and d1['h902'].get('fp') == {})
+check('the services-eu1 file is now ordinary: it is checked like any other file', any('services-eu1.arcgis.com' in c for c in calls) and d1['h902']['fp'].get('size') == '1000')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 check('a check=person source is not requested', not any('p.example.gov' in c for c in calls) and o1['person'] == 1)
 check('the catalog metadata (ScienceBase JSON) gives the version', d1['h901']['fp'].get('version') == '2026-10-01' and any('format=json' in c for c in calls))
 n0 = len(calls)
 o2 = W.watch(sp, np_, head=head, getj=getj, date='2026-11-11')
 check('no change: nothing reopened, the needs list not touched', o2['changed'] == [] and json.loads(np_.read_text())['rows'][0]['status'] == 'done')
-check('one request per URL per run', len(calls) - n0 == 2)
+check('one request per URL per run', len(calls) - n0 == 3)   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (the services-eu1 file is checked too now)
 state['size'] = '2000'
 o3 = W.watch(sp, np_, head=head, getj=getj, date='2026-11-12')
-r3 = json.loads(np_.read_text())['rows'][0]
-check(f'a changed file size reopens the done row (source change check) ({o3["changed"]})', o3['changed'] == ['h900'] and r3['status'] == 'open' and r3['source'] == 'change check' and r3['src'] == 'h900')
+r3 = next(r for r in json.loads(np_.read_text())['rows'] if r['src'] == 'h900')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (h902 now opens its own row too)
+check(f'a changed file size reopens the done row (source change check) ({o3["changed"]})', o3['changed'] == ['h900', 'h902'] and   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (h902 is checked now)
+       r3['status'] == 'open' and r3['source'] == 'change check' and r3['src'] == 'h900')
 state['ver'] = '2026-11-12'
 o4 = W.watch(sp, np_, head=head, getj=getj, date='2026-11-13')
 check('a changed fallback (PAD-US) version is noted but asks nobody', 'h901' in o4['changed'] and all(r['src'] != 'h901' for r in json.loads(np_.read_text())['rows']))
