@@ -1,0 +1,394 @@
+{
+"updated": "2026-12-09",
+"about": "Official parking / access points found by the Kentucky research and proof work (9 Dec 2026). Each point came from an official agency layer or page, was checked inside the official outline of the place (within 300 ft of the line for trails), and is listed under the POTA park it lies in or overlaps (the research row's pota_ref or parent_or_overlapping_park). Row: [lat, lon, label, link], the link being a page anyone can open in a browser (the agency page that names the place; an ArcGIS page view only when no page names it). Points within 30 m of a point already in kpc-ky-data.json 'ap' are left out.",
+"parks": {
+"US-0050": [
+[
+37.2035,
+-86.135958,
+"NPS parking lot: UPPK-Maple Springs Trailhead Parking, RT 918",
+"https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID=23468&outFields=POINAME,POITYPE,UNITCODE&returnGeometry=true&outSR=4326&f=html"
+],
+[
+37.201908,
+-86.237007,
+"NPS parking lot: PVPK-Houchins Ferry Road  South Parking, RT 904A",
+"https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID=24071&outFields=POINAME,POITYPE,UNITCODE&returnGeometry=true&outSR=4326&f=html"
+]
+],
+"US-0686": [
+[
+36.676724,
+-84.530654,
+"NPS trailhead parking: Blue Heron Trailhead Parking",
+"https://www.nps.gov/biso/planyourvisit/kytrails.htm"
+],
+[
+36.678612,
+-84.518869,
+"NPS parking lot: Blue Heron Restroom Parking (Blue Heron Campground)",
+"https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID=27833&outFields=POINAME,POITYPE,UNITCODE&returnGeometry=true&outSR=4326&f=html"
+],
+[
+36.763908,
+-84.547404,
+"NPS boat launch: Alum Ford Boat Launch",
+"https://www.nps.gov/biso/planyourvisit/alumfordcampground.htm"
+],
+[
+36.669364,
+-84.547727,
+"NPS parking lot: Mine 18 Parking",
+"https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID=28884&outFields=POINAME,POITYPE,UNITCODE&returnGeometry=true&outSR=4326&f=html"
+]
+],
+"US-1251": [
+[
+37.232771,
+-83.001789,
+"Campground: Kentucky State Parks campground structure: GATE HOUSE - CAMPGROUND (Carr Creek)",
+"https://parks.ky.gov/explore/carr-creek-state-park-7808"
+]
+],
+"US-1252": [
+[
+36.762225,
+-89.107255,
+"Campground: Kentucky State Parks campground structure: GATE HOUSE / OFFICE (Columbus-Belmont)",
+"https://parks.ky.gov/explore/columbus-belmont-state-park-7809"
+]
+],
+"US-1256": [
+[
+37.89818,
+-84.267987,
+"Campground: Kentucky State Parks campground structure: GATEHOUSE (Fort Boonesborough)",
+"https://parks.ky.gov/explore/fort-boonesborough-state-park-7811"
+]
+],
+"US-1257": [
+[
+36.980594,
+-84.601338,
+"Campground: Kentucky State Parks campground structure: GATEHOUSE CAMPGROUND (General Burnside Island)",
+"https://parks.ky.gov/explore/general-burnside-island-state-park-7812"
+]
+],
+"US-1258": [
+[
+38.201218,
+-83.028723,
+"Campground: Kentucky State Parks campground structure: CONTROL BOOTH / CAMPING (Grayson Lake)",
+"https://parks.ky.gov/explore/grayson-lake-state-park-7813"
+]
+],
+"US-1259": [
+[
+37.273796,
+-85.31723,
+"Campground: Kentucky State Parks campground structure: Control Bldg. - Camping (Green River Lake)",
+"https://parks.ky.gov/explore/green-river-lake-state-park-7814"
+]
+],
+"US-1262": [
+[
+36.997721,
+-82.982923,
+"Kentucky State Parks trailhead: 12 O'Clock / Pine Mountain State Scenic Trail (Kingdom Come; PARKING = NO in this layer)",
+"https://parks.ky.gov/explore/kingdom-come-state-park-7817"
+]
+],
+"US-1267": [
+[
+37.798266,
+-85.457594,
+"Campground: Kentucky State Parks campground structure: CONTROL BOOTH/CAMPING (My Old Kentucky Home)",
+"https://parks.ky.gov/explore/my-old-kentucky-home-state-park-7821#camping-&-rv"
+]
+],
+"US-1268": [
+[
+37.296086,
+-86.21282,
+"Campground: Kentucky State Parks campground structure: CAMP BOOTH (Nolin Lake)",
+"https://parks.ky.gov/explore/nolin-lake-state-park-7822"
+],
+[
+37.297519,
+-86.212416,
+"USACE recreation-area entrance point: BRIER CREEK MTB\\HIKE TRAIL (Nolin Lake)",
+"https://www.lrd.usace.army.mil/Missions/Recreation/Display/Article/3653531/nolin-river-lake/"
+]
+],
+"US-1270": [
+[
+37.843042,
+-82.878709,
+"Campground: Kentucky State Parks campground structure: CONTROL BOOTH/CAMPGROUND (Paintsville Lake)",
+"https://parks.ky.gov/explore/paintsville-lake-state-park-7824"
+]
+],
+"US-1271": [
+[
+38.029233,
+-85.255878,
+"Campground: Kentucky State Parks campground structure: CAMPGROUND CONTROL BOOTH (Taylorsville Lake)",
+"https://parks.ky.gov/explore/taylorsville-lake-state-park-7827"
+]
+],
+"US-1272": [
+[
+38.096629,
+-82.682544,
+"Campground: Kentucky State Parks campground structure: CONTROL BOOTH (Yatesville Lake)",
+"https://parks.ky.gov/explore/yatesville-lake-state-park-7828"
+]
+],
+"US-1273": [
+[
+36.854339,
+-86.056464,
+"Campground: Kentucky State Parks campground structure: CAMP CONTROL (Barren River Lake)",
+"https://parks.ky.gov/explore/barren-river-lake-state-resort-park-7781"
+]
+],
+"US-1276": [
+[
+38.374418,
+-83.127965,
+"Campground: Kentucky State Parks campground structure: SHOWERS & RESTROOMS / CAMPING (Carter Caves)",
+"https://parks.ky.gov/explore/carter-caves-state-resort-park-7785"
+]
+],
+"US-1277": [
+[
+36.841834,
+-84.339063,
+"Campground: Kentucky State Parks campground structure: SHOWERS AND RR (Cumberland Falls)",
+"https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786"
+]
+],
+"US-1278": [
+[
+36.652941,
+-85.289683,
+"Campground: Kentucky State Parks campground structure: CONTROL BUILDING CAMPING (Dale Hollow Lake)",
+"https://parks.ky.gov/explore/dale-hollow-lake-state-resort-park-7787"
+]
+],
+"US-1280": [
+[
+38.484295,
+-82.89102,
+"Campground: Kentucky State Parks campground structure: Control Building/Camping (Greenbo Lake)",
+"https://parks.ky.gov/explore/greenbo-lake-state-resort-park-7790"
+]
+],
+"US-1282": [
+[
+36.772319,
+-88.136914,
+"Campground: Kentucky State Parks campground structure: Control Booth - Camping (Kenlake)",
+"https://parks.ky.gov/explore/kenlake-state-resort-park-7792"
+]
+],
+"US-1283": [
+[
+37.012719,
+-88.281903,
+"Campground: Kentucky State Parks campground structure: SMALL GROCERY (Kentucky Dam Village)",
+"https://parks.ky.gov/explore/kentucky-dam-village-state-resort-park-7793"
+]
+],
+"US-1284": [
+[
+36.85532,
+-87.916758,
+"Campground: Kentucky State Parks campground structure: RR & Showers/Camping (Lake Barkley)",
+"https://parks.ky.gov/explore/lake-barkley-state-resort-park-7794"
+]
+],
+"US-1286": [
+[
+37.779957,
+-83.675156,
+"Campground: Kentucky State Parks campground structure: CONTROL BLDG - WHITTLETON (Natural Bridge)",
+"https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796#lodging-&-camping"
+]
+],
+"US-1287": [
+[
+37.071494,
+-87.656107,
+"Campground: Kentucky State Parks campground structure: Camp Control Booth/Storage (Pennyrile Forest)",
+"https://parks.ky.gov/explore/pennyrile-forest-state-resort-park-7798"
+]
+],
+"US-3779": [
+[
+38.883497,
+-84.746841,
+"Campground: Kentucky State Parks campground structure: GENERAL STORE (Big Bone Lick)",
+"https://parks.ky.gov/explore/big-bone-lick-state-historic-site-7807"
+]
+],
+"US-3792": [
+[
+36.7763,
+-88.0614,
+"USFS trailhead: Golden Pond Trailhead (site_id 30TPT)",
+"https://www.landbetweenthelakes.us/help-center/visitor-center/"
+],
+[
+36.753646,
+-88.03743,
+"USFS day use area: Gordon Hill Day Use Area (site_id 30WCGH)",
+"https://www.landbetweenthelakes.us/wp-content/uploads/2025/04/Wranglers-Riding-Map.pdf"
+],
+[
+36.898218,
+-88.041927,
+"LBL water trail access for paddle craft: Hematite Lake (Rd 176)",
+"https://www.landbetweenthelakes.us/help-center/lbl-maps/"
+],
+[
+36.960135,
+-88.198668,
+"USFS boating site: Twin Lakes (T.L. Boating Ramp, site_id 30FTLR)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/boating/"
+],
+[
+36.9706,
+-88.198,
+"USFS trailhead: North Trailhead (site_id 30TNT)",
+"https://www.landbetweenthelakes.us/wp-content/uploads/2025/04/NorthEnd-Trail_Updated_2023_web_1.pdf"
+],
+[
+36.7881,
+-88.0283,
+"USFS target range: Golden Pond Target Range (site_id 30XFR)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/target-shooting/"
+],
+[
+36.750909,
+-87.98134,
+"TVA boat ramp: Land Between the Lakes--Bacon Creek Ramp",
+"https://services.arcgis.com/w8auYAijfGK1Mydj/arcgis/rest/services/TVA_Recreation_Layers_Hosted/FeatureServer/0"
+],
+[
+36.977676,
+-88.152749,
+"USFS boating site: Demumbers Bay (D.B. Boating Ramp, site_id 30FDBR)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/boating/"
+],
+[
+36.9004,
+-88.04,
+"USFS trailhead: Center Furnace Trailhead (site_id 30TCT)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/picknicking/"
+],
+[
+36.950946,
+-88.196157,
+"LBL water trail access for paddle craft: Moss Creek Picnic Area (Rd 106)",
+"https://www.landbetweenthelakes.us/help-center/lbl-maps/"
+],
+[
+36.9508,
+-88.1564,
+"USFS picnic site: Star Camp Picnic Area (site_id 30ZSP)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/picknicking/"
+],
+[
+36.7346,
+-88.0557,
+"USFS picnic site: Colson Overlook Picnic Area (site_id 30ZCO)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/picknicking/"
+],
+[
+36.901374,
+-88.039161,
+"USFS picnic site: Boarding House Picnic Area (site_id 30ZBH)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/picknicking/"
+],
+[
+36.718961,
+-87.996634,
+"Blue Hole Day Use Area (USFS rec site 30WCBH; LBL horse page names Blue Hole picnic tables and tethering poles)",
+"https://www.landbetweenthelakes.us/facility/know-before-you-go-horse-trail-riding/"
+],
+[
+36.859007,
+-88.013805,
+"Energy Dam Day Use Area (USFS rec site 30ZED; LBL boating page lists the Energy Dam ramp)",
+"https://www.landbetweenthelakes.us/outdoors-recreation/boating/"
+],
+[
+36.90217,
+-88.03156,
+"KDFWR access site: LBL Honker Lake (ASID 599)",
+"https://app.fw.ky.gov/fisheries/AccessSiteDetail.aspx?asid=599"
+]
+],
+"US-3815": [
+[
+37.620499,
+-87.854245,
+"KDFWR WMA map point: Campground (Higginson-Henry WMA designated campsites)",
+"https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=132"
+]
+],
+"US-3837": [
+[
+37.132104,
+-88.811414,
+"KDFWR WMA map point: Campground (West Kentucky WMA designated camping site)",
+"https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=137"
+]
+],
+"US-4484": [
+[
+37.1084,
+-84.3696,
+"USFS trailhead: Goodwater OHV Route #504 trailhead (KY 1675), coordinates as listed on the Recreation.gov page",
+"https://www.recreation.gov/camping/poi/236708"
+],
+[
+36.982249,
+-84.266653,
+"Holly Bay Campground (USFS page Getting There coordinates)",
+"https://www.fs.usda.gov/r08/danielboone/recreation/holly-bay-campground"
+],
+[
+36.897786,
+-84.564279,
+"Keno Shooting Range parking (USFS page: parking is available at the shooting range; page coordinates)",
+"https://www.fs.usda.gov/r08/danielboone/recreation/keno-shooting-range"
+],
+[
+38.037666,
+-83.584562,
+"Clear Creek Shooting Range parking (USFS page: one parking space at the range; page coordinates)",
+"https://www.fs.usda.gov/r08/danielboone/recreation/clear-creek-shooting-range"
+],
+[
+36.706045,
+-84.457146,
+"Appletree Shooting Range parking (USFS page: parking is available at the shooting range; page coordinates)",
+"https://www.fs.usda.gov/r08/danielboone/recreation/appletree-shooting-range"
+],
+[
+36.939523,
+-84.274159,
+"Whitman Branch Shooting Range parking (USFS page: parking is available at the shooting range; page coordinates)",
+"https://www.fs.usda.gov/r08/danielboone/recreation/whitman-branch-shooting-range"
+],
+[
+37.326988,
+-83.428537,
+"USACE Recreation_Site entrance: GAYS CREEK, 243 KY-2072, Gays Creek",
+"https://www.lrd.usace.army.mil/Missions/Recreation/Display/Article/3641620/buckhorn-lake/"
+]
+]
+}
+}

@@ -1,7 +1,8 @@
 /* KPC Parking & Access Finder, rebuilt Oct 26 2026 (chat 3; Brandon Oct 25: 'it only uses open source, how do we improve it').
    OFFICIAL POINTS FIRST:
    - Kentucky: kpc-ky-data.json parks[].ap [[lat, lon, label]] (KDFWR, Kentucky State Parks, NPS, Forest Service… points),
-     official-park-access.json (state park trailheads from the park pages), kpc-ky-facilities.json trailheads with parking.
+     official-park-access.json (state park trailheads from the park pages), kpc-ky-facilities.json trailheads with parking,
+     data/ky-research-access.json (9 Dec 2026: official points from the KY research / proof work, each with a SOURCE PAGE link).
    - Other states: data/access/US-XX.json {parks: {ref: [[lat, lon, label]]}} (chat 2's US access bot, agency parking /
      entrance / gate / ramp points; the agency is in the label's brackets).
    - OpenStreetMap ONLY when asked (＋ FILL IN), tagged VOLUNTEER MAP.
@@ -49,7 +50,7 @@
   }
   const clean = l => String(l || '').replace(/\s*\(([^()]+)\)\s*$/, m => /outside the line|\d+ m\)/.test(m) ? '' : '').replace(/^(KDFWR|NPS)\s+/, '').replace(/^\w/, c => c.toUpperCase()) || 'Access point';
 
-  let D = null, KYX = null, KYF = null, LIST = [], cur = null, map = null, gOut = null, gPts = null, OFF = {};
+  let D = null, KYX = null, KYF = null, KYR = null, LIST = [], cur = null, map = null, gOut = null, gPts = null, OFF = {};
   const ACC = {};   // data/access/US-XX.json cache
 
   /* ---------- state + park lists ---------- */
@@ -77,13 +78,18 @@
 
   /* ---------- official points for one park ---------- */
   async function officialPoints(p) {
-    const out = [], add = (la, lo, label, src, kind, how) => { if (!isFinite(la) || !isFinite(lo)) return; if (out.some(x => mi(x.la, x.lo, la, lo) < 0.02)) return; let k = kind || kindOf(label); const near = how === 'place'; if (near && k === 'entrance') k = 'other'; out.push({ la: +la, lo: +lo, label: near ? nearLab(label) : label, src, kind: k, near, osm: false }); };
+    const out = [], add = (la, lo, label, src, kind, how, url) => { if (!isFinite(la) || !isFinite(lo)) return; if (out.some(x => mi(x.la, x.lo, la, lo) < 0.02)) return; let k = kind || kindOf(label); const near = how === 'place'; if (near && k === 'entrance') k = 'other'; out.push({ la: +la, lo: +lo, label: near ? nearLab(label) : label, src, kind: k, near, osm: false, url: /^https:\/\//.test(url || '') ? url : '' }); };
     if (p.st === 'KY') {
       D = D || await j('kpc-ky-data.json'); KYX = KYX || await j('official-park-access.json'); KYF = KYF || await j('kpc-ky-facilities.json');
       const k = ((D && D.parks) || []).find(x => x.c === p.ref);
       ((k && k.ap) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], true)));
       const x = KYX && KYX[p.ref]; ((x && x.trailheads) || []).forEach(t => add(t.lat, t.lon, 'Trailhead: ' + t.name, 'Kentucky State Parks', 'trailhead'));
       const f = KYF && KYF.parks && KYF.parks[p.ref]; ((f && f.th) || []).filter(t => t[4]).forEach(t => add(t[0], t[1], 'Trailhead: ' + (t[3] || t[2]) + (t[5] ? ' (restrooms)' : ''), 'Kentucky State Parks', 'trailhead'));
+      /* 9 Dec 2026 (KPC owner: "add the parking access etc to the program the maps use ... rather use something anyone can view"):
+         official points from the Kentucky research / proof work, data/ky-research-access.json {parks: {ref: [[lat, lon, label, link]]}},
+         each with a link to the agency page that names the place (a page anyone can open), shown as SOURCE PAGE. */
+      KYR = KYR || await j('data/ky-research-access.json');
+      ((KYR && KYR.parks && KYR.parks[p.ref]) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], true), null, null, a[3]));
     } else {
       const A = await (ACC[p.st] || (ACC[p.st] = j(accUrl(p.st))));
       ((A && A.parks && A.parks[p.ref]) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], false), null, a[3]));
@@ -154,7 +160,7 @@
     const have = new Set(all.map(x => x.kind));
     $('afFlt').innerHTML = KINDS.filter(k => have.has(k[0])).map(k => '<button type="button" data-k="' + k[0] + '" aria-pressed="' + !OFF[k[0]] + '">' + k[1] + ' ' + k[2].toUpperCase() + ' (' + all.filter(x => x.kind === k[0]).length + ')</button>').join('');
     $('afList').innerHTML = L.length ? L.map((x, i) => '<div class="af-pt" data-i="' + all.indexOf(x) + '"><b>' + KI[x.kind][1] + ' ' + esc(x.label) + '</b><span class="src' + (x.osm ? ' osm' : '') + '">' + (x.osm ? 'VOLUNTEER MAP' : esc(x.src.toUpperCase())) + '</span>' +
-      (x.w.t ? '<span class="in">' + esc(x.w.t) + '</span>' : '') + '<div><a href="' + dir(x.la, x.lo) + '" target="_blank" rel="noopener">DIRECTIONS ›</a><a href="#" data-zoom="' + all.indexOf(x) + '">SHOW ON MAP</a></div></div>').join('')
+      (x.w.t ? '<span class="in">' + esc(x.w.t) + '</span>' : '') + '<div><a href="' + dir(x.la, x.lo) + '" target="_blank" rel="noopener">DIRECTIONS ›</a><a href="#" data-zoom="' + all.indexOf(x) + '">SHOW ON MAP</a>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">SOURCE PAGE ›</a>' : '') + '</div></div>').join('')
       : '<p class="af-msg">' + (all.length ? 'All points are filtered out.' : 'No official parking or access points for this park yet. Tap ＋ FILL IN FROM THE VOLUNTEER MAP, and check the park’s own map.') + '</p>';
   }
   function icon(x) { return L.divIcon({ className: 'pin' + (x.osm ? ' osm' : ''), html: '<span>' + KI[x.kind][1] + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] }); }
@@ -168,7 +174,7 @@
     const fsOk = (cur.fs || []).filter(f => f && f.geometry); const outL = L.geoJSON({ type: 'FeatureCollection', features: fsOk.map(f => ({ type: 'Feature', properties: {}, geometry: f.geometry })) }, { style: { color: '#f0c96b', weight: 3, fillOpacity: .06 } }).addTo(gOut);
     if (B() && B().sharpLayer && fsOk.length) sharpStop = B().sharpLayer(map, outL, fsOk, { map: f => ({ type: 'Feature', properties: {}, geometry: f.geometry }) });
     const all = cur.pts || [];
-    shown().forEach(x => L.marker([x.la, x.lo], { icon: icon(x) }).bindPopup('<b>' + esc(x.label) + '</b><br>' + (x.osm ? 'Volunteer map (OpenStreetMap)' : esc(x.src)) + (x.w.t ? '<br>' + esc(x.w.t) : '') + '<br><a href="' + dir(x.la, x.lo) + '" target="_blank" rel="noopener">Directions ›</a>').addTo(gPts));
+    shown().forEach(x => L.marker([x.la, x.lo], { icon: icon(x) }).bindPopup('<b>' + esc(x.label) + '</b><br>' + (x.osm ? 'Volunteer map (OpenStreetMap)' : esc(x.src)) + (x.w.t ? '<br>' + esc(x.w.t) : '') + '<br><a href="' + dir(x.la, x.lo) + '" target="_blank" rel="noopener">Directions ›</a>' + (x.url ? ' · <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Source page ›</a>' : '')).addTo(gPts));
     if (isFinite(cur.la)) L.circleMarker([cur.la, cur.lo], { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 }).bindPopup('POTA park pin').addTo(gPts);
     map.invalidateSize();
     if (fit) {
