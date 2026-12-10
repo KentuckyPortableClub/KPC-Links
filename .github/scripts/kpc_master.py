@@ -5,7 +5,7 @@ Plain words: a build should read a small file of already-checked park outlines i
 every run. This module holds everything that keeps those files trustworthy:
 
   * the record format and the area files (data/outlines/<area>.geojson.gz),
-  * the live-read gate (never-contact hosts, saved-copy-only hosts, robots.txt, per-host pacing),
+  * the live-read gate (robots.txt per RFC 9309, per-host pacing; 9 Dec 2026 (owner): RFC 9309 is the only robots rule, no host lists),
   * the paged layer read (honors the layer's own maxRecordCount and exceededTransferLimit),
   * the completeness check (a short read FAILS CLOSED and never becomes the new baseline),
   * the refresh policy (read master first; re-read ONE layer only when it is old, edited, or its count is off),
@@ -30,15 +30,12 @@ DEFAULT_DETAIL = 0.0001                                # degrees (~11 m) line si
 SHRINK_LIMIT = 0.90                                    # a layer whose count falls below 90% of its baseline is HELD, not accepted
 
 # ---- hard rules about hosts --------------------------------------------------------------------------------------------
-# (host, path prefix). Never contacted at all: not the layer, not even robots.txt.
-NEVER_CONTACT = [('services.arcgis.com', '/33TOOklri9xpic7U'), ('ncnhde.natureserve.org', '')]
-# services.arcgis.com and services<digits>.arcgis.com: no live read of any kind, robots.txt included.
-# This is hard-coded (not only the env list) so a count run cannot reach those hosts.
-ARCGIS_SERVICES_HOST_RE = re.compile(r'^services(?:\d+|-[a-z0-9]+)?\.arcgis\.com$')   # Nov 10: services, services2..9 and services-eu1 (any services-<region>) alike
-# Saved copies only, no live read for key builds (owner's rule; the keeper may read them). Same default list as kpc_us_key.py (KPC_SAVED_ONLY_HOSTS).
-# services*.arcgis.com is also blocked in live_ok even if this list is overridden or emptied.
-# KPC_SAVED_ONLY_HOSTS ADDS hosts; it can never drop a default one (owner rule, 2026-11-10).
-SAVED_ONLY_HOSTS = {'services.arcgis.com', 'services1.arcgis.com', 'apps.fs.usda.gov'} | kpc_net_guard.extra_hosts()
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule. The never-contact list, the services*.arcgis.com rule and the saved-copies-only
+# list (and KPC_SAVED_ONLY_HOSTS) are gone; the names stay (empty) so imports do not break. Was: NEVER_CONTACT services.arcgis.com/33TOOklri9xpic7U
+# + ncnhde.natureserve.org; ARCGIS_SERVICES_HOST_RE services*.arcgis.com; SAVED_ONLY_HOSTS services.arcgis.com, services1.arcgis.com, apps.fs.usda.gov.
+NEVER_CONTACT = []
+ARCGIS_SERVICES_HOST_RE = re.compile(r'(?!x)x')   # matches no host
+SAVED_ONLY_HOSTS = set()
 HUB_RE = re.compile(r'(^|\.)(hub\.arcgis\.com|opendata\.arcgis\.com)$')   # hub portals: 60 s between requests
 HUB_DELAY, HOST_DELAY = 60.0, 2.0
 WDPA_RE = re.compile(r'wdpa|protected\s*-?planet|protectedplanet|sprep|pacificdata', re.I)
@@ -97,19 +94,20 @@ def robots_allows(url, get_robots, cache=None):
     reader and kpc_inbox_manners.robots_verdict): a robots.txt answering 401 / 403 / 404 / 410 / 429 or any other 4xx =
     "unavailable" = no rules = allowed (RFC 9309 2.3.1.3, exact). 5xx / no answer = not this run. A real Disallow line = no.
     (Before 24 Nov this said "a robots 403 is a no": that Nov 10 reading was replaced on Nov 15.) A data request that itself answers
-    401 / 403 / 429 stops that host for the run (http_fetcher does it). A robots.txt that cannot be read as rules = not this run."""
+    401 / 403 / 429 stops that host for the run (http_fetcher does it). 9 Dec 2026 (owner): RFC 9309 is the only robots rule: a 2xx
+    robots.txt is read by the longest-match matcher (kpc_inbox_manners.RobotsTxt); only a matching Disallow line is a no."""
     u = urllib.parse.urlsplit(url); base = f'{u.scheme}://{u.netloc}'
     cache = cache if cache is not None else {}
     if base not in cache:
         try: st, txt = get_robots(base + '/robots.txt')
         except Exception: st, txt = 599, ''   # noqa: BLE001
         if isinstance(st, int) and 400 <= st < 500: cache[base] = True
-        elif st == 200:
-            try: rp = robotparser.RobotFileParser(); rp.parse(str(txt).splitlines()); cache[base] = rp
+        elif isinstance(st, int) and 200 <= st < 300:   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (any 2xx; longest match, not urllib.robotparser)
+            try: import kpc_inbox_manners; cache[base] = kpc_inbox_manners.RobotsTxt(str(txt), UA)
             except Exception: cache[base] = False   # noqa: BLE001  (a robots.txt that cannot be read = not this run)
         else: cache[base] = False
     v = cache[base]
-    return v if isinstance(v, bool) else v.can_fetch(UA, url)
+    return v if isinstance(v, bool) else v.allowed(url)
 
 
 def http_fetcher(pacer=None, max_tries=3):
@@ -1078,8 +1076,8 @@ def wdpa_agency_lookup(rows):
 # hunters and the engine write there. The master step in this repo reads it and adds its own rows through the boundary-cache
 # release (asset needs-download.json, same schema), which KPC-Data's hourly copy job merges into the one file.
 #   who = 'bot'     the master downloads it itself (allowed host, robots.txt says yes)
-#         'person' a person downloads it in a browser (saved-copy-only host, services*.arcgis.com, or robots.txt has a Disallow line)
-#         'never'   nobody contacts it (never-contact host); the saved copy is kept as it is
+#         'person' a person downloads it in a browser (robots.txt has a Disallow line for it)
+#         'never'   (9 Dec 2026 (owner): RFC 9309 is the only robots rule: no never-contact host is left, so this is not given now)
 NEEDS_FORMAT = 1
 NEEDS_FIELDS = ('id', 'area', 'layer', 'url', 'page', 'host', 'who', 'why', 'expected', 'have', 'source', 'added', 'status', 'note',
                 'src', 'check')   # Nov 10 (change check): src = the download source id in data/outlines/download-sources.json; check = bot | person
@@ -1140,8 +1138,8 @@ def checked_opener(check, handlers=()):
 
 
 def download_official_file(url, dest, robots_get=None, pacer=None, handlers=(), max_bytes=2 << 30):
-    """Nov 10: the official-file download path. live_ok first (never a services*.arcgis.com host, never a never-contact host,
-    nothing saved-copy-only), then robots.txt (a Disallow line = no; a robots 403 = no rules, R-NET1), then the per-host pacer (60 s on hub portals). EVERY redirect hop is
+    """Nov 10: the official-file download path. live_ok first (plain http(s) only; 9 Dec 2026 (owner): RFC 9309 is the only robots
+    rule, no host lists), then robots.txt (a Disallow line = no; a robots 403 = no rules, R-NET1), then the per-host pacer (60 s on hub portals). EVERY redirect hop is
     checked the same way before it is followed (live_ok + robots.txt + pacing; a robots.txt redirect gets live_ok), and the final
     address is checked again. Streams the file to dest and returns its raw facts {name, size, sha256, source, date}. Raises
     LiveNotAllowed before any request it may not make. Only the master step calls it, and only when asked (--official-files,

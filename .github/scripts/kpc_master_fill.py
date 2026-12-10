@@ -5,7 +5,7 @@ Plain words. Before the US key's gate checks the saved copies, this step:
   1. lists the work: the needs-download rows for this job's states, the saved copies that are SHORT against their baseline (the
      same check the gate makes, read only here) or missing a layer, the checked downloads a person sent (hand-*.geojson.gz on the
      boundary-cache release), and with --refresh all every layer of every state (the fresh start);
-  2. asks robots.txt of every host a bot may read (never before the host rules; a 403 counts as a no);
+  2. asks robots.txt of every host a bot may read (never before the host rules; 9 Dec 2026 (owner): RFC 9309 is the only robots rule: a robots 4xx = no rules, allowed);
   3. has the key read those layers (its own reader, kpc_us_key.py in refill mode) into layer files, nothing merged yet;
   4. per layer file: the count must reach the layer's own total (fail closed), then `trim` (master records + the layer's count), then
      `raw-add` (the raw-file manifest), then the keep-bigger merge into the saved copy (a smaller read never replaces a saved layer);
@@ -96,7 +96,8 @@ def layer_table(xs_path, us_layers_path, state_gis_path):
 
 
 def robots_checker(offline=False):
-    """robots_ok(url) for hosts live_ok allows. robots.txt is fetched only after live_ok said yes; a 401 / 403 / 5xx counts as a no."""
+    """robots_ok(url) for hosts live_ok allows. robots.txt is fetched only after live_ok said yes; 9 Dec 2026 (owner): RFC 9309 is the only robots rule:
+    kpc_master.robots_allows decides (any 4xx = no rules = allowed; 5xx / no answer = not this run; a matching Disallow = no)."""
     if offline: return None
     fetch_robots = {}
     pacer = M.Pacer()
@@ -346,7 +347,7 @@ def fill(a):
             if (v.get('states') is None or set(v['states']) & set(todo)) and M.live_ok(u)[0]: hosts.setdefault(M.parts(u)[0], u)
         for h, u in sorted(hosts.items()):
             if not robots(u): blocked_hosts.add(h)
-        if blocked_hosts: notice('Master step', 'robots.txt says no (or 403) for: ' + ' '.join(sorted(blocked_hosts)) + ' - those layers stay saved-copy only and go to the list')
+        if blocked_hosts: notice('Master step', 'robots.txt says no (or did not answer) for: ' + ' '.join(sorted(blocked_hosts)) + ' - those layers stay saved-copy only and go to the list')
     notice('Master step', f"states to refill: {' '.join(todo) or 'none'}; short now: {', '.join(f'{k} {v[0]}/{v[1]}' for k, v in sorted(short.items())) or 'none'}; "
                           f"hand files: {len(hand)}; open rows: {len(open_rows)}; refresh: {'all' if refresh else 'no'}")
     results, rows = [], []

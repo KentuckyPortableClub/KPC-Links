@@ -8,8 +8,8 @@ stays OFF until the licence allows our use and robots.txt allows the path. This 
 Rules (each one a check):
   - 'on' only for a keeper or intake row with licence_ok true, a licence line, a terms address, and robots.txt read as allowed
     with a date. robots.txt answering 403 (or any 4xx) = no rules = allowed (RFC 9309); unreadable or a parse error counts as no.
-  - a keeper or intake row never points at a saved-copies-only or never-contact host (kpc_net_guard: services*.arcgis.com,
-    apps.fs.usda.gov, ncnhde.natureserve.org, and KPC_SAVED_ONLY_HOSTS), and never at WDPA / Protected Planet.
+  - a keeper or intake row points at a plain http(s) address the host guard allows (kpc_net_guard; 9 Dec 2026 (owner): RFC 9309
+    is the only robots rule, so there is no saved-copies-only or never-contact host list), and never at WDPA / Protected Planet.
   - a hand row is links only (an official page, no fetch address); a fix row names the file already on the box.
   - ids are unique; no park number appears anywhere in the file (counts only).
 
@@ -126,11 +126,11 @@ def selftest():
     nl = copy.deepcopy(on); nl['rows'][0]['licence_ok'] = False
     ok('on with an unclear licence is refused', any('licence' in p for p in problems(nl)))
     sv = copy.deepcopy(base); sv['rows'][0]['service'] = 'https://services3.arcgis.com/abc/arcgis/rest/services/x/FeatureServer/0'
-    ok('a saved-copies-only host is never a live fetch', any('may not point' in p for p in problems(sv)))
+    ok('services*.arcgis.com is an ordinary host (9 Dec 2026 (owner): RFC 9309 is the only robots rule)', not any('may not point' in p for p in problems(sv)))
     fs = copy.deepcopy(base); fs['rows'][0]['service'] = 'https://apps.fs.usda.gov/arcx/rest/services/x/MapServer/0'
-    ok('apps.fs.usda.gov is never a live fetch', any('may not point' in p for p in problems(fs)))
+    ok('apps.fs.usda.gov is an ordinary host (9 Dec 2026 (owner): RFC 9309 is the only robots rule)', not any('may not point' in p for p in problems(fs)))
     nc = copy.deepcopy(base); nc['rows'][0]['service'] = 'https://ncnhde.natureserve.org/x'
-    ok('ncnhde.natureserve.org is never contacted', any('may not point' in p for p in problems(nc)))
+    ok('ncnhde.natureserve.org is an ordinary host (9 Dec 2026 (owner): RFC 9309 is the only robots rule)', not any('may not point' in p for p in problems(nc)))
     wd = copy.deepcopy(base); wd['rows'][0]['service'] = 'https://www.protectedplanet.net/en/thematic-areas/wdpa'
     ok('WDPA is never a source', any('WDPA' in p for p in problems(wd)))
     pr = copy.deepcopy(base); pr['rows'][0]['notes'] = 'park US-9001 is missing'
