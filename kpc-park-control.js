@@ -174,7 +174,7 @@
     if (!ap.length) return;
     APL = L.layerGroup().addTo(LAY.parking);
     ap.forEach((p, i) => { const m = L.marker([p[0], p[1]], { icon: apIcon(p[2] || ''), bubblingMouseEvents: false, zIndexOffset: 500 })
-      .bindPopup(`<b>${esc(p[2] || 'Access point')}</b><br><span style="font-family:ui-monospace,monospace">${(+p[0]).toFixed(5)}, ${(+p[1]).toFixed(5)}</span><br><a href="${dirUrl(p[0], p[1])}" target="_blank" rel="noopener">🚗 DIRECTIONS</a> · <a href="#" data-cpg="${p[0]},${p[1]}">COPY GPS</a>`)
+      .bindPopup(`<b>${esc(p[2] || 'Access point')}</b><br><span style="font-family:ui-monospace,monospace">${(+p[0]).toFixed(5)}, ${(+p[1]).toFixed(5)}</span><br><a href="${dirUrl(p[0], p[1])}" target="_blank" rel="noopener">🚗 DIRECTIONS</a> · <a href="#" data-cpg="${p[0]},${p[1]}">COPY GPS</a>${p[3] && /^https:\/\//.test(p[3].source_url || '') ? ` · <a href="${esc(p[3].source_url)}" target="_blank" rel="noopener">SOURCE PAGE</a>` : ''}`)
       .addTo(APL); APM[i] = m; });
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-cpg]'); if (!a) return; e.preventDefault(); const t = a.dataset.cpg; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { a.textContent = '✓ COPIED'; }).catch(() => prompt('GPS', t)); });

@@ -420,7 +420,7 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
    const d=await PINFO[k];a=d&&d.parks&&d.parks[s.c]}
   if(!a||!a.length)continue;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),dir=q=>ios?`https://maps.apple.com/?daddr=${q[0]},${q[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${q[0]},${q[1]}`;
-  h+=`<div class="meta" style="margin-top:8px"><b>&#127359; PARKING &amp; ACCESS (THE AGENCY'S OWN MAP)</b></div>`+a.slice(0,6).map(q=>`<div class="meta">&bull; ${esc(q[2])} &middot; <a href="${dir(q)}" target="_blank" rel="noopener">DIRECTIONS ↗</a></div>`).join('')+
+  h+=`<div class="meta" style="margin-top:8px"><b>&#127359; PARKING &amp; ACCESS (THE AGENCY'S OWN MAP)</b></div>`+a.slice(0,6).map(q=>`<div class="meta">&bull; ${esc(q[2])} &middot; <a href="${dir(q)}" target="_blank" rel="noopener">DIRECTIONS ↗</a>${q[3]&&/^https:\/\//.test(q[3].source_url||'')?` &middot; <a href="${esc(q[3].source_url)}" target="_blank" rel="noopener">SOURCE PAGE ↗</a>`:''}</div>`).join('')+
    (a.length>6?`<div class="meta">+${a.length-6} more points on file.</div>`:'')+`<div class="meta" style="opacity:.8">Gates and seasons change: check the agency's map before you go.</div>`;break}
  /* Oct 26: Canada (data/access/CA-XX.json, same bot): the province comes from data/parkinfo/CA.json */
  if(P==='POTA'&&pre==='CA'){const d0=await PINFO.CA,pp=d0&&d0.parks&&d0.parks[s.c],sub=pp&&pp[10];if(sub){const k='accCA'+sub;if(!(k in PINFO))PINFO[k]=dfetch('data/access/CA-'+sub+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
