@@ -1,8 +1,9 @@
 /* KPC Parking & Access Finder, rebuilt Oct 26 2026 (chat 3; Brandon Oct 25: 'it only uses open source, how do we improve it').
    OFFICIAL POINTS FIRST:
    - Kentucky: kpc-ky-data.json parks[].ap [[lat, lon, label]] (KDFWR, Kentucky State Parks, NPS, Forest Service… points),
-     official-park-access.json (state park trailheads from the park pages), kpc-ky-facilities.json trailheads with parking,
-     data/ky-research-access.json (9 Dec 2026: official points from the KY research / proof work, each with a SOURCE PAGE link).
+     official-park-access.json (state park trailheads from the park pages), kpc-ky-facilities.json trailheads with parking.
+     9 Dec 2026 (KPC owner): an 'ap' row may carry a 4th field {source_url, read_date}; the source page (one anyone can open) is
+     shown as SOURCE PAGE in the list and the map popup.
    - Other states: data/access/US-XX.json {parks: {ref: [[lat, lon, label]]}} (chat 2's US access bot, agency parking /
      entrance / gate / ramp points; the agency is in the label's brackets).
    - OpenStreetMap ONLY when asked (＋ FILL IN), tagged VOLUNTEER MAP.
@@ -50,7 +51,7 @@
   }
   const clean = l => String(l || '').replace(/\s*\(([^()]+)\)\s*$/, m => /outside the line|\d+ m\)/.test(m) ? '' : '').replace(/^(KDFWR|NPS)\s+/, '').replace(/^\w/, c => c.toUpperCase()) || 'Access point';
 
-  let D = null, KYX = null, KYF = null, KYR = null, LIST = [], cur = null, map = null, gOut = null, gPts = null, OFF = {};
+  let D = null, KYX = null, KYF = null, LIST = [], cur = null, map = null, gOut = null, gPts = null, OFF = {};
   const ACC = {};   // data/access/US-XX.json cache
 
   /* ---------- state + park lists ---------- */
@@ -82,14 +83,9 @@
     if (p.st === 'KY') {
       D = D || await j('kpc-ky-data.json'); KYX = KYX || await j('official-park-access.json'); KYF = KYF || await j('kpc-ky-facilities.json');
       const k = ((D && D.parks) || []).find(x => x.c === p.ref);
-      ((k && k.ap) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], true)));
+      ((k && k.ap) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], true), null, null, a[3] && a[3].source_url));
       const x = KYX && KYX[p.ref]; ((x && x.trailheads) || []).forEach(t => add(t.lat, t.lon, 'Trailhead: ' + t.name, 'Kentucky State Parks', 'trailhead'));
       const f = KYF && KYF.parks && KYF.parks[p.ref]; ((f && f.th) || []).filter(t => t[4]).forEach(t => add(t[0], t[1], 'Trailhead: ' + (t[3] || t[2]) + (t[5] ? ' (restrooms)' : ''), 'Kentucky State Parks', 'trailhead'));
-      /* 9 Dec 2026 (KPC owner: "add the parking access etc to the program the maps use ... rather use something anyone can view"):
-         official points from the Kentucky research / proof work, data/ky-research-access.json {parks: {ref: [[lat, lon, label, link]]}},
-         each with a link to the agency page that names the place (a page anyone can open), shown as SOURCE PAGE. */
-      KYR = KYR || await j('data/ky-research-access.json');
-      ((KYR && KYR.parks && KYR.parks[p.ref]) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], true), null, null, a[3]));
     } else {
       const A = await (ACC[p.st] || (ACC[p.st] = j(accUrl(p.st))));
       ((A && A.parks && A.parks[p.ref]) || []).forEach(a => add(a[0], a[1], clean(a[2]), srcOf(a[2], false), null, a[3]));

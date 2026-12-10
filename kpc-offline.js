@@ -3,7 +3,7 @@
   'use strict';
   const APP = 'kpc-finder-v1', TILES = 'kpc-tiles-v1', KEY = 'kpcFinderOffline';
   const FILES = ['finder.html', 'finder.css', 'finder.js', 'kpc-answer-key.js', 'gis-overlays.js', 'kpc-offline.js', 'kpc-map-extras.js', 'kpc-my-parks.js', 'kpc-us-states.json',
-    'locations-ky.json', 'locations.json', 'official-2fer-evidence.json', 'official-park-access.json', 'data/ky-research-access.json', 'official-trail-maps.json', 'wwff-unmapped.json',
+    'locations-ky.json', 'locations.json', 'official-2fer-evidence.json', 'official-park-access.json', 'official-trail-maps.json', 'wwff-unmapped.json',
     'kpc-ky-data.json', 'ky-trail-parks.json',
     'KPC-logo.png', 'kpc-icon-32.png', 'kpc-gps.js', 'kpc-padus-layer.js',   // Nov 11 (job 3): the KPCREL block (the released Kentucky files need it with no signal)
     'kpc-card-polish.css', 'kpc-card-polish.js'];   // Nov 8: park card polish (the trip planners save every loaded file already)
