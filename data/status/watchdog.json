@@ -621,10 +621,6 @@
   "kpc-research-helpers.yml|2026-12-10T05:23:00+00:00": "2026-12-10T06:13+00:00 skipped (not restarted)",
   "pages-deploy.yml|2026-12-10T04:41:00+00:00": "2026-12-10T06:13+00:00 started"
  },
- "last": "2026-12-10T06:13+00:00",
- "last_restarted": [
-  "kpc-fb-comments.yml (missed Dec 10 04:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-research-helpers.yml (missed Dec 10 05:23 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Dec 10 04:41 UTC)"
- ]
+ "last": "2026-12-10T06:22+00:00",
+ "last_restarted": []
 }
