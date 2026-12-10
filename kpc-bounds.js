@@ -22,7 +22,7 @@
    (all parts, with ?v=), the sub-index and RELEASED.json a saved offline copy needs. A 'kpcrel' event says KPCREL is ready. */
 (function (w) {
   if (!w || w.KPCREL || typeof w.fetch !== 'function') return;
-  var P = null, AREA = [[/^(outlines\/US-|us-key\/)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
+  var P = null, AREA = [[/^(outlines\/US-|us-key\/|bands\/US-)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
   function relOf(path) { return String(path).replace(/^data\//, '').replace(/\?.*$/, '').replace(/^(ky-[a-z0-9-]+\.geojson|ky-answer-key\.json)$/, 'ky/$1'); }   /* Kentucky files are released as ky/<name> */
   function subOf(d, rel) { var s = d && d.subs && typeof d.subs === 'object' ? d.subs : {}, k = Object.keys(s).filter(function (p) { return rel.indexOf(p) === 0 && s[p] && typeof s[p].file === 'string'; })[0]; return k ? [k, s[k]] : null; }
   function subIndex(d, ks) {   /* the sub-index of this release: one shared read per page; a failed read is tried again after a minute */
@@ -182,13 +182,31 @@
       st = String(st || '').replace(/^US-/i, '').toUpperCase();
       if (!st || (st === 'KY' && !window.KPCREL)) return Promise.resolve(null);   /* Dec 5: Kentucky only from a RELEASED US-KY (PC export); else null = today */
       if (!cache[st]) {
-        cache[st] = (window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
-          : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null))
-          .then(j => {
+        /* Dec 10 2026 (KPC owner: "the map needs to show river trail and trails exactly like the 2fer run does"): the state's BAND file
+           (data/bands/US-XX.bands.geojson.gz, the PC export's POTA rule 5 ground of each trail park: 100 ft each side of the line on land,
+           the water plus 100 ft past each bank on a river or lake) is read with the outlines. A park that has band pieces gets them IN PLACE
+           OF its trail line (its own land stays), so the map, the park card and "am I in the park" all use the 2-fer's ground. Used only
+           when it is released (or, on a working-copy page, there), is for this area and is of the SAME build as the outline file, and only
+           for a park the outline file holds. No band file, another build, or anything wrong with it = exactly as before (the line). */
+        const bandsP = (window.KPCREL ? KPCREL.get('data/bands/US-' + st + '.bands.geojson.gz')
+          : fetch('data/bands/US-' + st + '.bands.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null)).catch(() => null);
+        cache[st] = Promise.all([(window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
+          : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null)), bandsP])
+          .then(([j, bj]) => {
             if (!j || !Array.isArray(j.features)) return null;
-            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line, then its land); by[ref] = the last, as before */
-            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
-            return { features: j.features, by, all, area: (j.kpc && j.kpc.area) || ('US-' + st) };
+            const isL = g => !!g && (g.type === 'LineString' || g.type === 'MultiLineString'), bands = {}, kb = (bj && bj.kpc) || {}, kj = j.kpc || {};
+            if (bj && Array.isArray(bj.features) && kb.build && kb.build === kj.build && kb.area === 'US-' + st) {
+              const inFile = {}; j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) inFile[r] = 1; });
+              bj.features.forEach(f => { const p = f && f.properties || {}, g = f && f.geometry;
+                if (p.ref && inFile[p.ref] && p.kpc_role === 'band' && g && (g.type === 'Polygon' || g.type === 'MultiPolygon')) (bands[p.ref] = bands[p.ref] || []).push(Object.assign({}, f, { _band: true })); });
+            }
+            const feats = [], put = {};
+            j.features.forEach(f => { const r = (f.properties || {}).ref;
+              if (r && bands[r] && (isL(f.geometry) || !put[r])) { if (!put[r]) { put[r] = 1; bands[r].forEach(b => feats.push(b)); } if (isL(f.geometry)) return; }
+              feats.push(f); });
+            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line (Dec 10: or its band), then its land); by[ref] = the last, as before */
+            feats.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
+            return { features: feats, by, all, bands, area: kj.area || ('US-' + st) };
           })
           .catch(() => null);
       }
@@ -268,6 +286,7 @@
   function inRing(x, y, r) { let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi + 1e-15) + xi) ins = !ins; } return ins; }
   /* Oct 30 (Brandon: trail lines = option A): a LINE park (official trail line) counts within POTA's 100 ft of the line, never an inside test */
   const isLine = g => !!g && (g.type === 'LineString' || g.type === 'MultiLineString');
+  const hasBand = fs => !!(fs && fs.some(f => f && f._band));
   function inside(lat, lon, g) { if (isLine(g)) return edge(lat, lon, g).km <= 0.03048; for (const poly of ringsOf(g)) { if (!poly.length || !inRing(lon, lat, poly[0])) continue; if (poly.slice(1).some(h => inRing(lon, lat, h))) continue; return true; } return false; }
   /* nearest point on the outline: {km, lat, lon} */
   function edge(lat, lon, g) {
@@ -343,7 +362,7 @@
   function kyRefs(f) {
     const N = nameIndex(), P = kyData && kyData.parks || [], out = new Map(), b = f._bb;
     (f._names || []).forEach(r => { const x = P.find(q => q.c === r); if (x) out.set(r, x); });
-    if (!f._L.proc && !f._L.own && f._L.k !== 'bwilder') for (const x of P) {
+    if (!f._L.proc && !f._L.own && !f._band && f._L.k !== 'bwilder') for (const x of P) {   /* Dec 10: a trail band belongs to its own park only */
       if (out.has(x.c) || N.has(x.c)) continue;
       if (x.lo >= b[0] - .02 && x.lo <= b[2] + .02 && x.la >= b[1] - .02 && x.la <= b[3] + .02 && inside(x.la, x.lo, f.geometry)) out.set(x.c, x);
     }
@@ -436,13 +455,14 @@
     const list = pack && pack.all && pack.all[ref];
     if (!list || !list.length) return null;
     return list.filter(f => f && f.geometry).map(f => {
-      const p = f.properties || {}, line = isLine(f.geometry), ks = (p.layers || []).map(l => KEYK[l]).filter(Boolean);
-      const L0 = line ? { k: 'btrail', name: 'Official trail line', agency: 'US answer key (saved outline)' }
+      const p = f.properties || {}, line = isLine(f.geometry), band = !!f._band, ks = (p.layers || []).map(l => KEYK[l]).filter(Boolean);
+      const L0 = (band || line) ? { k: 'btrail', name: 'Official trail line', agency: 'US answer key (saved outline)' }   /* Dec 10: a band = the trail's POTA ground */
         : (ks.length && ks.every(k => k === ks[0]) && (p.layers || []).every(l => KEYK[l])) ? KY.find(x => x.k === ks[0])
         : { k: 'bkey', name: 'Official outline', agency: 'US answer key (saved outline)' };
       const g = { type: 'Feature', properties: Object.assign({}, p, { NAME: p.name || ref }), geometry: f.geometry };
       g._L = L0; g._nm = p.name || ref; g._bb = bbox(f.geometry); g._names = new Set([ref]); g._src = 'US answer key (saved outline)';
       if (line) g._line = true;
+      if (band) g._band = true;
       return g;
     });
   }
@@ -459,11 +479,32 @@
         f._src = f._unofficial ? 'OpenStreetMap (unofficial)' : (t.by || 'National Park Service'), f._line = true, f._nm = t.name || (f.properties || {}).name || ref,
         f._L = { name: f._unofficial ? 'Unofficial line (OpenStreetMap)' : 'Official trail line', agency: f._src, k: 'btrail' }, f._bb = bbox(f.geometry), f._names = [ref], f));   /* _L: the shape the KY tools expect */
   }
-  /* Oct 31 (Fable #17): every official trail line whose box is near a spot (Am I in the Park with no park typed in) */
+  /* Dec 10 2026 (KPC owner): the released BAND pieces (kpcKeyOutlines packs) of every state whose box is near a spot, each with the
+     shape the Kentucky tools expect (_L, _nm, _bb, _names = its own park only). A state with no released band file adds nothing. */
+  let SBOX = null;
+  const stateBoxes = () => SBOX || (SBOX = jget('kpc-us-states.json').then(a => (a || []).map(s => { const b = bbox({ type: 'MultiPolygon', coordinates: s.p || [] }); return { a: s.a, b }; })).catch(() => []));
+  function bandFeat(f, ref) {
+    const p = f.properties || {}, g = { type: 'Feature', properties: Object.assign({}, p, { NAME: p.name || ref }), geometry: f.geometry };
+    g._L = { k: 'btrail', name: 'Official trail line', agency: 'US answer key (saved outline)' }; g._nm = p.name || ref; g._bb = bbox(f.geometry); g._names = [ref];
+    g._src = 'US answer key (saved outline)'; g._band = true;
+    return g;
+  }
+  async function bandsNear(la, lo, d) {
+    d = d || 0.05; const KO = keyOutlines(); if (!KO || !KO.load) return [];
+    const S = (await stateBoxes()).filter(s => s.b && la > s.b[1] - d && la < s.b[3] + d && lo > s.b[0] - d && lo < s.b[2] + d), out = [];
+    for (const s of S) { let pack = null; try { pack = await KO.load(s.a); } catch (e) { pack = null; }
+      const B = (pack && pack.bands) || {};
+      Object.keys(B).forEach(ref => B[ref].forEach(f => { const g = bandFeat(f, ref), b = g._bb; if (b && la > b[1] - d && la < b[3] + d && lo > b[0] - d && lo < b[2] + d) out.push(g); })); }
+    return out;
+  }
+  /* Oct 31 (Fable #17): every official trail line whose box is near a spot (Am I in the Park with no park typed in).
+     Dec 10: plus the released band pieces near the spot (the trail's POTA ground, bank to bank plus 100 ft on a river); the line rows stay,
+     so a state or a stretch with no band answers exactly as before. */
   async function trailsNear(la, lo, d) {
     d = d || 0.05; const I = await trailIdx(), out = [];
     await Promise.all(Object.values(I).filter(t => t.bbox && la > t.bbox[1] - d && la < t.bbox[3] + d && lo > t.bbox[0] - d && lo < t.bbox[2] + d).map(t => trailLine(t.ref).then(fs => fs.forEach(f => { if (edge(la, lo, f.geometry).km < 40) out.push(f); })).catch(() => {})));
-    return out;
+    let bs = []; try { bs = await bandsNear(la, lo, d); } catch (e) { bs = []; }
+    return bs.concat(out);
   }
   async function kyFor(ref) { const fs = await kyFor0(ref); if (fs && fs.length) return fs; try { return await trailLine(ref); } catch (e) { return []; } }
 
@@ -545,9 +586,9 @@
       }
     }
     if (savedFs.length) {
-      const line = savedFs.every(f => f._line);
+      const band = savedFs.some(f => f._band), line = savedFs.every(f => f._line || f._band);   /* Dec 10: a band stands where the trail line stood */
       const approx = grade === 'approximate' || (savedFs[0].properties || {}).g === 'approximate';
-      return { state: 'ok', n: hit.n, m, fs: savedFs, approx, why: '', note, water: false, read: hit.read || '', grade, pinOff, line };
+      return { state: 'ok', n: hit.n, m, fs: savedFs, approx, why: '', note, water: false, read: hit.read || '', grade, pinOff, line, band };
     }
     const jobs = [];
     Object.values(groups).forEach(g => { for (let i = 0; i < g.ids.length; i += 40) { const X = XMAP[g.pre];
@@ -586,7 +627,7 @@
     const T = await tractsReady();   /* Nov 7: the tract switch, read once here (off = exactly as before) */
     let k = null; try { k = await usKey(ref, states); } catch (e) {}
     if (k && k.state === 'ok' && T) { try { k.fs = await tractify(ref, k.fs, states); } catch (e) {} }
-    if (k && k.state === 'ok') return { fs: k.fs, label: k.approx ? 'approx' : 'official', line: !!k.line, pinOff: !!k.pinOff, water: !!k.water, read: k.read || '', old: !!k.read && (Date.now() - Date.parse(k.read + 'T12:00:00')) > 365 * 864e5, why: k.why || '', note: k.note || '', src: [...new Set(k.fs.map(f => f._src))].join(' + ') };
+    if (k && k.state === 'ok') return { fs: k.fs, label: k.approx ? 'approx' : 'official', line: !!k.line, band: !!k.band, pinOff: !!k.pinOff, water: !!k.water, read: k.read || '', old: !!k.read && (Date.now() - Date.parse(k.read + 'T12:00:00')) > 365 * 864e5, why: k.why || '', note: k.note || '', src: [...new Set(k.fs.map(f => f._src))].join(' + ') };
     if (k && k.state === 'none') return { fs: [], label: 'none', why: k.missingOutline ? 'no saved outline yet' : '', src: '', site: k.site, pinOff: !!k.pinOff, missingOutline: !!k.missingOutline };
     return { fs: [], label: 'none', why: 'no saved outline yet', src: '', missingOutline: true };
   }
@@ -861,8 +902,8 @@
     ref = String(ref || '').toUpperCase();
     let info = null; try { info = await tractsOf(ref, states); } catch (e) {}
     const recs = info && info.doc && info.doc.parks ? info.doc.parks[ref] || [] : [];
-    const out = [];
-    (fs || []).forEach(f => {
+    const out = [], bandFs = (fs || []).filter(f => f && f._band);   /* Dec 10: a trail's band pieces are its POTA ground, never tracts: kept as they are */
+    (fs || []).filter(f => !(f && f._band)).forEach(f => {
       const rec = recFor(f, recs), polys = isLine(f.geometry) ? [] : ringsOf(f.geometry).filter(p => p && p[0] && p[0].length >= 3);
       const gs = polys.length > 1 ? tractGroups(polys.map(p => bbox({ type: 'Polygon', coordinates: [p[0]] }))) : [polys.map((_, i) => i)];
       if (gs.length <= 1) { out.push({ f, rec, ac: rec && !(+rec.pieces > 1) ? recAcres(rec) : polys.reduce((s, p) => s + polyAcres(p), 0) }); return; }
@@ -879,7 +920,7 @@
       f.properties = Object.assign(f.properties || {}, { tract: id, tracts_total: out.length }, parent ? { parent } : {});
       f._tract = id; f._tracts = out.length; f._parent = parent; f._tractRec = x.rec ? { rid: x.rec.rid, sid: x.rec.sid || null, name: x.rec.name || '' } : null;
       return f;
-    });
+    }).concat(bandFs);
   }
 
   /* POTA parks near a point */
@@ -982,6 +1023,6 @@
   const WHICH = `<details class="kb-which"><summary>WHICH FILE DO I NEED? (TAP HERE)</summary><ul><li><b>iPhone or iPad:</b> tap <b>KML</b>, then pick <b>Google Earth</b> (free app) or <b>Save to Files</b>. Gaia GPS, onX and CalTopo open it too (in the app: Import).</li><li><b>Android phone:</b> tap <b>KML</b> and pick <b>Google Earth</b>, or save it and import it in Gaia GPS, onX or Google My Maps.</li><li><b>Garmin or other handheld GPS:</b> use <b>GPX</b>. Copy it into the GPS's <b>GPX</b> folder from a computer (or Garmin BaseCamp / Explore).</li><li><b>Computer:</b> <b>KML</b> opens in Google Earth, or at <b>mymaps.google.com</b> → Create a new map → Import.</li><li><b>Not sure?</b> Pick <b>KML</b>.</li></ul></details>`;
   const OSM_NOTE = 'OpenStreetMap is a free map drawn by volunteers. Its park outlines are often close, but they can be off, out of date, or missing land, and they are not official. POTA goes by the park’s official boundary, so check the park’s own map or signs, and when in doubt, set up well inside.';
 
-  window.KPCB = { kyKey: kyKeyFor, pointCircle, pcSync, pcNote, tileHas, tileIndex, kyFailed: () => KYBAD > 0 && !kyFeat, trailLine, trailsNear, isLine, closeUp, gradeText, sharpLayer, landInfo, landAt, kindOf, sameKind, tilesUsed: () => Object.keys(tileCache), wwffNear, sotaNear, elevation, lookup, esc, jget, dget, ringsOf, linesOf, inside, edge, bbox, km, dir, dist, norm, sameName, KY, inKY, ky, kyRefs, kyFor, kyData: () => kyData, ACCESS, padusArea, padusByName, usKey, usKeyLayers: () => layers(), usOutline, usLandAt, keyOutlines, retired, retiredHtml, euro, canada, caKey, worldKey, worldByName, ncLabel, inEurope, potaNear, refsFor, osmAt, saveGeo, WHICH, OSM_NOTE,
+  window.KPCB = { kyKey: kyKeyFor, pointCircle, pcSync, pcNote, tileHas, tileIndex, kyFailed: () => KYBAD > 0 && !kyFeat, trailLine, trailsNear, bandsNear, hasBand, isLine, closeUp, gradeText, sharpLayer, landInfo, landAt, kindOf, sameKind, tilesUsed: () => Object.keys(tileCache), wwffNear, sotaNear, elevation, lookup, esc, jget, dget, ringsOf, linesOf, inside, edge, bbox, km, dir, dist, norm, sameName, KY, inKY, ky, kyRefs, kyFor, kyData: () => kyData, ACCESS, padusArea, padusByName, usKey, usKeyLayers: () => layers(), usOutline, usLandAt, keyOutlines, retired, retiredHtml, euro, canada, caKey, worldKey, worldByName, ncLabel, inEurope, potaNear, refsFor, osmAt, saveGeo, WHICH, OSM_NOTE,
     tractsOn, tractsReady, tractSwitch, tractMode, countMode, tractPath, tractDoc, tractsOf, splitRecs, tractGroups, tractify, ringsToPolys, toKml, toGpx };
 })();
