@@ -1,56 +1,6 @@
 {
- "updated": "2026-12-10T01:07:34Z",
+ "updated": "2026-12-10T12:11:49Z",
  "week": [
-  {
-   "name": "VHF-UHF FT8 Activity Contest-NA",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3eio",
-   "when": "0000Z-0500Z, Dec 10",
-   "segs": [
-    [
-     "2026-12-10T00:00Z",
-     "2026-12-10T05:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hawcy",
-   "when": "0300Z-0400Z, Dec 10",
-   "segs": [
-    [
-     "2026-12-10T03:00Z",
-     "2026-12-10T04:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbyxu",
-   "when": "0700Z-0800Z, Dec 10",
-   "segs": [
-    [
-     "2026-12-10T07:00Z",
-     "2026-12-10T08:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "NCCC FT4 Sprint",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003homdh",
@@ -487,26 +437,6 @@
   }
  ],
  "month": [
-  {
-   "name": "VHF-UHF FT8 Activity Contest-NA",
-   "url": "https://ft8activity-na.net",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-10T00:00Z",
-     "2026-12-10T05:01Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "CORRAL",
-   "bands": "432",
-   "exch": "4-char grid"
-  },
   {
    "name": "ARRL 10-Meter Contest",
    "url": "https://www.arrl.org/contest-calendar",
@@ -1701,7 +1631,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
-  "CORRAL": "ok (26)"
+  "WA7BNM": "ok (29)",
+  "CORRAL": "ok (25)"
  }
 }
