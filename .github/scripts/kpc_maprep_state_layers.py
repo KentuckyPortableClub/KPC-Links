@@ -12,7 +12,7 @@ Without VERIFIED a rebuild keeps the last verified rulings."""
 import csv, json, os, re, sys, time, urllib.request, urllib.robotparser, urllib.parse, gzip
 import kpc_net_guard; kpc_net_guard.install()
 D = os.environ.get('DATA', '../KPC-Data'); OUT = 'data/maprep-state-layers.json'
-BANNED = re.compile(r'maps\.gov\.bc\.ca', re.I)   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (ncnhde + the old Grant County server removed)
+BANNED = re.compile(r'(?!x)x')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: no banned hosts (ncnhde, the old Grant County server and maps.gov.bc.ca removed; robots.txt decides)
 UA = 'KPC-Links maprep layer check (https://kentuckyportableclub.github.io)'
 PROV = [('AB', r'\bAB\b|alberta'), ('BC', r'\bBC\b|british columbia'), ('SK', r'\bSK\b|saskatchewan'), ('MB', r'\bMB\b|manitoba'), ('ON', r'\bON\b|ontario'),
         ('QC', r'\bQC\b|qu[eé]bec'), ('NB', r'\bNB\b|new brunswick'), ('NS', r'\bNS\b|nova scotia'), ('PE', r'\bPE\b|\bPEI\b|prince edward'), ('NL', r'\bNL\b|newfoundland'),
