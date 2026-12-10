@@ -382,7 +382,7 @@
   "site:jserr:finder.html:phone",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-10T00:22+00:00",
+ "checked": "2026-12-10T12:11+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3334,7 +3334,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10256101
+   "b": 10257016
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3346,7 +3346,7 @@
    "b": 91038
   },
   "L:data/parkinfo-web.json": {
-   "b": 625094
+   "b": 619663
   },
   "L:data/state-gis.json": {
    "b": 128874
@@ -3370,7 +3370,7 @@
    "b": 20266
   },
   "L:kpc-special-events.json": {
-   "b": 14749
+   "b": 14738
   },
   "L:kpc-youtube.json": {
    "b": 2947
@@ -3412,7 +3412,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 166421
+   "b": 165866
   },
   "D:data/intake": {
    "b": 39695215,
