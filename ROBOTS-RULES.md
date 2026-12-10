@@ -25,7 +25,7 @@ Check `robots.txt` first on every host.
 
 **When the page itself answers:**
 
-- **401, 403, or 429:** stop hitting that host for the rest of the run. A 403 may be retried once after a delay (the 3 Nov 2026 manners patch).
+- Follow RFC 9309.
 - A skipped or resting host keeps earlier saved data exactly as it was. Never wipe it or overwrite it with a "host resting" placeholder.
 
 **Blocked official sources:** if a free-use official source blocks bots in `robots.txt`, do not silently skip it. List it for the owner to hand-download in a normal browser.
