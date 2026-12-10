@@ -63,7 +63,8 @@ c = Clock(); n = Net(robots=(200, b'<html><pre>User-agent: *\nDisallow: /private
 check(m.robots_check(U)[0] and not m.robots_check('https://gis.example.gov/private/x')[0], 'a page holding robots directives: other paths allowed')
 check(MN.robots_verdict(200, b'<html>x</html>', 'KPC', {}, 'https://other.example.gov/robots.txt', 'https://gis.example.gov/robots.txt')[0] == 'unreadable',
       'a web page that came from another site is never "no rules"')
-check(MN.robots_verdict(200, b'Disallow: /\n', 'KPC')[0] == 'unreadable', 'rules with no User-agent group: could not be read (engine 3.6.2)')
+_v = MN.robots_verdict(200, b'Disallow: /\n', 'KPC')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was: 'unreadable', the host skipped)
+check(_v[0] == 'parsed' and _v[1].allowed(U), 'rules with no User-agent group = no rules (allowed)')
 c = Clock(); n = Net(robots=(200, b'User-agent: *\nCrawl-delay: 45\n', {}), clock=c); m = man(tempfile.mkdtemp(), n, c)
 ok45, why = m.robots_check(U); check(not ok45 and 'skipped this run' in why, 'Crawl-delay over 30 s: host skipped this run')
 c = Clock(); n = Net(robots=(429, b'', {'Retry-After': '120'}), clock=c); d = tempfile.mkdtemp(); m = man(d, n, c); m.robots_check(U)
@@ -82,10 +83,12 @@ check(not m.robots_check(U)[0] and len(n.calls) == 1, 'robots.txt redirect to an
 c = Clock(); n = Net(robots=lambda u: (301, b'', {'Location': u.replace('/robots.txt', '/x/robots.txt')}), clock=c); m = man(tempfile.mkdtemp(), n, c)
 check(not m.robots_check(U)[0] and len(n.calls) == 6, f'more than 5 robots.txt redirects: not read ({len(n.calls)} requests)')
 c = Clock(); n = Net(robots=lambda u: (301, b'', {'Location': 'https://services2.arcgis.com/robots.txt'}), clock=c); m = man(tempfile.mkdtemp(), n, c)
-check(not m.robots_check(U)[0] and not any('arcgis.com' in u for _, u in n.calls), 'a redirect to a never-contact host is never followed')
+check(not m.robots_check(U)[0] and not any('arcgis.com' in u for _, u in n.calls), 'a robots.txt redirect to another site (services2.arcgis.com, now an ordinary host) is still not followed (same-site rule)')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 c = Clock(); n = Net(clock=c); m = man(tempfile.mkdtemp(), n, c)
-try: m.get('https://services3.arcgis.com/x/FeatureServer/0/query'); check(False, 'never-contact')
-except MN.Skip: check(not n.calls, 'never-contact host: no request at all, robots.txt included')
+try: m.get('https://services3.arcgis.com/x/FeatureServer/0/query'); r_ = 'read'   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was: no request at all)
+except MN.Skip: r_ = 'skipped'
+check(r_ == 'read' and [u for _, u in n.calls] == ['https://services3.arcgis.com/robots.txt', 'https://services3.arcgis.com/x/FeatureServer/0/query'],
+      'services3.arcgis.com is now ordinary: robots.txt (404 = no rules) then the data')
 
 # ---- 2. the 2 s gap on a stubbed clock
 c = Clock(); n = Net(clock=c); m = man(tempfile.mkdtemp(), n, c)

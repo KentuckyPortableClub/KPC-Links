@@ -153,7 +153,7 @@ check(f"one-record-two-parks: the park that gave its only record back is a pin (
 check("'none' is applied only to the to-check list, never as a last pass over the joins",
       SRC.count("ov.get('none')") >= 1 and "if ov.get('none'): c = []" in SRC and "(overrides.json none)" not in SRC and "_p['m'], _p['c'], _p['g'] = [], [], 'pin'" not in SRC)
 
-# 6. host rules: KPC_SAVED_ONLY_HOSTS adds, never replaces (the old copy here replaced the default list)
+# 6. host rules: 9 Dec 2026 (owner): RFC 9309 is the only robots rule: KPC_SAVED_ONLY_HOSTS is no longer read; apps.fs.usda.gov and services*.arcgis.com are ordinary
 code = textwrap.dedent('''
     import os, re, sys, urllib.parse
     s = open(sys.argv[1], encoding='utf-8').read()
@@ -163,8 +163,8 @@ code = textwrap.dedent('''
     print(so('https://apps.fs.usda.gov/arcx/rest/services/x/MapServer/0'), so('https://gis.example.net/x'), so('https://services7.arcgis.com/x'), so('https://gis.blm.gov/x'))''')
 r = subprocess.run([sys.executable, '-c', code, str(ROOT / '.github/scripts/kpc_us_key.py')], capture_output=True, text=True, cwd=ROOT,
                    env=dict(os.environ, KPC_SAVED_ONLY_HOSTS='gis.example.net'))
-check(f'KPC_SAVED_ONLY_HOSTS=gis.example.net: apps.fs.usda.gov stays saved-copy only, the extra host is added ({r.stdout.strip() or r.stderr[-200:]})',
-      r.stdout.split() == ['True', 'True', 'True', 'False'])
+check(f'KPC_SAVED_ONLY_HOSTS=gis.example.net: ignored; apps.fs.usda.gov, the extra host and services7 are now ordinary ({r.stdout.strip() or r.stderr[-200:]})',
+      r.stdout.split() == ['False', 'False', 'False', 'False'])   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 check('no copy of the host rules is left in the key (no services regex, no never-contact list)',
       'arcgis\\.com$' not in SRC and "NEVER_HOSTS = {" not in SRC and "_ARCGIS_SERVICES" not in SRC)
 
