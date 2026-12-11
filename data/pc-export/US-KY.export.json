@@ -37,7 +37,7 @@
     "river_mi": 0.0
    },
    {
-    "acres": 104371,
+    "acres": 104228,
     "extra_acres": 0,
     "land_mi": 306.7,
     "miles": 246.5,
@@ -47,7 +47,7 @@
     "river_mi": 197.25
    },
    {
-    "acres": 164506,
+    "acres": 164131,
     "extra_acres": 0,
     "land_mi": 0.0,
     "miles": 642.6,
@@ -65,17 +65,17 @@
  },
  "decimals": 5,
  "files": {
-  "data/bands/US-KY.bands.geojson.gz": "5e32a4dcc7e26ff2fbed78b1cae786393f05c917cd94ba64460be334ac381b19",
+  "data/bands/US-KY.bands.geojson.gz": "ccd6c55ee5f29716d367cf24b6fb6ce6c1c35cdb784213d00c07d13114c967a1",
   "data/outlines/US-KY.geojson.gz": "6f814056383e4e3fd834a6df9eb440f047be92ab66e80d51709d74e3aa1d4ced",
   "data/outlines/US-KY.p2.geojson.gz": "6c14b3894f3a68697157380329df92c7260e108c534a1b09c297ebeff8c78264",
   "data/outlines/US-KY.p3.geojson.gz": "4c0ade59e10baeaa16436f778c4c4fac2bc3b4f186fca1014c6638a06734a03a",
   "data/strips/US-KY.strips.geojson.gz": "0c46f7acb14aa05f100ff31ae7623f91f0c1b630d94a531a93de3019623f60c5",
-  "data/us-key/US-KY.json": "b9826dd9ac353542e0eb553531a9071dda2bd07d812e8e4dd411429b5765c203"
+  "data/us-key/US-KY.json": "221718d952d4b2d1dda95de2719e65bb2a61f12b40903def5a6bc46d7e5683da"
  },
  "format": 1,
  "key_fingerprint": "98263b614ad5d198176b4b4a76a1167f6b2636daa7a43a2f01e9fcb4cd11ccaf",
  "key_made": "2026-12-10T06:48:00-06:00",
- "made": "2026-12-10T18:50:13-06:00",
+ "made": "2026-12-11T00:26:29-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,

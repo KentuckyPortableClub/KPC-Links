@@ -23,8 +23,8 @@ ok = ok and len(key.get('parks') or {}) == 195 and refs == set(key['parks'])
 print(('PASS ' if len(key.get('parks') or {}) == 195 and refs == set(key['parks']) else 'FAIL ') + '195 parks, each with an outline')
 ex = json.loads((ROOT / 'kpc-fers-v2-ky.json').read_text())
 ky = ex.get('spots') or []
-ok = ok and ex.get('source_sha256') == '51171b96dc8b25f60f31cf50617042b47998f47af1e0df9de96e2ef4ed3545d9'
-ok = ok and ex.get('source_made') == '2026-12-10T18:25:08' and ky and all('US-KY' in str(s.get('home') or '').split() for s in ky)
+ok = ok and ex.get('source_sha256') == '06fbededaf7ccac882e826b786cc9a4d476b8cb4c1b96ed3aa82249ef4cdd54b'
+ok = ok and ex.get('source_made') == '2026-12-11T00:14:50' and ky and all('US-KY' in str(s.get('home') or '').split() for s in ky)
 print(('PASS ' if ok else 'FAIL ') + f"Kentucky 2-fer extract: {len(ky)} spots, source {str(ex.get('source_sha256'))[:12]}")
 js = (ROOT / 'kpc-overlap-finder.js').read_text()
 ok = ok and "j('kpc-fers-v2-ky.json')" in js and 'notice_full' not in js
