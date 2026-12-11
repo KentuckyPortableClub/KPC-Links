@@ -7,46 +7,75 @@
   "parts": 1,
   "trails": [
    {
-    "land_mi": 274.51,
+    "acres": 3439,
+    "extra_acres": 2089,
+    "land_mi": 57.19,
+    "miles": 57.2,
+    "name": "Pine Mountain State Trail",
+    "pieces": 10,
+    "ref": "US-10102",
+    "river_mi": 0.0
+   },
+   {
+    "acres": 6850,
+    "extra_acres": 0,
+    "land_mi": 287.05,
+    "miles": 287.1,
     "name": "Sheltowee Trace National Recreation Trail",
-    "pieces": 37,
+    "pieces": 36,
     "ref": "US-11181",
-    "river_mi": 12.54
+    "river_mi": 0.0
    },
    {
-    "land_mi": 300.37,
+    "acres": 899,
+    "extra_acres": 47,
+    "land_mi": 35.0,
+    "miles": 35.0,
+    "name": "Dawkins Line Rail Trail State Park",
+    "pieces": 5,
+    "ref": "US-1253",
+    "river_mi": 0.0
+   },
+   {
+    "acres": 104371,
+    "extra_acres": 0,
+    "land_mi": 306.7,
+    "miles": 246.5,
     "name": "Trail of Tears National Historic Trail",
-    "pieces": 96,
+    "pieces": 98,
     "ref": "US-3791",
-    "river_mi": 203.58
+    "river_mi": 197.25
    },
    {
+    "acres": 164506,
+    "extra_acres": 0,
     "land_mi": 0.0,
+    "miles": 642.6,
     "name": "Lewis and Clark National Historic Trail",
-    "pieces": 188,
+    "pieces": 187,
     "ref": "US-4572",
     "river_mi": 827.7
    }
   ]
  },
- "build": "2026-12-05-223858",
+ "build": "2026-12-10-064948",
  "counts": {
   "outlined": 195,
   "pin_only": 0
  },
  "decimals": 5,
  "files": {
-  "data/bands/US-KY.bands.geojson.gz": "ac00ba07d820ad4cc8362b0473555d10df3cbf6ed05c8080cf2402e6425cbedc",
-  "data/outlines/US-KY.geojson.gz": "0d4a09ea41535c181b96bc6df5e268d3acff60144afa80f4ff5f02b003cda6ba",
-  "data/outlines/US-KY.p2.geojson.gz": "af1db1f0caec4db07329b196801d27b8c483098928b646997411c86353201a9e",
-  "data/outlines/US-KY.p3.geojson.gz": "bd433139abf71d4c87f842e90d595846af9814464fd9e6aa077cc56b7fe96f1c",
-  "data/strips/US-KY.strips.geojson.gz": "264c03e1a5581261f8f8bd439ce662f15f23932ac91565cb9984a57e73f3a884",
-  "data/us-key/US-KY.json": "7d25369312411b509c2fb95f810c26759f68b976691f196e31ce0ef0254ca429"
+  "data/bands/US-KY.bands.geojson.gz": "5e32a4dcc7e26ff2fbed78b1cae786393f05c917cd94ba64460be334ac381b19",
+  "data/outlines/US-KY.geojson.gz": "6f814056383e4e3fd834a6df9eb440f047be92ab66e80d51709d74e3aa1d4ced",
+  "data/outlines/US-KY.p2.geojson.gz": "6c14b3894f3a68697157380329df92c7260e108c534a1b09c297ebeff8c78264",
+  "data/outlines/US-KY.p3.geojson.gz": "4c0ade59e10baeaa16436f778c4c4fac2bc3b4f186fca1014c6638a06734a03a",
+  "data/strips/US-KY.strips.geojson.gz": "0c46f7acb14aa05f100ff31ae7623f91f0c1b630d94a531a93de3019623f60c5",
+  "data/us-key/US-KY.json": "b9826dd9ac353542e0eb553531a9071dda2bd07d812e8e4dd411429b5765c203"
  },
  "format": 1,
- "key_fingerprint": "7f6b9911c2f7490eea33f3e11b354fc7144bb794f1004d2b2820102d4d233326",
- "key_made": "2026-12-05T22:28:45-06:00",
- "made": "2026-12-06T13:07:24-06:00",
+ "key_fingerprint": "98263b614ad5d198176b4b4a76a1167f6b2636daa7a43a2f01e9fcb4cd11ccaf",
+ "key_made": "2026-12-10T06:48:00-06:00",
+ "made": "2026-12-10T18:50:13-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,
