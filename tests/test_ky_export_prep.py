@@ -9,7 +9,7 @@ if r.returncode:
     sys.stderr.write(r.stderr)
     sys.exit(r.returncode)
 man = json.loads((ROOT / 'data/pc-export/US-KY.export.json').read_text())
-ok = man.get('build') == '2026-12-10-064948' and (man.get('counts') or {}).get('outlined') == 195
+ok = man.get('build') == '2026-12-11-125325' and (man.get('counts') or {}).get('outlined') == 195
 for path, want in (man.get('files') or {}).items():
     got = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
     ok = ok and got == want
@@ -23,8 +23,8 @@ ok = ok and len(key.get('parks') or {}) == 195 and refs == set(key['parks'])
 print(('PASS ' if len(key.get('parks') or {}) == 195 and refs == set(key['parks']) else 'FAIL ') + '195 parks, each with an outline')
 ex = json.loads((ROOT / 'kpc-fers-v2-ky.json').read_text())
 ky = ex.get('spots') or []
-ok = ok and ex.get('source_sha256') == '06fbededaf7ccac882e826b786cc9a4d476b8cb4c1b96ed3aa82249ef4cdd54b'
-ok = ok and ex.get('source_made') == '2026-12-11T00:14:50' and ky and all('US-KY' in str(s.get('home') or '').split() for s in ky)
+ok = ok and ex.get('source_sha256') == '03189aa9e01a506205ed73d147cdc4b79435c7f9a1294a8fdaa52e86e34bd7f1'
+ok = ok and ex.get('source_made') == '2026-12-11T12:57:36' and ky and all('US-KY' in str(s.get('home') or '').split() for s in ky)
 print(('PASS ' if ok else 'FAIL ') + f"Kentucky 2-fer extract: {len(ky)} spots, source {str(ex.get('source_sha256'))[:12]}")
 js = (ROOT / 'kpc-overlap-finder.js').read_text()
 ok = ok and "j('kpc-fers-v2-ky.json')" in js and 'notice_full' not in js
