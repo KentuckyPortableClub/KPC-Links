@@ -1,38 +1,6 @@
 {
- "updated": "2026-12-10T12:11:49Z",
+ "updated": "2026-12-11T03:52:24Z",
  "week": [
-  {
-   "name": "NCCC FT4 Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003homdh",
-   "when": "0100Z-0130Z, Dec 11",
-   "segs": [
-    [
-     "2026-12-11T01:00Z",
-     "2026-12-11T01:30Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Weekly RTTY Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hph8x",
-   "when": "0145Z-0215Z, Dec 11",
-   "segs": [
-    [
-     "2026-12-11T01:45Z",
-     "2026-12-11T02:15Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "QRP Fox Hunt",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzjfa",
@@ -433,6 +401,92 @@
     "CW"
    ],
    "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h3m8g",
+   "when": "0000Z-0500Z, Dec 17",
+   "segs": [
+    [
+     "2026-12-17T00:00Z",
+     "2026-12-17T05:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Walk for the Bacon QRP Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h49bf",
+   "when": "0000Z-0100Z, Dec 17 and 0200Z-0300Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-17T00:00Z",
+     "2026-12-17T01:00Z"
+    ],
+    [
+     "2026-12-18T02:00Z",
+     "2026-12-18T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hb42q",
+   "when": "0300Z-0400Z, Dec 17",
+   "segs": [
+    [
+     "2026-12-17T03:00Z",
+     "2026-12-17T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hc6nm",
+   "when": "0700Z-0800Z, Dec 17",
+   "segs": [
+    [
+     "2026-12-17T07:00Z",
+     "2026-12-17T08:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NTC QSO Party",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1h0p",
+   "when": "1900Z-2000Z, Dec 17",
+   "segs": [
+    [
+     "2026-12-17T19:00Z",
+     "2026-12-17T20:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QSOPARTY"
+   ],
    "src": "WA7BNM"
   }
  ],
@@ -1631,7 +1685,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (29)",
+  "WA7BNM": "ok (32)",
   "CORRAL": "ok (25)"
  }
 }

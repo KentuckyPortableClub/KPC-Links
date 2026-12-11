@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:07:25Z",
+ "updated": "2026-12-11T03:51:54Z",
  "stations": [
   {
    "title": "W2W Pearl Harbor Day Commemoration",
@@ -137,6 +137,23 @@
    "qsl": "QSL",
    "url": "http://WWW.PENNWIRELESS.ORG",
    "note": ", Levittown, PA. PENN WIRELESS ASSOCIATION. 7.200 14.250 18.135 146.79 -0.6 131.8PL. QSL. PENN WIRELESS ASSOCIATION, PO 925, Levittown, PA 19058. The industrial engine behind Levittown's growth. U.S. Steel's Fairless Works began steel production on December 11, 1952; the plant (named for executive Benjamin Franklin Fairless) drew thousands of workers who needed nearby housing — the direct economic"
+  },
+  {
+   "title": "Sp4 James T Davis Commemorative FOX hunting Event",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "times": "1600Z-2359Z",
+   "call": "WB0SFT",
+   "calls": [
+    "WB0SFT"
+   ],
+   "where": "Merriam, KS",
+   "st": "KS",
+   "by": "WB0SFT William Becknell ARC",
+   "freqs": "7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320",
+   "qsl": "Certificate",
+   "url": "http://wb0sft.org",
+   "note": ", Merriam, KS. WB0SFT William Becknell ARC . 7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320. Certificate. WB0SFT at QRZ.com, WB0SFT.org , Overland Park, KS 66206."
   },
   {
    "title": "Green Valley Amateur Radio Club Christmas Event",
@@ -415,6 +432,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (21)"
+  "ARRL": "ok (22)"
  }
 }
