@@ -17,7 +17,7 @@
     "river_mi": 0.0
    },
    {
-    "acres": 6850,
+    "acres": 6849,
     "extra_acres": 0,
     "land_mi": 287.05,
     "miles": 287.1,
@@ -37,7 +37,7 @@
     "river_mi": 0.0
    },
    {
-    "acres": 104228,
+    "acres": 104230,
     "extra_acres": 0,
     "land_mi": 306.7,
     "miles": 246.5,
@@ -47,7 +47,7 @@
     "river_mi": 197.25
    },
    {
-    "acres": 164131,
+    "acres": 164132,
     "extra_acres": 0,
     "land_mi": 0.0,
     "miles": 642.6,
@@ -58,24 +58,24 @@
    }
   ]
  },
- "build": "2026-12-10-064948",
+ "build": "2026-12-11-125325",
  "counts": {
   "outlined": 195,
   "pin_only": 0
  },
  "decimals": 5,
  "files": {
-  "data/bands/US-KY.bands.geojson.gz": "ccd6c55ee5f29716d367cf24b6fb6ce6c1c35cdb784213d00c07d13114c967a1",
-  "data/outlines/US-KY.geojson.gz": "6f814056383e4e3fd834a6df9eb440f047be92ab66e80d51709d74e3aa1d4ced",
-  "data/outlines/US-KY.p2.geojson.gz": "6c14b3894f3a68697157380329df92c7260e108c534a1b09c297ebeff8c78264",
-  "data/outlines/US-KY.p3.geojson.gz": "4c0ade59e10baeaa16436f778c4c4fac2bc3b4f186fca1014c6638a06734a03a",
-  "data/strips/US-KY.strips.geojson.gz": "0c46f7acb14aa05f100ff31ae7623f91f0c1b630d94a531a93de3019623f60c5",
-  "data/us-key/US-KY.json": "221718d952d4b2d1dda95de2719e65bb2a61f12b40903def5a6bc46d7e5683da"
+  "data/bands/US-KY.bands.geojson.gz": "5efd32bc36710ebfd502db147dc059e96645d5a89ad9f319b9df04e94f4e1a76",
+  "data/outlines/US-KY.geojson.gz": "6d947ad5da53fbaf0b4462c149aa483db820ebf7c8fd549681ad75ded664eab7",
+  "data/outlines/US-KY.p2.geojson.gz": "207d381f6346aa0f3cfb36c272d17aa3113a3eb5dcd1160f0b40c4a86107a468",
+  "data/outlines/US-KY.p3.geojson.gz": "a3d69ba0cf6b88e9f8e386f0537971e49732f8adec8eea0684a5447f96fb8aeb",
+  "data/strips/US-KY.strips.geojson.gz": "cbc5c6e315ed9ea47d2b3cf888d09e2b07f187d777c48e9cee71666c1cbe2458",
+  "data/us-key/US-KY.json": "1e2c5024f49d8928c843ca19764c5d79902435e796018b214816bf9b6ba9e22a"
  },
  "format": 1,
  "key_fingerprint": "98263b614ad5d198176b4b4a76a1167f6b2636daa7a43a2f01e9fcb4cd11ccaf",
  "key_made": "2026-12-10T06:48:00-06:00",
- "made": "2026-12-11T00:26:29-06:00",
+ "made": "2026-12-11T12:57:55-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,
