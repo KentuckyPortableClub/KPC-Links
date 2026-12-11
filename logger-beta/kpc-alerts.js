@@ -12,20 +12,20 @@
   const AP = G.KPCApp, esc = AP.esc;
   const LS = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const SV = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const KINDS = { hear: '👂 A park you need, and your radio hears it', wx: '⚡ Weather warnings for your spot', space: '☀ Space weather storms', ptt: '⚠ The radio may still be transmitting', watch: '👀 Watchlist: a friend is on the air', need: '🌲 A park you still need is spotted', closure: '🚧 Park closures from the club bots', hunters: '🏹 Hunters are out', calling: '📞 Someone is calling you', clock: '⏱ Clock warnings', info: 'ℹ️ Other' };
+  const KINDS = { hear: '👂 A park you need, and your radio hears it', wx: '⚡ Weather warnings for your spot', space: '☀ Space weather storms', ptt: '⚠ The radio may still be transmitting', watch: '👀 Watchlist: a friend is on the air', need: '🌲 A park you still need is spotted', closure: '🚧 Park closures from the club bots', hunters: '🏹 Hunters are out', calling: '📞 Someone is calling you', clock: '⏱ Clock warnings', band: '📻 Band manners: AM, SSTV, QRP calling, beacons (ARRL guide)', info: 'ℹ️ Other' };
   /* Nov 19 2026 (to-do 1): the toast says WHAT KIND of alert it is, not just an emoji */
-  const LBL = { hear: 'Park you need, heard here', wx: 'Weather warning', space: 'Space weather', ptt: 'Radio check', watch: 'Watchlist', need: 'Park you need', closure: 'Park closure', hunters: 'Hunters are out', calling: 'Calling you', clock: 'Clock', info: '' };
+  const LBL = { hear: 'Park you need, heard here', wx: 'Weather warning', space: 'Space weather', ptt: 'Radio check', watch: 'Watchlist', need: 'Park you need', closure: 'Park closure', hunters: 'Hunters are out', calling: 'Calling you', clock: 'Clock', band: 'Band manners', info: '' };
   /* a park's name: from the spots (KPCParkNames, kpc-sources.js), else '' (packs are asked separately, they are async) */
   const pn = r => { const n = G.KPCParkNames && G.KPCParkNames[String(r || '').toUpperCase()]; return n ? r + ' ' + n : String(r || ''); };
   /* Nov 19 2026 (to-do 2, Brandon: 'new' + 'leave weather on'): a NEW user starts with every alert OFF except weather warnings and
      'the radio may still be transmitting' (a safety check, not a nice-to-know). Someone who already has alert settings keeps them. */
   const FRESH = LS('kpcAppAlerts', null) == null;
-  const S = Object.assign({ on: FRESH ? { hear: 0, wx: 1, space: 0, ptt: 1, watch: 0, need: 0, closure: 0, hunters: 0, calling: 0, clock: 0, info: 0 } : { watch: 1, need: 0, closure: 1, hunters: 1, calling: 1, clock: 1, info: 1 }, buzz: 1, push: 1 }, LS('kpcAppAlerts', {}));
+  const S = Object.assign({ on: FRESH ? { hear: 0, wx: 1, space: 0, ptt: 1, watch: 0, need: 0, closure: 0, hunters: 0, calling: 0, clock: 0, band: 1, info: 0 } : { watch: 1, need: 0, closure: 1, hunters: 1, calling: 1, clock: 1, info: 1 }, buzz: 1, push: 1 }, LS('kpcAppAlerts', {}));
   if (FRESH) SV('kpcAppAlerts', Object.assign({}, S, { nv: 1 }));
   /* Oct 23 (Brandon: 'new park alerts lets set to default off'): the 'park you still need' alert starts OFF (once for everyone) */
   if (S.nv !== 1) { S.on.need = 0; S.nv = 1; SV('kpcAppAlerts', S); }
   /* Nov 18: new kinds start ON for everyone (a saved list from before does not have them) */
-  ['hear', 'wx', 'space', 'ptt'].forEach(k => { if (S.on[k] == null) S.on[k] = 1; });
+  ['hear', 'wx', 'space', 'ptt', 'band'].forEach(k => { if (S.on[k] == null) S.on[k] = 1; });   /* Dec 9: + band manners */
   const save = () => SV('kpcAppAlerts', S);
   let LOG = LS('kpcAlertLog', []);
   const SEEN = LS('kpcAlertSeen', {});

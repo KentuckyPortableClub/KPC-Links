@@ -4,7 +4,7 @@
 (function (G) {
   'use strict';
   let CHP, KAP;   /* plugin handles, registered once (Oct 24) */
-  const VER = '0.9.16';
+  const VER = '0.9.19';
   /* KPC Lite (Oct 28, HQ): kpc-flavor.js (overwritten by the nightly build for the Lite APK) or ?lite=1. index.html already skipped the left-out files. */
   const LITE = !!document.documentElement.dataset.lite, LITE_OFF = { remote: 1 };
   const $ = id => document.getElementById(id);
@@ -92,14 +92,15 @@
     return '📶 ' + (nm || 'COM port ' + (i + 1) + ' (Bluetooth or a built-in port)');
   }
 
-  /* distances: miles and feet */
+  /* distances (Oct 23, Brandon: 'km use standard units'): miles + feet unless STATION → My station says kilometres */
   function dist(km, o) {
     if (km == null || !isFinite(km)) return '';
+    if (S.units === 'km') return km < 1 ? Math.round(km * 1000) + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km).toLocaleString()) + ' km';
     const mi = km / 1.609344;
     if (mi < 0.2 && !(o && o.noFt)) return Math.round(mi * 5280).toLocaleString() + ' ft';
     return (mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString()) + ' mi';
   }
-  const distUnit = () => 'mi', toUnit = km => km / 1.609344;
+  const distUnit = () => S.units === 'km' ? 'km' : 'mi', toUnit = km => S.units === 'km' ? km : km / 1.609344;
 
   /* ---------------- little event bus ---------------- */
   const SUB = {};
@@ -139,11 +140,13 @@
     document.querySelector('.tabs [data-go="digi"]').classList.toggle('live', RUN);
     $('stStart').disabled = RUN; $('stStop').disabled = !RUN;
   }
-  let quietSince = 0, quietSaid = 0;
+  let quietSince = 0, quietSaid = 0, txQuietT = 0;
   function level(c) {
     const db = c.db, pct = Math.max(0, Math.min(100, (db + 80) / 80 * 100));
     /* nothing coming in for 8 s = almost always the wrong sound card picked (Brandon Oct 22: Windows did not decode) */
-    if (db > -70) quietSince = 0; else if (!quietSince) quietSince = Date.now(); else if (Date.now() - quietSince > 8000 && Date.now() - quietSaid > 120000) { quietSaid = Date.now(); toast('🔇 No sound is coming in (' + db.toFixed(0) + ' dB). Under STATION → Sound pick the radio\'s USB sound card as RADIO SOUND IN (not the ' + (N.native ? 'tablet' : 'PC') + ' microphone), press STOP then START LISTENING, and turn the radio\'s USB OUT level up.', 10000, 'bad'); }
+    /* Brandon Nov 26: the radio mutes its receive sound while transmitting: never count TX (or the 3 s after it) as 'no sound' */
+    if (c.tx || TXING) txQuietT = Date.now();
+    if (db > -70 || Date.now() - txQuietT < 3000) quietSince = 0; else if (!quietSince) quietSince = Date.now(); else if (Date.now() - quietSince > 8000 && Date.now() - quietSaid > 120000) { quietSaid = Date.now(); toast('🔇 No sound is coming in (' + db.toFixed(0) + ' dB). Under STATION → Sound pick the radio\'s USB sound card as RADIO SOUND IN (not the ' + (N.native ? 'tablet' : 'PC') + ' microphone), press STOP then START LISTENING, and turn the radio\'s USB OUT level up.', 10000, 'bad'); }
     /* Nov 18 full review (A1): band noise peaks 10-12 dB over its average, so the bar goes red on the PEAK (clipping), not only the average */
     const clip = +c.peak >= 0.98;
     const i = $('stLvl'); i.style.width = pct + '%'; i.className = db > -3 || clip ? 'bad' : '';
@@ -467,7 +470,7 @@
     $('stCall').value = S.call || ''; $('stGrid').value = S.grid || ''; $('stRef').value = S.ref || '';
     $('stRole').value = S.role || 'act'; $('stGoalN').value = String(S.goal || 0);
     $('stPtt').value = pttKind(); $('stFollow').value = S.follow ? '1' : '0';
-    asOpts(); lvShow(); $('stCls').value = S.cls || ''; if (S.units === 'km') S.units = 'mi'; $('stUnits').value = S.units || 'mi'; $('stPwr').value = S.pwr || ''; $('stMyRig').value = S.rig || ''; $('stAnt').value = S.ant || '';
+    asOpts(); lvShow(); $('stCls').value = S.cls || ''; $('stUnits').value = S.units || 'mi'; $('stPwr').value = S.pwr || ''; $('stMyRig').value = S.rig || ''; $('stAnt').value = S.ant || '';
     if ($('stCnty')) $('stCnty').value = S.cnty || ''; cntyShow();
   }
   const bind = (id, k, up) => { const e = $(id); e.onchange = () => { let v = e.value.trim(); if (up) v = v.toUpperCase(); S[k] = v; e.value = v; save(); fire('me'); keyCheck(); }; };
@@ -592,7 +595,7 @@
       return v || null;
     } catch (e) { return null; }
   }
-  /* MY county: typed in MY STATION wins; else from the last GPS fix in this grid; else the grid square's center */
+  /* MY county: typed in MY STATION wins; else from the last GPS fix in this grid; else the grid square's centre */
   async function myCountyLook() {
     const g = myGrid(); if (!g) { S.mcn = null; save(); cntyShow(); return null; }
     if (S.mcn && S.mcn.g === g && S.mcn.c) { cntyShow(); return S.mcn; }
@@ -713,7 +716,7 @@
   };
 
   /* ---------------- helpers every feature shares (Fable, Oct 22: cheaper rounds later) ----------------
-     bandPlan: the US plan by license class (spots 'outside my class', the guest pass, APRS/beacon checks all read it).
+     bandPlan: the US plan by licence class (spots 'outside my class', the guest pass, APRS/beacon checks all read it).
      net: online? + a fetch with a timeout + a POST queue that waits for signal (iGate, QRZ, POTA uploads).
      report: one text block for Brandon to copy when something is wrong (version, device, settings, radio, the last console lines). */
   /* [lo kHz, hi kHz, classes, modes]  T = Technician, G = General, A = Advanced, E = Extra; modes: cw (CW + data), cwo (CW only: Technician HF), ph (phone/image), all */
@@ -763,15 +766,18 @@
       const body = o.body == null ? undefined : (typeof o.body === 'string' ? o.body : o.body instanceof URLSearchParams ? o.body.toString() : JSON.stringify(o.body));
       const headers = Object.assign({}, o.headers || {});
       if (body != null && !Object.keys(headers).some(k => k.toLowerCase() === 'content-type')) headers['content-type'] = o.body instanceof URLSearchParams ? 'application/x-www-form-urlencoded' : typeof o.body === 'string' ? 'text/plain' : 'application/json';
-      if (G.kpcNet && G.kpcNet.fetch) return G.kpcNet.fetch({ url, method: o.method || (body != null ? 'POST' : 'GET'), headers, body, ms: o.ms || 15000, max: o.max });   /* Nov 18 2026: max = a bigger answer for the KiwiSDR list */
+      /* Dec 9 2026: o.bin = the answer as bytes (r.bytes, a Uint8Array: the website's released .gz map files) */
+      if (G.kpcNet && G.kpcNet.fetch) return G.kpcNet.fetch({ url, method: o.method || (body != null ? 'POST' : 'GET'), headers, body, ms: o.ms || 15000, max: o.max, bin: !!o.bin });   /* Nov 18 2026: max = a bigger answer for the KiwiSDR list */
       /* Oct 24 (Brandon's tablet: 'Capacitor plugin CapacitorHttp already registered' every ~70 s): register the plugin ONCE, not on every spots poll */
       if (CHP === undefined) CHP = N.native && G.Capacitor && G.Capacitor.registerPlugin ? G.Capacitor.registerPlugin('CapacitorHttp') : null;
       const CH = CHP;
       if (CH && CH.request) {
-        try { const r = await CH.request({ url, method: o.method || (body != null ? 'POST' : 'GET'), headers, data: body, connectTimeout: o.ms || 15000, readTimeout: o.ms || 15000, responseType: 'text' }); return { ok: r.status >= 200 && r.status < 300, status: r.status, text: typeof r.data === 'string' ? r.data : JSON.stringify(r.data || ''), headers: r.headers || {} }; }
+        try { const r = await CH.request({ url, method: o.method || (body != null ? 'POST' : 'GET'), headers, data: body, connectTimeout: o.ms || 15000, readTimeout: o.ms || 15000, responseType: o.bin ? 'arraybuffer' : 'text' });
+          if (o.bin) { let u8 = null; try { const b = atob(typeof r.data === 'string' ? r.data : ''); u8 = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i); } catch (e) {} return { ok: r.status >= 200 && r.status < 300 && !!u8, status: r.status, text: '', bytes: u8, headers: r.headers || {} }; }   /* Capacitor hands an arraybuffer answer over as base64 */
+          return { ok: r.status >= 200 && r.status < 300, status: r.status, text: typeof r.data === 'string' ? r.data : JSON.stringify(r.data || ''), headers: r.headers || {} }; }
         catch (e) { return { ok: false, status: 0, text: '', err: String(e.message || e) }; }
       }
-      try { const r = await net.fetch(url, { method: o.method || (body != null ? 'POST' : 'GET'), headers, body }, o.ms); const text = await r.text(); const hd = {}; try { r.headers.forEach((v, k) => { hd[k] = v; }); } catch (e) {} return { ok: r.ok, status: r.status, text, headers: hd }; }   /* Nov 18 2026: the headers too (the spot relay's age), like the Windows and Android paths */
+      try { const r = await net.fetch(url, { method: o.method || (body != null ? 'POST' : 'GET'), headers, body }, o.ms); if (o.bin) { const hb = {}; try { r.headers.forEach((v, k) => { hb[k] = v; }); } catch (e) {} return { ok: r.ok, status: r.status, text: '', bytes: new Uint8Array(await r.arrayBuffer()), headers: hb }; } const text = await r.text(); const hd = {}; try { r.headers.forEach((v, k) => { hd[k] = v; }); } catch (e) {} return { ok: r.ok, status: r.status, text, headers: hd }; }   /* Nov 18 2026: the headers too (the spot relay's age), like the Windows and Android paths */
       catch (e) { return { ok: false, status: 0, text: '', err: String(e.message || e) }; }
     },
     canRaw: () => !!((G.kpcNet && G.kpcNet.fetch) || (N.native && G.Capacitor && G.Capacitor.registerPlugin)),
@@ -867,11 +873,14 @@
   if (bkS) bkS.onclick = () => saveFile(backupText(), 'KPC-backup-' + (myCall() || 'app').replace(/[^A-Z0-9]/gi, '') + '-' + new Date().toISOString().slice(0, 10) + '.kpcbackup', 'application/json');
   if (bkR && bkF) { bkR.onclick = () => bkF.click(); bkF.onchange = async () => { const f = bkF.files && bkF.files[0]; bkF.value = ''; if (!f) return; const r = restoreText(await f.text()); if (!r.ok) { toast('Not restored: ' + esc(r.msg), 5000, 'bad'); return; } toast('✅ Restored: settings back, ' + r.n + ' contacts merged. The app restarts in a moment.', 5000, 'log'); setTimeout(() => location.reload(), 2500); }; }
   const newer = (a, b) => { const A = String(a).split('.').map(Number), B = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((A[i] || 0) > (B[i] || 0)) return true; if ((A[i] || 0) < (B[i] || 0)) return false; } return false; };
-  /* Oct 24 (to-do 'EASIER UPDATES step 1'): a bar on every screen when a newer build is out; GET IT opens the download page in the browser */
+  /* Oct 24 (to-do 'EASIER UPDATES step 1'): a bar on every screen when a newer build is out; GET IT opens the download page in the browser.
+     The address has to be https. A private-repo link, or javascript:, is not shown as a button. */
+  function updHref(w) { try { const u = new URL(String(w || '')); return u.protocol === 'https:' ? u.href : ''; } catch (e) { return ''; } }
   function updBar(j) {
     let b = document.querySelector('.updbar'); if (LS('kpcUpdHide', '') === j.ver) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('div'); b.className = 'updbar'; document.querySelector('header.top').after(b); }
-    b.innerHTML = `⬆ <b>New build ${esc(j.ver)}</b>${j.notes ? ' — ' + esc(String(j.notes).slice(0, 90)) : ''}${j.where ? ` <a class="b gold sm" href="${esc(j.where)}" target="_blank" rel="noopener">GET IT</a>` : ''} <button type="button" class="ux" title="Hide until the next build">✕</button>`;
+    const href = updHref(j.where);
+    b.innerHTML = `⬆ <b>New build ${esc(j.ver)}</b>${j.notes ? ' — ' + esc(String(j.notes).slice(0, 90)) : ''}${href ? ` <a class="b gold sm" href="${esc(href)}" target="_blank" rel="noopener">GET IT</a>` : ''} <button type="button" class="ux" title="Hide until the next build">✕</button>`;
     b.querySelector('.ux').onclick = () => { SV('kpcUpdHide', j.ver); b.remove(); };
   }
   async function updateCheck() {
@@ -879,12 +888,12 @@
     const last = LS('kpcUpdAt', 0); if (Date.now() - last < 6 * 3600000 && !$('stUpd').dataset.force) return;
     try { const r = await net.fetch('https://kentuckyportableclub.github.io/KPC-Links/app/version.json?v=' + Date.now().toString(36).slice(0, 7), {}, 10000); if (!r.ok) return; const j = await r.json(); SV('kpcUpdAt', Date.now());
       SV('kpcUpdLast', j);
-      if (j.ver && newer(j.ver, VER)) { updBar(j); e.hidden = false; e.className = 'st ok'; e.innerHTML = '⬆ A newer test build is out: <b>' + esc(j.ver) + '</b> (' + esc(j.when || '') + ')' + (j.notes ? ' — ' + esc(j.notes) : '') + (j.where ? ' <a href="' + esc(j.where) + '" target="_blank" rel="noopener">GET IT</a>' : ''); if (LS('kpcUpdSaid', '') !== j.ver) { SV('kpcUpdSaid', j.ver); toast('⬆ A newer test build (' + esc(j.ver) + ') is out. See STATION → ❓ HELP.', 7000, 'log'); } }
+      if (j.ver && newer(j.ver, VER)) { updBar(j); const href = updHref(j.where); e.hidden = false; e.className = 'st ok'; e.innerHTML = '⬆ A newer test build is out: <b>' + esc(j.ver) + '</b> (' + esc(j.when || '') + ')' + (j.notes ? ' — ' + esc(j.notes) : '') + (href ? ' <a href="' + esc(href) + '" target="_blank" rel="noopener">GET IT</a>' : ''); if (LS('kpcUpdSaid', '') !== j.ver) { SV('kpcUpdSaid', j.ver); toast('⬆ A newer test build (' + esc(j.ver) + ') is out. See STATION → ❓ HELP.', 7000, 'log'); } }
       else { e.hidden = false; e.className = 'st'; e.textContent = 'This is the newest build (' + VER + ').'; }
     } catch (err) { console.warn('update check: ' + (err && err.message)); }
   }
   /* the last answer is kept, so the bar shows at once after a restart (or at a park with no signal) */
-  { const lj = LS('kpcUpdLast', null); if (lj && lj.ver && newer(lj.ver, VER)) { updBar(lj); const e = $('stUpd'); if (e) { e.hidden = false; e.className = 'st ok'; e.innerHTML = '⬆ A newer test build is out: <b>' + esc(lj.ver) + '</b> (' + esc(lj.when || '') + ')' + (lj.notes ? ' — ' + esc(lj.notes) : '') + (lj.where ? ' <a href="' + esc(lj.where) + '" target="_blank" rel="noopener">GET IT</a>' : ''); } } }
+  { const lj = LS('kpcUpdLast', null); if (lj && lj.ver && newer(lj.ver, VER)) { updBar(lj); const e = $('stUpd'), href = updHref(lj.where); if (e) { e.hidden = false; e.className = 'st ok'; e.innerHTML = '⬆ A newer test build is out: <b>' + esc(lj.ver) + '</b> (' + esc(lj.when || '') + ')' + (lj.notes ? ' — ' + esc(lj.notes) : '') + (href ? ' <a href="' + esc(href) + '" target="_blank" rel="noopener">GET IT</a>' : ''); } } }
   setTimeout(updateCheck, 6000); setInterval(updateCheck, 6 * 3600000);
   const bu = $('stUpdNow'); if (bu) bu.onclick = () => { $('stUpd').dataset.force = '1'; updateCheck().then(() => { delete $('stUpd').dataset.force; }); };
 
@@ -962,7 +971,7 @@
     saveFile,
     VER, S, save, toast, sheet, shut, go, on, fire, esc, utc, toGrid, vmodSheet, vmodName,
     myCall, myGrid, dist, distUnit, toUnit, pickSerial, portLabel, chipName, native: N.native, platform: N.platform,
-    devices, start, stop, soundLost, setDb, lvSet, dialNow, monSet, lvHtml, lvShow, pttOn, stopAll, stopAllBtn, lvlHelper, setup, txSince: () => TXT0, _resumed: resumed, catMsg: () => catLast, canKey, keyCheck, clock, stdCall,
+    devices, start, stop, soundLost, setDb, lvSet, dialNow, monSet, lvHtml, lvShow, pttOn, stopAll, stopAllBtn, lvlHelper, setup, txSince: () => TXT0, _resumed: resumed, _level: level, catMsg: () => catLast, canKey, keyCheck, clock, stdCall,
     running: () => RUN, txing: () => TXING, rigTips: () => TIPS, rigFam: id => rigFam(id),
     audio: A, rate: A.rate, bandPlan, net, report, can, backupText, restoreText, clockCheck: onlineClock, headless: HEADLESS, now, gps, pc: PC,
     cat: () => G.KPCCat || null, catConnected: () => !!(G.KPCCat && KPCCat.connected()),
