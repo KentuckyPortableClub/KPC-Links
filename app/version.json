@@ -1,6 +1,6 @@
 {
- "ver": "0.9.18",
+ "ver": "0.9.19",
  "when": "2026-12-11",
- "where": "https://github.com/KentuckyPortableClub/KPC-Links/releases/tag/app-beta-0.9.18",
- "notes": "0.9.18: The update button now opens the club's public download (Android, Windows, Linux and Raspberry Pi) instead of a private page. A park that sits in more than one state shows up once. A failed park update tries again instead of waiting a day. The phone checks the PC's name on a secure link. The Windows firewall rule for the phone is private networks only."
+ "where": "https://github.com/KentuckyPortableClub/KPC-Links/releases/tag/app-beta-0.9.19",
+ "notes": "0.9.19: On the phone, web radio (KiwiSDR) can connect again. Android was blocking the plain connections those receivers use."
 }
