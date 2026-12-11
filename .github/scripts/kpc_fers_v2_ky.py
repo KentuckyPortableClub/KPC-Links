@@ -4,7 +4,12 @@
 The public file is the whole country (tens of megabytes). The overlap page
 reads only the Kentucky extract this script writes. Each kept spot is the
 same object as in the source (same fields and values). A spot is kept when
-its home is US-KY.
+it is listed under US-KY: its home names US-KY. A pair whose parks are both in
+two states' keys is listed under both, and its home names both with a space
+between ("US-KY US-TN"; the owner, 30 Nov 2026: "if they in both states it
+needs both states"). Until 10 Dec 2026 only a home of exactly US-KY was kept,
+which dropped those pairs (Big South Fork x Sheltowee Trace, Trail of Tears x
+Land Between the Lakes, Ohio River Islands x Lewis and Clark).
 
   python3 .github/scripts/kpc_fers_v2_ky.py <kpc-fers-v2.json or .gz> -o kpc-fers-v2-ky.json
 
@@ -31,7 +36,7 @@ def main():
     if not isinstance(doc, dict) or not isinstance(doc.get('spots'), list):
         print('the source is not a kpc-fers-v2 file (need a spots list)', file=sys.stderr)
         return 1
-    spots = [s for s in doc['spots'] if isinstance(s, dict) and s.get('home') == 'US-KY']
+    spots = [s for s in doc['spots'] if isinstance(s, dict) and 'US-KY' in str(s.get('home') or '').split()]
     out = {
         'about': 'Kentucky spots copied unchanged from the public kpc-fers-v2.json. The nationwide file is not on the website.',
         'source_sha256': hashlib.sha256(data).hexdigest(),
