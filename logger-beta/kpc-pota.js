@@ -90,15 +90,47 @@
      so the member signs in in Chrome / Edge as always; the website's kpc-pota-bm.js?app=1 builds the link) */
   const BM = "javascript:(function(){var s=document.createElement('script');s.src='https://kentuckyportableclub.github.io/KPC-Links/kpc-pota-bm.js?app=1&t='+Date.now();document.head.appendChild(s)})()";
   const ungrp = s3 => { const out = []; String(s3 || '').split('_').forEach(g => { const m = g.split('~'); if (m.length === 2 && m[0]) m[1].split('.').forEach(n => { if (n) out.push(m[0] + '-' + String(n).padStart(4, '0')); }); }); return out; };
+  const MAX_Z = 400000, MAX_OUT = 2 * 1024 * 1024;
+  async function inflateRaw(u8) {
+    if (typeof DecompressionStream !== 'function') throw new Error('this device cannot read the hand-off');
+    const rs = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const rd = rs.getReader(); const parts = []; let n = 0;
+    try {
+      for (;;) {
+        const step = await rd.read(); if (step.done) break;
+        n += step.value.byteLength;
+        if (n > MAX_OUT) { try { await rd.cancel(); } catch (e2) {} throw new Error('too big'); }
+        parts.push(step.value);
+      }
+    } catch (e) { try { await rd.cancel(); } catch (e2) {} throw e; }
+    const out = new Uint8Array(n); let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.byteLength; }
+    return new TextDecoder().decode(out);
+  }
+  function savedRefs(kind) { try { const j = JSON.parse(localStorage.getItem('kpcAppPotaF') || '{}'); const r = j[kind] && j[kind].refs; return Array.isArray(r) ? r : []; } catch (e) { return []; } }
   async function fromLink(url) {
     const m = String(url || '').match(/^kpcapp:\/\/pota\/?\?(?:.*&)?z=([A-Za-z0-9_-]+)/i); if (!m) return false;
+    if (m[1].length > MAX_Z) { AP.toast('That POTA hand-off is too big to trust. Tap the bookmark on pota.app again.', 7000, 'bad'); return false; }
     let P = null;
     try {
       const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
-      P = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+      if (u.length > MAX_Z) throw new Error('too big');
+      P = JSON.parse(await inflateRaw(u));
     } catch (e) { AP.toast('The POTA hand-off could not be read (' + esc(e.message || e) + '). Tap the bookmark on pota.app again.', 7000, 'bad'); return false; }
     if (!P || P.v !== 1) return false;
     const h = ungrp(P.h), a = ungrp(P.a);
+    const haveH = savedRefs('h'), haveA = savedRefs('a'), replace = (h.length && haveH.length) || (a.length && haveA.length);
+    if (replace) {
+      const yes = await new Promise(res => {
+        let done = false; const fin = v => { if (!done) { done = true; res(!!v); } };
+        AP.sheet('Replace your saved POTA parks?', `<p>This link has <b>${h.length}</b> hunted and <b>${a.length}</b> activated parks. This device already has <b>${haveH.length}</b> hunted and <b>${haveA.length}</b> saved. Putting these in replaces those lists.</p>
+          <div class="row"><button type="button" class="b gold" id="potaKeep">KEEP WHAT I HAVE</button><button type="button" class="b" id="potaYes">REPLACE THEM</button></div>`, () => fin(false));
+        const y = $('potaYes'), n = $('potaKeep');
+        if (y) y.onclick = () => { fin(true); AP.shut(); };
+        if (n) n.onclick = () => { fin(false); AP.shut(); };
+      });
+      if (!yes) { AP.toast('Kept the park lists already on this device.', 4000); return false; }
+    }
     if (G.KPCLog && KPCLog.potaSet) { if (h.length) KPCLog.potaSet('h', h, 'pota.app (bookmark)'); if (a.length) KPCLog.potaSet('a', a, 'pota.app (bookmark)'); }
     ST = { t: +P.t || Date.now(), call: String(P.call || '').toUpperCase(), nh: +P.nh || h.length, na: +P.na || a.length, aw: P.n || {}, loc: P.loc || {}, ec: +P.ec || 0,
       earned: (P.e || []).map(x => [x[0] || '', x[1] || '', x[2] || '', x[4] || x[3] || '']), src: 'bookmark' };
