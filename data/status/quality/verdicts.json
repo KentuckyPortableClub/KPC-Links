@@ -1,7 +1,7 @@
 {
- "about": "US-KY website export build 2026-12-10-064948. The Release promotes that state only when sha is 81e82ec34389c095b60e2ecd8f8eb9cfb91ffed4 (the commit that holds data/pc-export/US-KY.export.json, the outline files and the band file) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 11 Dec 2026, 12:34 AM, after merging pull request 447: \"Merged ...you release it\". The older KY map-pack YES stays in areas.KY.",
- "sha": "81e82ec34389c095b60e2ecd8f8eb9cfb91ffed4",
- "build": "2026-12-10-064948",
+ "about": "US-KY website export build 2026-12-11-125325. The Release promotes that state only when sha is d4b5f40f5307908d6d4a4293f0d666c17748e4dd (the commit that holds data/pc-export/US-KY.export.json, the outline files and the band file) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 11 Dec 2026, 1:09 PM and 1:12 PM, for pull request 449: \"Pr merge and run it by hand\", \"I said u merge it etc\". The older KY map-pack YES stays in areas.KY.",
+ "sha": "d4b5f40f5307908d6d4a4293f0d666c17748e4dd",
+ "build": "2026-12-11-125325",
  "areas": {
   "US-KY": {
    "RELEASE-READY": "YES",
@@ -9,8 +9,8 @@
    "parks": 195,
    "parks_with_outline": 195,
    "pin_only": 0,
-   "from": "PC website export build 2026-12-10-064948 (kpc_website_export 2 (2026-12-05)), made 2026-12-11T00:26:29-06:00. Manifest sha256 c0b57ec28440557d418bcafe7cddd8618861db3f1a4e1a8b725a8d25ecf44cd8.",
-   "checked_by": "KPC owner (\"Merged ...you release it\", 11 Dec 2026 12:34 AM)"
+   "from": "PC website export build 2026-12-11-125325 (kpc_website_export 2 (2026-12-05), the v2.1 speed copy), made 2026-12-11T12:57:55-06:00. Manifest sha256 a23c8bf5c5d3b9a847852eb85eb5c481bec7f8a512a5d1f63e91b45c207a4539.",
+   "checked_by": "KPC owner (\"Pr merge and run it by hand\", \"I said u merge it etc\", 11 Dec 2026 1:12 PM)"
   },
   "KY": {
    "RELEASE-READY": "YES",
