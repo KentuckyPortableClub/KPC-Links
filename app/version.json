@@ -1,6 +1,6 @@
 {
- "ver": "0.9.17",
- "when": "2026-12-09",
- "where": "https://github.com/KentuckyPortableClub/KPC-App/releases/tag/test-build",
- "notes": "0.9.17: FT8 no longer warns \"no sound coming in\" while you transmit; tap a spot's frequency to jump straight there; offline park maps now use the KPC website's live (released) maps, starting with Kentucky, and the park list follows POTA's own list from the KPC website's nightly copy (new parks in, retired ones out), both updating by themselves about once a day; a Band manners heads-up (ARRL Consid"
+ "ver": "0.9.18",
+ "when": "2026-12-11",
+ "where": "https://github.com/KentuckyPortableClub/KPC-Links/releases/tag/app-beta-0.9.18",
+ "notes": "0.9.18: The update button now opens the club's public download (Android, Windows, Linux and Raspberry Pi) instead of a private page. A park that sits in more than one state shows up once. A failed park update tries again instead of waiting a day. The phone checks the PC's name on a secure link. The Windows firewall rule for the phone is private networks only."
 }
