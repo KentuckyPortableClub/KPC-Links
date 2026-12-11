@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-11T03:52:24Z",
+ "updated": "2026-12-11T12:17:22Z",
  "week": [
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzjfa",
-   "when": "0200Z-0330Z, Dec 11",
-   "segs": [
-    [
-     "2026-12-11T02:00Z",
-     "2026-12-11T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnqz0",
-   "when": "0230Z-0300Z, Dec 11",
-   "segs": [
-    [
-     "2026-12-11T02:30Z",
-     "2026-12-11T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "K1USN Slow Speed Test",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdwix",
@@ -1685,7 +1655,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
+  "WA7BNM": "ok (30)",
   "CORRAL": "ok (25)"
  }
 }
