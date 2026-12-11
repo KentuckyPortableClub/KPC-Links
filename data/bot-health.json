@@ -1,22 +1,22 @@
 {
  "open": [
-  "KPC-Data/kpc-copy-from-links.yml",
+  "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-pages-sync.yml",
   "KPC-Data/kpc-storage.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "guard:privindex:M-261e (members page)",
   "guard:privindex:M-3aa7 (members page)",
   "guard:privindex:M-9b4c (members page)",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
-  "kpc-band-alerts.yml",
-  "kpc-boards.yml",
   "kpc-bot-queue.yml",
-  "kpc-discord-relay.yml",
+  "kpc-discord-watch.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
   "kpc-hunters.yml",
-  "kpc-park-alerts.yml",
+  "kpc-pota-discord.yml",
+  "kpc-watchdog.yml",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0",
   "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
@@ -367,6 +367,7 @@
   "links:https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/WildlifeManagementAreas/FeatureServer/1",
   "links:https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/TRQ_WMS/MapServer/11",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-NV:US-13465,US-13477,US-13479",
@@ -376,7 +377,7 @@
   "site:jserr:finder.html:phone",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-11T02:55+00:00",
+ "checked": "2026-12-11T12:16+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -3328,7 +3329,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10257016
+   "b": 10255538
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -3364,7 +3365,7 @@
    "b": 20266
   },
   "L:kpc-special-events.json": {
-   "b": 14738
+   "b": 15327
   },
   "L:kpc-youtube.json": {
    "b": 2947
@@ -3406,7 +3407,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 167593
+   "b": 164591
   },
   "D:data/intake": {
    "b": 39695215,
