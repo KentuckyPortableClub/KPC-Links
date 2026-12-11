@@ -21,7 +21,7 @@
   const save = () => SV('kpcKiwi', C);
   const ST = { conn: 'off', url: '', name: '', err: '', dbm: null, rate: 12000, wide: false, pw: '' };
   const TAPS = [];
-  const CUTS = { usb: [300, 2700], lsb: [-2700, -300], cw: [300, 800], am: [-4500, 4500] };   /* cw: Kiwi 'freq' is the carrier; 300..800 Hz above it is a 550 Hz-centered window */
+  const CUTS = { usb: [300, 2700], lsb: [-2700, -300], cw: [300, 800], am: [-4500, 4500] };   /* cw: Kiwi 'freq' is the carrier; 300..800 Hz above it is a 550 Hz-centred window */
   const MODES = ['usb', 'lsb', 'cw', 'am'];
 
   /* ---------------- IMA ADPCM (Kiwi's variant) ---------------- */
