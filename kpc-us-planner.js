@@ -273,7 +273,7 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
  /* National Scenic / Historic Trails that are POTA parks (data/trails, official lines from the NPS, Forest Service and
     trail partners, refreshed monthly by kpc-us-trails.yml). Only trails crossing the map view are loaded. Drawn in their
     own pane under the park dots so a tap on a dot still opens the dot. */
- const trails=window.KPCTrails?KPCTrails(map):L.layerGroup();
+ const trails=window.KPCTrails?KPCTrails(map,{minZoom:7}):L.layerGroup();
  const over={};if(pad)over['Official park boundaries (PAD-US)']=pad.layer;over['Trails that are POTA parks (dotted = unofficial line, OpenStreetMap)']=trails;
  if(store.get('kpcUsTrails',true))trails.addTo(map);
  map.on('overlayadd',e=>{if(e.layer===trails)store.set('kpcUsTrails',true)});map.on('overlayremove',e=>{if(e.layer===trails)store.set('kpcUsTrails',false)});
@@ -405,7 +405,7 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
     `<div class="acts">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">OFFICIAL WEBSITE ↗</a>`:''}${site&&/Provincial|State Park|National Park/i.test(typ)?`<a href="${esc(site)}" target="_blank" rel="noopener">${esc(nm.toUpperCase())} PARKS SITE ↗</a>`:''}</div>`;
    /* Nov 7 round 3: GB/IE/AU/NZ 'Getting in' links from the agency list; OFF unless data/getting-in-switch.json says on (kpc-getting-in.js) */
    if(window.KPCGetIn)try{h+=await KPCGetIn.block(s,pre,PINFO,dfetch,esc)}catch(e){}}}
- if(P==='POTA'&&pre==='US')for(const st of sts){if(!(st in PINFO))PINFO[st]=dfetch('data/parkinfo/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ if(P==='POTA'&&pre==='US')for(const st of sts){if(!(st in PINFO))PINFO[st]=st==='KY'?Promise.resolve(null):dfetch('data/parkinfo/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);   /* Dec 11: there is no data/parkinfo/US-KY.json (Kentucky comes from kpc-ky-data.json): do not ask, it only made two 404s */
   const d=await PINFO[st];const p=d&&d.parks&&d.parks[s.c];if(!p)continue;
   const [,web,typ,act]=p,how=(act||'').split(',').map(x=>ACT[x.trim()]||x.trim().toLowerCase()).filter(Boolean);
   h=`<div class="meta" style="margin:6px 0 2px">${typ?esc(typ):''}${how.length?(typ?' · ':'')+'activate by '+esc(how.join(', ')):''}</div>`+
