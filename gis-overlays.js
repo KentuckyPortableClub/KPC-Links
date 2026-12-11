@@ -12,8 +12,8 @@
    Nov 11 (job 3, house rules: services*.arcgis.com never live): the NPS trails with no saved copy on this site (Trail of Tears,
    Lewis & Clark route) have no url: the status line says they need a saved copy. */
  const sources={
-  tears:{name:'Trail of Tears (NPS)',info:'https://www.nps.gov/trte/planyourvisit/maps.htm',color:'#ef8a98',kind:'line'},
-  lewis:{name:'Lewis & Clark (NPS)',info:'https://www.nps.gov/lecl/planyourvisit/maps.htm',color:'#5bd5ec',kind:'line'},
+  tears:{name:'Trail of Tears (NPS)',drawn:1,info:'https://www.nps.gov/trte/planyourvisit/maps.htm',color:'#ef8a98',kind:'line'},
+  lewis:{name:'Lewis & Clark (NPS)',drawn:1,info:'https://www.nps.gov/lecl/planyourvisit/maps.htm',color:'#5bd5ec',kind:'line'},
   lewisauto:{name:'Lewis & Clark auto tour route (NPS)',file:'ky-lecl-auto.geojson',info:'https://www.nps.gov/lecl/planyourvisit/maps.htm',color:'#2f9fb8',kind:'line'},
   pine:{name:'Pine Mountain State Scenic Trail',file:'ky-pine-mountain.geojson',url:rec+'1/query',info:'https://parks.ky.gov/explore/pine-mountain-state-scenic-trail-7826',color:'#ffc36b',kind:'line'},
   dawkins:{name:'Dawkins Line Rail Trail',file:'ky-dawkins.geojson',url:rec+'3/query',info:'https://parks.ky.gov/explore/dawkins-line-rail-trail-7831',color:'#c7a5ff',kind:'line',filter:/dawkins/i},
@@ -243,9 +243,9 @@ function candidates(){const host=$('gis-candidates');if(!host)return;const done=
   const active=Object.keys(sources).filter(k=>$('gis-'+k)?.checked);for(const k of Object.keys(overlays)){if(!active.includes(k)){map.removeLayer(overlays[k]);delete overlays[k];delete routes[k]}}
   if(!active.length){setAll('status','Choose a trail layer — trails load automatically for the area on the map.');candidates();return}
   const reportsB=[];for(const k of active.filter(k=>sources[k].file)){const r=await bundled(k);if(r){if(!map.hasLayer(r.layer))r.layer.addTo(map);overlays[k]=r.layer;routes[k]=r.lines;reportsB.push(`${sources[k].name}: full trail`)}}
-  active.forEach(k=>{const s=sources[k];if(!s.url&&!(s.file&&fileTrail[k]))reportsB.push(s.name+(s.file?': the saved copy did not load':': needs a saved copy on this site (live government maps are not used)'))});
+  active.forEach(k=>{const s=sources[k];if(!s.url&&!s.drawn&&!(s.file&&fileTrail[k]))reportsB.push(s.name+(s.file?': the saved copy did not load':': needs a saved copy on this site (live government maps are not used)'))});
   const liveKeys=active.filter(k=>sources[k].url&&!(sources[k].file&&fileTrail[k]));
-  if(!liveKeys.length){setAll('status',reportsB.join(' | ')+' · Official state GIS lines — verify on the agency map.');candidates();return}
+  if(!liveKeys.length){setAll('status',(reportsB.length?reportsB.join(' | ')+' · ':'')+'Official state GIS lines — verify on the agency map.');candidates();return}
   if(map.getZoom()<8){setAll('status',(reportsB.length?reportsB.join(' | ')+' · ':'')+'Zoom in a little more (level 8+) to load the other selected trails.');candidates();return}
   if(busy){again=true;return}busy=true;const b=map.getBounds(),bb=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',');const reports=[];
   try{for(const k of liveKeys){const s=sources[k];if(s.minZoom&&map.getZoom()<s.minZoom){if(overlays[k]){map.removeLayer(overlays[k]);delete overlays[k]}reports.push(`${s.name}: zoom in closer (level ${s.minZoom}+)`);continue}setAll('status','Loading '+s.name+'…');try{const j=await query(s,bb),render=draw(j,s);if(overlays[k])map.removeLayer(overlays[k]);render.layer.addTo(map);overlays[k]=render.layer;routes[k]=render.lines;reports.push(`${s.name}: ${render.n}${j.exceededTransferLimit?' (partial; zoom in)':''}`)}catch(e){reports.push(`${s.name}: unavailable (${e.message})`)}}}
