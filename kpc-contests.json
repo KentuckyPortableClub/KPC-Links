@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-11T12:17:22Z",
+ "updated": "2026-12-12T03:44:04Z",
  "week": [
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdwix",
-   "when": "2000Z-2100Z, Dec 11",
-   "segs": [
-    [
-     "2026-12-11T20:00Z",
-     "2026-12-11T21:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "ARRL 10-Meter Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4w2v",
@@ -457,6 +443,110 @@
    "kinds": [
     "QSOPARTY"
    ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC FT4 Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hou39",
+   "when": "0100Z-0130Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T01:00Z",
+     "2026-12-18T01:30Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Weekly RTTY Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hpoyp",
+   "when": "0145Z-0215Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T01:45Z",
+     "2026-12-18T02:15Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ilu6u",
+   "when": "0200Z-0330Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T02:00Z",
+     "2026-12-18T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnyos",
+   "when": "0230Z-0300Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T02:30Z",
+     "2026-12-18T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "AGB-Party Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4gu5",
+   "when": "1600Z-1700Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T16:00Z",
+     "2026-12-18T17:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Russian 160-Meter DX Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003jm1yi",
+   "when": "1800Z-2059Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T18:00Z",
+     "2026-12-18T20:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003he48p",
+   "when": "2000Z-2100Z, Dec 18",
+   "segs": [
+    [
+     "2026-12-18T20:00Z",
+     "2026-12-18T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
    "src": "WA7BNM"
   }
  ],
@@ -1655,7 +1745,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (30)",
+  "WA7BNM": "ok (36)",
   "CORRAL": "ok (25)"
  }
 }
