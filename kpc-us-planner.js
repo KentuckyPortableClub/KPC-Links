@@ -322,6 +322,11 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
   const ll=e.latlng,E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let A=[];try{if(KPCB.inKY&&KPCB.inKY(ll.lat,ll.lng)&&KPCB.landAt){A=(await KPCB.landAt(ll.lat,ll.lng)).slice(0,5).map(a=>({name:a.name,by:a.props.MANAGER||'',kind:a.layer||'',access:'',acres:0,parks:a.own.map(r=>({ref:r.ref,n:r.name})),f:a.f}))}
    else A=await KPCB.usLandAt(ll.lat,ll.lng,statesNear(ll.lat,ll.lng,1))}catch(x){return}
+  /* Dec 13 2026 (Brandon: 'us trip planner touching the trails dont pull up the cards'): a tap inside a trail or river-trail park's
+     released band (its POTA ground: 100 ft each side of the line, bank to bank plus 100 ft on a river) names that park too, first in the
+     list. The band pieces are the released ones Am I in the Park reads (KPCB.bandsNear); the band is already on the map, so nothing more is drawn. */
+  try{if(KPCB.bandsNear&&KPCB.inside){const seen={};(await KPCB.bandsNear(ll.lat,ll.lng,.02)).forEach(g=>{const r=[...(g._names||[])][0];if(!r||seen[r]||!g.geometry||!KPCB.inside(ll.lat,ll.lng,g.geometry))return;seen[r]=1;
+    if(A.some(a=>a.parks.some(q=>q.ref===r)))return;A.unshift({name:g._nm||r,by:'',kind:'Trail',access:'Trail park: counts within 100 ft of the trail, or of the river bank',acres:0,parks:[{ref:r,n:g._nm||r}],f:null})})}}catch(x){}
   if(hereL){map.removeLayer(hereL);hereL=null}
   if(!A.length)return;
   A.sort((a,b)=>(b.parks.length>0)-(a.parks.length>0));
