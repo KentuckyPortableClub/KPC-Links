@@ -282,6 +282,12 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
   map.on('overlayadd',e=>{if(e.layer===vab)store.set('kpcUsVaBird',true)});map.on('overlayremove',e=>{if(e.layer===vab)store.set('kpcUsVaBird',false)})}
  L.control.layers(base,over,{position:'topright',collapsed:true}).addTo(map);map.on('baselayerchange',e=>store.set('kpcUsBase',e.name));
  dots=L.featureGroup().addTo(map);
+ /* Dec 12 (Brandon): parking and entrance markers, the same shared layer as Park Commander (kpc-map-extras.js): same switches (off by default), markers, popups and dedupe.
+    Kentucky points come from kpc-ky-data.json, shared with the park card's list (PINFO.kyap) so the file is read once */
+ if(window.KPCX){const kyParks=()=>{if(!PINFO.kyap)PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);return PINFO.kyap.then(j=>j&&j.parks||[])};
+  /* the points are read when Parking or Entrances is switched on (or already on from a saved choice), or when a park card has read the file anyway: no extra download on a plain open */
+  let kx=null;const pend=new Promise(res=>{const go=()=>{if(!kx)return false;const s=kx.state();if(PINFO.kyap||s.P||s.E){res(kyParks());return true}return false};document.addEventListener('change',e=>{if(e.target&&e.target.dataset&&e.target.dataset.kx)go()});window.kpcKxGo=go});
+  kx=KPCX.attach(map,{key:'usplan',parks:pend});window.kpcExtras=kx;window.kpcKxGo()}
  /* SPOTS FOLLOW THE MAP (Oct 19, Brandon: no SHOW SPOTS HERE button; 'search bar clear, all the pins on'): zoomed in to about
     state size (VZ), the dots for whatever is on screen load by themselves as the map moves (North America from ALL, the rest of
     the world from the 1-degree tiles), up to VCAP closest to the middle; zoomed out = a 'zoom in' note. A search still adds its circle. */
@@ -413,7 +419,7 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
  /* Oct 25 (Brandon: 'parking / entrance layer is weak'): the state agencies' own parking, entrance, gate and ramp points (data/access, kpc_us_access.py) */
  if(P==='POTA'&&pre==='US')for(const st of sts){let a;
   if(st==='KY'){/* Dec 9: Kentucky's access points are in kpc-ky-data.json (parks[].ap), not data/access; shelters, campgrounds and docks go last */
-   if(!PINFO.kyap)PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);
+   if(!PINFO.kyap){PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);if(window.kpcKxGo)window.kpcKxGo()}
    const kd=await PINFO.kyap,kp=kd&&kd.parks&&kd.parks.find(x=>x.c===s.c);a=kp&&Array.isArray(kp.ap)?kp.ap.filter(q=>isFinite(q[0])&&isFinite(q[1])):null;
    if(a)a=a.map((q,i)=>[q,i]).sort((x,y)=>(/^(Picnic shelter|Campground|Marina|Road bridge)/.test(x[0][2]||'')-/^(Picnic shelter|Campground|Marina|Road bridge)/.test(y[0][2]||''))||x[1]-y[1]).map(x=>x[0])}
   else{const k='acc'+st;if(!(k in PINFO))PINFO[k]=dfetch('data/access/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
