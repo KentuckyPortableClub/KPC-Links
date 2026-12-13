@@ -1,6 +1,6 @@
 {
-"checked":1797126537,
-"etag":"\"f2a02f0ed252250922cd501d46e68903\"",
+"checked":1797165383,
+"etag":"\"6bc8aa67ad09e2c81e2359e873df057c\"",
 "extra_due":[
 "BE-VOV",
 "CN-SN",
@@ -8,7 +8,8 @@
 "FI-OS",
 "FI-SO",
 "IE-C",
-"IE-L"
+"IE-L",
+"ZA-KZN"
 ],
 "locations":{
 "AD-EE":[
@@ -2897,7 +2898,7 @@
 ],
 "FR-PAC":[
 924,
-"9c9db27793e48545"
+"89d5c87c7060b2c3"
 ],
 "FR-PDL":[
 602,
@@ -11000,8 +11001,8 @@
 "014b797dc2a9be6d"
 ],
 "ZA-KZN":[
-30,
-"f79632494dc44a3f"
+31,
+"442812070db5ea04"
 ],
 "ZA-LP":[
 2,
@@ -11084,7 +11085,7 @@
 "0d13e1e7b740d606"
 ]
 },
-"modified":"Sat, 12 Dec 2026 07:15:20 GMT",
-"parks":99116,
-"saved":1797077782
+"modified":"Sun, 13 Dec 2026 07:15:18 GMT",
+"parks":99117,
+"saved":1797165383
 }
