@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T03:44:04Z",
+ "updated": "2026-12-13T02:20:46Z",
  "week": [
   {
    "name": "ARRL 10-Meter Contest",
@@ -543,6 +543,50 @@
     [
      "2026-12-18T20:00Z",
      "2026-12-18T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Feld Hell Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0lxw",
+   "when": "0000Z-2359Z, Dec 19",
+   "segs": [
+    [
+     "2026-12-19T00:00Z",
+     "2026-12-19T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "OK DX RTTY Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6tj0",
+   "when": "0000Z-2400Z, Dec 19",
+   "segs": [
+    [
+     "2026-12-19T00:00Z",
+     "2026-12-20T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "9A DX Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5j8e",
+   "when": "1400Z, Dec 19 to 1400Z, Dec 20",
+   "segs": [
+    [
+     "2026-12-19T14:00Z",
+     "2026-12-20T14:00Z"
     ]
    ],
    "modes": [],
@@ -1745,7 +1789,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (36)",
+  "WA7BNM": "ok (39)",
   "CORRAL": "ok (25)"
  }
 }

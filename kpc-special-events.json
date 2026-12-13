@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:51:54Z",
+ "updated": "2026-12-13T02:20:19Z",
  "stations": [
   {
    "title": "W2W Pearl Harbor Day Commemoration",
@@ -35,40 +35,6 @@
    "qsl": "QSL",
    "url": "http://DLARC.club",
    "note": ", Nazareth, PA. Christmas City ARC. 3850 7270 14265 . QSL. WX3MAS c/o DLARC, 14 Gracedale Ave, Nazareth, PA 18064."
-  },
-  {
-   "title": "OSCAR-1: 65th Anniversary of First Amateur Radio Satellite Launch",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "times": "0000Z-2359Z",
-   "call": "W0O",
-   "calls": [
-    "W0O"
-   ],
-   "where": "Cottage Grove, MN",
-   "st": "MN",
-   "by": "South East Metro Amateur Radio Club",
-   "freqs": "7.244 14.035 14.074 14.244",
-   "qsl": "Certificate",
-   "url": "http://semarc.org",
-   "note": ", Cottage Grove, MN. South East Metro Amateur Radio Club. 7.244 14.035 14.074 14.244. Certificate. Bruce MacDonald, 4340 11th Av S, Minneapolis, MN 55407."
-  },
-  {
-   "title": "Pearl Harbor Remembrance Day (12-7-1941)",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "times": "1700Z-2359Z",
-   "call": "NI6IW",
-   "calls": [
-    "NI6IW"
-   ],
-   "where": "San Diego, CA",
-   "st": "CA",
-   "by": "USS Midway Museum Ship CV-41 COMEDTRA NI6IW",
-   "freqs": "7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters",
-   "qsl": "QSL",
-   "url": "",
-   "note": ", San Diego, CA. USS Midway Museum Ship CV-41 COMEDTRA NI6IW. 7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters. QSL. USS Midway Ship Museum CV-41 COMEDTRA NI6IW, 910 N Harbor Drive, San Diego, CA 92101. See www.qrz.com for details."
   },
   {
    "title": "95th Anniversary of Tri-Town Radio Amateur Club",
@@ -432,6 +398,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (22)"
+  "ARRL": "ok (20)"
  }
 }
