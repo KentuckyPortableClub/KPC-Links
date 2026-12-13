@@ -1,12 +1,5 @@
 {
  "restarted": {
-  "kpc-band-alerts.yml|2026-12-06T12:48:00+00:00": "2026-12-06T13:14+00:00 started",
-  "kpc-boards.yml|2026-12-06T12:44:00+00:00": "2026-12-06T13:14+00:00 started",
-  "kpc-discord-watch.yml|2026-12-06T12:47:00+00:00": "2026-12-06T13:14+00:00 started",
-  "kpc-fb-comments.yml|2026-12-06T12:32:00+00:00": "2026-12-06T13:14+00:00 skipped (not restarted)",
-  "kpc-new-refs.yml|2026-12-06T12:39:00+00:00": "2026-12-06T13:14+00:00 started",
-  "kpc-park-notes.yml|2026-12-06T12:41:00+00:00": "2026-12-06T13:14+00:00 started",
-  "pages-deploy.yml|2026-12-06T12:41:00+00:00": "2026-12-06T13:14+00:00 started",
   "kpc-pota-discord.yml|2026-12-06T13:19:00+00:00": "2026-12-06T13:49+00:00 started",
   "kpc-research-helpers.yml|2026-12-06T13:23:00+00:00": "2026-12-06T13:49+00:00 skipped (not restarted)",
   "kpc-social.yml|2026-12-06T13:07:00+00:00": "2026-12-06T13:49+00:00 skipped (not restarted)",
@@ -611,21 +604,21 @@
   "kpc-pota-discord.yml|2026-12-13T11:19:00+00:00": "2026-12-13T12:35+00:00 started",
   "kpc-ses.yml|2026-12-13T10:41:00+00:00": "2026-12-13T12:35+00:00 started",
   "kpc-world-pota.yml|2026-12-13T10:00:00+00:00": "2026-12-13T12:35+00:00 started",
-  "pages-deploy.yml|2026-12-13T10:41:00+00:00": "2026-12-13T12:35+00:00 started"
+  "pages-deploy.yml|2026-12-13T10:41:00+00:00": "2026-12-13T12:35+00:00 started",
+  "kpc-band-alerts.yml|2026-12-13T13:18:00+00:00": "2026-12-13T13:43+00:00 started",
+  "kpc-boards.yml|2026-12-13T13:14:00+00:00": "2026-12-13T13:43+00:00 started",
+  "kpc-hunters.yml|2026-12-13T13:07:00+00:00": "2026-12-13T13:43+00:00 started",
+  "kpc-new-refs.yml|2026-12-13T12:39:00+00:00": "2026-12-13T13:43+00:00 started",
+  "kpc-park-notes.yml|2026-12-13T12:41:00+00:00": "2026-12-13T13:43+00:00 started",
+  "kpc-social.yml|2026-12-13T13:07:00+00:00": "2026-12-13T13:43+00:00 skipped (not restarted)"
  },
- "last": "2026-12-13T12:35+00:00",
+ "last": "2026-12-13T13:43+00:00",
  "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 13 11:48 UTC)",
-  "kpc-boards.yml (missed Dec 13 11:44 UTC)",
-  "kpc-bot-health.yml (missed Dec 13 09:44 UTC)",
-  "kpc-discord-watch.yml (missed Dec 13 11:47 UTC)",
-  "kpc-fb-comments.yml (missed Dec 13 10:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Dec 13 12:07 UTC)",
-  "kpc-link-check.yml (missed Dec 13 10:43 UTC)",
-  "kpc-park-alerts.yml (missed Dec 13 11:03 UTC)",
-  "kpc-pota-discord.yml (missed Dec 13 11:19 UTC)",
-  "kpc-ses.yml (missed Dec 13 10:41 UTC)",
-  "kpc-world-pota.yml (missed Dec 13 10:00 UTC)",
-  "pages-deploy.yml (missed Dec 13 10:41 UTC)"
+  "kpc-band-alerts.yml (missed Dec 13 13:18 UTC)",
+  "kpc-boards.yml (missed Dec 13 13:14 UTC)",
+  "kpc-hunters.yml (missed Dec 13 13:07 UTC)",
+  "kpc-new-refs.yml (missed Dec 13 12:39 UTC)",
+  "kpc-park-notes.yml (missed Dec 13 12:41 UTC)",
+  "kpc-social.yml (missed Dec 13 13:07 UTC, NOT restarted: its next scheduled run catches up)"
  ]
 }
