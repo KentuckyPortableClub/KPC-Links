@@ -1,5 +1,10 @@
 {
  "refs": {
+  "AU-10173": {
+   "n": "Castle Cove State Beach",
+   "d": "2026-12-14",
+   "src": "world"
+  },
   "CA-2045": {
    "n": "Parc Hervé-Larivière Recreation Park",
    "d": "2026-10-29",
@@ -12887,5 +12892,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-09"
+ "updated": "2026-12-14"
 }

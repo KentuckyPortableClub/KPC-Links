@@ -1,0 +1,38 @@
+{
+"US-13690":{
+"data":{
+"accessMethods":"Automobile,Boat,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Steven Veci",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-13",
+"firstActivator":"N2YCH",
+"firstHuntDate":"2026-12-13",
+"firstHunter":"N4MRD",
+"grid4":"FN31",
+"grid6":"FN31hu",
+"latitude":41.8424,
+"locationDesc":"US-CT",
+"locationName":"Connecticut",
+"longitude":-73.3858,
+"name":"Housatonic",
+"parkComments":"US-1682 Housatonic State Park is separate unique from Housatonic State Forest. Multiple blocks to State Forest (ctparks.com) US-4556 passes through the forest.(Check summits)\n",
+"parkId":150797,
+"parkURLs":null,
+"parktypeDesc":"State Forest",
+"parktypeId":89,
+"reference":"US-13690",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":22,
+"website":"https://ctparks.com/parks/housatonic-state-forest"
+},
+"saved":1797249700
+}
+}
