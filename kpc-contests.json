@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:12:03Z",
+ "updated": "2026-12-14T12:02:41Z",
  "week": [
   {
    "name": "PODXS 070 Club Triple Play Low Band Sprint",
@@ -13,22 +13,6 @@
    ],
    "modes": [],
    "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "4 States QRP Group Second Sunday Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gzyxf",
-   "when": "0100Z-0300Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-14T01:00Z",
-     "2026-12-14T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
    "src": "WA7BNM"
   },
   {
@@ -540,27 +524,6 @@
    "src": "CORRAL",
    "bands": "1.8-7",
    "exch": "RST, SPC"
-  },
-  {
-   "name": "4 States QRP Group Second Sunday Sprint",
-   "url": "https://www.4sqrp.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-14T01:00Z",
-     "2026-12-14T03:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RS(T), SPC, mbr or pwr"
   },
   {
    "name": "NAQCC CW Sprint",
@@ -1582,7 +1545,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (34)",
-  "CORRAL": "ok (19)"
+  "WA7BNM": "ok (33)",
+  "CORRAL": "ok (18)"
  }
 }
