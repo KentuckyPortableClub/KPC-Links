@@ -8,6 +8,7 @@
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-boards.yml",
   "kpc-bot-queue.yml",
   "kpc-discord-relay.yml",
   "kpc-discord-watch.yml",
@@ -15,7 +16,6 @@
   "kpc-hunters.json",
   "kpc-hunters.yml",
   "kpc-ky-usace.yml",
-  "kpc-park-alerts.yml",
   "kpc-pota-discord.yml",
   "kpc-watchdog.yml",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
@@ -63,7 +63,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-14T01:22+00:00",
+ "checked": "2026-12-14T12:01+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -491,7 +491,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10255075
+   "b": 10252471
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -524,10 +524,10 @@
    "b": 5429163
   },
   "L:kpc-events-auto.json": {
-   "b": 20266
+   "b": 19744
   },
   "L:kpc-special-events.json": {
-   "b": 14100
+   "b": 14205
   },
   "L:kpc-youtube.json": {
    "b": 2947
@@ -569,7 +569,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 166061
+   "b": 165557
   },
   "D:data/intake": {
    "b": 39695215,
