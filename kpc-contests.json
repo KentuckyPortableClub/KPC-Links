@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-13T02:20:46Z",
+ "updated": "2026-12-14T02:12:03Z",
  "week": [
-  {
-   "name": "ARRL 10-Meter Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4w2v",
-   "when": "0000Z, Dec 12 to 2400Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-12T00:00Z",
-     "2026-12-14T00:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "PODXS 070 Club Triple Play Low Band Sprint",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003geyri",
@@ -23,96 +9,6 @@
     [
      "2026-12-12T00:00Z",
      "2026-12-14T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "TRC Digi Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7wfx",
-   "when": "0600Z, Dec 12 to 1800Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-12T06:00Z",
-     "2026-12-13T18:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "SKCC Weekend Sprintathon",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2bnw",
-   "when": "1200Z, Dec 12 to 2400Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-12T12:00Z",
-     "2026-12-14T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ARI 40/80 Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4oqm",
-   "when": "1300Z, Dec 12 to 1259Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-12T13:00Z",
-     "2026-12-13T12:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "International Naval Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6e3k",
-   "when": "1600Z, Dec 12 to 1559Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-12T16:00Z",
-     "2026-12-13T15:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP ARCI Holiday Homebrew Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8bja",
-   "when": "2000Z-2300Z, Dec 13",
-   "segs": [
-    [
-     "2026-12-13T20:00Z",
-     "2026-12-13T23:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hd1nt",
-   "when": "0000Z-0100Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-14T00:00Z",
-     "2026-12-14T01:00Z"
     ]
    ],
    "modes": [],
@@ -592,28 +488,41 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
-  }
- ],
- "month": [
+  },
   {
-   "name": "ARRL 10-Meter Contest",
-   "url": "https://www.arrl.org/contest-calendar",
-   "when": "",
+   "name": "ARRL Rookie Roundup, CW",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5bqu",
+   "when": "1800Z-2359Z, Dec 20",
    "segs": [
     [
-     "2026-12-12T00:00Z",
-     "2026-12-14T00:00Z"
+     "2026-12-20T18:00Z",
+     "2026-12-20T23:59Z"
     ]
    ],
    "modes": [
-    "CW",
-    "PHONE"
+    "CW"
    ],
    "kinds": [],
-   "src": "CORRAL",
-   "bands": "28",
-   "exch": "RST, state/province/ITU Region or serial www.arrl.org/10-meter"
+   "src": "WA7BNM"
   },
+  {
+   "name": "Run for the Bacon QRP Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1ohd",
+   "when": "2300Z, Dec 20 to 0100Z, Dec 21",
+   "segs": [
+    [
+     "2026-12-20T23:00Z",
+     "2026-12-21T01:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  }
+ ],
+ "month": [
   {
    "name": "PODXS 070 Club Triple Play Low Band Sprint",
    "url": "https://www.podxs070.com",
@@ -631,101 +540,6 @@
    "src": "CORRAL",
    "bands": "1.8-7",
    "exch": "RST, SPC"
-  },
-  {
-   "name": "TRC Digi Contest",
-   "url": "https://trcdx.org/rules-trc-digi",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-12T06:00Z",
-     "2026-12-13T18:01Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RST, serial, \"TRC\" if mbr"
-  },
-  {
-   "name": "SKCC Weekend Sprintathon",
-   "url": "https://www.skccgroup.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-12T12:00Z",
-     "2026-12-14T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28,50",
-   "exch": "RST, SPC, name, mbr or \"none\""
-  },
-  {
-   "name": "ARI 40/80 Contest",
-   "url": "https://www.ari.it",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-12T13:00Z",
-     "2026-12-13T13:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE",
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5,7",
-   "exch": "RS(T), 2-letter province code"
-  },
-  {
-   "name": "International Naval Contest",
-   "url": "https://www.marinefreunde.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-12T16:00Z",
-     "2026-12-13T16:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "RS(T), club, mbr or serial"
-  },
-  {
-   "name": "QRP ARCI Holiday Homebrew Sprint",
-   "url": "https://qrparci.org",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-13T20:00Z",
-     "2026-12-13T23:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RST, SPC, mbr or pwr"
   },
   {
    "name": "4 States QRP Group Second Sunday Sprint",
@@ -1073,27 +887,6 @@
   }
  ],
  "big": [
-  {
-   "name": "ARRL 10-Meter Contest",
-   "url": "https://www.arrl.org/10-meter",
-   "when": "Usual dates (ARRL); check the rules",
-   "segs": [
-    [
-     "2026-12-12T00:00Z",
-     "2026-12-14T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [
-    "BIG"
-   ],
-   "src": "RULE",
-   "by": "ARRL",
-   "exch": "RS(T) + state (KY)"
-  },
   {
    "name": "ARRL RTTY Roundup",
    "url": "https://www.arrl.org/rtty-roundup",
@@ -1789,7 +1582,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (39)",
-  "CORRAL": "ok (25)"
+  "WA7BNM": "ok (34)",
+  "CORRAL": "ok (19)"
  }
 }
