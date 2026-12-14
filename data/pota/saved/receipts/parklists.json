@@ -4,7 +4,7 @@
 "by_kind":{
 "export":1
 },
-"day":"2026-12-13",
+"day":"2026-12-14",
 "expected_per_day":{
 "details_and_history":"only when a stored copy is over 30 days old (and new parks)",
 "export":1,
@@ -13,26 +13,12 @@
 },
 "export":{
 "asked":true,
-"changed":[
-"FR-PAC",
-"ZA-KZN"
-],
-"changed_count":2,
-"first_copy":false,
-"list_due":[
-"ZA-KZN"
-],
+"changed":[],
+"changed_count":0,
 "locations":2768,
-"not_modified":false,
+"not_modified":true,
 "parks":99117,
-"removed":[],
-"rows":{
-"added":1,
-"changed":1,
-"gone":0,
-"retired":0
-},
-"written":2
+"removed":[]
 },
 "from_stored_copy":1,
 "lists":[],
@@ -43,6 +29,6 @@
 "refused_by_budget_or_offline":0,
 "script":"kpc_pota_parklists.py",
 "unanswered":0,
-"when":"2026-12-13T12:36:24Z",
+"when":"2026-12-14T01:34:27Z",
 "world_day":false
 }
