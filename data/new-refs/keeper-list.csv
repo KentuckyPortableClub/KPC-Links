@@ -1,1 +1,5 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-9719,Susquehanna Cliffs State Park,40.0496,-76.6365,POTA,renamed,2026-12-14,49309802619,kpc_new_refs
+US-4463,John Wayne National Forest,34.2637,-116.905,POTA,renamed,2026-12-14,49309802619,kpc_new_refs
+US-13691,Welaka National Fish Hatchery,29.442,-81.6502,POTA,new,2026-12-14,49309802619,kpc_new_refs
+US-13690,Housatonic State Forest,41.8424,-73.3858,POTA,new,2026-12-14,49309802619,kpc_new_refs
