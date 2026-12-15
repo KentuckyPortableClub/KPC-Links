@@ -17,7 +17,7 @@ Rule (RFC 9309, exact): robots.txt any 4xx (400-499, including 401 / 403 / 404 /
 | `.claude/notes/key-quality.md` (lines ~714-749, 816-865) | Mostly agrees with the rule: lines ~726-727 and ~861-865 say robots.txt 403 = no rules = allowed | Only the 19 Nov grey area (lines ~709-718) is stale: it asks whether a 401/403 robots is allowed or blocked, and recommends "ask". |
 | `.claude/notes/plan.md` and `plan-sizes-and-page-names-nov24.md` | Say two old checks and four tests pinned the old reading | Their own list; the two files above are the ones that still carry it in this repo. |
 
-The saved-copy-only hosts (the keeper writes, the key builder never contacts them) are a separate rule and stay.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule. The saved-copy-only and never-contact host lists are removed (branch rfc9309-only-robots-rule).
 
 ## 2. Retired
 - POTA parks retired in Kentucky: US-7969 Martin's Fork (18 Oct), US-13604 Lake Linville and US-13605 Wood Creek (22 Oct). Listed in `data/ky-retired.json`; the sweep keeps them off every list.

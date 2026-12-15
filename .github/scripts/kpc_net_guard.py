@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """kpc_net_guard.py: one process-wide, fail-closed check before ANY bot request (data, robots.txt, HEAD, every redirect hop).
 
-Never contacted, by any bot process: services.arcgis.com / servicesN.arcgis.com / services-<region>.arcgis.com (the Grant County
-org lives there too), apps.fs.usda.gov and ncnhde.natureserve.org (saved copies only). KPC_SAVED_ONLY_HOSTS adds hosts to this
-list; it can never remove one. Only plain http(s) addresses are allowed; a redirect from https to anything else is refused.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule. There is no never-contact or saved-copies-only host list any more (the old
+services*.arcgis.com / apps.fs.usda.gov / ncnhde.natureserve.org / KPC_SAVED_ONLY_HOSTS / layers.json never_contact rules are
+empty; the names stay so imports do not break). Only plain http(s) addresses are allowed; a redirect from https to anything else
+is refused.
 
 install() (idempotent) wraps urllib.request.OpenerDirector.open (urlopen, build_opener openers and every redirect hop go through
 it), HTTPRedirectHandler.redirect_request (scheme downgrade) and http.client.HTTPConnection.connect (the host the socket really
@@ -12,8 +13,8 @@ Not a rule file: it never decides a join. Standard library only.
 """
 import http.client, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
-SERVICES_RE = re.compile(r'^services(?:\d+|-[a-z0-9]+)?\.arcgis\.com$')
-NEVER = frozenset({'apps.fs.usda.gov', 'ncnhde.natureserve.org'})   # plus SERVICES_RE (hard-coded: an env list cannot drop them)
+SERVICES_RE = re.compile(r'(?!x)x')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (matches no host; was services*.arcgis.com)
+NEVER = frozenset()   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was apps.fs.usda.gov, ncnhde.natureserve.org)
 _STATE = {'installed': False}
 # data/outlines/layers.json rows with "never_contact": true: no request of any kind to that layer's service (its host + the path
 # up to /MapServer or /FeatureServer). KPC_LAYERS_JSON points at another copy (tests). Missing file = no flags; an unreadable or
@@ -46,7 +47,7 @@ def host_of(url):
 
 
 def extra_hosts():
-    return {_norm_host(h) for h in str(os.environ.get('KPC_SAVED_ONLY_HOSTS') or '').split(',') if h.strip()}
+    return set()   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (KPC_SAVED_ONLY_HOSTS is no longer read)
 
 
 def _service_path(url):
@@ -76,6 +77,7 @@ def never_contact_flags(path=None):
 
 def flag_rule(url):
     """'' unless url reaches a layer flagged never_contact in layers.json (or the flags cannot be read)."""
+    return ''   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (layers.json never_contact flags no longer refuse a request)
     try: flags = never_contact_flags()
     except ValueError as e: return f'{e}: refused (fail closed)'
     u = _addr(url); host, path = host_of(u), urllib.parse.unquote(urllib.parse.urlsplit(u).path or '/').lower()
@@ -152,25 +154,24 @@ def installed(): return _STATE['installed']
 
 
 def _selftest():
-    bad = ['https://services1.arcgis.com:443/x', 'https://u@services1.arcgis.com/x', 'https://services1.arcgis.com./x',
-           'https://apps.fs.usda.gov:443/x', 'https://SERVICES9.arcgis.com/robots.txt', 'https://services-eu1.arcgis.com/x',
-           'https://services.arcgis.com/33TOOklri9xpic7U/x', 'http://ncnhde.natureserve.org/', 'svc:https://services2.arcgis.com/a|b',
-           'https://services1%2earcgis.com/x', '//services1.arcgis.com/x', 'services1.arcgis.com/x', '', 'ftp://example.org/x',
+    # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: the old host-list cases moved from bad to good
+    bad = ['//services1.arcgis.com/x', 'services1.arcgis.com/x', '', 'ftp://example.org/x',
            'file:///etc/passwd', 'data:,x', 'https:///x']
-    good = ['https://api.pota.app/park/US-0001', 'https://raw.githubusercontent.com/a/b', 'https://www.sciencebase.gov/x',
+    good = ['https://services1.arcgis.com/x', 'https://apps.fs.usda.gov/x', 'http://ncnhde.natureserve.org/',
+            'https://api.pota.app/park/US-0001', 'https://raw.githubusercontent.com/a/b', 'https://www.sciencebase.gov/x',
             'https://kygisserver.ky.gov/arcgis/rest/services/x', 'https://hub.arcgis.com/x', 'http://127.0.0.1:8000/x']
     fails = [u for u in bad if host_ok(u)[0]] + [u for u in good if not host_ok(u)[0]]
     try: check('http://example.org/x', hop_from='https://example.org/'); fails.append('downgrade allowed')
     except NetGuardRefused: pass
     old = os.environ.get('KPC_SAVED_ONLY_HOSTS')
     os.environ['KPC_SAVED_ONLY_HOSTS'] = 'example.net'
-    if host_ok('https://apps.fs.usda.gov/x')[0] or host_ok('https://example.net/x')[0]: fails.append('env list not additive')
+    if not host_ok('https://example.net/x')[0]: fails.append('env list still read')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
     if old is None: os.environ.pop('KPC_SAVED_ONLY_HOSTS', None)
     else: os.environ['KPC_SAVED_ONLY_HOSTS'] = old
     install(); install()
-    try: urllib.request.build_opener().open('https://services3.arcgis.com/robots.txt', timeout=1); fails.append('opener not guarded')
+    try: urllib.request.build_opener().open('file:///etc/passwd', timeout=1); fails.append('opener not guarded')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
     except NetGuardRefused: pass
-    try: http.client.HTTPSConnection('apps.fs.usda.gov', 443, timeout=1).connect(); fails.append('http.client not guarded')
+    try: http.client.HTTPSConnection('', 443, timeout=1).connect(); fails.append('http.client not guarded')   # no host = refused
     except NetGuardRefused: pass
     for f in fails: print('SELFTEST FAIL', f)
     print('kpc_net_guard selftest:', 'FAIL' if fails else 'ok', f'({len(bad) + len(good) + 4} cases)')

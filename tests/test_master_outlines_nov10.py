@@ -157,15 +157,18 @@ urllib.request.urlopen = spy
 urllib.request.OpenerDirector.open = lambda self, req, *a, **k: spy(req)
 try:
     f = M.http_fetcher(M.Pacer(clock=lambda: 0, sleep=lambda s: None), max_tries=1)
-    for u in ('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/x/FeatureServer/0', 'https://ncnhde.natureserve.org/arcgis/x/0', 'https://services.arcgis.com/ABC/x/0',
-              'https://services1.arcgis.com/ABC/x/0', 'https://services2.arcgis.com/ABC/x/0', 'https://services5.arcgis.com/ABC/x/0',
-              'https://services9.arcgis.com/ABC/x/0', 'https://apps.fs.usda.gov/arcx/x/0'):
-        check(raises(M.LiveNotAllowed, f, u, {'f': 'json'}), f'hosts: {u.split("/")[2]}{"/" + u.split("/")[3] if "33TOO" in u else ""} is refused')
-    check(not calls, 'hosts: no request of any kind (robots.txt included) was made for any of them')
+    # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: these hosts are now ordinary: robots.txt is asked first (the stand-in gives no answer = not this run)
+    UL = ('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/x/FeatureServer/0', 'https://ncnhde.natureserve.org/arcgis/x/0', 'https://services.arcgis.com/ABC/x/0',
+          'https://services1.arcgis.com/ABC/x/0', 'https://services2.arcgis.com/ABC/x/0', 'https://services5.arcgis.com/ABC/x/0',
+          'https://services9.arcgis.com/ABC/x/0', 'https://apps.fs.usda.gov/arcx/x/0')
+    for u in UL:
+        check(raises(M.LiveNotAllowed, f, u, {'f': 'json'}), f'hosts: {u.split("/")[2]}{"/" + u.split("/")[3] if "33TOO" in u else ""} is now ordinary (robots.txt no answer = not this run)')
+    check(calls and all(c.endswith('/robots.txt') for c in calls) and {c.split('/')[2] for c in calls} == {u.split('/')[2] for u in UL},
+          'hosts: robots.txt (and nothing else) was asked for each of them: they are ordinary hosts now')
 finally: urllib.request.urlopen = real; urllib.request.OpenerDirector.open = real_open
-check(M.live_ok('https://services.arcgis.com/33TOOklri9xpic7U/a')[0] is False and M.live_ok('https://services.arcgis.com/OTHER/a')[0] is False, 'hosts: Grant County NM never contacted; other services.arcgis.com orgs are blocked')
-check(M.live_ok('https://services2.arcgis.com/X/a')[0] is False and M.live_ok('https://services9.arcgis.com/X/a')[0] is False and M.live_ok('https://services9.arcgis.com/X/robots.txt')[0] is False, 'hosts: every services*.arcgis.com host is blocked, robots.txt included')
-check(M.is_arcgis_services_host('services.arcgis.com') and M.is_arcgis_services_host('services1.arcgis.com') and M.is_arcgis_services_host('services9.arcgis.com') and not M.is_arcgis_services_host('apps.fs.usda.gov') and not M.is_arcgis_services_host('gis.example.gov'), 'hosts: the services*.arcgis.com matcher covers the bare and numbered hosts only')
+check(M.live_ok('https://services.arcgis.com/33TOOklri9xpic7U/a')[0] is True and M.live_ok('https://services.arcgis.com/OTHER/a')[0] is True, 'hosts: Grant County NM and other services.arcgis.com orgs are now ordinary')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+check(M.live_ok('https://services2.arcgis.com/X/a')[0] is True and M.live_ok('https://services9.arcgis.com/X/a')[0] is True and M.live_ok('https://services9.arcgis.com/X/robots.txt')[0] is True, 'hosts: every services*.arcgis.com host is now ordinary, robots.txt included')
+check(not any(M.is_arcgis_services_host(h) for h in ('services.arcgis.com', 'services1.arcgis.com', 'services9.arcgis.com', 'apps.fs.usda.gov', 'gis.example.gov')), 'hosts: the services*.arcgis.com matcher now matches no host')
 check(M.live_ok('https://gis.example.gov/arc/0')[0], 'hosts: an ordinary agency host is allowed (then robots.txt decides)')
 get403 = lambda u: (403, ''); get404 = lambda u: (404, ''); get500 = lambda u: (503, '')
 getdis = lambda u: (200, 'User-agent: *\nDisallow: /arc/\n'); getok = lambda u: (200, 'User-agent: *\nDisallow: /private/\n')
@@ -194,8 +197,8 @@ check(pl['old']['action'] == 're-read' and pl['old']['reason'].startswith('(a)')
 check(pl['edited']['action'] == 're-read' and pl['edited']['reason'].startswith('(b)'), 'refresh (b): lastEditDate changed -> re-read')
 check(pl['counted']['action'] == 're-read' and pl['counted']['reason'].startswith('(c)'), 'refresh (c): count check differs -> re-read')
 check(pl['never']['action'] == 're-read', 'refresh: a layer with no master yet is read once')
-check(pl['saved']['action'] == 'use-master' and 'OLD' in pl['saved']['reason'] and not any('services.arcgis.com' in u for u in probed), 'refresh: a saved-copy-only host is never probed live; an old master is flagged, not re-read')
-check('other-state' not in pl and sum(1 for r in pl.values() if r['action'] == 're-read') == 4, 'refresh: only the asked area\'s layers are planned, and only the layers that need it are re-read (one layer, not the whole state)')
+check(pl['saved']['action'] == 're-read' and pl['saved']['reason'].startswith('(a)'), 'refresh: services.arcgis.com is now ordinary: an old master is re-read like any other (a)')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+check('other-state' not in pl and sum(1 for r in pl.values() if r['action'] == 're-read') == 5, 'refresh: only the asked area\'s layers are planned, and only the layers that need it are re-read (one layer, not the whole state)')
 
 # --- 7) a short SAVED copy (the Nov 3 caches) is caught; the gate uses len(recs), not 'seen'
 with tempfile.TemporaryDirectory() as t:

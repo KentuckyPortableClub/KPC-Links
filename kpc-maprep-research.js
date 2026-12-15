@@ -16,7 +16,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PADUS_LAYER = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0';
   const CPCAD_LAYER = 'https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0';
-  const BANNED = /ncnhde\.natureserve\.org|services\.arcgis\.com\/33TOOklri9xpic7U/i;
+  const BANNED = /(?!x)x/;   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (matches nothing; was ncnhde + the old Grant County server) */
   const PAD_FIELDS = 'OBJECTID,Unit_Nm,Loc_Nm,Mang_Name,Mang_Type,Own_Name,Own_Type,Loc_Own,Loc_Mang,Des_Tp,Loc_Ds,GIS_Acres,Source_PAID,State_Nm,Pub_Access,Category,GAP_Sts,IUCN_Cat,Date_Est,Comments,Agg_Src,GIS_Src,Src_Date';
   const CP_FIELDS = 'OBJECTID,NAME_E,NAME_IND,PA_OECM_DF,IUCN_CAT,STATUS,QUALYEAR,ESTYEAR,BIOME,LOC,O_AREA_HA,PARENT_ID,ZONE_ID,ZONEDESC_E,MECH_E,TYPE_E,OWNER_TYPE,OWNER_E,GOV_TYPE,MGMT_E,JUR_ID';
   const CP_LOC = { AB: 1, BC: 2, MB: 3, NB: 4, NL: 5, NT: 6, NS: 7, NU: 8, ON: 9, PE: 10, QC: 11, SK: 12, YT: 13 };

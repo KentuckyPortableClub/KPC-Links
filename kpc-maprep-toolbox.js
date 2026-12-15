@@ -397,7 +397,7 @@
   function folderFor(code) {
     const folders = (catalog && catalog.folders) || {};
     const row = folders[code];
-    if (row && row.folder && row.robots === 'ok' && !/services\d*\.arcgis\.com/i.test(row.folder) && !/33TOOklri9xpic7U/i.test(row.folder)) return row;
+    if (row && row.folder && row.robots === 'ok' && !/services\d*\.arcgis\.com/i.test(row.folder)) return row;   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (the old Grant County never-contact test is gone) */
     if (code === 'KY' && catalog && catalog.kyServices && catalog.kyServices.folder) {
       return { folder: catalog.kyServices.folder, services: catalog.kyServices.services || [], credit: 'Kentucky Geography Network, kygisserver.ky.gov', robots: 'ok' };
     }

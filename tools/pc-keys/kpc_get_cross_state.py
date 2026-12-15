@@ -148,7 +148,7 @@ def robots_ok(url):
     rp, why = ROBOTS[host]
     if rp is None: return False, why
     path = sp.path.rstrip('/') + '/query'
-    return (rp.can_fetch(UA, path) and rp.can_fetch('*', path)), why
+    return rp.can_fetch(UA, path), why   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (our group, else '*'; was: our group AND '*')
 
 
 def esri_to_geojson(g):

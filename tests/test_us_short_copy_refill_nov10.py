@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Nov 10: a saved copy the master gate holds is refilled, then gated again; services*.arcgis.com is saved-copy only.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: services*.arcgis.com and apps.fs.usda.gov are now ordinary (read live).
 
 US key run 42821613637 held AZ CT DE FL ID MT NC NH NJ NM UT: their boundary-cache copies (Nov 3 to Nov 5) lacked the
 saved PAD-US ids loaded by id, newer state layers, and (FL) most of a page-capped layer. Only the build's own top-up
@@ -20,16 +21,16 @@ def check(msg, cond):
     print(('PASS ' if cond else 'FAIL ') + msg)
 
 
-# 1. saved_only: every services*.arcgis.com host, plus the listed hosts
+# 1. saved_only: every services*.arcgis.com host and apps.fs.usda.gov are now ordinary  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 start = src.index('SAVED_ONLY_HOSTS = ')
 end = src.index('def notice(')
 ns = {'os': __import__('os'), 're': re, 'urllib': __import__('urllib.parse')}
 exec(compile(src[start:end], 'kpc_us_key.py', 'exec'), ns)
 so = ns['saved_only']
 for h in ['services', 'services1', 'services2', 'services3', 'services5', 'services6', 'services7', 'services8', 'services9', 'services12']:
-    check(f'{h}.arcgis.com is saved-copy only', so(f'https://{h}.arcgis.com/abc/arcgis/rest/services/x/FeatureServer/0/query'))
-check('svc: form on services3 is saved-copy only', so('svc:https://services3.arcgis.com/x/arcgis/rest/services/y/FeatureServer|.'))
-check('apps.fs.usda.gov stays saved-copy only', so('https://apps.fs.usda.gov/arcx/rest/services/x/MapServer/0/query'))
+    check(f'{h}.arcgis.com is now ordinary (not saved-copy only)', not so(f'https://{h}.arcgis.com/abc/arcgis/rest/services/x/FeatureServer/0/query'))
+check('svc: form on services3 is now ordinary', not so('svc:https://services3.arcgis.com/x/arcgis/rest/services/y/FeatureServer|.'))
+check('apps.fs.usda.gov is now ordinary', not so('https://apps.fs.usda.gov/arcx/rest/services/x/MapServer/0/query'))
 for u in ['https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0/query',
           'https://gis.blm.gov/azarcgis/rest/services/recreation/BLM_AZ_RECS/MapServer/1/query',
           'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query',
@@ -89,13 +90,13 @@ try:
 except ImportError:
     print('SKIP yaml not installed')
 
-# 7. Canada and world keys: the same services*.arcgis.com rule
+# 7. Canada and world keys: the same rule (services*.arcgis.com now ordinary)  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 for fn, a, b in (('kpc_ca_key.py', 'SAVED_ONLY_HOSTS = ', 'def get('), ('kpc_world_key.py', 'SAVED_ONLY_HOSTS = ', 'def fetch_bytes(')):
     s2 = (ROOT / '.github/scripts' / fn).read_text(encoding='utf-8')
     ns2 = {'os': __import__('os'), 're': re, 'urllib': __import__('urllib.parse')}
     exec(compile(s2[s2.index(a):s2.index(b)], fn, 'exec'), ns2)
     so2 = ns2['saved_only']
-    check(f'{fn}: services2 / services7 / services9 .arcgis.com are saved-copy only', all(so2(f'https://services{n}.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0') for n in ('', '1', '2', '7', '9')))
+    check(f'{fn}: services2 / services7 / services9 .arcgis.com are now ordinary', not any(so2(f'https://services{n}.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0') for n in ('', '1', '2', '7', '9')))
     check(f'{fn}: a provincial / national host is still read live', not so2('https://maps.gov.bc.ca/arcgis/rest/services/x/MapServer/5') and not so2('https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/'))
 ca = (ROOT / '.github/scripts/kpc_ca_key.py').read_text(encoding='utf-8')
 check('Canada: the GeoJSON and zipped-shapefile pulls ask saved_only first', ca.count("if saved_only(url): raise RuntimeError(f'saved copy only:") == 2 and 'if saved_only(url): raise RuntimeError' in ca[ca.index('def get('):ca.index('def get(') + 200])

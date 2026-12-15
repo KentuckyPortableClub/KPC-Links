@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '.github/scripts'))
 BASE, DECL = 'origin/main', 'docs/key-rules-change.txt'
 LABEL = {'us-key': 'US', 'ca-key': 'CA', 'world-key': 'world', 'fers': 'fers'}
-HOST = re.compile(r'services[0-9]*(-[a-z0-9]+)?\.arcgis\.com|apps\.fs\.usda\.gov|ncnhde\.natureserve\.org')
+HOST = re.compile(r'(?!x)x')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (no forbidden-host check; was services*.arcgis.com, apps.fs.usda.gov, ncnhde)
 GUARDS = ('kpc_net_guard', 'kpc_host_pace', 'kpc_http_cache', 'kpc_master')
 WDPA = re.compile(r'(wdpa|protectedplanet|protected-?planet)[^\s\'"]*\.(zip|shp|geojson|json)|protectedplanet\.net/\S*(outline|geojson|download)', re.I)
 PEOPLE = re.compile(r'\bt\d{3,4}u\b|\b[AKNW][A-Z]?\d[A-Z]{1,3}\b')   # ticket ids; callsigns (comment / doc lines only)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""One shared, fail-closed network guard (owner rule, 2026-11-10): no bot process contacts services*.arcgis.com, apps.fs.usda.gov
-or ncnhde.natureserve.org: not data, not robots.txt, not HEAD, not a redirect hop. Port / user@ / trailing-dot forms are the same
-host; KPC_SAVED_ONLY_HOSTS only ADDS hosts; an https -> http (or ftp:/file:) hop is refused. Offline: a 127.0.0.1 stand-in server."""
+"""One shared, fail-closed network guard (owner rule, 2026-11-10). 9 Dec 2026 (owner): RFC 9309 is the only robots rule:
+services*.arcgis.com, apps.fs.usda.gov and ncnhde.natureserve.org are now ordinary hosts and KPC_SAVED_ONLY_HOSTS is not read.
+Still refused: anything that is not plain http(s), and an https -> http (or ftp:/file:) hop. Offline: a 127.0.0.1 stand-in server."""
 import http.client, http.server, os, pathlib, socket, subprocess, sys, tempfile, threading, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -42,27 +42,27 @@ leaks = lambda: [d for d in DIALS if d[1] not in ('127.0.0.1', 'localhost')]
 import kpc_net_guard as G   # noqa: E402
 import kpc_master as M      # noqa: E402
 
-# --- 1) the bypass forms are refused, by the shared check and by kpc_master.live_ok
-BAD = ['https://services1.arcgis.com:443/x', 'https://u@services1.arcgis.com/x', 'https://services1.arcgis.com./x',
+# --- 1) the old never-contact / saved-only hosts (every bypass form) are now ordinary hosts  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+NOW_ORDINARY = ['https://services1.arcgis.com:443/x', 'https://u@services1.arcgis.com/x', 'https://services1.arcgis.com./x',
        'https://apps.fs.usda.gov:443/x', 'https://u:p@apps.fs.usda.gov./x', 'https://Services7.ArcGIS.com/robots.txt',
        'https://services-eu1.arcgis.com/x', 'https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/x',
        'https://ncnhde.natureserve.org/', 'svc:https://services3.arcgis.com/a/FeatureServer|layer', 'https://services1%2earcgis.com/x']
-for u in BAD:
-    check(f'refused by the guard: {u}', not G.host_ok(u)[0])
-    check(f'refused by kpc_master.live_ok: {u}', not M.live_ok(u)[0])
+for u in NOW_ORDINARY:
+    check(f'is now ordinary (guard): {u}', G.host_ok(u)[0])
+    check(f'is now ordinary (kpc_master.live_ok): {u}', M.live_ok(u)[0])
 for u in ('//services1.arcgis.com/x', 'services1.arcgis.com/x', '', 'https:///x', 'ftp://example.org/x', 'file:///etc/hosts', 'data:,x'):
     check(f'fail closed (no plain http(s) host): {u!r}', not G.host_ok(u)[0] and not M.live_ok(u)[0])
 for u in ('https://api.pota.app/park/US-0001', 'https://raw.githubusercontent.com/o/r/main/x.json', 'https://www.sciencebase.gov/catalog/item/x',
           'https://kygisserver.ky.gov/arcgis/rest/services/x/MapServer/0', 'https://hub.arcgis.com/api/x', 'https://www.arcgis.com/sharing/rest/x'):
     check(f'allowed: {u}', G.host_ok(u)[0] and M.live_ok(u)[0])
 
-# --- 2) KPC_SAVED_ONLY_HOSTS adds hosts; it never drops a default one (kpc_master read in a fresh process)
+# --- 2) KPC_SAVED_ONLY_HOSTS is no longer read (kpc_master read in a fresh process)  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 code = ("import sys; sys.path.insert(0, sys.argv[1]); import kpc_master as M, kpc_net_guard as G; "
         "print(M.live_ok('https://apps.fs.usda.gov/x')[0], M.live_ok('https://services1.arcgis.com/x')[0], M.live_ok('https://gis.example.net/x')[0], "
         "G.host_ok('https://apps.fs.usda.gov/x')[0], G.host_ok('https://gis.example.net/x')[0], 'apps.fs.usda.gov' in M.SAVED_ONLY_HOSTS)")
 r = subprocess.run([sys.executable, '-B', '-c', code, str(S)], capture_output=True, text=True, env=dict(os.environ, KPC_SAVED_ONLY_HOSTS='gis.example.net'))
-check('KPC_SAVED_ONLY_HOSTS=gis.example.net: apps.fs.usda.gov and services1 stay refused, the extra host is refused too',
-      r.stdout.split() == ['False', 'False', 'False', 'False', 'False', 'True'])
+check('KPC_SAVED_ONLY_HOSTS=gis.example.net: ignored; apps.fs.usda.gov, services1 and the extra host are all ordinary',
+      r.stdout.split() == ['True', 'True', 'True', 'True', 'True', 'False'])
 if r.returncode: print(r.stderr[-500:])
 
 # --- 3) importing kpc_host_pace / kpc_http_cache / kpc_master installs the guard (fresh process each)
@@ -71,7 +71,8 @@ for mod in ('kpc_host_pace', 'kpc_http_cache', 'kpc_master'):
                        capture_output=True, text=True)
     check(f'importing {mod} installs the guard', r.stdout.split() == ['False', 'True'])
 
-# --- 4) a 127.0.0.1 server that redirects to a forbidden host: refused before any DNS lookup or connection
+# --- 4) a 127.0.0.1 server that redirects to a non-http(s) address: refused before any DNS lookup or connection
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: the redirects to the old forbidden hosts are now ordinary hops (checked with host_ok, not followed: offline test)
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self): self._go()
@@ -89,17 +90,19 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{srv.server_address[1]}'
 check('the stand-in answers through urlopen (allowed host still works)', urllib.request.urlopen(base + '/plain', timeout=10).read() == b'ok')
-for p in ('/to-services', '/to-port', '/to-dot', '/to-ftp', '/to-rel'):
+for p, to in (('/to-services', 'https://services1.arcgis.com/x'), ('/to-port', 'https://services2.arcgis.com:443/x'), ('/to-dot', 'https://apps.fs.usda.gov./robots.txt'), ('/to-rel', 'https://services9.arcgis.com/robots.txt')):
+    check(f'redirect {p}: the hop is now ordinary', G.host_ok(to)[0] and M.live_ok(to)[0])   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+for p in ('/to-ftp',):
     n0 = len(leaks())
     check(f'urlopen: redirect {p} refused', raises(G.NetGuardRefused, lambda: urllib.request.urlopen(base + p, timeout=10).read()))
     check(f'build_opener: redirect {p} refused (robots.txt / HEAD path)',
           raises(G.NetGuardRefused, lambda: urllib.request.build_opener().open(urllib.request.Request(base + p, method='HEAD'), timeout=10)))
     check(f'kpc_master checked opener: redirect {p} refused', raises(M.LiveNotAllowed, lambda: M.host_checked_opener().open(base + p, timeout=10)))
     check(f'redirect {p}: no DNS lookup or connection to any host but 127.0.0.1', len(leaks()) == n0)
-check('direct urlopen of a forbidden host: refused, nothing dialled',
-      raises(G.NetGuardRefused, urllib.request.urlopen, 'https://services5.arcgis.com/robots.txt', timeout=5) and not leaks())
-check('http.client to a forbidden host: refused before DNS',
-      raises(G.NetGuardRefused, lambda: http.client.HTTPSConnection('services1.arcgis.com.', 443, timeout=5).request('HEAD', '/robots.txt')) and not leaks())
+check('direct urlopen of a non-http(s) address: refused, nothing dialled',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was services5.arcgis.com)
+      raises(G.NetGuardRefused, urllib.request.urlopen, 'file:///etc/hosts', timeout=5) and not leaks())
+check('http.client with no host: refused before DNS',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was services1.arcgis.com.)
+      raises(G.NetGuardRefused, lambda: http.client.HTTPSConnection('', 443, timeout=5).request('HEAD', '/robots.txt')) and not leaks())
 check('a refusal is an ordinary failed read for an `except Exception` / URLError handler', issubclass(G.NetGuardRefused, urllib.error.URLError))
 srv.shutdown()
 
@@ -114,7 +117,7 @@ check('an https -> https hop on an allowed host is still followed', M._CheckedRe
 import kpc_http_cache as HC   # noqa: E402
 with tempfile.TemporaryDirectory() as t:
     HC.DIR = t; calls = []
-    u = 'https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/W/FeatureServer/0/query'
+    u = 'ftp://example.org/fBc8EJBxQRMcHlei/arcgis/rest/services/W/FeatureServer/0/query'   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (a refused address is now a non-http(s) one; was services1.arcgis.com)
     check('cache: a refused host raises before fetch() is called', raises(G.NetGuardRefused, HC.cached, u, {'f': 'json'}, lambda: calls.append(1) or {'features': []}) and not calls)
     check('cache: nothing written for a refused read', not any(pathlib.Path(t).rglob('*.gz')))
     p = HC._path(u, {'f': 'json'}); p.parent.mkdir(parents=True, exist_ok=True)
@@ -130,12 +133,11 @@ with tempfile.TemporaryDirectory() as t:
     check('cache off: a refused host still raises before fetch()', raises(G.NetGuardRefused, HC.cached, u, {}, lambda: calls.append(1)) and not calls)
     check('cache: an allowed host is fetched as before', HC.cached('https://gis.example.org/x/MapServer/0/query', {}, lambda: {'ok': 1}) == {'ok': 1})
 
-# --- 7) the research inbox: every services*.arcgis.com host is saved-copy only (no robots.txt request)
+# --- 7) the research inbox: services*.arcgis.com hosts are now ordinary (robots.txt decides)  # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 import kpc_research_inbox as RI   # noqa: E402
 class _B: offline, rb = False, {}
 for u in ('https://services2.arcgis.com/x/FeatureServer/0', 'https://services9.arcgis.com:443/x/FeatureServer/0', 'https://u@services1.arcgis.com./x/FeatureServer/0'):
-    okk, why = RI.Reader.allowed(_B(), u)
-    check(f'research inbox refuses {u} with no robots.txt request', not okk and 'saved copy only' in why and not _B.rb)
+    check(f'research inbox: {u} is now ordinary (no standing refusal)', RI.Reader._never(u) == '')
 
 print('ALL PASS' if ok else 'SOME FAILED')
 sys.exit(0 if ok else 1)

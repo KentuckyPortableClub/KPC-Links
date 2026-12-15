@@ -76,7 +76,11 @@ KY_LAYERS = ('ky-dawkins.geojson', 'ky-dbnf-owned.geojson', 'ky-dbnf.geojson', '
 # area -> sources (folder at the commit, '' = the repo root; a filename regex, or a tuple of exact names that must all be there;
 # optional released prefix, default = the folder without 'data/')
 AREAS = {
-    'US': [('data/outlines', r'US-[A-Z]{2}\.geojson\.gz'), ('data/us-key', r'US-[A-Z]{2}\.json|layers\.json')],
+    'US': [('data/outlines', r'US-[A-Z]{2}\.geojson\.gz'), ('data/us-key', r'US-[A-Z]{2}\.json|layers\.json'),
+           # Dec 10 2026 (KPC owner: "the map needs to show river trail and trails exactly like the 2fer run does"): the PC export's
+           # trail BAND file (POTA rule 5 ground of each trail park), released only for a state whose PC export manifest lists it with
+           # the same bytes (band_rels_ok); parts like the outline files
+           ('data/bands', r'US-[A-Z]{2}\.bands\.geojson\.gz')],
     'CA': [('data/ca-key', r'CA-[A-Z]{2}\.json|refs\.json|layers\.json'), ('data/canada-bounds', r'CA-\d{4,5}\.json')],
     'KY': [('data', ('ky-answer-key.json',), 'ky'), ('', KY_LAYERS, 'ky')],
     'world': [('data/world-key', r'[A-Z]{2}\.json|layers\.json')],
@@ -662,7 +666,7 @@ def rel_unit(area, rel, pmap=None):
     # Dec 4 2026 (KPC owner): was "area == 'KY' or ...": a KY-only release then called every US and Canada row 'KY'
     # and dropped all 115 of them from RELEASED.json (commit 3099f7e9). A row keeps its own area whatever is being released.
     base = pathlib.PurePosixPath(rel).name
-    m = re.match(r'((?:US|CA)-[A-Z]{2})(?:\.p\d+)?\.(?:json|geojson)', base)
+    m = re.match(r'((?:US|CA)-[A-Z]{2})(?:\.bands)?(?:\.p\d+)?\.(?:json|geojson)', base)   # Dec 10: + a band file (US-KY.bands.geojson.gz)
     if m: return m.group(1)
     m = re.match(r'([A-Z]{2})(?:\.p\d+)?\.json$', base)
     if area == 'world' and m: return m.group(1)
@@ -826,12 +830,35 @@ def pc_export_at(repo, sha, unit):
     files = man.get('files') if isinstance(man.get('files'), dict) else {}
     if not files: return man, f'{unit}: its PC export lists no files: refused'
     for path, want in sorted(files.items()):
-        if not re.fullmatch(r'data/(outlines|us-key)/' + re.escape(unit) + r'(\.p\d+)?\.(geojson\.gz|json)', str(path)):
+        # Dec 10 2026: + the export's band file and its lake strips file (both hash-checked here; the strips are not released)
+        if not re.fullmatch(r'data/(outlines|us-key)/' + re.escape(unit) + r'(\.p\d+)?\.(geojson\.gz|json)', str(path)) and \
+                not re.fullmatch(r'data/(bands|strips)/' + re.escape(unit) + r'\.(bands|strips)(\.p\d+)?\.geojson\.gz', str(path)):
             return man, f'{unit}: its PC export lists a file outside its own area ({path}): refused'
         b = _git_show(repo, sha, path)
         if b is None: return man, f'{unit}: {path} (from its PC export) is not at {sha[:12]}: refused'
         if hashlib.sha256(b).hexdigest() != want: return man, f'{unit}: {path} is not the file the PC export wrote: refused'
     return man, ''
+
+
+def band_rels_ok(repo, sha, built, units=None):
+    """Dec 10 2026: keep a state's band file (bands/US-XX.bands.geojson.gz and its parts) in the build only when that state's PC export
+    manifest lists every part with the same bytes (pc_export_at checks the hashes) and the band file says the manifest's area and
+    build. Anything else = the band file is left out (the pages then keep the trail line, as before); never an error for the state."""
+    out, why = {}, []
+    for rel, parts in built.items():
+        if not rel.startswith('bands/'): out[rel] = parts; continue
+        unit = rel_unit('US', rel)
+        man, bad = pc_export_at(repo, sha, unit) if unit else (None, 'no area')
+        listed = (man or {}).get('files') if isinstance((man or {}).get('files'), dict) else {}
+        try: head = load_doc(parts[0][0], parts[0][1]).get('kpc') or {}
+        except (OSError, EOFError, ValueError, AttributeError): head = {}
+        if bad or not man: why.append(f'{rel}: no PC export for {unit} lists it'); continue
+        if any(('data/' + p) not in listed or hashlib.sha256(b).hexdigest() != listed['data/' + p] for p, b in parts):
+            why.append(f'{rel}: not the file its PC export lists'); continue
+        if head.get('area') != unit or str(head.get('build') or '') != str(man.get('build') or ''):
+            why.append(f'{rel}: another area or build than its PC export'); continue
+        out[rel] = parts
+    return out, why
 
 
 def key_check_why(repo, kind, unit, sha, build):
@@ -939,6 +966,7 @@ def release(repo, area, sha, run='', now=None, dry_run=False, units=None):
     pmap = parks_to_ca_unit(repo, sha) if area == 'CA' else None
     if area == 'US':
         new = trim_built_outlines(repo, sha, new, units=sorted(want) if want else None)
+        new, band_why = band_rels_ok(repo, sha, new)   # Dec 10 2026: a band file only with its PC export's own hash
     if want:
         new = {rel: parts for rel, parts in new.items() if rel_unit(area, rel, pmap) in want}
         if not new: raise ReleaseError(f"no map file for {' '.join(sorted(want))} at {sha[:12]}")
@@ -1016,6 +1044,7 @@ def release(repo, area, sha, run='', now=None, dry_run=False, units=None):
     if len(ib) > CAP: raise ReleaseError(f'RELEASED.json would be over the 1 MB limit ({len(ib)} bytes)')
     gone = sorted((old - keep - set(mine.values())) | dead)
     res = {'files': len(new), 'parts': sum(len(v) for v in new.values()), 'removed': len(gone), 'cut': sorted(r for r, v in new.items() if len(v) > 1)}
+    if area == 'US' and band_why: res['bands_left_out'] = band_why
     if dry_run:
         res['plan'] = [(p, len(b), how) for p, b, how in writes] + [('RELEASED.json', len(ib), 'changed' if ip.exists() else 'new')]
         res['gone'] = gone
@@ -1123,6 +1152,8 @@ def main():
         print(f"::notice title=Release::{k['unit']} kept live ({k['why']})")
     for p in r['promoted']:
         print(f"::notice title=Release::{p['unit']} promoted from {a.sha[:12]}")
+    for kind, plan in (r.get('kinds') or {}).items():   # Dec 10 2026: a band file left out (its state keeps the trail line on the map)
+        for w in plan.get('bands_left_out') or []: print(f"::notice title=Release::band file left out: {w}")
     if a.dry_run:
         for kind, plan in (r.get('kinds') or {}).items():
             for path, n, how in plan.get('plan') or []: print(f'would write {how:7} {n:>9} data/released/{path}')

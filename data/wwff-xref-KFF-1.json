@@ -1,4 +1,4 @@
-{"about":"WWFF -> POTA cross reference (KFF, part 1 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-12-07","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"confirmed":3740,"conflict":21,"proposed":145,"none":4},"rows":[
+{"about":"WWFF -> POTA cross reference (KFF, part 1 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-12-15","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"confirmed":3741,"conflict":21,"proposed":144,"none":4},"rows":[
 ["KFF-0001","Acadia","ME","US-0001","repo+community-KFF-2025+community-KFF-2018","confirmed",6.39,"2026-11-14",""],
 ["KFF-0002","Alagnak","AK","US-0002","community-KFF-2025+community-KFF-2018","confirmed",24.16,"2026-11-14",""],
 ["KFF-0003","Aniakchak","AK","US-0003|US-0902","community-KFF-2025+community-KFF-2018|rule-name-distance","conflict","19.52|3.95","2026-11-14","sources name different POTA parks"],
@@ -1867,7 +1867,7 @@
 ["KFF-1911","Ponce De Leon Springs","FL","US-1911","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.01,"2026-11-14",""],
 ["KFF-1912","Rainbow Springs","FL","US-1912","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
 ["KFF-1913","Ravine Gardens","FL","US-1913","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
-["KFF-1914","Sebastian Inlet","FL","US-1914","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.01,"2026-11-14",""],
+["KFF-1914","Sebastian Inlet","FL","US-1914","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.53,"2026-11-14",""],
 ["KFF-1915","Silver Springs","FL","US-1915","repo+community-KFF-2025+community-KFF-2018+rule-name-distance","confirmed",3.26,"2026-11-14",""],
 ["KFF-1916","Skyway Fishing Pier","FL","US-1916","repo+community-KFF-2025+community-KFF-2018","confirmed",5.59,"2026-11-14",""],
 ["KFF-1917","St. Andrews","FL","US-1917","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
@@ -3424,7 +3424,7 @@
 ["KFF-3490","Smith Lagoon","NE","US-3490","repo+community-KFF-2025+community-KFF-2018","confirmed",0.0,"2026-11-14",""],
 ["KFF-3491","Lake Wanahoo","NE","US-3491","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
 ["KFF-3492","Willa Cather Memorial Prairie","NE","US-3492","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
-["KFF-3494","Albert and Bessie Kronkosky","TX","US-3494","community-KFF-2025+community-KFF-2018","proposed",0.0,"2026-11-14","no state / province for the POTA park"],
+["KFF-3494","Albert and Bessie Kronkosky","TX","US-3494","community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-12-14",""],
 ["KFF-3495","Battleship Texas","TX","US-3495","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
 ["KFF-3496","Davis Hill","TX","US-3496","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.0,"2026-11-14",""],
 ["KFF-3497","Devil's Sinkhole","TX","US-3497","repo+community-KFF-2025+community-KFF-2018+rule-same-name-close-pin","confirmed",0.01,"2026-11-14",""],

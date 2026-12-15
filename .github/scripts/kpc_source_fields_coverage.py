@@ -64,7 +64,7 @@ def main():
         key = SF.find(url, label)
         r['table_row'] = key['key'] if key else None
         if kind not in ('arcgis', 'arcgis_alt'): r['probe'] = f'not probed ({kind})'; rows.append(r); continue
-        if 'services.arcgis.com/33TOOklri9xpic7U' in url: r['probe'] = 'never (banned server)'; rows.append(r); continue
+        # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (the old Grant County 'never (banned server)' line is gone)
         if url in seen: fl, r['probe'] = seen[url]
         elif time.time() > end: r['probe'] = 'not probed (time)'; rows.append(r); continue
         else:

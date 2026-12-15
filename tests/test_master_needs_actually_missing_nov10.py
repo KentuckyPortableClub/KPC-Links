@@ -29,13 +29,16 @@ T = pathlib.Path(tempfile.mkdtemp())
 
 # ---- (4) who_for with an official direct file; the download path refuses before any request ---------------------------------
 AG = 'https://services.arcgis.com/abc/arcgis/rest/services/X/FeatureServer/0'
-check('who_for: a saved-copy-only layer with no file is a person\'s', M.who_for(AG)[0] == 'person')
-w, why = M.who_for(AG, file_url='https://irma.nps.gov/DataStore/DownloadFile/1')
-check('who_for: the same layer with an official direct file on an allowed host is a bot\'s', w == 'bot' and 'irma.nps.gov' in why)
-check('who_for: a direct file on a services*.arcgis.com host does not make it a bot\'s', M.who_for(AG, file_url='https://services-eu1.arcgis.com/x/file.zip')[0] == 'person')
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: services*.arcgis.com and ncnhde are now ordinary hosts; only a robots.txt Disallow sends a layer to a person
+check('who_for: a services.arcgis.com layer is now ordinary: a bot\'s', M.who_for(AG)[0] == 'bot')
+w, why = M.who_for(AG, robots_ok=lambda u: 'irma' in u, file_url='https://irma.nps.gov/DataStore/DownloadFile/1')
+check('who_for: a layer robots.txt says no to, with an official direct file on an allowed host, is a bot\'s', w == 'bot' and 'irma.nps.gov' in why)
+check('who_for: a direct file on a services*.arcgis.com host is now ordinary (robots.txt yes = a bot\'s)',
+      M.who_for(AG, robots_ok=lambda u: 'services-eu1' in u, file_url='https://services-eu1.arcgis.com/x/file.zip')[0] == 'bot')
 check('who_for: a direct file whose robots.txt says no does not make it a bot\'s',
-      M.who_for(AG, robots_ok=lambda u: 'irma' not in u, file_url='https://irma.nps.gov/x')[0] == 'person')
-check('who_for: never-contact stays never, file or not', M.who_for('https://ncnhde.natureserve.org/arcgis/x', file_url='https://irma.nps.gov/x')[0] == 'never')
+      M.who_for(AG, robots_ok=lambda u: False, file_url='https://irma.nps.gov/x')[0] == 'person')
+check('who_for: ncnhde is now ordinary (a bot\'s), file or not', M.who_for('https://ncnhde.natureserve.org/arcgis/x', file_url='https://irma.nps.gov/x')[0] == 'bot'
+      and M.who_for('https://ncnhde.natureserve.org/arcgis/x')[0] == 'bot')
 check('direct_file_of reads the row note', M.direct_file_of({'note': 'x direct file: https://a.gov/f.zip y'}) == 'https://a.gov/f.zip' and M.direct_file_of({}) is None)
 
 import email, urllib.request, urllib.response
@@ -65,9 +68,12 @@ class P(M.Pacer):
 
 OKF = 'https://irma.nps.gov/DataStore/DownloadFile/1'
 for bad in ('https://services2.arcgis.com/x/file.zip', 'https://services-eu1.arcgis.com/x/f.zip', 'https://ncnhde.natureserve.org/f.zip', 'https://apps.fs.usda.gov/f.zip'):
-    st_ = Stand({})
-    try: M.download_official_file(bad, T / 'f.bin', handlers=[st_]); check(f'download refuses {bad}', False)
-    except M.LiveNotAllowed: check(f'download refuses {bad.split("/")[2]} before any request (robots.txt included)', not st_.calls)
+    st_ = Stand({})   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: now ordinary: robots.txt first (404 = no rules), then the file (404 here)
+    rb_ = bad.split('/')[0] + '//' + bad.split('/')[2] + '/robots.txt'
+    try: M.download_official_file(bad, T / 'f.bin', handlers=[st_], pacer=P()); r_ = 'saved'
+    except M.LiveNotAllowed: r_ = 'refused'
+    except Exception as e: r_ = type(e).__name__  # noqa: BLE001
+    check(f'download: {bad.split("/")[2]} is now ordinary: robots.txt asked first, then the file ({r_})', r_ != 'refused' and st_.calls[:2] == [rb_, bad])
 # 24 Nov 2026 (club rule R-NET1): a robots.txt 403 = no rules = the file is asked; only a real Disallow line refuses
 st_ = Stand({'https://irma.nps.gov/robots.txt': (403, {}, b''), OKF: (200, {}, b'official file')})
 try:
@@ -78,17 +84,19 @@ st_ = Stand({'https://irma.nps.gov/robots.txt': (200, {}, b'User-agent: *\nDisal
 try: M.download_official_file(OKF, T / 'fd.bin', handlers=[st_]); check('a Disallow line refuses', False)
 except M.LiveNotAllowed: check('download: a real Disallow line is a no (only robots.txt was asked)', st_.calls == ['https://irma.nps.gov/robots.txt'])
 
-# every redirect hop is checked before it is followed (live_ok + robots.txt); a hop onto a forbidden host is refused, never asked
+# every redirect hop is checked before it is followed (live_ok + robots.txt). 9 Dec 2026 (owner): RFC 9309 is the only robots rule: a hop onto the old
+# forbidden hosts is now ordinary: the landing host's robots.txt is asked, then the target
 for name, target in (('services2.arcgis.com', 'https://services2.arcgis.com/wCOMu5IS7YdSyPNx/arcgis/rest/services/x/FeatureServer/0/query?f=json'),
                      ('ncnhde.natureserve.org', 'https://ncnhde.natureserve.org/arcgis/rest/services/x/MapServer/0'),
                      ('the Grant County server', 'https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Parcels/FeatureServer/0'),
                      ('services-eu1.arcgis.com (relative hop)', '//services-eu1.arcgis.com/x/f.zip')):
     st_ = Stand({'https://irma.nps.gov/robots.txt': (404, {}, b''), OKF: (302, {'Location': target}, b'')})
-    try: M.download_official_file(OKF, T / 'r.bin', handlers=[st_], pacer=P()); check(f'302 to {name} refused', False)
-    except M.LiveNotAllowed:
-        check(f'download: a 302 to {name} is refused before it is asked (robots.txt included), nothing written',
-              all(name.split()[0].split('(')[0].strip() not in c for c in st_.calls) and not any('arcgis.com' in c or 'natureserve' in c for c in st_.calls)
-              and not (T / 'r.bin').exists() and not (T / 'r.bin.part').exists())
+    full = ('https:' + target) if target.startswith('//') else target
+    try: M.download_official_file(OKF, T / 'r.bin', handlers=[st_], pacer=P()); r_ = 'saved'
+    except M.LiveNotAllowed: r_ = 'refused'
+    except Exception as e: r_ = type(e).__name__  # noqa: BLE001
+    check(f'download: a 302 to {name} is now ordinary: its robots.txt then the target are asked (404 here: nothing written) ({r_})',
+          r_ != 'refused' and st_.calls[-2:] == ['https://' + full.split('/')[2] + '/robots.txt', full] and not (T / 'r.bin').exists() and not (T / 'r.bin.part').exists())
 OK2 = 'https://www.sciencebase.gov/catalog/file/get/abc'
 st_ = Stand({'https://irma.nps.gov/robots.txt': (404, {}, b''), OKF: (302, {'Location': 'https://www.sciencebase.gov/robots-test'}, b''),
              'https://www.sciencebase.gov/robots.txt': (200, {}, b'User-agent: *\nDisallow: /robots-test\n')})
@@ -103,9 +111,11 @@ check('download: a 302 to an allowed host passes (robots.txt of each host first,
       and pc.waits.count('irma.nps.gov') >= 2 and pc.waits.count('www.sciencebase.gov') >= 2)
 check('download: raw facts only (name, size, sha256, source, date)', set(f) == {'name', 'size', 'sha256', 'source', 'date'})
 st_ = Stand({'https://irma.nps.gov/robots.txt': (302, {'Location': 'https://services9.arcgis.com/robots.txt'}, b'')})
-try: M.download_official_file(OKF, T / 'r.bin', handlers=[st_]); check('robots redirect refused', False)
-except M.LiveNotAllowed: check('download: a robots.txt that redirects to a forbidden host is refused, never asked', not any('services9' in c for c in st_.calls))
-# the live layer reader and the robots.txt / HEAD helpers refuse a forbidden redirect hop too
+try: M.download_official_file(OKF, T / 'r.bin', handlers=[st_], pacer=P()); r_ = 'saved'
+except M.LiveNotAllowed: r_ = 'refused'
+except Exception as e: r_ = type(e).__name__  # noqa: BLE001
+check(f'download: a robots.txt that redirects to services9 is now ordinary: the hop is followed ({r_})', 'https://services9.arcgis.com/robots.txt' in st_.calls)   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+# the live layer reader and the robots.txt / HEAD helpers: 9 Dec 2026 (owner): RFC 9309 is the only robots rule: a hop onto the old forbidden hosts is now ordinary
 _real_build = urllib.request.build_opener
 def _with(stand):
     urllib.request.build_opener = lambda *h: _real_build(*h, stand)
@@ -115,7 +125,11 @@ for target in ('https://services2.arcgis.com/X/arcgis/rest/services/x/FeatureSer
     _with(st_)
     try:
         fx = M.http_fetcher(M.Pacer(clock=lambda: 0, sleep=lambda s: None), max_tries=1)
-        check(f'layer reader: a 302 to {target.split("/")[2]}{"/33TOO.." if "33TOO" in target else ""} is refused, never asked', raises_(M.LiveNotAllowed, fx, LAY, {'f': 'json'}) and target not in st_.calls)
+        try: fx(LAY, {'f': 'json'}); r_ = 'read'
+        except M.LiveNotAllowed: r_ = 'refused'
+        except Exception as e: r_ = type(e).__name__  # noqa: BLE001
+        check(f'layer reader: a 302 to {target.split("/")[2]}{"/33TOO.." if "33TOO" in target else ""} is now ordinary: its robots.txt then the target are asked ({r_})',
+              r_ != 'refused' and st_.calls[-2:] == ['https://' + target.split('/')[2] + '/robots.txt', target])
     finally: urllib.request.build_opener = _real_build
 st_ = Stand({'https://gis.example.gov/robots.txt': (404, {}, b''), LAY + '?f=json': (302, {'Location': 'https://gis2.example.gov/l?f=json'}, b''),
              'https://gis2.example.gov/robots.txt': (404, {}, b''), 'https://gis2.example.gov/l?f=json': (200, {}, b'{"name": "ok"}')})
@@ -125,8 +139,10 @@ try:
     check('layer reader: a 302 to an allowed host passes after that host\'s robots.txt', fx(LAY, {'f': 'json'}).get('name') == 'ok' and 'https://gis2.example.gov/robots.txt' in st_.calls)
 finally: urllib.request.build_opener = _real_build
 st_ = Stand({'https://gis.example.gov/robots.txt': (302, {'Location': 'https://ncnhde.natureserve.org/robots.txt'}, b'')})
-try: M.host_checked_opener([st_]).open('https://gis.example.gov/robots.txt'); check('robots helper redirect refused', False)
-except M.LiveNotAllowed: check('robots.txt / HEAD helper: a redirect onto a forbidden host is refused, never asked', not any('natureserve' in c for c in st_.calls))
+try: M.host_checked_opener([st_]).open('https://gis.example.gov/robots.txt'); r_ = 'read'
+except M.LiveNotAllowed: r_ = 'refused'
+except Exception as e: r_ = type(e).__name__  # noqa: BLE001
+check(f'robots.txt / HEAD helper: a redirect onto ncnhde is now ordinary: followed ({r_})', r_ != 'refused' and 'https://ncnhde.natureserve.org/robots.txt' in st_.calls)   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
 for nm in ('kpc_master.py', 'kpc_master_fill.py', 'kpc_master_watch.py'):
     check(f'{nm}: no plain urlopen left (every request uses a checked-redirect opener)', 'urlopen(' not in (ROOT / '.github/scripts' / nm).read_text(encoding='utf-8'))
 msrc = (ROOT / '.github/scripts/kpc_master.py').read_text(encoding='utf-8')

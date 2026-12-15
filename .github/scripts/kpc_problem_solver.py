@@ -965,11 +965,8 @@ TYPE_CLASH = {
     frozenset(('airstrip', 'reservoir')),
     frozenset(('lighthouse', 'fortress')),
 }
-NEVER_HOST = (
-    'ncnhde.natureserve.org',
-    'apps.fs.usda.gov',
-)
-NEVER_SUB = ('33TOOklri9xpic7U',)
+NEVER_HOST = ()   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was ncnhde.natureserve.org, apps.fs.usda.gov)
+NEVER_SUB = ()    # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was the old Grant County server)
 
 
 def host_allowed(url):

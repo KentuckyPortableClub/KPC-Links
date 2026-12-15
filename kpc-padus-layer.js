@@ -22,7 +22,7 @@
    (all parts, with ?v=), the sub-index and RELEASED.json a saved offline copy needs. A 'kpcrel' event says KPCREL is ready. */
 (function (w) {
   if (!w || w.KPCREL || typeof w.fetch !== 'function') return;
-  var P = null, AREA = [[/^(outlines\/US-|us-key\/)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
+  var P = null, AREA = [[/^(outlines\/US-|us-key\/|bands\/US-)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
   function relOf(path) { return String(path).replace(/^data\//, '').replace(/\?.*$/, '').replace(/^(ky-[a-z0-9-]+\.geojson|ky-answer-key\.json)$/, 'ky/$1'); }   /* Kentucky files are released as ky/<name> */
   function subOf(d, rel) { var s = d && d.subs && typeof d.subs === 'object' ? d.subs : {}, k = Object.keys(s).filter(function (p) { return rel.indexOf(p) === 0 && s[p] && typeof s[p].file === 'string'; })[0]; return k ? [k, s[k]] : null; }
   function subIndex(d, ks) {   /* the sub-index of this release: one shared read per page; a failed read is tried again after a minute */
@@ -267,13 +267,31 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
       st = String(st || '').replace(/^US-/i, '').toUpperCase();
       if (!st || (st === 'KY' && !window.KPCREL)) return Promise.resolve(null);   /* Dec 5: Kentucky only from a RELEASED US-KY (PC export); else null = today */
       if (!cache[st]) {
-        cache[st] = (window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
-          : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null))
-          .then(j => {
+        /* Dec 10 2026 (KPC owner: "the map needs to show river trail and trails exactly like the 2fer run does"): the state's BAND file
+           (data/bands/US-XX.bands.geojson.gz, the PC export's POTA rule 5 ground of each trail park: 100 ft each side of the line on land,
+           the water plus 100 ft past each bank on a river or lake) is read with the outlines. A park that has band pieces gets them IN PLACE
+           OF its trail line (its own land stays), so the map, the park card and "am I in the park" all use the 2-fer's ground. Used only
+           when it is released (or, on a working-copy page, there), is for this area and is of the SAME build as the outline file, and only
+           for a park the outline file holds. No band file, another build, or anything wrong with it = exactly as before (the line). */
+        const bandsP = (window.KPCREL ? KPCREL.get('data/bands/US-' + st + '.bands.geojson.gz')
+          : fetch('data/bands/US-' + st + '.bands.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null)).catch(() => null);
+        cache[st] = Promise.all([(window.KPCREL ? KPCREL.get('data/outlines/US-' + st + '.geojson.gz')   /* Nov 11: the released file(s), each with its own version */
+          : fetch('data/outlines/US-' + st + '.geojson.gz?v=' + day(), { cache: 'force-cache' }).then(r => r.ok ? gunzipJson(r) : null)), bandsP])
+          .then(([j, bj]) => {
             if (!j || !Array.isArray(j.features)) return null;
-            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line, then its land); by[ref] = the last, as before */
-            j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
-            return { features: j.features, by, all, area: (j.kpc && j.kpc.area) || ('US-' + st) };
+            const isL = g => !!g && (g.type === 'LineString' || g.type === 'MultiLineString'), bands = {}, kb = (bj && bj.kpc) || {}, kj = j.kpc || {};
+            if (bj && Array.isArray(bj.features) && kb.build && kb.build === kj.build && kb.area === 'US-' + st) {
+              const inFile = {}; j.features.forEach(f => { const r = (f.properties || {}).ref; if (r) inFile[r] = 1; });
+              bj.features.forEach(f => { const p = f && f.properties || {}, g = f && f.geometry;
+                if (p.ref && inFile[p.ref] && p.kpc_role === 'band' && g && (g.type === 'Polygon' || g.type === 'MultiPolygon')) (bands[p.ref] = bands[p.ref] || []).push(Object.assign({}, f, { _band: true })); });
+            }
+            const feats = [], put = {};
+            j.features.forEach(f => { const r = (f.properties || {}).ref;
+              if (r && bands[r] && (isL(f.geometry) || !put[r])) { if (!put[r]) { put[r] = 1; bands[r].forEach(b => feats.push(b)); } if (isL(f.geometry)) return; }
+              feats.push(f); });
+            const by = {}, all = {};   /* Dec 5: all[ref] = every feature of a park (a trail park: its line (Dec 10: or its band), then its land); by[ref] = the last, as before */
+            feats.forEach(f => { const r = (f.properties || {}).ref; if (r) { by[r] = f; (all[r] = all[r] || []).push(f); } });
+            return { features: feats, by, all, bands, area: kj.area || ('US-' + st) };
           })
           .catch(() => null);
       }

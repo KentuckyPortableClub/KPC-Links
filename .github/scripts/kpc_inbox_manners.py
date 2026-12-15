@@ -19,8 +19,8 @@ robots_hop_problem, Net.cap_problem / wait / spend; fetch-settings.json):
   3. at most 200 requests per host per hour and 1,500 per day (robots.txt counted). The counters are kept in a small state file
      (default <research cache>/_fetch-counts.json, which the workflow's cache carries from one run to the next) so they hold
      across runs. Past a cap: no request; the caller keeps the park on the retry list and prints one plain line.
-The never-contact list (kpc_net_guard: services*.arcgis.com, apps.fs.usda.gov, ncnhde.natureserve.org, KPC_SAVED_ONLY_HOSTS, the
-layers.json never_contact flags) keeps winning: it is checked before anything here and again by the guard on every open.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule. kpc_net_guard no longer holds a never-contact / saved-copies-only host list
+(it still refuses anything that is not plain http(s) and an https -> http redirect).
 Not a rule file (kpc_key_freeze.NOT_RULES): it decides which request may go out, never a join. Standard library only."""
 import datetime, email.utils, html, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
 import kpc_net_guard; kpc_net_guard.install()   # never-contact hosts refused before any request, redirect hops included
@@ -77,7 +77,7 @@ def open_url(url, accept, timeout, follow, cap=0, ua=''):
 class RobotsTxt:
     """RFC 9309: the group for our product token, else the '*' group, else no rules. The longest matching Allow / Disallow wins (a tie
     goes to Allow); '*' = any characters, a final '$' = the end. An empty Disallow allows everything. A Disallow that is not understood
-    disallows all; a Crawl-delay that is not understood counts as 120 s (= skipped). Copied from the store engine."""
+    is ignored (9 Dec 2026 (owner): RFC 9309 is the only robots rule; it was 'disallows all'); a Crawl-delay that is not understood counts as 120 s (= skipped). Copied from the store engine."""
 
     def __init__(self, text, ua):
         self.ua = str(ua).lower()
@@ -94,8 +94,7 @@ class RobotsTxt:
                 if cur is None: continue
                 in_rules = True
                 if k == 'disallow' and v == '': continue
-                if v and v[0] not in '/*':
-                    if k == 'disallow': cur[1].append((False, '/'))
+                if v and v[0] not in '/*':   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (a path we cannot read is no rule; was Disallow: /)
                     continue
                 cur[1].append((k == 'allow', v))
             elif k == 'crawl-delay':
@@ -211,8 +210,7 @@ def robots_verdict(status, body, ua, headers=None, final_url='', first_url='', c
         txt = (body or b'').decode('utf-8', 'replace')
         if txt.lstrip('\ufeff \t\r\n').startswith('<'): return robots_page(txt, ua, headers, final_url, first_url, chain)
         rb = RobotsTxt(robots_normalize(txt), ua)
-        if ROBOTS_ANY_RX.search(txt) and not rb.groups and re.search(r'\b(dis)?allow\s*:', txt, re.I):
-            return 'unreadable', None, 'robots.txt holds rules that could not be parsed (no User-agent group): nothing read from this host this run'
+        # 9 Dec 2026 (owner): RFC 9309 is the only robots rule: Allow / Disallow lines outside any User-agent group are no rules (was: skip the host)
         return 'parsed', rb, f'robots.txt read ({rb.group})'
     if 400 <= status < 500: return 'yes', None, f'robots.txt answered {status}: "unavailable" = no restrictions (RFC 9309 2.3.1.3)'
     return 'unreadable', None, f'robots.txt could not be read ({status or "no answer"}): nothing read from this host this run, tried next run'

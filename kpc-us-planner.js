@@ -46,7 +46,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
    (all parts, with ?v=), the sub-index and RELEASED.json a saved offline copy needs. A 'kpcrel' event says KPCREL is ready. */
 (function (w) {
   if (!w || w.KPCREL || typeof w.fetch !== 'function') return;
-  var P = null, AREA = [[/^(outlines\/US-|us-key\/)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
+  var P = null, AREA = [[/^(outlines\/US-|us-key\/|bands\/US-)/, 'US'], [/^(ca-key|canada-bounds)\//, 'CA'], [/^world-key\//, 'world'], [/^ky\//, 'KY']], SUB = {};
   function relOf(path) { return String(path).replace(/^data\//, '').replace(/\?.*$/, '').replace(/^(ky-[a-z0-9-]+\.geojson|ky-answer-key\.json)$/, 'ky/$1'); }   /* Kentucky files are released as ky/<name> */
   function subOf(d, rel) { var s = d && d.subs && typeof d.subs === 'object' ? d.subs : {}, k = Object.keys(s).filter(function (p) { return rel.indexOf(p) === 0 && s[p] && typeof s[p].file === 'string'; })[0]; return k ? [k, s[k]] : null; }
   function subIndex(d, ks) {   /* the sub-index of this release: one shared read per page; a failed read is tried again after a minute */
@@ -273,7 +273,7 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
  /* National Scenic / Historic Trails that are POTA parks (data/trails, official lines from the NPS, Forest Service and
     trail partners, refreshed monthly by kpc-us-trails.yml). Only trails crossing the map view are loaded. Drawn in their
     own pane under the park dots so a tap on a dot still opens the dot. */
- const trails=window.KPCTrails?KPCTrails(map):L.layerGroup();
+ const trails=window.KPCTrails?KPCTrails(map,{minZoom:7}):L.layerGroup();
  const over={};if(pad)over['Official park boundaries (PAD-US)']=pad.layer;over['Trails that are POTA parks (dotted = unofficial line, OpenStreetMap)']=trails;
  if(store.get('kpcUsTrails',true))trails.addTo(map);
  map.on('overlayadd',e=>{if(e.layer===trails)store.set('kpcUsTrails',true)});map.on('overlayremove',e=>{if(e.layer===trails)store.set('kpcUsTrails',false)});
@@ -282,6 +282,12 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
   map.on('overlayadd',e=>{if(e.layer===vab)store.set('kpcUsVaBird',true)});map.on('overlayremove',e=>{if(e.layer===vab)store.set('kpcUsVaBird',false)})}
  L.control.layers(base,over,{position:'topright',collapsed:true}).addTo(map);map.on('baselayerchange',e=>store.set('kpcUsBase',e.name));
  dots=L.featureGroup().addTo(map);
+ /* Dec 12 (Brandon): parking and entrance markers, the same shared layer as Park Commander (kpc-map-extras.js): same switches (off by default), markers, popups and dedupe.
+    Kentucky points come from kpc-ky-data.json, shared with the park card's list (PINFO.kyap) so the file is read once */
+ if(window.KPCX){const kyParks=()=>{if(!PINFO.kyap)PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);return PINFO.kyap.then(j=>j&&j.parks||[])};
+  /* the points are read when Parking or Entrances is switched on (or already on from a saved choice), or when a park card has read the file anyway: no extra download on a plain open */
+  let kx=null;const pend=new Promise(res=>{const go=()=>{if(!kx)return false;const s=kx.state();if(PINFO.kyap||s.P||s.E){res(kyParks());return true}return false};document.addEventListener('change',e=>{if(e.target&&e.target.dataset&&e.target.dataset.kx)go()});window.kpcKxGo=go});
+  kx=KPCX.attach(map,{key:'usplan',parks:pend});window.kpcExtras=kx;window.kpcKxGo()}
  /* SPOTS FOLLOW THE MAP (Oct 19, Brandon: no SHOW SPOTS HERE button; 'search bar clear, all the pins on'): zoomed in to about
     state size (VZ), the dots for whatever is on screen load by themselves as the map moves (North America from ALL, the rest of
     the world from the 1-degree tiles), up to VCAP closest to the middle; zoomed out = a 'zoom in' note. A search still adds its circle. */
@@ -316,6 +322,11 @@ function initMap(){if(!window.L){$('usmap').innerHTML='<p style="padding:20px;co
   const ll=e.latlng,E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let A=[];try{if(KPCB.inKY&&KPCB.inKY(ll.lat,ll.lng)&&KPCB.landAt){A=(await KPCB.landAt(ll.lat,ll.lng)).slice(0,5).map(a=>({name:a.name,by:a.props.MANAGER||'',kind:a.layer||'',access:'',acres:0,parks:a.own.map(r=>({ref:r.ref,n:r.name})),f:a.f}))}
    else A=await KPCB.usLandAt(ll.lat,ll.lng,statesNear(ll.lat,ll.lng,1))}catch(x){return}
+  /* Dec 13 2026 (Brandon: 'us trip planner touching the trails dont pull up the cards'): a tap inside a trail or river-trail park's
+     released band (its POTA ground: 100 ft each side of the line, bank to bank plus 100 ft on a river) names that park too, first in the
+     list. The band pieces are the released ones Am I in the Park reads (KPCB.bandsNear); the band is already on the map, so nothing more is drawn. */
+  try{if(KPCB.bandsNear&&KPCB.inside){const seen={};(await KPCB.bandsNear(ll.lat,ll.lng,.02)).forEach(g=>{const r=[...(g._names||[])][0];if(!r||seen[r]||!g.geometry||!KPCB.inside(ll.lat,ll.lng,g.geometry))return;seen[r]=1;
+    if(A.some(a=>a.parks.some(q=>q.ref===r)))return;A.unshift({name:g._nm||r,by:'',kind:'Trail',access:'Trail park: counts within 100 ft of the trail, or of the river bank',acres:0,parks:[{ref:r,n:g._nm||r}],f:null})})}}catch(x){}
   if(hereL){map.removeLayer(hereL);hereL=null}
   if(!A.length)return;
   A.sort((a,b)=>(b.parks.length>0)-(a.parks.length>0));
@@ -405,7 +416,7 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
     `<div class="acts">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">OFFICIAL WEBSITE ↗</a>`:''}${site&&/Provincial|State Park|National Park/i.test(typ)?`<a href="${esc(site)}" target="_blank" rel="noopener">${esc(nm.toUpperCase())} PARKS SITE ↗</a>`:''}</div>`;
    /* Nov 7 round 3: GB/IE/AU/NZ 'Getting in' links from the agency list; OFF unless data/getting-in-switch.json says on (kpc-getting-in.js) */
    if(window.KPCGetIn)try{h+=await KPCGetIn.block(s,pre,PINFO,dfetch,esc)}catch(e){}}}
- if(P==='POTA'&&pre==='US')for(const st of sts){if(!(st in PINFO))PINFO[st]=dfetch('data/parkinfo/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ if(P==='POTA'&&pre==='US')for(const st of sts){if(!(st in PINFO))PINFO[st]=st==='KY'?Promise.resolve(null):dfetch('data/parkinfo/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);   /* Dec 11: there is no data/parkinfo/US-KY.json (Kentucky comes from kpc-ky-data.json): do not ask, it only made two 404s */
   const d=await PINFO[st];const p=d&&d.parks&&d.parks[s.c];if(!p)continue;
   const [,web,typ,act]=p,how=(act||'').split(',').map(x=>ACT[x.trim()]||x.trim().toLowerCase()).filter(Boolean);
   h=`<div class="meta" style="margin:6px 0 2px">${typ?esc(typ):''}${how.length?(typ?' · ':'')+'activate by '+esc(how.join(', ')):''}</div>`+
@@ -413,14 +424,14 @@ async function parkInfo(s,el){if(!el||el.dataset.done)return;el.dataset.done=1;
  /* Oct 25 (Brandon: 'parking / entrance layer is weak'): the state agencies' own parking, entrance, gate and ramp points (data/access, kpc_us_access.py) */
  if(P==='POTA'&&pre==='US')for(const st of sts){let a;
   if(st==='KY'){/* Dec 9: Kentucky's access points are in kpc-ky-data.json (parks[].ap), not data/access; shelters, campgrounds and docks go last */
-   if(!PINFO.kyap)PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);
+   if(!PINFO.kyap){PINFO.kyap=fetch('kpc-ky-data.json').then(r=>r.ok?r.json():null).catch(()=>null);if(window.kpcKxGo)window.kpcKxGo()}
    const kd=await PINFO.kyap,kp=kd&&kd.parks&&kd.parks.find(x=>x.c===s.c);a=kp&&Array.isArray(kp.ap)?kp.ap.filter(q=>isFinite(q[0])&&isFinite(q[1])):null;
    if(a)a=a.map((q,i)=>[q,i]).sort((x,y)=>(/^(Picnic shelter|Campground|Marina|Road bridge)/.test(x[0][2]||'')-/^(Picnic shelter|Campground|Marina|Road bridge)/.test(y[0][2]||''))||x[1]-y[1]).map(x=>x[0])}
   else{const k='acc'+st;if(!(k in PINFO))PINFO[k]=dfetch('data/access/US-'+st+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
    const d=await PINFO[k];a=d&&d.parks&&d.parks[s.c]}
   if(!a||!a.length)continue;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),dir=q=>ios?`https://maps.apple.com/?daddr=${q[0]},${q[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${q[0]},${q[1]}`;
-  h+=`<div class="meta" style="margin-top:8px"><b>&#127359; PARKING &amp; ACCESS (THE AGENCY'S OWN MAP)</b></div>`+a.slice(0,6).map(q=>`<div class="meta">&bull; ${esc(q[2])} &middot; <a href="${dir(q)}" target="_blank" rel="noopener">DIRECTIONS ↗</a></div>`).join('')+
+  h+=`<div class="meta" style="margin-top:8px"><b>&#127359; PARKING &amp; ACCESS (THE AGENCY'S OWN MAP)</b></div>`+a.slice(0,6).map(q=>`<div class="meta">&bull; ${esc(q[2])} &middot; <a href="${dir(q)}" target="_blank" rel="noopener">DIRECTIONS ↗</a>${q[3]&&/^https:\/\//.test(q[3].source_url||'')?` &middot; <a href="${esc(q[3].source_url)}" target="_blank" rel="noopener">SOURCE PAGE ↗</a>`:''}</div>`).join('')+
    (a.length>6?`<div class="meta">+${a.length-6} more points on file.</div>`:'')+`<div class="meta" style="opacity:.8">Gates and seasons change: check the agency's map before you go.</div>`;break}
  /* Oct 26: Canada (data/access/CA-XX.json, same bot): the province comes from data/parkinfo/CA.json */
  if(P==='POTA'&&pre==='CA'){const d0=await PINFO.CA,pp=d0&&d0.parks&&d0.parks[s.c],sub=pp&&pp[10];if(sub){const k='accCA'+sub;if(!(k in PINFO))PINFO[k]=dfetch('data/access/CA-'+sub+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
@@ -619,7 +630,7 @@ async function showBoundary(s,btn){
    if(bound)bound.remove();bound=L.geoJSON({type:'FeatureCollection',features:fs},{interactive:false,style:f=>{const kpc=f._L&&f._L.kpc;return{color:kpc?'#ffd400':'#f0c96b',weight:3,dashArray:kpc?'12 5 2 5':null,fillColor:'#f0c96b',fillOpacity:kpc?0:.15}}}).addTo(map);
    const kpc=fs.every(f=>f._L&&f._L.kpc);btn.textContent=kpc?'HIDE OUTLINE (APPROXIMATE)':'HIDE OUTLINE';btn.disabled=false;
    try{map.fitBounds(bound.getBounds(),{maxZoom:14,padding:[20,20]})}catch(e){}
-   status(kpc?`OpenStreetMap outline (unofficial): no official map has this park yet. Check the park's own map.`:(fs.every(f=>f._line)?`Official trail line shown (${esc(fs[0]._src||'National Park Service')}): POTA counts within 100 ft of it. Check the trail's own map too.`:`Official Kentucky boundary shown (${fs.length} piece${fs.length>1?'s':''}, from the state and federal map files KPC keeps). Check the park's own map too.`));return}}catch(e){}}
+   status(kpc?`OpenStreetMap outline (unofficial): no official map has this park yet. Check the park's own map.`:(fs.every(f=>f._line||f._band)?`Official trail line shown (${esc(fs[0]._src||'National Park Service')}): POTA counts within 100 ft of it. Check the trail's own map too.`:`Official Kentucky boundary shown (${fs.length} piece${fs.length>1?'s':''}, from the state and federal map files KPC keeps). Check the park's own map too.`));return}}catch(e){}}
  /* Oct 18 (Brandon: 'yes for sure'): every other US park uses the bot's checked list (data/us-key, same name AND same kind
     of place, every tract); parks the key doesn't know fall back to the PAD-US name search. Nothing official = no outline,
     but a separate 'SHOW UNOFFICIAL OUTLINE' button (OpenStreetMap) as a last resort. */

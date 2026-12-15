@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:09:46Z",
+ "updated": "2026-12-14T12:01:25Z",
  "recurring": [
   {
    "name": "POTA Support Your Parks Weekend",
@@ -123,20 +123,6 @@
    "by": "Winter Field Day Association",
    "url": "https://winterfieldday.org/",
    "rule": "Last full weekend of January"
-  },
-  {
-   "name": "ARRL 10-Meter Contest",
-   "tags": [
-    "ONAIR",
-    "CONTEST"
-   ],
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "time": "Starts 0000 UTC Sat (Fri 6 PM Central)",
-   "where": "Contest (CW, SSB). Busy bands: lots of fast contacts for a park activation, so find a clear frequency first. If you work them, give: RS(T) + state (KY). The WARC bands (30, 17, 12 m) never have contests.",
-   "by": "ARRL",
-   "url": "https://www.arrl.org/10-meter",
-   "rule": "Usual dates (ARRL); check the rules"
   },
   {
    "name": "ARRL RTTY Roundup",

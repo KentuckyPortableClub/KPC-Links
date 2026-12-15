@@ -5,7 +5,8 @@ key's own get()); a layer that fails keeps nothing from this read, its source fa
 saved copy is written in a run where a source failed (the world key's rule).
 World: a short page without exceededTransferLimit is not the end; the layer's own count decides (short = a FAILED layer, never
 a partial one); a layer with no count is not used; a 'Pagination is not supported' layer is read whole by id, not cut at one page.
-Both: one set of host rules (kpc_master.live_ok); KPC_SAVED_ONLY_HOSTS only adds hosts.
+Both: one set of host rules (kpc_master.live_ok). 9 Dec 2026 (owner): RFC 9309 is the only robots rule: KPC_SAVED_ONLY_HOSTS is not
+read and apps.fs.usda.gov / services*.arcgis.com / maps.gov.bc.ca are ordinary hosts.
 Offline: stand-in servers inside the process."""
 import json, os, pathlib, re, subprocess, sys, textwrap, types, urllib.parse
 
@@ -148,8 +149,8 @@ for fn, a, b in (('kpc_ca_key.py', 'SAVED_ONLY_HOSTS = ', 'def get('), ('kpc_wor
     r = subprocess.run([sys.executable, '-c', code, str(ROOT / '.github/scripts' / fn), a, b], capture_output=True, text=True, cwd=ROOT,
                        env=dict(os.environ, KPC_SAVED_ONLY_HOSTS='gis.example.net'))
     src = CA if fn == 'kpc_ca_key.py' else WK
-    check(f'{fn}: KPC_SAVED_ONLY_HOSTS adds a host, never drops apps.fs.usda.gov; no copy of the rules is left ({r.stdout.strip() or r.stderr[-200:]})',
-          r.stdout.split() == ['True', 'True', 'True', 'False'] and '_ARCGIS_SERVICES' not in src and 'NEVER_HOSTS = {' not in src)
+    check(f'{fn}: KPC_SAVED_ONLY_HOSTS is ignored, apps.fs.usda.gov / services-eu1 are now ordinary; no copy of the rules is left ({r.stdout.strip() or r.stderr[-200:]})',   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule
+          r.stdout.split() == ['False', 'False', 'False', 'False'] and '_ARCGIS_SERVICES' not in src and 'NEVER_HOSTS = {' not in src)
 
 print('ALL PASS' if ok else 'SOME FAILED')
 sys.exit(0 if ok else 1)

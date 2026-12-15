@@ -1,0 +1,38 @@
+{
+"US-13691":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Justin Sligh",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-13",
+"firstActivator":"NF1T",
+"firstHuntDate":"2026-12-13",
+"firstHunter":"KX4TT",
+"grid4":"EL99",
+"grid6":"EL99ek",
+"latitude":29.442,
+"locationDesc":"US-FL",
+"locationName":"Florida",
+"longitude":-81.6502,
+"name":"Welaka",
+"parkComments":"",
+"parkId":150798,
+"parkURLs":null,
+"parktypeDesc":"National Fish Hatchery",
+"parktypeId":278,
+"reference":"US-13691",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":94,
+"website":"https://www.fws.gov/fish-hatchery/welaka/"
+},
+"saved":1797249702
+}
+}

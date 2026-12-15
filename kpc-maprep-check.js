@@ -1467,7 +1467,7 @@ ${nearBtns ? '<h4>Near matches in our layers</h4>' + nearBtns : ''}
     if (!code) { host.innerHTML = '<p class="mr-help">Pick a state, province, or country. This list is that place’s live layers.</p>'; return; }
     let cat = null;
     try { cat = await fetch('data/maprep/catalog.json').then(r => r.ok ? r.json() : null); } catch (e) { cat = null; }
-    const live = ((cat && cat.sources) || []).filter(s => s.place === code && s.live && s.enabled !== false && s.rest && !/services\d*\.arcgis\.com/i.test(s.rest) && !/33TOOklri9xpic7U/i.test(s.rest));
+    const live = ((cat && cat.sources) || []).filter(s => s.place === code && s.live && s.enabled !== false && s.rest && !/services\d*\.arcgis\.com/i.test(s.rest));   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (the old Grant County never-contact test is gone) */
     if (!live.length) { host.innerHTML = '<p class="mr-help">No live layer is stored for ' + esc(code) + '.</p>'; return; }
     host.innerHTML = live.map(s => `<label class="mr-ag"><input type="checkbox" data-rest="${esc(s.rest)}" data-title="${esc(s.title)}"> ${esc(s.title)} <small>${esc(s.agency || '')}${s.credit ? ' · ' + esc(s.credit) : ''}</small></label>`).join('') + '<p class="mr-help">These are the live layers stored for this place. Search or pin vs this queries the ones you leave on. OpenStreetMap outlines are credited ODbL.</p>';
   }

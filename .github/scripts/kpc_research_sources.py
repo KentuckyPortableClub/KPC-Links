@@ -40,16 +40,16 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 # Grant County NM, plus the packs' do_not_ingest hosts / items. Never fetched, never catalogued.
 BANNED = (
-    '33TOOklri9xpic7U',
+    # '33TOOklri9xpic7U',   9 Dec 2026 (owner): RFC 9309 is the only robots rule (old Grant County never-contact entry)
     'State_Parks_2024',
     '76bc620b19e34d24b2b4936f73b239c7',
     'aT1T0pU1ZdpuDk1t',
     'YgrExeJfxG5F4At7',
     'Coillte_Biodiversity',
     'gisportaldev.dot.ny.gov',  # NY OPRHP dev portal: do_not_ingest
-    'ncnhde.natureserve.org',  # NC MAREA: AI-bot robots disallow; do_not_ingest
+    # 'ncnhde.natureserve.org',   9 Dec 2026 (owner): RFC 9309 is the only robots rule (its robots.txt decides for our own user agent)
     'DEV_-_SCDNR_Public_Lands_Viewer',  # SC Public Lands layers 3 and 4: banned services.arcgis.com replica
-    'services.arcgis.com',  # saved copies only for key builds (owner's rule); the keeper may read it (15 Nov). A robots 403 = no rules (R-NET1)
+    # 'services.arcgis.com',   9 Dec 2026 (owner): RFC 9309 is the only robots rule (saved-copies-only entry removed)
 )
 
 KIND_TAILS = (

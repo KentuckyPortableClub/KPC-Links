@@ -25,7 +25,7 @@
   }
   window.KPCTrails = function (map, opts) {
     opts = opts || {};
-    const g = L.layerGroup(), done = {}; let IDX = null, busy = false;
+    const g = L.layerGroup(), done = {}; let IDX = null, busy = false, armed = false;   /* Dec 11: opts.minZoom = do not fetch trail files below that zoom until the user turns the layer on by hand (arm) */
     if (!map.getPane('kpcTrails')) { map.createPane('kpcTrails'); map.getPane('kpcTrails').style.zIndex = 390; }
     const rend = L.svg({ pane: 'kpcTrails', padding: .5 });
     const KIND = { NST: ['National Scenic Trail', '#ff5fa2', null], NHT: ['National Historic Trail', '#ffb347', '9 6'], ST: ['State Trail', '#3ddc84', null], NRT: ['National Recreation Trail', '#b388ff', '4 5'], TP: ['Trail park', '#3ddc84', null], WSR: ['Wild and Scenic River', '#4fc3f7', null] };   /* Oct 25: designated river stretches */
@@ -36,7 +36,8 @@
       `<div class="meta" style="margin-top:6px">${UNOFF(t) ? '<b>Unofficial line (OpenStreetMap)</b>: a volunteer map, usually close but <b>not official</b>. No official line has been found for this trail yet.' : (t.kind === 'WSR' ? 'Official designated river stretch from the ' : t.water ? 'Official water trail (paddle route) from the ' : 'Official route from the ') + esc(t.by) + '.'} ${t.kind === 'WSR' ? 'The river is one park along its designated stretch: check its POTA page and the managing agency for where you can set up.' : 'A trail is one POTA park along its whole length: check the trail\'s POTA page for where you can set up.'}</div>` +
       `<div class="acts" style="margin-top:8px"><a href="https://pota.app/#/park/${encodeURIComponent(t.ref)}" target="_blank" rel="noopener" style="font-weight:800">POTA PAGE ↗</a></div></div>`; };
     async function load() {
-      if (!map.hasLayer(g) || busy) return; busy = true;
+      if (!map.hasLayer(g) || busy) return;
+      if (opts.minZoom && !armed && map.getZoom() < opts.minZoom) return; busy = true;
       try {
         if (!IDX) IDX = [].concat(...await Promise.all(['data/trails/index.json', 'data/trails/index-state.json'].map(u => ((window.KPC && KPC.dataUrl) ? KPC.dataUrl(u) : fetch(u)).then(r => r.ok ? r.json() : []).catch(() => []))));   /* national + state / recreation trails */
         const C = opts.skipKY ? await kyP() : null;
@@ -57,6 +58,7 @@
       } finally { busy = false; }
     }
     g.on('add', load); map.on('moveend', load);
+    g.arm = () => { armed = true; load(); }; map.on('overlayadd', e => { if (e.layer === g) g.arm(); });
     return g;
   };
 })();

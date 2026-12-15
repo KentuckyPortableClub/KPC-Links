@@ -17,7 +17,8 @@ Outlines: the saved copy first (RESEARCH_CACHE, default cache/research/<host-lay
 engine's manners (kpc_inbox_manners.py, KPC owner 2026-11-14): robots.txt once per host per run (any 400-499, 429 too, = no restrictions;
 5xx / no answer = no reads from that host this run; 200 = obeyed, Crawl-delay over 30 s = host skipped this run), at least 2 s
 between requests to one host, at most 200 per host per hour and 1,500 per day (counts kept in <cache>/_fetch-counts.json across runs;
-past a cap the park stays on the retry list). Hosts on KPC_SAVED_ONLY_HOSTS are never read live (the sure rule); honest User-Agent.
+past a cap the park stays on the retry list). 9 Dec 2026 (owner): RFC 9309 is the only robots rule (no saved-copy-only or never-read
+host list; KPC_SAVED_ONLY_HOSTS is not read); honest User-Agent.
 Every live read is saved to the cache (saved outlines first next time).
 
 Out: data/research-inbox/results/<file stem>.json + .md (sure / needs person / rejected, with reasons) and the retry list
@@ -34,9 +35,8 @@ UA = 'KPC (kentuckyportableclub.github.io)'
 SURE_KM = 0.5
 PC_PROPOSAL = 'point-circles-proposed.json'   # KPC owner, 2026-11-14: in results/ (never read as a batch, uploaded with the run)
 COLS = ['pota_ref', 'park_name', 'layer_url', 'record_id', 'official_name', 'owner', 'confidence', 'notes', 'source', 'pin_lat', 'pin_lon']
-HOLD = {h.strip().lower() for h in (os.environ.get('KPC_SAVED_ONLY_HOSTS') or
-        'services.arcgis.com,services1.arcgis.com,apps.fs.usda.gov').split(',') if h.strip()}
-NEVER = ('services.arcgis.com/33tooklri9xpic7u', 'ncnhde.natureserve.org')   # standing rules: never any request
+HOLD = set()   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was KPC_SAVED_ONLY_HOSTS or services.arcgis.com, services1.arcgis.com, apps.fs.usda.gov)
+NEVER = ()     # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was services.arcgis.com/33tooklri9xpic7u, ncnhde.natureserve.org)
 GENERIC = set(('state park parks wildlife management area areas wma national forest forests refuge nwr recreation natural wild scenic river rivers '
                'the of and at on sp sra wilderness preserve nature conservation game lands land public fishing lake historic historical site monument '
                'memorial trail county city municipal federal us usfws fws blm nf sf wa campground seashore lakeshore pfa sgl sna shs '

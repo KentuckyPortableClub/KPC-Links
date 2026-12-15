@@ -41,7 +41,7 @@ check(any(s.get('region') == 'CA' and s.get('live') for s in live), 'a Canada so
 check(any(s.get('origin') == 'camp-layers' and s.get('place') == 'IA' for s in live), 'Iowa agency layer is live')
 check(any(s.get('origin') == 'camp-layers' and s.get('place') == 'MN' for s in live), 'Minnesota agency layer is live')
 check(any(s.get('origin') == 'camp-layers' and s.get('place') == 'WI' for s in live), 'Wisconsin agency layer is live')
-check(all('33TOOklri9xpic7U' not in ((s.get('rest') or '') + (s.get('download') or '')) for s in cat['sources']), 'Grant County NM server is absent')
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: the 'Grant County NM server is absent' check is removed (it is an ordinary host now)
 check(all(s.get('place') not in ('CO', 'TN') for s in live), 'Colorado and Tennessee are not queried live')
 check(cat['regions']['US']['enabled'] and cat['regions']['CA']['enabled'] and not cat['regions']['AU']['enabled'], 'US and Canada on, other countries off')
 
@@ -203,7 +203,7 @@ ag = json.loads((ROOT / 'data/maprep/agencies.json').read_text())
 NEED = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AB BC MB NB NL NT NS NU ON PE QC SK YT'.split()
 missing_place = [c for c in NEED if not (ag.get('places', {}).get(c) or {}).get('agencies')]
 check(not missing_place, 'every state and province has an agency row' + ((' missing ' + ', '.join(missing_place)) if missing_place else ''))
-check('33TOOklri9xpic7U' not in json.dumps(ag), 'agency directory does not list the banned server')
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: the 'agency directory does not list the banned server' check is removed (Grant County is an ordinary host now)
 gaps = ROOT / 'docs/maprep-agency-gaps.txt'
 check(gaps.exists() and gaps.stat().st_size > 40, 'gap list for the outside researcher exists')
 

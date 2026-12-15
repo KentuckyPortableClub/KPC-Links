@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Nov 9 amendment 2 (Brandon t943u research-input format, t942u retry loop, t939u saved copies): the research inbox reads the format,
 runs the sure test on just the file's parks with no network (a fake reader), sends unsettled parks to needs-another-look, and the
-converter maps Brandon's xlsx columns. The US/CA/world key readers never read the saved-copy-only hosts live."""
+converter maps Brandon's xlsx columns. The US/CA/world key readers never read the saved-copy-only hosts live.
+9 Dec 2026 (owner): RFC 9309 is the only robots rule: the saved-copy-only / never-read hosts are now ordinary hosts."""
 import csv, json, pathlib, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / '.github/scripts'))
@@ -32,9 +33,11 @@ r = RI.judge(dict(row, park_name='Fort Example State Historic Site'), (34.5, -84
 check(r['status'] == 'POINT-CONFIRMED' and r['record_id'] == '5', f'a matching point = POINT-CONFIRMED, not an outline (Brandon t949u): {r["status"]}')
 r = RI.judge(dict(row, park_name='Other Place'), (34.5, -84.9), {}, None, FakePt()); check(r['status'] == 'REJECTED', 'a point with another name is not confirmation')
 rd = RI.Reader(tempfile.mkdtemp(), offline=True)
-check(not rd.allowed('https://services1.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0')[0], 'saved-copy-only host never read live (t939u)')
-check(not rd.allowed('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/p/FeatureServer/0')[0], 'Grant County NM parcel server never read')
-check(not rd.allowed('https://ncnhde.natureserve.org/x')[0], 'ncnhde.natureserve.org never read')
+# 9 Dec 2026 (owner): RFC 9309 is the only robots rule: these are now ordinary (an offline run reads nothing live, for every host alike)
+for u_, nm_ in (('https://services1.arcgis.com/x/arcgis/rest/services/y/FeatureServer/0', 'services1.arcgis.com (was saved-copy only, t939u)'),
+                ('https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/p/FeatureServer/0', 'the Grant County NM parcel server'),
+                ('https://ncnhde.natureserve.org/x', 'ncnhde.natureserve.org')):
+    check(RI.Reader._never(u_) == '' and rd.allowed(u_) == (False, 'offline run'), f'{nm_} is now ordinary (no standing refusal; offline run = not read)')
 # the converter on a tiny workbook with Brandon's column names
 import openpyxl  # noqa: E402
 import kpc_research_from_xlsx as CX  # noqa: E402
@@ -52,7 +55,7 @@ fmt = (HERE / 'docs/research-input-format.md').read_text(encoding='utf-8')
 check(all(c in fmt for c in RI.COLS), 'every column is documented in docs/research-input-format.md')
 for f in ('kpc_us_key.py', 'kpc_ca_key.py', 'kpc_world_key.py'):
     s = (HERE / '.github/scripts' / f).read_text(encoding='utf-8')
-    check('SAVED_ONLY_HOSTS' in s and "services.arcgis.com,services1.arcgis.com,apps.fs.usda.gov" in s and 't939u' in s, f'{f}: saved-copy-only hosts (Brandon t939u)')
+    check('SAVED_ONLY_HOSTS' in s and 'return not _shared().live_ok(' in s, f'{f}: the host rule comes from kpc_master.live_ok (no copy here)')   # 9 Dec 2026 (owner): RFC 9309 is the only robots rule (was: the t939u host list text)
 fz = (HERE / '.github/scripts/kpc_key_freeze.py').read_text(encoding='utf-8')
 check("'kpc_research_inbox.py'" in fz and "'kpc_research_from_xlsx.py'" in fz, 'the inbox scripts are not rules files (recommend only)')
 wf = (HERE / '.github/workflows/kpc-research-inbox.yml').read_text(encoding='utf-8')

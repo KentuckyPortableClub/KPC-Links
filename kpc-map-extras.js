@@ -329,7 +329,8 @@ function attach(map, opt){
  function addStatic(parks){(parks || []).forEach(p => (p.ap || []).forEach(a => {
   const la = +a[0], lo = +a[1]; if (!isFinite(la) || !isFinite(lo)) return;
   const kind = /parking|lot\b/i.test(a[2] || '') ? 'parking' : 'access';
-  add({la, lo, kind, osm:false, name:a[2] && a[2] !== p.n ? a[2] : p.n + ' access', src:'KPC park file (official agency points)', extra:[['Park', p.n + ' · ' + p.c]], props:{}})}))}
+  const su = a[3] && /^https:\/\//.test(a[3].source_url || '') ? a[3].source_url : '';   /* 9 Dec 2026 (KPC owner): the page anyone can open that names the point */
+  add({la, lo, kind, osm:false, name:a[2] && a[2] !== p.n ? a[2] : p.n + ' access', src:'KPC park file (official agency points)', url:su, extra:[['Park', p.n + ' · ' + p.c]], props:{}})}))}
  function near(a, b){return Math.abs(a.la - b.la) < .0003 && Math.abs(a.lo - b.lo) < .0004}
  function add(pt){
   const g = KIND[pt.kind].g, key = g + pt.la.toFixed(4) + ',' + pt.lo.toFixed(4);
@@ -353,7 +354,7 @@ function attach(map, opt){
   ${pt.alsoOsm ? '<div class="kx-d">Also mapped in OpenStreetMap.</div>' : ''}
   ${pt.kind === 'access' ? '<div class="kx-note">Agency access point. It may be a parking area or an entrance.</div>' : ''}
   <div class="kx-note">${pt.osm ? 'Community-mapped. It may be private, closed or gone. Check posted signs on site.' : 'A mapped point is not a promise of legal public parking or access. Check posted signs and the managing agency.'}</div>
-  <div class="kx-acts"><a href="${dirUrl(pt.la, pt.lo)}" target="_blank" rel="noopener">DIRECTIONS ↗</a><a href="${svUrl(pt.la, pt.lo)}" target="_blank" rel="noopener">🚶 STREET VIEW ↗</a>${opt.addStop ? `<button type="button" class="pri" data-drop="${pt.la},${pt.lo}">📍 ADD AS A STOP</button>` : ''}</div></div>`;
+  <div class="kx-acts"><a href="${dirUrl(pt.la, pt.lo)}" target="_blank" rel="noopener">DIRECTIONS ↗</a>${pt.url ? `<a href="${esc(pt.url)}" target="_blank" rel="noopener">SOURCE PAGE ↗</a>` : ''}<a href="${svUrl(pt.la, pt.lo)}" target="_blank" rel="noopener">🚶 STREET VIEW ↗</a>${opt.addStop ? `<button type="button" class="pri" data-drop="${pt.la},${pt.lo}">📍 ADD AS A STOP</button>` : ''}</div></div>`;
  }
 
  /* ---------- live loading for the map view ---------- */

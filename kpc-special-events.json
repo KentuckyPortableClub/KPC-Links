@@ -1,75 +1,6 @@
 {
- "updated": "2026-12-09T13:22:35Z",
+ "updated": "2026-12-15T07:57:18Z",
  "stations": [
-  {
-   "title": "W2W Pearl Harbor Day Commemoration",
-   "start": "2026-12-04",
-   "end": "2026-12-14",
-   "times": "1300Z-2200Z",
-   "call": "K3NEM",
-   "calls": [
-    "K3NEM",
-    "W2W"
-   ],
-   "where": "Middle River, MD",
-   "st": "MD",
-   "by": "Amateur Radio Club of the National Electronics Museum",
-   "freqs": "7.041 7.241 14.041 14.241",
-   "qsl": "Certificate & QSL",
-   "url": "http://WW-2.us",
-   "note": ", Middle River, MD. Amateur Radio Club of the National Electronics Museum. 7.041 7.241 14.041 14.241. Certificate & QSL. ARCNEM, c/o Fred Heath AI3Z, 202 Baltimore-Annapolis Blvd., Severna Park, MD 21146-1368. Amateur Radio Club of the National Electronics Museum (ARCNEM) will operate W2W in commemoration of the anniversary of Pearl Harbor Day and the role of electronics in WWII. Primary operation"
-  },
-  {
-   "title": "WX3MAS",
-   "start": "2026-12-10",
-   "end": "2026-12-13",
-   "times": "1400Z-2200Z",
-   "call": "WX3MAS",
-   "calls": [
-    "WX3MAS"
-   ],
-   "where": "Nazareth, PA",
-   "st": "PA",
-   "by": "Christmas City ARC",
-   "freqs": "3850 7270 14265",
-   "qsl": "QSL",
-   "url": "http://DLARC.club",
-   "note": ", Nazareth, PA. Christmas City ARC. 3850 7270 14265 . QSL. WX3MAS c/o DLARC, 14 Gracedale Ave, Nazareth, PA 18064."
-  },
-  {
-   "title": "OSCAR-1: 65th Anniversary of First Amateur Radio Satellite Launch",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "times": "0000Z-2359Z",
-   "call": "W0O",
-   "calls": [
-    "W0O"
-   ],
-   "where": "Cottage Grove, MN",
-   "st": "MN",
-   "by": "South East Metro Amateur Radio Club",
-   "freqs": "7.244 14.035 14.074 14.244",
-   "qsl": "Certificate",
-   "url": "http://semarc.org",
-   "note": ", Cottage Grove, MN. South East Metro Amateur Radio Club. 7.244 14.035 14.074 14.244. Certificate. Bruce MacDonald, 4340 11th Av S, Minneapolis, MN 55407."
-  },
-  {
-   "title": "Pearl Harbor Remembrance Day (12-7-1941)",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "times": "1700Z-2359Z",
-   "call": "NI6IW",
-   "calls": [
-    "NI6IW"
-   ],
-   "where": "San Diego, CA",
-   "st": "CA",
-   "by": "USS Midway Museum Ship CV-41 COMEDTRA NI6IW",
-   "freqs": "7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters",
-   "qsl": "QSL",
-   "url": "",
-   "note": ", San Diego, CA. USS Midway Museum Ship CV-41 COMEDTRA NI6IW. 7.250 14.320 14.070 PSK31 DStar on PAPA System Repeaters. QSL. USS Midway Ship Museum CV-41 COMEDTRA NI6IW, 910 N Harbor Drive, San Diego, CA 92101. See www.qrz.com for details."
-  },
   {
    "title": "95th Anniversary of Tri-Town Radio Amateur Club",
    "start": "2026-12-15",
@@ -137,6 +68,23 @@
    "qsl": "QSL",
    "url": "http://WWW.PENNWIRELESS.ORG",
    "note": ", Levittown, PA. PENN WIRELESS ASSOCIATION. 7.200 14.250 18.135 146.79 -0.6 131.8PL. QSL. PENN WIRELESS ASSOCIATION, PO 925, Levittown, PA 19058. The industrial engine behind Levittown's growth. U.S. Steel's Fairless Works began steel production on December 11, 1952; the plant (named for executive Benjamin Franklin Fairless) drew thousands of workers who needed nearby housing — the direct economic"
+  },
+  {
+   "title": "Sp4 James T Davis Commemorative FOX hunting Event",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "times": "1600Z-2359Z",
+   "call": "WB0SFT",
+   "calls": [
+    "WB0SFT"
+   ],
+   "where": "Merriam, KS",
+   "st": "KS",
+   "by": "WB0SFT William Becknell ARC",
+   "freqs": "7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320",
+   "qsl": "Certificate",
+   "url": "http://wb0sft.org",
+   "note": ", Merriam, KS. WB0SFT William Becknell ARC . 7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320. Certificate. WB0SFT at QRZ.com, WB0SFT.org , Overland Park, KS 66206."
   },
   {
    "title": "Green Valley Amateur Radio Club Christmas Event",
@@ -209,12 +157,11 @@
   {
    "title": "Gray Whale Watch Festival",
    "start": "2027-01-09",
-   "end": "2027-01-09",
+   "end": "2027-01-10",
    "times": "1600Z-2300Z",
    "call": "K6W",
    "calls": [
-    "K6W",
-    "K2W"
+    "K6W"
    ],
    "where": "San Diego, CA",
    "st": "CA",
@@ -222,7 +169,7 @@
    "freqs": "146.52 28.074 14.074",
    "qsl": "QSL",
    "url": "https://www.qrz.com/db/K6W",
-   "note": ", San Diego, CA. Wildlife Signals Society. 146.52 28.074 14.074. QSL. K2W Whale Migration Festival SES, c/o Gregory Chapelle WA6YLR, 13309 Trailhead Place, San Diego, CA 92129."
+   "note": ", San Diego, CA. Wildlife Signals Society. 146.52 28.074 14.074. QSL. K6W Whale Migration Festival SES, c/o Gregory Chapelle WA6YLR, 13309 Trailhead Place, San Diego, CA 92129."
   },
   {
    "title": "MRAC 110th Anniversary",
@@ -357,6 +304,23 @@
    "qsl": "QSL",
    "url": "http://k4mzu.net",
    "note": ", McDonough, GA. World Antarctic Program. 14.270 21.270 28.470. QSL. Robert Hines, 1978 Snapping Shoals Rd, McDonough, GA 30252."
+  },
+  {
+   "title": "23rd Annual \"Freeze Your Keys\" winter operating event",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "times": "1400Z-2200Z",
+   "call": "W0EBB",
+   "calls": [
+    "W0EBB"
+   ],
+   "where": "Leavenworth, KS",
+   "st": "KS",
+   "by": "Kickapoo QRP ARC",
+   "freqs": "7.035 CW 7.240 SSB 14.058 CW 14.325 SSB",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", Leavenworth, KS. Kickapoo QRP ARC. 7.035 CW 7.240 SSB 14.058 CW 14.325 SSB. QSL. Gary Auchard, 34058 167th Street, Leavenworth, KS 66048. Other band also if open."
   }
  ],
  "yearly": [
@@ -416,6 +380,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (21)"
+  "ARRL": "ok (19)"
  }
 }
