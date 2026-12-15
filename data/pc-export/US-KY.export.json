@@ -7,10 +7,10 @@
   "parts": 1,
   "trails": [
    {
-    "acres": 3439,
+    "acres": 3442,
     "extra_acres": 2089,
-    "land_mi": 57.19,
-    "miles": 57.2,
+    "land_mi": 57.44,
+    "miles": 57.4,
     "name": "Pine Mountain State Trail",
     "pieces": 10,
     "ref": "US-10102",
@@ -37,7 +37,7 @@
     "river_mi": 0.0
    },
    {
-    "acres": 104230,
+    "acres": 103046,
     "extra_acres": 0,
     "land_mi": 306.7,
     "miles": 246.5,
@@ -47,35 +47,35 @@
     "river_mi": 197.25
    },
    {
-    "acres": 164132,
+    "acres": 160010,
     "extra_acres": 0,
     "land_mi": 0.0,
     "miles": 642.6,
     "name": "Lewis and Clark National Historic Trail",
-    "pieces": 187,
+    "pieces": 169,
     "ref": "US-4572",
     "river_mi": 827.7
    }
   ]
  },
- "build": "2026-12-11-125325",
+ "build": "2026-12-15-060512",
  "counts": {
   "outlined": 195,
   "pin_only": 0
  },
  "decimals": 5,
  "files": {
-  "data/bands/US-KY.bands.geojson.gz": "5efd32bc36710ebfd502db147dc059e96645d5a89ad9f319b9df04e94f4e1a76",
-  "data/outlines/US-KY.geojson.gz": "6d947ad5da53fbaf0b4462c149aa483db820ebf7c8fd549681ad75ded664eab7",
-  "data/outlines/US-KY.p2.geojson.gz": "207d381f6346aa0f3cfb36c272d17aa3113a3eb5dcd1160f0b40c4a86107a468",
-  "data/outlines/US-KY.p3.geojson.gz": "a3d69ba0cf6b88e9f8e386f0537971e49732f8adec8eea0684a5447f96fb8aeb",
-  "data/strips/US-KY.strips.geojson.gz": "cbc5c6e315ed9ea47d2b3cf888d09e2b07f187d777c48e9cee71666c1cbe2458",
-  "data/us-key/US-KY.json": "1e2c5024f49d8928c843ca19764c5d79902435e796018b214816bf9b6ba9e22a"
+  "data/bands/US-KY.bands.geojson.gz": "bca3ceaa1fb35e873b2e17f6dae637e01629261bd16c22bc53b2cc869c2c7701",
+  "data/outlines/US-KY.geojson.gz": "eafaacd365ca5c7b2cd67251765dcd6ff99ee3c245d79b9b18cd4f3b56a64a3a",
+  "data/outlines/US-KY.p2.geojson.gz": "3090e7fd87d330374bd3caaade63628a4746c595f085d1cb827a873fadbfb024",
+  "data/outlines/US-KY.p3.geojson.gz": "6a531aed7e8733b30f0a968ee9106d22314ae8e87d41e5180d28ba7932c9e82d",
+  "data/strips/US-KY.strips.geojson.gz": "677cb3dcabf86a0b85487ecc77422359d9d82ded4534cd16cd244e31d9bdf6a1",
+  "data/us-key/US-KY.json": "628854d6aae32a1b9f0e7c0a749feb8b0c7115fcca29029c53a5e696c8b35855"
  },
  "format": 1,
- "key_fingerprint": "98263b614ad5d198176b4b4a76a1167f6b2636daa7a43a2f01e9fcb4cd11ccaf",
- "key_made": "2026-12-10T06:48:00-06:00",
- "made": "2026-12-11T12:57:55-06:00",
+ "key_fingerprint": "7a33783346a3997005140feb3373665a6b22c3ac80999d6bac76b057c6b33d6d",
+ "key_made": "2026-12-15T06:04:25-06:00",
+ "made": "2026-12-15T06:15:49-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,
