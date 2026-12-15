@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-14T02:11:54Z",
+ "updated": "2026-12-15T07:57:18Z",
  "stations": [
-  {
-   "title": "W2W Pearl Harbor Day Commemoration",
-   "start": "2026-12-04",
-   "end": "2026-12-14",
-   "times": "1300Z-2200Z",
-   "call": "K3NEM",
-   "calls": [
-    "K3NEM",
-    "W2W"
-   ],
-   "where": "Middle River, MD",
-   "st": "MD",
-   "by": "Amateur Radio Club of the National Electronics Museum",
-   "freqs": "7.041 7.241 14.041 14.241",
-   "qsl": "Certificate & QSL",
-   "url": "http://WW-2.us",
-   "note": ", Middle River, MD. Amateur Radio Club of the National Electronics Museum. 7.041 7.241 14.041 14.241. Certificate & QSL. ARCNEM, c/o Fred Heath AI3Z, 202 Baltimore-Annapolis Blvd., Severna Park, MD 21146-1368. Amateur Radio Club of the National Electronics Museum (ARCNEM) will operate W2W in commemoration of the anniversary of Pearl Harbor Day and the role of electronics in WWII. Primary operation"
-  },
   {
    "title": "95th Anniversary of Tri-Town Radio Amateur Club",
    "start": "2026-12-15",
@@ -398,6 +380,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (20)"
+  "ARRL": "ok (19)"
  }
 }

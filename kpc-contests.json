@@ -1,90 +1,6 @@
 {
- "updated": "2026-12-14T12:02:41Z",
+ "updated": "2026-12-15T07:57:45Z",
  "week": [
-  {
-   "name": "PODXS 070 Club Triple Play Low Band Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003geyri",
-   "when": "0000Z, Dec 12 to 2359Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-12T00:00Z",
-     "2026-12-14T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003herf4",
-   "when": "1300Z-1400Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-14T13:00Z",
-     "2026-12-14T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "OK1WC Memorial (MWC)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hhjp7",
-   "when": "1630Z-1729Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-14T16:30Z",
-     "2026-12-14T17:29Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hfma8",
-   "when": "1900Z-2000Z, Dec 14",
-   "segs": [
-    [
-     "2026-12-14T19:00Z",
-     "2026-12-14T20:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Worldwide Sideband Activity Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003him9s",
-   "when": "0100Z-0159Z, Dec 15",
-   "segs": [
-    [
-     "2026-12-15T01:00Z",
-     "2026-12-15T01:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hgov4",
-   "when": "0300Z-0400Z, Dec 15",
-   "segs": [
-    [
-     "2026-12-15T03:00Z",
-     "2026-12-15T04:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Tuesday's Telegraphy Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqjus",
@@ -504,27 +420,65 @@
     "QRP"
    ],
    "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hd9dl",
+   "when": "0000Z-0100Z, Dec 21",
+   "segs": [
+    [
+     "2026-12-21T00:00Z",
+     "2026-12-21T01:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hez4w",
+   "when": "1300Z-1400Z, Dec 21",
+   "segs": [
+    [
+     "2026-12-21T13:00Z",
+     "2026-12-21T14:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "OK1WC Memorial (MWC)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hhrez",
+   "when": "1630Z-1729Z, Dec 21",
+   "segs": [
+    [
+     "2026-12-21T16:30Z",
+     "2026-12-21T17:29Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hfu00",
+   "when": "1900Z-2000Z, Dec 21",
+   "segs": [
+    [
+     "2026-12-21T19:00Z",
+     "2026-12-21T20:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "PODXS 070 Club Triple Play Low Band Sprint",
-   "url": "https://www.podxs070.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-12T00:00Z",
-     "2026-12-15T00:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-7",
-   "exch": "RST, SPC"
-  },
   {
    "name": "NAQCC CW Sprint",
    "url": "https://naqcc.info",
@@ -1545,7 +1499,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (33)",
-  "CORRAL": "ok (18)"
+  "WA7BNM": "ok (31)",
+  "CORRAL": "ok (17)"
  }
 }
