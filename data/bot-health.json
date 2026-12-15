@@ -4,20 +4,23 @@
   "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
   "KPC-Data/kpc-pages-sync.yml",
-  "KPC-Data/kpc-watchdog.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-band-alerts.yml",
   "kpc-boards.yml",
   "kpc-bot-queue.yml",
+  "kpc-campground-notes.yml",
+  "kpc-community.yml",
   "kpc-discord-relay.yml",
   "kpc-discord-watch.yml",
-  "kpc-fb-comments.yml",
   "kpc-hunters.json",
   "kpc-hunters.yml",
   "kpc-ky-usace.yml",
+  "kpc-park-alerts.yml",
+  "kpc-park-notes.yml",
   "kpc-pota-discord.yml",
-  "kpc-watchdog.yml",
+  "kpc-reports.yml",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
   "links:https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
@@ -54,7 +57,6 @@
   "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
   "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16",
   "out:missing:D:data/truth",
-  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-NV:US-13465,US-13477,US-13479",
@@ -63,7 +65,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-14T12:01+00:00",
+ "checked": "2026-12-15T07:05+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -476,7 +478,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2911
+   "b": 2909
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -521,7 +523,7 @@
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5429163
+   "b": 5429369
   },
   "L:kpc-events-auto.json": {
    "b": 19744
@@ -569,7 +571,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 165557
+   "b": 160595
   },
   "D:data/intake": {
    "b": 39695215,
