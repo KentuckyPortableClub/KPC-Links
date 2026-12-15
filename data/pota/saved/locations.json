@@ -670,7 +670,7 @@
 },
 {
 "locationDesc":"BG-KK",
-"parks":3
+"parks":4
 },
 {
 "locationDesc":"BG-KY",
@@ -678,7 +678,7 @@
 },
 {
 "locationDesc":"BG-KZ",
-"parks":4
+"parks":7
 },
 {
 "locationDesc":"BG-LV",
@@ -714,7 +714,7 @@
 },
 {
 "locationDesc":"BG-SF",
-"parks":20
+"parks":21
 },
 {
 "locationDesc":"BG-SH",
@@ -2838,7 +2838,7 @@
 },
 {
 "locationDesc":"FR-ARA",
-"parks":2298
+"parks":2302
 },
 {
 "locationDesc":"FR-BFC",
@@ -2874,7 +2874,7 @@
 },
 {
 "locationDesc":"FR-NAQ",
-"parks":987
+"parks":1001
 },
 {
 "locationDesc":"FR-NOR",
@@ -11073,6 +11073,6 @@
 "parks":8
 }
 ],
-"saved":1797249695,
+"saved":1797331597,
 "source":"all_parks_ext.csv"
 }
