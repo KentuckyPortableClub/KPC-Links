@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 14:46",
+ "updated": "2026-12-15 10:01",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -742,6 +742,19 @@
    "runs": 2,
    "missing": 0,
    "announced": true,
+   "refs": []
+  },
+  "nps-B66D4A03-FE13-480C-A91C-F37F97E742C2": {
+   "who": "CUGA",
+   "title": "Pinnacle Road Temporarily Closed Due to Winter Weather",
+   "text": "Due to winter weather, Pinnacle Rd. will temporarily close at 5:00 p.m. EST on December 15, 2026. The road will reopen once conditions improve and it is safe for travel.",
+   "link": "https://www.nps.gov/",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-12-15",
+   "runs": 1,
+   "missing": 0,
+   "announced": false,
    "refs": []
   }
  },
