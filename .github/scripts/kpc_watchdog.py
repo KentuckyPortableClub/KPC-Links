@@ -125,6 +125,15 @@ def main():
         rc, _ = (0, '') if os.environ.get('DRY') else gh(*args)
         done[key] = NOW.isoformat(timespec='minutes') + (' started' if rc == 0 else ' could not start')
         started.append(f"{name} (missed {t.strftime('%b %d %H:%M')} UTC{'' if rc == 0 else ', start FAILED'})")
+    # Dec 16 2026 (Brandon YES): the POTA spotter now chains (each run starts the next). If no spotter run is running or
+    # waiting (a cancelled or failed run breaks the chain), start one, so it is never left idle until the next missed cron.
+    spot = 'kpc-pota-discord.yml'
+    if any(os.path.basename(pth) == spot for pth in active):
+        rc, out = gh(f'repos/{REPO}/actions/workflows/{spot}/runs?per_page=10', '--jq',
+                     '[.workflow_runs[] | select(.status != "completed")] | length')
+        if rc == 0 and out.strip() == '0':
+            rc, _ = (0, '') if os.environ.get('DRY') else gh(f'repos/{REPO}/actions/workflows/{spot}/dispatches', '-X', 'POST', '-f', 'ref=main')
+            started.append(f"{spot} (chain stopped: no run going or waiting{'' if rc == 0 else ', start FAILED'})")
     cut = (NOW - dt.timedelta(days=7)).isoformat()
     before = json.dumps({k: v for k, v in st.items() if k != 'last'}, sort_keys=True)
     st['restarted'] = {k: v for k, v in done.items() if v >= cut}

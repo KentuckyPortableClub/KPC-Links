@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # Dec 16: lets the run start the next spotter run (chain)
 concurrency:
   group: kpc-pota-spots
   cancel-in-progress: false
@@ -88,3 +89,21 @@ jobs:
               print(f'::error title=Fail where safe::{len(errs)} error(s) were caught inside steps, so this job is red (it starts nothing after it). The repo variable KPC_HIDDEN_RED=off turns this off.')
               sys.exit(1)
           PY
+      - name: Start the next spotter run (Dec 16 chain; Brandon YES)
+        # Dec 16 2026 (Brandon YES): GitHub skips most of the hourly scheduled runs, and the watchdog only restarts a missed one
+        # every ~2 h, so the spotter sat idle for 1-3 h at a time and missed member activations (N4BDW, Dec 15). Each run now
+        # starts the next one when it ends, unless another spotter run is already waiting. Checks and posts are unchanged.
+        # If this run was cancelled, it does not chain (a cancelled run is how the chain is stopped); the watchdog restarts it.
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/kpc-pota-discord.yml/runs?per_page=30" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\" and .status != \"in_progress\")] | length" || echo "?")
+          if [ "$waiting" != "0" ] && [ "$waiting" != "?" ]; then
+            echo "::notice title=Spotter chain::another spotter run is already waiting ($waiting); not starting one"
+          elif gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/kpc-pota-discord.yml/dispatches" -f ref=main; then
+            echo "::notice title=Spotter chain::next spotter run started"
+          else
+            echo "::warning title=Spotter chain::could not start the next spotter run; the watchdog starts it again"
+          fi
