@@ -37,7 +37,7 @@
     "river_mi": 0.0
    },
    {
-    "acres": 103046,
+    "acres": 102466,
     "extra_acres": 0,
     "land_mi": 306.7,
     "miles": 246.5,
@@ -47,35 +47,35 @@
     "river_mi": 197.25
    },
    {
-    "acres": 160010,
+    "acres": 155733,
     "extra_acres": 0,
-    "land_mi": 0.0,
+    "land_mi": 0.03,
     "miles": 642.6,
     "name": "Lewis and Clark National Historic Trail",
     "pieces": 169,
     "ref": "US-4572",
-    "river_mi": 827.7
+    "river_mi": 827.68
    }
   ]
  },
- "build": "2026-12-15-060512",
+ "build": "2026-12-15-100029",
  "counts": {
   "outlined": 195,
   "pin_only": 0
  },
  "decimals": 5,
  "files": {
-  "data/bands/US-KY.bands.geojson.gz": "bca3ceaa1fb35e873b2e17f6dae637e01629261bd16c22bc53b2cc869c2c7701",
-  "data/outlines/US-KY.geojson.gz": "eafaacd365ca5c7b2cd67251765dcd6ff99ee3c245d79b9b18cd4f3b56a64a3a",
-  "data/outlines/US-KY.p2.geojson.gz": "3090e7fd87d330374bd3caaade63628a4746c595f085d1cb827a873fadbfb024",
-  "data/outlines/US-KY.p3.geojson.gz": "6a531aed7e8733b30f0a968ee9106d22314ae8e87d41e5180d28ba7932c9e82d",
-  "data/strips/US-KY.strips.geojson.gz": "677cb3dcabf86a0b85487ecc77422359d9d82ded4534cd16cd244e31d9bdf6a1",
-  "data/us-key/US-KY.json": "628854d6aae32a1b9f0e7c0a749feb8b0c7115fcca29029c53a5e696c8b35855"
+  "data/bands/US-KY.bands.geojson.gz": "b380a2736f0a7b1ec5cd13b2cdc33680d4336c864fb820d96c71182a3f58d074",
+  "data/outlines/US-KY.geojson.gz": "169d56976fe4ada89e809e22649517a505ed3f6527e7143348d03b5ee390f54f",
+  "data/outlines/US-KY.p2.geojson.gz": "40a5dd0a5e101a3b571059d1774855b918ab1c89e91342ed45e89e45e45a5361",
+  "data/outlines/US-KY.p3.geojson.gz": "21ae0c9c61b372c873d7f763ef2cde5b4780ae309ac5119c7ecf2d48b4fc45ce",
+  "data/strips/US-KY.strips.geojson.gz": "0eb442ca9313b95a0626cce3dc05796138c3863abdb001e98e927d8455c318d5",
+  "data/us-key/US-KY.json": "92a40c4fd537dbdd30d5ff2ec1818b90b66832a218ff0eb971183c703d1e259b"
  },
  "format": 1,
  "key_fingerprint": "7a33783346a3997005140feb3373665a6b22c3ac80999d6bac76b057c6b33d6d",
  "key_made": "2026-12-15T06:04:25-06:00",
- "made": "2026-12-15T06:15:49-06:00",
+ "made": "2026-12-15T18:52:01-06:00",
  "max_off_m": 3.0,
  "outline_file": "US-KY.outlines.json.gz",
  "simplify_m": 2.2,
