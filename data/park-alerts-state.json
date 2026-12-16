@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 12:31",
+ "updated": "2026-12-16 09:17",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -755,6 +755,19 @@
    "runs": 2,
    "missing": 0,
    "announced": true,
+   "refs": []
+  },
+  "nps-C3CEE5D8-B1E8-4757-B207-D5A6263D00A2": {
+   "who": "CUGA",
+   "title": "Thomas Walker Parking Area Temporarily Closed",
+   "text": "Due to winter weather, Thomas Walker Parking Area is temporarily closed. It will reopen once conditions improve.",
+   "link": "https://www.nps.gov/",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-12-16",
+   "runs": 1,
+   "missing": 0,
+   "announced": false,
    "refs": []
   }
  },
