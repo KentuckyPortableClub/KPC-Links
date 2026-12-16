@@ -1,21 +1,15 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-pages-sync.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
   "kpc-band-alerts.yml",
-  "kpc-boards.yml",
   "kpc-bot-queue.yml",
-  "kpc-discord-relay.yml",
-  "kpc-discord-watch.yml",
-  "kpc-hunters.json",
-  "kpc-hunters.yml",
+  "kpc-fb-comments.yml",
   "kpc-ky-usace.yml",
-  "kpc-pota-discord.yml",
+  "kpc-park-alerts.yml",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
   "links:https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
@@ -52,6 +46,7 @@
   "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
   "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-NV:US-13465,US-13477,US-13479",
@@ -60,7 +55,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-16T12:46+00:00",
+ "checked": "2026-12-16T19:39+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -512,13 +507,13 @@
    "b": 643240
   },
   "L:data/campstate": {
-   "b": 912339
+   "b": 899407
   },
   "L:data/nwr": {
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5429369
+   "b": 5429622
   },
   "L:kpc-events-auto.json": {
    "b": 19744
@@ -536,7 +531,7 @@
    "b": 684
   },
   "D:data/leaders": {
-   "b": 557401
+   "b": 557400
   },
   "D:data/sota-land": {
    "b": 1697496
@@ -566,7 +561,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 161444
+   "b": 161521
   },
   "D:data/intake": {
    "b": 39695215,
