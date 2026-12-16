@@ -1,8 +1,30 @@
 {
- "updated": "2026-12-14T14:31:28+00:00",
+ "updated": "2026-12-16T15:17:51+00:00",
  "start": "2026-10-21T22:00:00+00:00",
  "days": 7,
  "items": [
+  {
+   "ref": "US-13693",
+   "prog": "pota",
+   "name": "St. Francis Sunken Lands Water Trail State Trail",
+   "st": [
+    "AR"
+   ],
+   "la": 35.6027,
+   "lo": -90.462,
+   "found": "2026-12-16"
+  },
+  {
+   "ref": "US-13692",
+   "prog": "pota",
+   "name": "Leer and Griffen Creek State Fish and Wildlife Area",
+   "st": [
+    "WI"
+   ],
+   "la": 44.5688,
+   "lo": -89.178,
+   "found": "2026-12-16"
+  },
   {
    "ref": "US-13691",
    "prog": "pota",
