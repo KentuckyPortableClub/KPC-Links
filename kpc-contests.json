@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-16T04:53:02Z",
+ "updated": "2026-12-16T20:02:32Z",
  "week": [
-  {
-   "name": "A1Club AWT",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkrgr",
-   "when": "1145Z-1300Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T11:45Z",
-     "2026-12-16T13:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h8ywy",
-   "when": "1300Z-1400Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T13:00Z",
-     "2026-12-16T14:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "VHF-UHF FT8 Activity Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h2z02",
@@ -47,34 +17,6 @@
    "kinds": [
     "VHF"
    ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 40",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hlu1j",
-   "when": "1700Z-1759Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T17:00Z",
-     "2026-12-16T17:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 80",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hmwmg",
-   "when": "1800Z-1859Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T18:00Z",
-     "2026-12-16T18:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
    "src": "WA7BNM"
   },
   {
@@ -1461,7 +1403,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (30)",
+  "WA7BNM": "ok (26)",
   "CORRAL": "ok (16)"
  }
 }

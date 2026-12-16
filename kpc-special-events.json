@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:52:47Z",
+ "updated": "2026-12-16T20:02:18Z",
  "stations": [
   {
    "title": "95th Anniversary of Tri-Town Radio Amateur Club",
@@ -204,6 +204,23 @@
    "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
   },
   {
+   "title": "R/O Jack Binns CQD SOS",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "times": "1400Z-2200Z",
+   "call": "K3S",
+   "calls": [
+    "K3S"
+   ],
+   "where": "Baltimore, MD",
+   "st": "MD",
+   "by": "NS Savannah ARC",
+   "freqs": "7",
+   "qsl": "QSL",
+   "url": "http://qrz.com/db/k3s",
+   "note": ", Baltimore, MD. NS Savannah ARC. 7. QSL. Ulis Fleming, 980 PATUXENT ROAD, Odenton, MD 21113."
+  },
+  {
    "title": "Discovery of Gold in California 179th Anniversary Special Event Station",
    "start": "2027-01-23",
    "end": "2027-01-25",
@@ -219,6 +236,23 @@
    "qsl": "QSL",
    "url": "http://edcarc.net",
    "note": ", Placerville, CA. CERA. 7.248 14.248 21.248. QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667."
+  },
+  {
+   "title": "R/O Jack Binns CQD SOS",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "times": "1400Z-2200Z",
+   "call": "K3S",
+   "calls": [
+    "K3S"
+   ],
+   "where": "Baltimore, MD",
+   "st": "MD",
+   "by": "NS Savannah ARC",
+   "freqs": "7",
+   "qsl": "QSL",
+   "url": "http://qrz.com/db/k3s",
+   "note": ", Baltimore, MD. NS Savannah ARC. 7. QSL. Ulis Fleming, 980 PATUXENT ROAD, Odenton, MD 21113. Too late to appear in the January QST"
   },
   {
    "title": "2027 AM Rally Operating Event",
@@ -287,6 +321,23 @@
    "qsl": "QSL",
    "url": "http://k3cal.club",
    "note": ", Prince Frederick, MD. Calvert Amateur Radio Assoc.. 14.250 14.275 14.300 14.325. QSL. Calvert Amateur Radio Assoc., P.O. Box 306, Huntingtown, MD 20639."
+  },
+  {
+   "title": "War Shipping Administration",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "times": "1400Z-2200Z",
+   "call": "K3S",
+   "calls": [
+    "K3S"
+   ],
+   "where": "Baltimore",
+   "st": "",
+   "by": "NS Savannah ARC",
+   "freqs": "7",
+   "qsl": "QSL",
+   "url": "http://qrz.com/db/k3s",
+   "note": ", Baltimore. NS Savannah ARC. 7. QSL. Ulis Fleming, 980 PATUXENT ROAD, Odenton, MD 21113."
   },
   {
    "title": "Antarctic Activity Week",
@@ -397,6 +448,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (20)"
+  "ARRL": "ok (23)"
  }
 }
