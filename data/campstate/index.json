@@ -122,8 +122,8 @@
    "updated": "2026-12-16"
   },
   "TN": {
-   "n": 268,
-   "source": "services5.arcgis.com \u00b7 Park Assets (214); services5.arcgis.com \u00b7 TDEC_GIS_TSP.TSP_Cabins (380); services5.arcgis.com \u00b7 TSP_Campground_Point (121) (+3 more)",
+   "n": 200,
+   "source": "services5.arcgis.com \u00b7 TDEC_GIS_TSP.TSP_Cabins (380); services5.arcgis.com \u00b7 TSP_Campground_Point (121); services5.arcgis.com \u00b7 Recreation Assets (92) (+2 more)",
    "updated": "2026-12-16"
   },
   "TX": {
