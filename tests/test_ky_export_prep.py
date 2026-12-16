@@ -9,7 +9,7 @@ if r.returncode:
     sys.stderr.write(r.stderr)
     sys.exit(r.returncode)
 man = json.loads((ROOT / 'data/pc-export/US-KY.export.json').read_text())
-ok = man.get('build') == '2026-12-15-060512' and (man.get('counts') or {}).get('outlined') == 195
+ok = man.get('build') == '2026-12-15-100029' and (man.get('counts') or {}).get('outlined') == 195
 for path, want in (man.get('files') or {}).items():
     got = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
     ok = ok and got == want
@@ -23,7 +23,7 @@ ok = ok and len(key.get('parks') or {}) == 195 and refs == set(key['parks'])
 print(('PASS ' if len(key.get('parks') or {}) == 195 and refs == set(key['parks']) else 'FAIL ') + '195 parks, each with an outline')
 ex = json.loads((ROOT / 'kpc-fers-v2-ky.json').read_text())
 ky = ex.get('spots') or []
-ok = ok and ex.get('source_sha256') == '6221de461d39e6052a98834dbef53998b3b1f0828d5865279268b7db20b3ca0e'
+ok = ok and ex.get('source_sha256') == '122c944f24fc3ac74c05c4879260e3f1b705bbf52b31b302ebfbe0ef1bdd46bc'
 # the extract is every spot whose home names US-KY, or whose patch is in or touches Kentucky, whatever state its parks are keyed in
 scope_ok = bool(ky)
 try:
@@ -33,7 +33,7 @@ try:
     scope_ok = scope_ok and not [s for s in ky if 'US-KY' not in str(s.get('home') or '').split() and not kx.touches_ky(s, line)]
 except ImportError:
     pass   # shapely not installed: the patch check is skipped
-ok = ok and ex.get('source_made') == '2026-12-15T06:14:40' and scope_ok
+ok = ok and ex.get('source_made') == '2026-12-15T18:45:25' and scope_ok
 print(('PASS ' if ok else 'FAIL ') + f"Kentucky 2-fer extract: {len(ky)} spots, source {str(ex.get('source_sha256'))[:12]}")
 js = (ROOT / 'kpc-overlap-finder.js').read_text()
 ok = ok and "j('kpc-fers-v2-ky.json')" in js and 'notice_full' not in js
