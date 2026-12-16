@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:57:18Z",
+ "updated": "2026-12-16T04:52:47Z",
  "stations": [
   {
    "title": "95th Anniversary of Tri-Town Radio Amateur Club",
@@ -321,6 +321,23 @@
    "qsl": "QSL",
    "url": "",
    "note": ", Leavenworth, KS. Kickapoo QRP ARC. 7.035 CW 7.240 SSB 14.058 CW 14.325 SSB. QSL. Gary Auchard, 34058 167th Street, Leavenworth, KS 66048. Other band also if open."
+  },
+  {
+   "title": "Alexander Graham Bell 180th Birthday",
+   "start": "2027-03-01",
+   "end": "2027-03-31",
+   "times": "0500Z-2359Z",
+   "call": "VC3B",
+   "calls": [
+    "VC3B"
+   ],
+   "where": "Burlington, ON",
+   "st": "ON",
+   "by": "Burlington Amateur Radio Club",
+   "freqs": "7040 14040 21040",
+   "qsl": "QSL",
+   "url": "",
+   "note": ", Burlington, ON. Burlington Amateur Radio Club. 7040 14040 21040. QSL. Evgeny Boguslavsky, PO Box 76038, RPO Abbey Market, Oakville, ON L6M 3H5, CANADA."
   }
  ],
  "yearly": [
@@ -380,6 +397,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (19)"
+  "ARRL": "ok (20)"
  }
 }

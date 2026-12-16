@@ -1,68 +1,6 @@
 {
- "updated": "2026-12-15T07:57:45Z",
+ "updated": "2026-12-16T04:53:02Z",
  "week": [
-  {
-   "name": "Tuesday's Telegraphy Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqjus",
-   "when": "1930Z-2030Z, Dec 15",
-   "segs": [
-    [
-     "2026-12-15T19:30Z",
-     "2026-12-15T20:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NAQCC CW Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h11ba",
-   "when": "0130Z-0330Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T01:30Z",
-     "2026-12-16T03:30Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003gygue",
-   "when": "0200Z-0330Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T02:00Z",
-     "2026-12-16T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Phone Weekly Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hjosh",
-   "when": "0230Z-0300Z, Dec 16",
-   "segs": [
-    [
-     "2026-12-16T02:30Z",
-     "2026-12-16T03:00Z"
-    ]
-   ],
-   "modes": [
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "A1Club AWT",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkrgr",
@@ -476,27 +414,51 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "Worldwide Sideband Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hitzk",
+   "when": "0100Z-0159Z, Dec 22",
+   "segs": [
+    [
+     "2026-12-22T01:00Z",
+     "2026-12-22T01:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hgwkw",
+   "when": "0300Z-0400Z, Dec 22",
+   "segs": [
+    [
+     "2026-12-22T03:00Z",
+     "2026-12-22T04:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Tuesday's Telegraphy Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqrkk",
+   "when": "1930Z-2030Z, Dec 22",
+   "segs": [
+    [
+     "2026-12-22T19:30Z",
+     "2026-12-22T20:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "NAQCC CW Sprint",
-   "url": "https://naqcc.info",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-16T01:30Z",
-     "2026-12-16T03:31Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-14",
-   "exch": "RST, SPC, mbr or pwr"
-  },
   {
    "name": "VHF-UHF FT8 Activity Contest-NA",
    "url": "https://ft8activity-na.net",
@@ -1499,7 +1461,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (31)",
-  "CORRAL": "ok (17)"
+  "WA7BNM": "ok (30)",
+  "CORRAL": "ok (16)"
  }
 }
