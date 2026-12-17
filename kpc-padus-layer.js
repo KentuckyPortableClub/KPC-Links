@@ -144,7 +144,7 @@ window.kpcPlaceLabels=window.kpcPlaceLabels||function(z){var o={maxZoom:19};if(z
    Use: const pad = KPCPad(map); pad.layer is a Leaflet layer, pad.legend a control. Groups remembered in localStorage kpcPadG. */
 (function () {
   'use strict';
-  const SRV = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/export';
+  const SRV = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/export';
   const EXT = 20037508.342789244, MINZ = 8;
   /* [legend color, group]  groups: fed, state, usace, other */
   const CAT = [
