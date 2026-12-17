@@ -4123,79 +4123,113 @@
   "KY": [
    {
     "pre": "kylbstate",
-    "url": "ky-state-parks.geojson",
-    "field": "NAME",
-    "label": "Kentucky State Parks",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_State_Parks_Features_WGS84WM/MapServer/8/query",
+    "field": "PUBLIC_NAM",
+    "label": "Kentucky State Parks (live state GIS)",
     "ok": true,
-    "why": "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)",
-    "local": "ky",
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
     "k": "bstate",
     "count": 49,
     "facts": {
-     "designation": "TYPE",
-     "website": "URL"
+     "designation": "PARK_TYPE",
+     "acres": "ABSOLUTE_ACREAGE",
+     "website": "HYPERLINK"
     }
    },
    {
     "pre": "kylbwma",
-    "url": "ky-hunting-areas.geojson",
-    "field": "NAME",
-    "label": "Kentucky Fish & Wildlife WMAs and public hunting areas",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_Public_Hunting_Areas_WGS84WM/MapServer/1/query",
+    "field": "AREANAME",
+    "label": "Kentucky Fish & Wildlife WMAs and public hunting areas (live state GIS)",
     "ok": true,
-    "why": "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)",
-    "local": "ky",
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
     "k": "bwma",
-    "count": 133,
+    "count": 134,
     "facts": {
      "manager": "MANAGER",
-     "designation": "TYPE",
-     "website": "URL"
+     "acres": "ACRES_CAL"
     },
     "owners": "data/ky-wma-owners.json"
    },
    {
     "pre": "kylbsnp",
-    "url": "ky-nature-preserves.geojson",
-    "field": "NAME",
-    "label": "Kentucky Office of Nature Preserves (state nature preserves)",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_KNP_State_Nature_Preserves_WGS84WM/MapServer/0/query",
+    "field": "MANAME",
+    "label": "Kentucky Office of Nature Preserves (state nature preserves, live state GIS)",
     "ok": true,
-    "why": "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)",
-    "local": "ky",
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
     "k": "bsnp",
     "count": 31,
     "facts": {
-     "designation": "TYPE",
-     "website": "URL"
+     "owner": "MA_OWNER",
+     "manager": "MNG_INST",
+     "designation": "UNIT_TYPE",
+     "acres": "ACRES",
+     "website": "Webpage"
     }
    },
    {
     "pre": "kylbsna",
-    "url": "ky-natural-areas.geojson",
-    "field": "NAME",
-    "label": "Kentucky Office of Nature Preserves (state natural areas)",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_KNP_Natural_Areas_WGS84WM/MapServer/0/query",
+    "field": "MANAME",
+    "label": "Kentucky Office of Nature Preserves (state natural areas, live state GIS)",
     "ok": true,
-    "why": "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)",
-    "local": "ky",
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
     "k": "bsna",
     "count": 7,
     "facts": {
-     "designation": "TYPE",
-     "website": "URL"
+     "owner": "MA_OWNER",
+     "manager": "MNG_INST",
+     "designation": "UNIT_TYPE",
+     "acres": "ACRES",
+     "website": "Webpage"
     }
    },
    {
     "pre": "kylbwild",
-    "url": "ky-wild-rivers.geojson",
-    "field": "NAME",
-    "label": "Kentucky Office of Nature Preserves (wild river corridors)",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_KNP_Wild_River_Corridors_WGS84WM/MapServer/0/query",
+    "field": "MANAME",
+    "label": "Kentucky Office of Nature Preserves (wild river corridors, live state GIS)",
     "ok": true,
-    "why": "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)",
-    "local": "ky",
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
     "k": "bwild",
     "count": 9,
     "facts": {
-     "designation": "TYPE",
-     "website": "URL"
+     "owner": "MA_OWNER",
+     "manager": "MNG_INST",
+     "designation": "UNIT_TYPE",
+     "acres": "ACRES",
+     "website": "Webpage"
+    }
+   },
+   {
+    "pre": "kylbsf",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_StateForests_WGS84WM/MapServer/1/query",
+    "field": "NAME",
+    "label": "Kentucky Division of Forestry (state forests, live state GIS)",
+    "ok": true,
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
+    "k": "bsf",
+    "count": 56,
+    "facts": {
+     "acres": "ACRES"
+    }
+   },
+   {
+    "pre": "kylbhlcf",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_KNP_Heritage_Land_Conservation_Fund_WGS84WM/MapServer/0/query",
+    "field": "MANAME",
+    "label": "Kentucky Heritage Land Conservation Fund tracts (live state GIS)",
+    "ok": true,
+    "why": "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked",
+    "k": "bhlcf",
+    "count": 298,
+    "facts": {
+     "owner": "MA_OWNER",
+     "manager": "MNG_INST",
+     "designation": "UNIT_TYPE",
+     "acres": "ACRES",
+     "website": "Webpage"
     }
    },
    {
@@ -4280,6 +4314,6 @@
    }
   ]
  },
- "ky_note": "Dec 17 2026: Kentucky's POTA parks are checked against KPC's released Kentucky key (data/us-key/US-KY.json, all 195 parks; outlines data/outlines/US-KY*.geojson.gz; trail parks as data/bands/US-KY.bands.geojson.gz), read by kpc-maprep-check.js. Its official agency layers are the club's own map files (kpc-bounds.js KY list) plus the live kygisserver.ky.gov layers in data/maprep/catalog.json (KYL in kpc-maprep.js). Left out on purpose: ky-padus-parks.geojson (a PAD-US copy, already searched), ky-kpc-drawn.geojson (OpenStreetMap, not official), ky-dbnf.geojson (a forest boundary line, not land), ky-overlaps.geojson (Brandon Dec 17: the mapping rep tool does not use overlaps).",
+ "ky_note": "Dec 17 2026: Kentucky's POTA parks are checked against KPC's released Kentucky key (data/us-key/US-KY.json, all 195 parks; outlines data/outlines/US-KY*.geojson.gz; trail parks as data/bands/US-KY.bands.geojson.gz), read by kpc-maprep-check.js. Brandon Dec 17 2026 (t733u): FIND NEW queries Kentucky's live state GIS layers on kygisserver.ky.gov (state parks, KDFWR WMAs and public hunting areas, state nature preserves, state natural areas, wild river corridors, state forests, Heritage Land Conservation Fund), the same live layers Brent's KY GIS workbench FIND NEW uses, instead of the club's October copies of those layers. The federal layers (Daniel Boone NF owned land, NPS, wilderness, FWS) stay the club's own map files. Left out on purpose: ky-padus-parks.geojson (a PAD-US copy, already searched), ky-kpc-drawn.geojson (OpenStreetMap, not official), ky-dbnf.geojson (a forest boundary line, not land), ky-overlaps.geojson (Brandon Dec 17: the mapping rep tool does not use overlaps).",
  "hand_layers_note": "Nov 8: GA / TX / PA / MB official layers Brandon downloaded by hand are searched as local site files (same pattern as Kentucky). Live ArcGIS rows that this tool does not use stay out of the search."
 }

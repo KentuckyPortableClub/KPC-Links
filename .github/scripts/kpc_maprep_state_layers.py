@@ -131,18 +131,30 @@ def main():
              'why': 'the club keeps a hand-downloaded copy (Brandon Nov 8); kept as a site file (hand download); no live fetch',
              'local': 'hand', 'k': k, 'count': len(fs), 'facts': facts}
         out.setdefault(st, []); out[st] = [r] + [x for x in out.get(st, []) if not (x.get('local') == 'hand' and x.get('k') == k)]
-    # follow-up to #94: Kentucky's official layers are the club's own map files (kpc-bounds.js KY list), not live servers
-    KY = [('bstate', 'Kentucky State Parks', 'ky-state-parks.geojson'), ('bwma', 'Kentucky Fish & Wildlife WMAs and public hunting areas', 'ky-hunting-areas.geojson'),
-          ('bsnp', 'Kentucky Office of Nature Preserves (state nature preserves)', 'ky-nature-preserves.geojson'), ('bsna', 'Kentucky Office of Nature Preserves (state natural areas)', 'ky-natural-areas.geojson'),
-          ('bwild', 'Kentucky Office of Nature Preserves (wild river corridors)', 'ky-wild-rivers.geojson'), ('bdbnfo', 'U.S. Forest Service (Daniel Boone NF owned land)', 'ky-dbnf-owned.geojson'),
-          ('bnps', 'National Park Service (Kentucky units)', 'ky-nps.geojson'), ('bwilder', 'U.S. Forest Service (wilderness areas)', 'ky-wilderness.geojson'), ('bfws', 'U.S. Fish & Wildlife Service (refuges and hatcheries)', 'ky-fws.geojson')]
+    # follow-up to #94: Kentucky's official layers. Dec 17 2026 (Brandon t733u): FIND NEW queries Kentucky's live state GIS
+    # layers on kygisserver.ky.gov (same live layers as Brent's KY GIS workbench FIND NEW); the federal layers stay the club's own map files
+    KYB = 'https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/'
+    KYWHY = "Kentucky's own live state GIS layer (Brandon Dec 17 2026: FIND NEW queries the live Kentucky agency layers, like Brent's KY GIS workbench), CORS checked"
+    KNP = {'owner': 'MA_OWNER', 'manager': 'MNG_INST', 'designation': 'UNIT_TYPE', 'acres': 'ACRES', 'website': 'Webpage'}
+    KYLIVE = [('kylbstate', 'bstate', 'Ky_State_Parks_Features_WGS84WM/MapServer/8', 'PUBLIC_NAM', 'Kentucky State Parks (live state GIS)', 49, {'designation': 'PARK_TYPE', 'acres': 'ABSOLUTE_ACREAGE', 'website': 'HYPERLINK'}),
+              ('kylbwma', 'bwma', 'Ky_Public_Hunting_Areas_WGS84WM/MapServer/1', 'AREANAME', 'Kentucky Fish & Wildlife WMAs and public hunting areas (live state GIS)', 134, {'manager': 'MANAGER', 'acres': 'ACRES_CAL'}),
+              ('kylbsnp', 'bsnp', 'Ky_KNP_State_Nature_Preserves_WGS84WM/MapServer/0', 'MANAME', 'Kentucky Office of Nature Preserves (state nature preserves, live state GIS)', 31, KNP),
+              ('kylbsna', 'bsna', 'Ky_KNP_Natural_Areas_WGS84WM/MapServer/0', 'MANAME', 'Kentucky Office of Nature Preserves (state natural areas, live state GIS)', 7, KNP),
+              ('kylbwild', 'bwild', 'Ky_KNP_Wild_River_Corridors_WGS84WM/MapServer/0', 'MANAME', 'Kentucky Office of Nature Preserves (wild river corridors, live state GIS)', 9, KNP),
+              ('kylbsf', 'bsf', 'Ky_StateForests_WGS84WM/MapServer/1', 'NAME', 'Kentucky Division of Forestry (state forests, live state GIS)', 56, {'acres': 'ACRES'}),
+              ('kylbhlcf', 'bhlcf', 'Ky_KNP_Heritage_Land_Conservation_Fund_WGS84WM/MapServer/0', 'MANAME', 'Kentucky Heritage Land Conservation Fund tracts (live state GIS)', 298, KNP)]
     kyr = []
+    for pre, k, svc, fld, lab, cnt, facts in KYLIVE:
+        r = {'pre': pre, 'url': KYB + svc + '/query', 'field': fld, 'label': lab, 'ok': True, 'why': KYWHY, 'k': k, 'count': cnt, 'facts': facts}
+        if k == 'bwma': r['owners'] = 'data/ky-wma-owners.json'
+        kyr.append(r)
+    KY = [('bdbnfo', 'U.S. Forest Service (Daniel Boone NF owned land)', 'ky-dbnf-owned.geojson'),
+          ('bnps', 'National Park Service (Kentucky units)', 'ky-nps.geojson'), ('bwilder', 'U.S. Forest Service (wilderness areas)', 'ky-wilderness.geojson'), ('bfws', 'U.S. Fish & Wildlife Service (refuges and hatcheries)', 'ky-fws.geojson')]
     for k, lab, f in KY:
         if not os.path.exists(f): continue
         fs = json.load(open(f, encoding='utf-8')).get('features') or []; props = set(x for ft in fs for x in (ft.get('properties') or {}))
         facts = {key: next(c for c in cands if c in props) for key, cands in (('owner', ['owner', 'OWNER']), ('manager', ['MANAGER']), ('designation', ['TYPE']), ('acres', ['ACRES']), ('website', ['URL'])) if any(c in props for c in cands)}
         r = {'pre': 'kyl' + k, 'url': f, 'field': 'NAME', 'label': lab, 'ok': True, 'why': "the club's own Kentucky map file (same layer Check all uses; read from this site, no outside server)", 'local': 'ky', 'k': k, 'count': len(fs), 'facts': facts}
-        if k == 'bwma': r['owners'] = 'data/ky-wma-owners.json'
         kyr.append(r)
     if kyr: out['KY'] = kyr
     doc = {'about': __doc__.split('\n')[0] + ' Built by .github/scripts/kpc_maprep_state_layers.py (by hand).', 'built': time.strftime('%Y-%m-%d'), 'areas': out}

@@ -221,7 +221,7 @@
      saved copy and are never queried live. */
   const FACT_KEYS = ['owner', 'manager', 'agency', 'designation', 'acres', 'website'];
   let SLP = null;
-  function stateLayers(code) { SLP = SLP || within(jget('data/maprep-state-layers.json?v=' + new Date().toISOString().slice(0, 10)), 15000, null).then(j => (j && j.areas) || {});
+  function stateLayers(code) { SLP = SLP || within(jget('data/maprep-state-layers.json?v=' + new Date().toISOString().slice(0, 10) + 'kylive'), 15000, null).then(j => (j && j.areas) || {});
     return SLP.then(A => (A[code] || [])); }
   const capName = v => { v = String(v || '').replace(/\s+/g, ' ').trim(); return /[a-z]/.test(v) ? v : v.toLowerCase().replace(/(^|[\s\-\/(.])([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
   function geomAcres(g) { let a = 0; ringsOf(g).forEach(p => p.forEach((r, k) => { let s2 = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s2 += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]);
