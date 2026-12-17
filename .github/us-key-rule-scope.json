@@ -1086,6 +1086,14 @@
     "parks": []
    },
    "approved": "APPROVED, decided_by KPC owner, 26 Nov 5:18 PM: 'yeah no more putting stuff off so it does not get dropped'; 4:18 PM: 'we want accuracy more matches more confirmed matches'; 25 Nov 12:09 PM: 'no need to ask about a ducking number changes I do not have to approve you all to fix this.'"
+  },
+  {
+   "id": "2026-12-17-padus-4-1-address",
+   "when": "2026-12-17",
+   "from": "c64b8ace0411",
+   "why": "USGS retired PAD_US/MapServer; the US key reads PAD_US_4_1/MapServer (layer 0, same field names). Only the service address changed; no match rule changed. PAD-US 4.1 numbers its records differently from the retired service, so PAD-US record numbers saved before this change name other land in 4.1.",
+   "scope": "none",
+   "approved": "APPROVED, decided_by KPC owner, 17 Dec 2026 ('Fix everything'; Brandon YES Dec 17)"
   }
  ]
 }
