@@ -243,12 +243,20 @@
     if (L.live === false || L.read === 'saved copy') return true;
     try { return SAVED_ONLY_HOSTS.test(new URL(L.url).hostname); } catch (e) { return false; }
   }
+  const OWN = {};
   async function slQuery(L, params, ms) {
     if (isSavedCopy(L) || BANNED.test(L.url) || !/^https:\/\//.test(L.url)) throw new Error('not an allowed source');
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 25000);
-    try { const r = await fetch(L.url + '?' + new URLSearchParams(Object.assign({ f: 'geojson', outSR: 4326, outFields: '*', returnGeometry: true, maxAllowableOffset: 0.0008, geometryPrecision: 5 }, params)), { signal: c.signal });
+    try { const r = await fetch(L.url + '?' + new URLSearchParams(Object.assign({ f: 'geojson', outSR: 4326, outFields: '*', returnGeometry: true, maxAllowableOffset: +L.offset > 0 ? +L.offset : 0.0008, geometryPrecision: 5 }, params)), { signal: c.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j.error) throw new Error(j.error.message || 'query error');
-      return (j.features || []).filter(f => f && f.geometry && /Polygon/.test(f.geometry.type)).map(f => slRec(L, f)).filter(x => x.name && x.name !== L.label); }
+      let fs = (j.features || []).filter(f => f && f.geometry && /Polygon/.test(f.geometry.type)), LL = L;
+      /* Dec 17 2026: a live layer can carry the club's owner notes file (Kentucky WMAs: data/ky-wma-owners.json), same as the site-file layers did */
+      if (L.owners) {
+        let own = {}; try { OWN[L.owners] = OWN[L.owners] || (await fetch(L.owners)).json().then(o => (o && o.wmas) || {}); own = await OWN[L.owners]; } catch (e) { delete OWN[L.owners]; }
+        LL = Object.assign({}, L, { facts: Object.assign({ owner: '_owner' }, L.facts || {}) });
+        fs = fs.map(f => { const a = Object.assign({}, f.properties || {}), w = own[a[L.field]]; if (w && w.says) a._owner = String(w.says).replace(/^owned by\s*/i, '').replace(/\.$/, ''); return Object.assign({}, f, { properties: a }); });
+      }
+      return fs.map(f => slRec(LL, f)).filter(x => x.name && x.name !== L.label); }
     finally { clearTimeout(t); }
   }
   /* follow-up to #94: Kentucky's official layers are the club's own map files (the same ones Check all uses), read from this site */

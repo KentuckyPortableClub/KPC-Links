@@ -4134,7 +4134,8 @@
      "designation": "PARK_TYPE",
      "acres": "ABSOLUTE_ACREAGE",
      "website": "HYPERLINK"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbwma",
@@ -4149,7 +4150,8 @@
      "manager": "MANAGER",
      "acres": "ACRES_CAL"
     },
-    "owners": "data/ky-wma-owners.json"
+    "owners": "data/ky-wma-owners.json",
+    "offset": 5e-05
    },
    {
     "pre": "kylbsnp",
@@ -4166,7 +4168,8 @@
      "designation": "UNIT_TYPE",
      "acres": "ACRES",
      "website": "Webpage"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbsna",
@@ -4183,7 +4186,8 @@
      "designation": "UNIT_TYPE",
      "acres": "ACRES",
      "website": "Webpage"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbwild",
@@ -4200,7 +4204,8 @@
      "designation": "UNIT_TYPE",
      "acres": "ACRES",
      "website": "Webpage"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbsf",
@@ -4213,7 +4218,8 @@
     "count": 56,
     "facts": {
      "acres": "ACRES"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbhlcf",
@@ -4230,7 +4236,8 @@
      "designation": "UNIT_TYPE",
      "acres": "ACRES",
      "website": "Webpage"
-    }
+    },
+    "offset": 5e-05
    },
    {
     "pre": "kylbdbnfo",

@@ -145,7 +145,7 @@ def main():
               ('kylbhlcf', 'bhlcf', 'Ky_KNP_Heritage_Land_Conservation_Fund_WGS84WM/MapServer/0', 'MANAME', 'Kentucky Heritage Land Conservation Fund tracts (live state GIS)', 298, KNP)]
     kyr = []
     for pre, k, svc, fld, lab, cnt, facts in KYLIVE:
-        r = {'pre': pre, 'url': KYB + svc + '/query', 'field': fld, 'label': lab, 'ok': True, 'why': KYWHY, 'k': k, 'count': cnt, 'facts': facts}
+        r = {'pre': pre, 'url': KYB + svc + '/query', 'field': fld, 'label': lab, 'ok': True, 'why': KYWHY, 'k': k, 'count': cnt, 'facts': facts, 'offset': 0.00005}   # finer outlines: the 0.0008 default moved edges ~100 ft and lost POTA pins inside
         if k == 'bwma': r['owners'] = 'data/ky-wma-owners.json'
         kyr.append(r)
     KY = [('bdbnfo', 'U.S. Forest Service (Daniel Boone NF owned land)', 'ky-dbnf-owned.geojson'),
