@@ -16,7 +16,7 @@ import json, math, os, re, sys, time, urllib.parse, urllib.request
 import kpc_http_cache as HC
 
 UA = {'User-Agent': 'KPC (kentuckyportableclub.github.io)'}
-PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query'
+PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 FSBO = 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0'
 BLMSMA = 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer'
 # Oct 28 (HQ 4:43 PM, Brandon: Mammoth Cave x Green River 'there is no private land there'): the Park Service's OWN land tracts

@@ -335,6 +335,12 @@
     }
     return '';
   }
+  /* Dec 17 2026 (Brandon t732u): every pin in Kentucky is checked against KPC's released Kentucky key, also when no agency layer or only
+     PAD-US is at the pin (a just-added park such as a new WMA, or a river trail band, is often in no agency layer yet). */
+  function keyNote(ctx, kp) {
+    kp.forEach(k => { const p = k.properties || {}; if (p.ref && !(ctx.pota || []).some(x => x.ref === p.ref)) ctx.pota = (ctx.pota || []).concat([{ ref: p.ref, name: p.name || p.ref }]); });
+    if (kp.length) ctx.overlapHtml = `<div class="mr-ov"><p><b>Already a POTA park here.</b> KPC's Kentucky key puts this pin inside: ${kp.map(k => esc(((k.properties || {}).ref || '') + ' ' + ((k.properties || {}).name || '') + (k._band ? ' (trail band)' : ''))).join('; ')}. Land inside an existing park is only new if it is a different agency's own area.</p></div>`;
+  }
   function keyParksAt(la, lo) {   /* the POTA parks of KPC's Kentucky key whose outline (or trail band) holds this spot */
     const b = B(), out = [];
     for (const f of (pack && pack.keyParks) || []) {
@@ -974,18 +980,20 @@ ${ctx.overlapHtml || L.note ? `<div class="mr-sec"><h3>POTA parks already here a
       const s = scan(la, lo);
       const row = (s.inside.filter(r => (r.f._L || {}).k !== 'bdbnf')[0]) || s.inside[0] || s.near[0];
       if (!row && !pad.length) {
-        renderContext({ title: 'No published public land at this pin', la, lo, county: countyOf(la, lo), f: null, pota: [], padExact: null, padNear: [], pin: true, state: st, query: la.toFixed(4) + ', ' + lo.toFixed(4), edgeNote: 'This pin is not inside a published ' + st.name + ' layer.' });
+        const kp = st.code === 'KY' ? keyParksAt(la, lo) : [], k0 = (kp[0] || {}).properties || {};
+        const ctx = { title: kp.length ? ((k0.name || k0.ref) + ' (KPC Kentucky key)') : 'No published public land at this pin', la, lo, county: countyOf(la, lo), f: null, pota: [], padExact: null, padNear: [], pin: true, state: st, query: la.toFixed(4) + ', ' + lo.toFixed(4), edgeNote: 'This pin is not inside a published ' + st.name + ' agency layer' + (kp.length ? ', but it is inside a POTA park of KPC\'s Kentucky key.' : '.'), keyParks: kp };
+        keyNote(ctx, kp); renderContext(ctx);
       } else if (row) {
         const ctx = await contextFromFeature(row.f, { la, lo, state: st, pad: pad.map(a => Object.assign({ _score: 100 }, a)) });
         ctx.edgeNote = row.inn ? 'Your pin is inside this boundary. The nearest edge is about ' + feetOrMi(row.edgeKm) + ' away.' : 'Your pin is about ' + feetOrMi(row.edgeKm) + ' outside this boundary.';
         ctx.pin = true;
         ctx.state = st;
-        const kp = ctx.keyParks || [];   /* Dec 17 2026: KPC's released Kentucky key (all POTA parks, trail parks as their band) */
-        kp.forEach(k => { const p = k.properties || {}; if (p.ref && !(ctx.pota || []).some(x => x.ref === p.ref)) ctx.pota = (ctx.pota || []).concat([{ ref: p.ref, name: p.name || p.ref }]); });
-        if (kp.length) ctx.overlapHtml = `<div class="mr-ov"><p><b>Already a POTA park here.</b> KPC's Kentucky key puts this pin inside: ${kp.map(k => esc(((k.properties || {}).ref || '') + ' ' + ((k.properties || {}).name || '') + (k._band ? ' (trail band)' : ''))).join('; ')}. Land inside an existing park is only new if it is a different agency's own area.</p></div>`;
+        keyNote(ctx, ctx.keyParks || []);
         renderContext(ctx);
       } else {
-        renderContext({ title: pad[0].Unit_Nm, la, lo, county: countyOf(la, lo), f: null, pota: [], padExact: pad[0], padNear: pad.slice(1, 5), pin: true, state: st, query: pad[0].Unit_Nm, edgeNote: 'PAD-US has a record at this pin in ' + st.name + '. It is not in the saved ' + st.name + ' layers.' });
+        const kp = st.code === 'KY' ? keyParksAt(la, lo) : [];
+        const ctx = { title: pad[0].Unit_Nm, la, lo, county: countyOf(la, lo), f: null, pota: [], padExact: pad[0], padNear: pad.slice(1, 5), pin: true, state: st, query: pad[0].Unit_Nm, edgeNote: 'PAD-US has a record at this pin in ' + st.name + '. It is not in the saved ' + st.name + ' layers.', keyParks: kp };
+        keyNote(ctx, kp); renderContext(ctx);
       }
       const q = $('mrCheckQ'); if (q && document.activeElement !== q) q.value = la.toFixed(5) + ', ' + lo.toFixed(5);
       return { hit: !!(row || pad.length), region: 'US', state: st.code, inKy: true };

@@ -114,7 +114,7 @@
       designation: (a.Loc_Ds && String(a.Loc_Ds).length > 4 ? a.Loc_Ds : pair(X.des, a.Des_Tp) || a.Loc_Ds || a.Des_Tp || ''), acc, cat: a.Category || '', acres: +a.GIS_Acres || 0,
       protection: [a.GAP_Sts ? 'GAP ' + a.GAP_Sts + (pair(X.gap, a.GAP_Sts) ? ' (' + pair(X.gap, a.GAP_Sts) + ')' : '') : '', a.IUCN_Cat && !/^(other|unassigned|n\/?a)/i.test(a.IUCN_Cat) ? 'IUCN ' + a.IUCN_Cat : ''].filter(Boolean).join(', '),
       access: { open: 'open', restricted: 'restricted', closed: 'closed', unknown: 'not stated' }[acc], geom: f.geometry,
-      source: 'USGS PAD-US 4.0', link: PADUS_LAYER + '/query?where=OBJECTID%3D' + a.OBJECTID + '&outFields=*&f=html' };
+      source: 'USGS PAD-US 4.1', link: PADUS_LAYER + '/query?where=OBJECTID%3D' + a.OBJECTID + '&outFields=*&f=html' };
   }
   function caRec(f) {
     const a = f.properties || {}, X = (W.KPCMapExtras && W.KPCMapExtras.CP) || {};
@@ -174,7 +174,7 @@
     if (!box || !p.geoms.length) return [];
     const pad = NEAR_PIN_KM / 80;
     return ctx.pins.filter(q => q.la >= box[1] - pad && q.la <= box[3] + pad && q.lo >= box[0] - pad * 1.3 && q.lo <= box[2] + pad * 1.3)
-      .filter(q => { const k = ctx.key[q.ref]; return k && k.g && k.g !== 'pin' && (k.m || []).length; }).map(q => q.ref);
+      .filter(q => { const k = ctx.key[q.ref]; return k && k.g && k.g !== 'pin' && ((k.m || []).length || k.saved); }).map(q => q.ref);
   }
   /* Load every key outline the whole search needs up front, in a few batched requests (not one live lookup per park per place).
      A key outline made only of PAD-US records already loaded for this search is used straight from memory. */
@@ -326,7 +326,7 @@
     /* the same name anywhere in about 400 km (a long trail or a big forest has its pin far from this piece) */
     if (pt && ctx.byName) (ctx.byName[nameKey(p.name)] || []).forEach(q => { if (!c.named.some(x => x.ref === q.ref)) { const km = kmBetween(pt[0], pt[1], q.la, q.lo); if (km <= 400 || /\btrail\b/i.test(p.name)) c.named.push({ ref: q.ref, km }); } });
     if (!c.same.length && p.geoms.length) {   /* park outlines from our key for the POTA parks close by (not pins alone) */
-      const cand = close.filter(q => { const k = ctx.key[q.ref]; return k && k.g && k.g !== 'pin' && (k.m || []).length; })
+      const cand = close.filter(q => { const k = ctx.key[q.ref]; return k && k.g && k.g !== 'pin' && ((k.m || []).length || k.saved); })
         .map(q => ({ q, km: Math.min(...p.geoms.map(g => nearestKm(g, q.la, q.lo))) })).filter(x => x.km <= NEAR_PIN_KM).sort((a, b) => a.km - b.km).slice(0, 10);
       for (const x of cand) {
         const gs = await within(outline(x.q.ref, code), 12000, []); if (!gs.length) continue;
@@ -354,7 +354,7 @@
     const S = await SL; places = await mergeSources(places, S.out.flatMap(o => o.recs)); const ST2 = srcStats(places);
     await prefetchOutlines(places, code, ctx);
     let n = 0; for (const p of places) { await within(checkPlace(p, code, ctx), 15000, null); if (!p.verdict) { p.checks = p.checks || { same: [], cover: [], pinIn: [], named: [], nearest: null }; p.verdict = verdict(p.checks); } n++; if (n % 3 === 0) await tick(); if (say && n % 15 === 0) say('Checked ' + n + ' of ' + places.length + '\u2026'); }
-    return { places, kind: CP_LOC[code] ? 'ca' : 'pad', source: CP_LOC[code] ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.0',
+    return { places, kind: CP_LOC[code] ? 'ca' : 'pad', source: CP_LOC[code] ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.1',
       note: (CP_LOC[code] ? 'The largest protected areas in CPCAD for this province. CPCAD does not say if the public can go in, so access stays unknown until you check.' : 'The largest places of public land open to the public (PAD-US fee land, 20 acres or more).') + ' Also searched: ' + (S.out.length ? S.out.map(o => o.L.label + (o.err ? ' (did not answer, try again later)' : ' (' + (ST2.by[o.L.label] || 0) + ')')).join(', ') : 'no state or province layer is wired for this place') + '. Same land in both: ' + ST2.both + '; only in a state layer: ' + ST2.stateOnly + '.',
       stats: ST2, layers: S.out.map(o => ({ label: o.L.label, recs: o.recs.length, err: o.err })), skipped: S.skipped.map(L => ({ label: L.label })) };
   }
@@ -435,7 +435,7 @@
     return { by, padOnly, stateOnly, both };
   }
   function sourceLines(src, padErr, S, places) {
-    const padSrc = places.find(p => p.kind !== 'state'), st = srcStats(places), padLabel = padSrc ? padSrc.source : (src === 'CPCAD' ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.0');
+    const padSrc = places.find(p => p.kind !== 'state'), st = srcStats(places), padLabel = padSrc ? padSrc.source : (src === 'CPCAD' ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.1');
     stLine(padLabel + ': ' + (padErr ? 'did not answer (' + padErr + ')' : (st.by[padLabel] || 0) + ' places'), !padErr);
     S.out.forEach(o => stLine(o.L.label + ': ' + (o.err ? 'did not answer (' + o.err + ')' : (st.by[o.L.label] || 0) + ' places' + (o.recs.length >= 1000 ? ' (first 1,000 read)' : '') + (o.L.private ? ' (private lookup)' : '')), !o.err));
     /* skipped layers stay silent on the page */
@@ -532,7 +532,28 @@
   async function context(code) {
     const [key, P] = await Promise.all([within(keyFile(code), 30000, null), within(pins(), 30000, [])]);
     const parks = (key && key.parks) || {}, rev = {};
-    Object.entries(parks).forEach(([ref, k]) => { if (k && k.g !== 'pin') (k.m || []).forEach(x => { const id = String(x[0]); (rev[id] = rev[id] || []).indexOf(ref) < 0 && rev[id].push(ref); }); });
+    /* Dec 17 2026 (Brandon t732u: 'mapping rep tools is for finding new parks does it work for that like it did'): a state whose key
+       is released on this site as saved outlines (Kentucky: data/outlines/US-KY*.geojson.gz + the 2-fer trail bands) is checked against
+       those outlines, the same files the map and the pin check draw. Its key file is not on KPC-Data, so without this FIND NEW had no
+       outline over-it check at all for Kentucky (only pins and names). Every US state's key has saved outlines here, so they are used first
+       and never a live PAD-US read by record id: USGS retired the PAD_US service and PAD-US 4.1 numbers its records differently, so an old
+       key record number now names other land (for the same reason a plain PAD-US number is not matched as 'the same official record'). */
+    const KO = W.kpcKeyOutlines;
+    if (!CP_LOC[code] && KO && KO.load) {
+      const pack = await within(KO.load(code), 30000, null);
+      const isPoly = g => !!g && (g.type === 'Polygon' || g.type === 'MultiPolygon');
+      if (pack && (pack.all || pack.by)) {
+        const refs = new Set(Object.keys(pack.all || {}).concat(Object.keys(pack.by || {}), Object.keys(pack.bands || {})));
+        refs.forEach(ref => {
+          const fs = ((pack.all && pack.all[ref]) || (pack.by && pack.by[ref] ? [pack.by[ref]] : [])).concat((pack.bands && pack.bands[ref]) || []);
+          const gs = fs.map(f => f && f.geometry).filter(isPoly);
+          if (!gs.length) return;
+          parks[ref] = Object.assign({ g: 'official', m: [] }, parks[ref] || {}, { saved: true });
+          outlineP[ref] = Promise.resolve(gs);
+        });
+      }
+    }
+    Object.entries(parks).forEach(([ref, k]) => { if (k && k.g !== 'pin') (k.m || []).forEach(x => { const id = String(x[0]); if (!CP_LOC[code] && /^\d+$/.test(id)) return; (rev[id] = rev[id] || []).indexOf(ref) < 0 && rev[id].push(ref); }); });
     const byName = {}; P.forEach(q => { const k = nameKey(q.name); if (k) (byName[k] = byName[k] || []).push(q); });
     return { key: parks, rev, pins: P, byName, placeName: D ? placeName() : '' };
   }

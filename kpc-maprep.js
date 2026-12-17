@@ -478,7 +478,7 @@ ${LG.length ? `<div class="mr-sec mr-found"><h3>FOUND IT BY LOCATION IN THE OFFI
      NPS units have a standard maps page. Only links that are on the agency's own site. */
   /* GIS map link (a government GIS layer can stand in when the agency posts no map): the official GIS layer this boundary came from,
      opened in the free ArcGIS map viewer and zoomed to the park. Kentucky places also get the state's own GIS layer. */
-  const PADL = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer';   /* service level: the layer-level URL draws nothing in Map Viewer (tested Oct 15) */
+  const PADL = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer';   /* service level: the layer-level URL draws nothing in Map Viewer (tested Oct 15) */
   const KYGIS = { wma: 'Ky_Public_Hunting_Areas_WGS84WM/MapServer/1', park: 'Ky_State_Parks_Features_WGS84WM/MapServer/8', snp: 'Ky_KNP_State_Nature_Preserves_WGS84WM/MapServer/0', sna: 'Ky_KNP_Natural_Areas_WGS84WM/MapServer/0' };
   /* keep the 'Tool result:' line of the copyable summary in step when the page recounts the rules */
   function syncVerdict() { const V = document.querySelector('.mr-v'), t = $('mrNote'); if (!V || !t) return; const b = V.querySelector('b'), sp = V.querySelector('span'); if (b && sp) t.value = t.value.replace(/^Tool result: .*$/m, 'Tool result: ' + b.textContent + ' (' + sp.textContent + ')'); }

@@ -24,7 +24,7 @@ KYL = {'bwma': ('ky-hunting-areas.geojson', KYGIS + 'Ky_Public_Hunting_Areas_WGS
        'bsna': ('ky-natural-areas.geojson', KYGIS + 'Ky_KNP_Natural_Areas_WGS84WM/MapServer/0', 'MANAME'),
        'bwild': ('ky-wild-rivers.geojson', KYGIS + 'Ky_KNP_Wild_River_Corridors_WGS84WM/MapServer/0', 'MANAME'),
        'bdbnf': ('ky-dbnf.geojson', 'EDW_ForestSystemBoundaries', None), 'bnps': ('ky-nps.geojson', 'NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2', None),
-       'bfws': ('ky-fws.geojson', 'FWSInterest', None), 'bwilder': ('ky-wilderness.geojson', 'EDW_Wilderness', None), 'bpad': ('ky-padus-parks.geojson', 'PAD-US/PAD_US/MapServer', None),
+       'bfws': ('ky-fws.geojson', 'FWSInterest', None), 'bwilder': ('ky-wilderness.geojson', 'EDW_Wilderness', None), 'bpad': ('ky-padus-parks.geojson', 'PAD-US/PAD_US_4_1/MapServer', None),
        'busace': ('ky-usace.geojson', 'usace_recreation_areas', None)}
 
 

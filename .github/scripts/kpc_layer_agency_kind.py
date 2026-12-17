@@ -17,7 +17,7 @@ LAYERS = 'data/us-key/layers.json'
 STATE_GIS = 'data/state-gis.json'   # D11 'what' labels: a 'compilation' layer is marked so (22 Nov 2026)
 OUT = '.github/layer-agency-kind.json'
 NATIONAL = {   # the key's national layers (kpc_us_key.py Q and FWS); not in layers.json
-    'PAD-US': ['https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query', 'Unit_Nm',
+    'PAD-US': ['https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query', 'Unit_Nm',
                'PAD-US, the national protected areas database (many owners and kinds)'],
     'fws': ['https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWSInterest_Simplified_Authoritative/FeatureServer/0/query',
             'ORGNAME', 'US Fish and Wildlife Service interest lands (refuges, WPAs)'],
