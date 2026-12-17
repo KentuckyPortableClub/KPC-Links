@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 11:02",
+ "updated": "2026-12-17 15:03",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -228,7 +228,7 @@
    "routine": false,
    "first": "2026-12-04",
    "runs": 2,
-   "missing": 0,
+   "missing": 1,
    "announced": true,
    "refs": []
   },
@@ -765,9 +765,9 @@
    "routine": false,
    "cat": "park closure",
    "first": "2026-12-17",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": [
     "US-7708"
    ]
@@ -778,6 +778,18 @@
    "text": "The Supervisor's Office (Winchester, KY), Redbird Ranger District Office (Big Creek, KY) and Stearns Ranger District Office (Whitley City, KY) are closed for inclement weather, Thursday, December 17, 2026.",
    "link": "https://www.fs.usda.gov/r08/danielboone/alerts/supervisors-office-stearns-redbird-district-offices-closed-dec-17",
    "routine": true,
+   "first": "2026-12-17",
+   "runs": 2,
+   "missing": 0,
+   "announced": true,
+   "refs": []
+  },
+  "kdfwr-shanty-hollow-lake-boat-ramp-temporarily-closed": {
+   "who": "Kentucky Fish and Wildlife",
+   "title": "Shanty Hollow Lake boat ramp temporarily closed",
+   "text": "Shanty Hollow Lake boat ramp temporarily closed",
+   "link": "https://fw.ky.gov/Alerts/Pages/Shanty-Hollow-Lake-boat-ramp-closed.aspx",
+   "routine": false,
    "first": "2026-12-17",
    "runs": 1,
    "missing": 0,
