@@ -6,7 +6,7 @@ PAD-US's firewall refuses long WHERE clauses, so we list KY records with a short
 import json, time, urllib.parse, urllib.request, os, sys
 import kpc_net_guard; kpc_net_guard.install()
 
-Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query'
+Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 
 
 def get(params, tries=4):

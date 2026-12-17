@@ -13,7 +13,9 @@ def wf(n):
     d = yaml.safe_load(open(f'{R}/.github/workflows/{n}', encoding='utf-8')); d['on'] = d.pop(True, d.get('on')); return d
 for n in ('kpc-app-packs.yml', 'kpc-ky-mapfiles.yml'):
     d = wf(n)
-    ck(list(d['on']) == ['workflow_dispatch'], f'{n}: by hand only (no schedule, no workflow_run)')
+    # Dec 17 2026 (Brandon): by hand AND automatically after a successful 'Release map files (by hand)' run; still no schedule
+    ck(sorted(d['on']) == ['workflow_dispatch', 'workflow_run'] and d['on']['workflow_run'] == {'workflows': ['Release map files (by hand)'], 'types': ['completed']}
+       and "github.event.workflow_run.conclusion == 'success'" in str(list(d['jobs'].values())[0].get('if')), f'{n}: by hand + after every successful release (no schedule)')
     ck(d['permissions'] == {'contents': 'write'}, f'{n}: contents write only')
     txt = open(f'{R}/.github/workflows/{n}', encoding='utf-8').read()
     ck(not re.search(r'secrets\.|robots|User-Agent|--user-agent', txt, re.I), f'{n}: no secrets / UA tricks')

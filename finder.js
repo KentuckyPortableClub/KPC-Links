@@ -162,7 +162,7 @@ function crossInfo(d,kp,card){const also=[],add=s=>{if(s&&!also.includes(s))also
  const tf=d[0]==='POTA'?twoFerRefs(d[1],kp):[];
  if(FGUEST_()&&d[0]==='POTA'&&kySet&&kySet.has(d[1])){const ps=(ferByRef&&ferByRef.get(d[1]))||[];if(ps.length){const n=node('div','twofer');n.append(document.createTextNode('Possible overlap with '));ps.forEach((p,i)=>{if(i)n.append(document.createTextNode(', '));n.append(link(p.ref+(p.name&&p.name!==p.ref?' '+p.name:''),'kpc-overlap-finder.html?id='+encodeURIComponent(p.id)))});n.append(document.createTextNode('.'));card.append(n)}}
  if(tf.length){const n=node('div','twofer');n.append(node('b','','Possible POTA 2-fer'),document.createTextNode(' with '+tf.slice(0,4).map(r=>{const o=kyGuide.get(r);return r+(o&&o.n?' ('+o.n+')':'')}).join(', ')+(tf.length>4?' and '+(tf.length-4)+' more':'')+'. Do your own research before activating.'));card.append(n)}}
-/* 2-fer partners: the park file's list plus mapped boundary overlaps of two POTA references (ky-overlaps.geojson, v20261010j) */
+/* 2-fer partners: the park file's list plus mapped boundary overlaps of two POTA references (KPCX.overlapIndex: the live 2-fer list kpc-fers-v2-ky.json since Dec 17 2026; was ky-overlaps.geojson) */
 let ovIdx=null;
 if(window.KPCX)KPCX.overlapIndex().then(ix=>{ovIdx=ix;if(data.length)render()}).catch(()=>{});
 /* Guests: a Kentucky park lists the same public overlaps as the overlap finder. Anywhere else, no line. */

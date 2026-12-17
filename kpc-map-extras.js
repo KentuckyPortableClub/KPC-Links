@@ -1,10 +1,10 @@
-/* KPC map extras — v20261014m
+/* KPC map extras — v20261217a
    Shared by Park Commander (finder.html) and the Trip Planner (kpc-planner.html):
    • Parking and Entrance markers with their own on/off switches
        official = Kentucky agency GIS (KDFWR, WMA Map Points, Kentucky State Parks) and the KPC park file
        unverified = OpenStreetMap community data
-   • Park Overlaps: computed overlap areas from ky-overlaps.geojson
-       gold = possible POTA 2-fer (two or more POTA references), purple = other multi-program overlap
+   • Park Overlaps (members only): the live Kentucky 2-fer list kpc-fers-v2-ky.json (Dec 17 2026; was the Oct 10 ky-overlaps.geojson)
+       gold = possible POTA 2-fer / 3-fer: an area overlap, or a trail / river spot drawn as its 100-ft zone plus its line
    • Hover cards on desktop, tap cards on phones
    Nothing here is proof of legal access or of award eligibility. Cards say so. */
 (function () {
@@ -226,10 +226,27 @@ let OVL = null;
 /* Nov 11 (job 3): Kentucky (and Canada) map files come from data/released through KPCREL (the block in kpc-gps.js / kpc-padus-layer.js /
    kpc-bounds.js / kpc-us-planner.js on this page; waited for when it loads later). Not there or not loaded = null: never the working copy. */
 const kpcRel=(p,old)=>(window.KPCREL?Promise.resolve(window.KPCREL):new Promise(r=>{const d=()=>r(window.KPCREL||null);if(document.readyState==='complete')return d();addEventListener('kpcrel',d,{once:true});addEventListener('load',d,{once:true})})).then(K=>K?K.get(p,old):null).catch(()=>null);
-function overlapData(){if (GUEST || NOMAP) return Promise.resolve({type:'FeatureCollection', features:[]}); return OVL || (OVL = kpcRel('ky-overlaps.geojson', p => fetch(p + '?v=20261013g', {cache:'force-cache'})).then(j => {if(!j)throw Error('the saved copy did not load');return j}))}   /* Nov 11 (job 3): released ky/ky-overlaps.geojson */
+/* Dec 17 2026 (KPC owner): the member-only Park Overlaps layer and its cards read the live 2-fer list kpc-fers-v2-ky.json (the file the
+   Park Overlap Finder reads, rebuilt with every Kentucky release) instead of the Oct 10 ky-overlaps.geojson. Each spot becomes the old
+   feature shape: an area spot = its overlap outline; a trail or river spot = its 100-ft zone (filled) plus its line (dashed, part 'line').
+   Guests and the no-map gate still read nothing. */
+function fersFeatures(doc){const out = [];
+ for (const s of (doc && doc.spots) || []) {if (!s || !Array.isArray(s.refs) || s.refs.length < 2) continue;
+  const names = Array.isArray(s.names) ? s.names : [], ans = String(s.answer || '');
+  const p = {kind:'2fer', v2:String(s.kind || 'area'), pota:s.refs.map((r, i) => [r, names[i] || '']), kff:[], sota:[], areas:Array.isArray(s.areas) ? s.areas : [],
+   id:s.refs.slice().sort().join('+'), shared:/same land/i.test(ans), tight:/very tight/i.test(ans), water:/water only/i.test(ans)};
+  if (s.acres != null) p.acres = Math.round(s.acres);
+  if (s.len_m != null) p.miles = Math.max(0.1, Math.round(s.len_m / 160.9344) / 10);
+  const sh = Array.isArray(s.shape) ? s.shape : null;
+  if (p.v2 === 'area') {if (sh && sh.length > 2) {const ring = sh.slice(), a = ring[0], b = ring[ring.length - 1]; if (a[0] !== b[0] || a[1] !== b[1]) ring.push(a);
+    out.push({type:'Feature', properties:p, geometry:{type:'Polygon', coordinates:[ring]}})}}
+  else {if (Array.isArray(s.zone) && s.zone.length) out.push({type:'Feature', properties:p, geometry:{type:'MultiPolygon', coordinates:s.zone}});
+   if (sh && sh.length > 1) out.push({type:'Feature', properties:Object.assign({}, p, {part:'line'}), geometry:{type:'MultiLineString', coordinates:[sh]}})}}
+ return {type:'FeatureCollection', features:out}}
+function overlapData(){if (GUEST || NOMAP) return Promise.resolve({type:'FeatureCollection', features:[]}); return OVL || (OVL = fetch('kpc-fers-v2-ky.json', {cache:'no-cache'}).then(r => {if (!r.ok) throw Error('the 2-fer list did not load (' + r.status + ')'); return r.json()}).then(fersFeatures).catch(e => {OVL = null; throw e}))}
 /* POTA refs → [{kind, other refs, areas}] for cards */
 function overlapIndex(){return overlapData().then(gj => {const idx = new Map();
- for (const f of gj.features) {const p = f.properties, refs = p.pota.map(r => r[0]);
+ for (const f of gj.features) {const p = f.properties, refs = p.pota.map(r => r[0]); if (p.part === 'line') continue;   /* a trail / river spot's line repeats its zone */
   for (const r of refs) {if (!idx.has(r)) idx.set(r, []); idx.get(r).push({kind:p.kind, others:p.pota.filter(x => x[0] !== r), kff:p.kff, sota:p.sota, areas:p.areas, trail:p.trail || ''})}}
  return idx})}
 
@@ -248,7 +265,16 @@ function overlapCard(p, ll, addStop){
  let k = KINDTXT[p.kind] || KINDTXT.other;
  if (p.kind === '2fer' && p.pota.length >= 3) k = ['g', 'Possible POTA 3-Fer — Do Your Own Research'];
  let why = '';
- if (p.kind === '2fer' && p.river) why = `About ${p.miles} miles of ${/Ohio/.test(p.river) ? 'public Ohio River bank' : 'shoreline'} inside this park (${esc(p.river)}).${/Kentucky Lake/.test(p.river) ? ' Kentucky Lake is the dammed Tennessee River; the NPS route line follows the old channel out in the lake, so this is a looser fit.' : ''} These trails are the river itself: set up on public land inside the park within 100 ft of the water. The bank line comes from map data and has not been checked against the actual water line, so some stretches may be farther than 100 ft from the river. Possible only. Do your own research before counting it.`;
+ if (p.v2) {   /* Dec 17 2026: a spot of the live 2-fer list */
+  why = p.shared ? 'Both park numbers cover the same land in our map data. Check the POTA map for each reference.'
+   : p.v2 === 'river' ? `The river or water trail counts as the river plus 100 ft past each bank (POTA rule). About ${p.miles} miles of it run with the other park here. Set up on public land inside the park within 100 ft of the water.`
+   : p.v2 === 'trail' ? `The trail counts as 100 ft each side of its line (POTA rule). About ${p.miles} miles of it run inside the other boundary here. Being on the trail and inside the park may count for both.`
+   : 'Two POTA boundaries overlap here. Make sure your exact spot is inside both before you call a 2-fer.';
+  if (p.tight) why += ' Very tight: this could be a map error, so check both official maps on the ground.';
+  if (p.water) why += ' Water only: reach it by boat or kayak.';
+  why += ` Possible only. Do your own research before counting it. <a href="kpc-overlap-finder.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Park Overlap Finder ↗</a>`;
+ }
+ else if (p.kind === '2fer' && p.river) why = `About ${p.miles} miles of ${/Ohio/.test(p.river) ? 'public Ohio River bank' : 'shoreline'} inside this park (${esc(p.river)}).${/Kentucky Lake/.test(p.river) ? ' Kentucky Lake is the dammed Tennessee River; the NPS route line follows the old channel out in the lake, so this is a looser fit.' : ''} These trails are the river itself: set up on public land inside the park within 100 ft of the water. The bank line comes from map data and has not been checked against the actual water line, so some stretches may be farther than 100 ft from the river. Possible only. Do your own research before counting it.`;
  else if (p.kind === '2fer' && p.nht) why = `${esc(p.nht)}${p.src ? ` (<a href="${esc(p.src)}" target="_blank" rel="noopener">NPS page ↗</a>)` : ''}. It is listed only because of that page. The POTA Activator Guide says historic trails do not have specific boundaries, so you need a park or site certified by the NPS and official trail signage. Set up inside the park near the trail site. Do your own research before counting it.`;
  else if (p.kind === '2fer') why = p.shared ? 'Both POTA references use the same outline in our map data. Check the POTA map for each reference.'
   : p.trail ? `About ${p.miles} miles of the ${esc(p.trail)} run inside this boundary. Being on the trail and inside the park may count for both. Verify each reference first.`
@@ -257,7 +283,7 @@ function overlapCard(p, ll, addStop){
  else if (p.kind === 'pota_wwff') why = 'One POTA reference plus a separate WWFF/KFF reference. This is <b>not</b> a POTA 2-fer.';
  else if (p.kind === 'pota_sota') why = 'A SOTA summit sits inside this POTA boundary. SOTA needs you in the summit’s activation zone. This is a POTA + SOTA combo, <b>not</b> a POTA 2-fer.';
  else why = 'More than one program is mapped here. This is <b>not</b> a POTA 2-fer.';
- const size = p.river ? `About ${p.miles} miles of shoreline` : p.acres ? `About ${Number(p.acres).toLocaleString()} acres overlap` : p.miles ? `${p.miles} miles of trail` : p.ft ? `Summit elevation ${Number(p.ft).toLocaleString()} ft` : '';
+ const size = p.v2 === 'river' && p.miles ? `About ${p.miles} miles along the river` : p.river ? `About ${p.miles} miles of shoreline` : p.acres ? `About ${Number(p.acres).toLocaleString()} acres overlap` : p.miles ? `${p.miles} miles of trail` : p.ft ? `Summit elevation ${Number(p.ft).toLocaleString()} ft` : '';
  return `<div class="kx-card"><span class="kx-badge ${k[0]}">${esc(k[1])}</span>
  <div class="kx-n">${esc(p.pota.length ? p.pota.map(r => r[1]).join(' + ') : p.areas.join(' + '))}</div>${size ? `<div class="kx-d">${size}</div>` : ''}${refsHtml(p)}
  <div class="kx-d">${why}</div>
