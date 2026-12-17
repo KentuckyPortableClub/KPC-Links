@@ -4280,6 +4280,6 @@
    }
   ]
  },
- "ky_note": "Kentucky has no data/us-key/US-KY.json (its answer key is data/ky-answer-key.json), so the US layer registry had no 'sgky' rows and Kentucky was missing. Its official layers are the club's own map files (kpc-bounds.js KY list); left out on purpose: ky-padus-parks.geojson (a PAD-US copy, already searched), ky-kpc-drawn.geojson (OpenStreetMap, not official), ky-dbnf.geojson (a forest boundary line, not land).",
+ "ky_note": "Dec 17 2026: Kentucky's POTA parks are checked against KPC's released Kentucky key (data/us-key/US-KY.json, all 195 parks; outlines data/outlines/US-KY*.geojson.gz; trail parks as data/bands/US-KY.bands.geojson.gz), read by kpc-maprep-check.js. Its official agency layers are the club's own map files (kpc-bounds.js KY list) plus the live kygisserver.ky.gov layers in data/maprep/catalog.json (KYL in kpc-maprep.js). Left out on purpose: ky-padus-parks.geojson (a PAD-US copy, already searched), ky-kpc-drawn.geojson (OpenStreetMap, not official), ky-dbnf.geojson (a forest boundary line, not land), ky-overlaps.geojson (Brandon Dec 17: the mapping rep tool does not use overlaps).",
  "hand_layers_note": "Nov 8: GA / TX / PA / MB official layers Brandon downloaded by hand are searched as local site files (same pattern as Kentucky). Live ArcGIS rows that this tool does not use stay out of the search."
 }

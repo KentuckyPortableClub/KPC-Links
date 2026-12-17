@@ -22,7 +22,7 @@ check('padTable(' not in rc and rc.count('padCard(') == 1, 'found place: the off
 check("recCard\n      ? recCard" in rc or 'recCard\n      ? recCard' in rc or '(recCard' in rc, 'found place: short facts list only when there is no record card')
 check(rc.count('pota.app/#/park/') == 2, 'found place: POTA park links only in POTA status (park list + similar names)')
 for k in ('Designation', 'Managing agency', 'Acres'): check(f"kv('{k}'" in rc, f'found place without a record card still shows {k}')
-check('ctx.overlapHtml' in rc and 'Overlaps, 2-fers and club notes' in rc, '2-fer and overlap results kept')
+check('ctx.overlapHtml' in rc and 'POTA parks already here and club notes' in rc, '2-fer and overlap results kept')
 sb = js[js.find('  function siteBlock('):js.find('  function drawOnMap(')]
 check("official site'" in sb and "' map'" in sb and "'site:' + h" in js and 'google.com/search?q=' in js, 'search fallbacks: official site, map, and the agency site')
 check('fetch(' not in sb, 'search fallbacks are plain links (nothing fetched)')
