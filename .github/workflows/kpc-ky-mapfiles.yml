@@ -1,5 +1,5 @@
 name: KPC Kentucky KML/GPX map files (by hand)
-# Nov 7 2026 (round 4, item 3; Brandon): BY HAND ONLY, optional. No schedule, no workflow_run.
+# Nov 7 2026 (round 4, item 3; Brandon): By hand, and (Dec 17 2026, Brandon) automatically after every successful 'Release map files (by hand)' run. No schedule.
 # A thin wrapper for .claude/build/mapfiles/refresh.py: rebuilds the main pins of KPC_Kentucky_POTA_Parks.kml/.gpx and
 # KPC_Kentucky_KFF_References.kml/.gpx from kpc-ky-data.json + ky-overlaps.geojson (it keeps the access-point folders and 'Notes:' lines).
 # It writes ONLY those four files. The check step refuses to save if any of the four is not well-formed XML or is missing any ref of kpc-ky-data.json (4- and 5-digit refs).
@@ -11,6 +11,10 @@ on:
         description: 'commit (default) | none'
         required: false
         default: 'commit'
+  # Dec 17 2026 (Brandon approved automating): also rebuilds by itself after every successful "Release map files (by hand)" run.
+  workflow_run:
+    workflows: ['Release map files (by hand)']
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -18,6 +22,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mapfiles:
+    # a release run that failed or was cancelled starts nothing
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

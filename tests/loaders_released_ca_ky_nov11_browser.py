@@ -110,11 +110,11 @@ def main():
     # so with no signal it is missing both before and after this change; the answer key is the released file read with no signal
     ok((offr or {}).get('key') == out['finder.html']['result'].get('key') > 0, f'finder with no signal after SAVE FOR OFFLINE: the answer key loads from the saved released copy ({offr})')
     print(f"{'BEFORE' if BEFORE else 'AFTER'} finder.html SAVE FOR OFFLINE, Kentucky / released files in kpc-finder-v1: " + ', '.join(re.sub(r'\?v=[^&]+', '?v=…', u) for u in fsaved)[:1500])
-    want = sorted(f'data/released/{pp}?v={vv}' for n in ['ky-answer-key.json', 'ky-overlaps.geojson', 'ky-state-parks.geojson', 'ky-hunting-areas.geojson', 'ky-nature-preserves.geojson', 'ky-natural-areas.geojson',
+    want = sorted(f'data/released/{pp}?v={vv}' for n in ['ky-answer-key.json', 'ky-state-parks.geojson', 'ky-hunting-areas.geojson', 'ky-nature-preserves.geojson', 'ky-natural-areas.geojson',
                   'ky-dbnf.geojson', 'ky-dbnf-owned.geojson', 'ky-wild-rivers.geojson', 'ky-nps.geojson', 'ky-wilderness.geojson', 'ky-sheltowee.geojson', 'ky-pine-mountain.geojson', 'ky-dawkins.geojson']
                   for pp, vv in IDX['files']['ky/' + n])
     ok(set(want) <= set(fsaved) and 'data/released/RELEASED.json' in fsaved and not [u for u in fsaved if not u.startswith('data/released/')],
-       f'finder SAVE FOR OFFLINE: the same 14 Kentucky files as before, as their {len(want)} released parts with ?v= (+ RELEASED.json), no working copy')
+       f'finder SAVE FOR OFFLINE: the 13 Kentucky files (Dec 17 2026: ky-overlaps.geojson no longer; the live 2-fer list is a site file), as their {len(want)} released parts with ?v= (+ RELEASED.json), no working copy')
     work = re.compile(r'^(data/canada-bounds/|data/ky-answer-key\.json|ky-[a-z0-9-]+\.geojson)')
     rep = out.pop('kpc-maprep.html')
     print(f"{'BEFORE' if BEFORE else 'AFTER'} kpc-maprep.html (Map Rep, KPC_WORKING_COPY): {json.dumps(rep['result'])}; " + ', '.join(re.sub(r'\?v=[^&]+', '?v=…', u) for u in rep['local'])[:600])

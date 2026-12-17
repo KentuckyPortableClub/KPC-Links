@@ -2,14 +2,15 @@
 (function () {
   'use strict';
   const APP = 'kpc-finder-v1', TILES = 'kpc-tiles-v1', KEY = 'kpcFinderOffline';
+  /* Dec 17 2026: kpc-fers-v2-ky.json = the live 2-fer list the members' Park Overlaps layer reads (was ky-overlaps.geojson) */
   const FILES = ['finder.html', 'finder.css', 'finder.js', 'kpc-answer-key.js', 'gis-overlays.js', 'kpc-offline.js', 'kpc-map-extras.js', 'kpc-my-parks.js', 'kpc-us-states.json',
     'locations-ky.json', 'locations.json', 'official-2fer-evidence.json', 'official-park-access.json', 'official-trail-maps.json', 'wwff-unmapped.json',
-    'kpc-ky-data.json', 'ky-trail-parks.json',
+    'kpc-ky-data.json', 'ky-trail-parks.json', 'kpc-fers-v2-ky.json',
     'KPC-logo.png', 'kpc-icon-32.png', 'kpc-gps.js', 'kpc-padus-layer.js',   // Nov 11 (job 3): the KPCREL block (the released Kentucky files need it with no signal)
     'kpc-card-polish.css', 'kpc-card-polish.js'];   // Nov 8: park card polish (the trip planners save every loaded file already)
   /* Nov 11 (job 3): the Kentucky map files are saved as their RELEASED copies (KPCREL.need: every part with its ?v=, plus RELEASED.json),
      the same addresses the page reads; the working copies are never saved or read. Same files as before. */
-  const KY_REL = ['data/ky-answer-key.json', 'ky-overlaps.geojson',
+  const KY_REL = ['data/ky-answer-key.json',   // Dec 17 2026: ky-overlaps.geojson (Oct 10) no longer read; kpc-fers-v2-ky.json is in FILES
     'ky-state-parks.geojson', 'ky-hunting-areas.geojson', 'ky-nature-preserves.geojson', 'ky-natural-areas.geojson', 'ky-dbnf.geojson', 'ky-dbnf-owned.geojson',
     'ky-wild-rivers.geojson', 'ky-nps.geojson', 'ky-wilderness.geojson', 'ky-sheltowee.geojson', 'ky-pine-mountain.geojson', 'ky-dawkins.geojson',
     'ky-fws.geojson', 'ky-usace.geojson', 'ky-padus-parks.geojson', 'ky-kpc-drawn.geojson', 'ky-lecl-auto.geojson'];   // Nov 11 (page size): the other layers on by default (they start after the page is idle, so a quick save still gets them)

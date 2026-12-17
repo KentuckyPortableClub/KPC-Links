@@ -286,7 +286,7 @@ function gpx(){const x=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;
 function flash(msg){const n=$('tripMsg');n.textContent=msg;n.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>n.hidden=true,4000)}
 
 /* ---------------- search results (unchanged behavior) ---------------- */
-/* overlap lookups (ky-overlaps.geojson). Until that file loads, only the park file's 2-fer list (tf) is used. */
+/* overlap lookups (KPCX.overlapIndex: the live 2-fer list kpc-fers-v2-ky.json since Dec 17 2026; was ky-overlaps.geojson). Until that file loads, only the park file's 2-fer list (tf) is used. */
 function ovAnySet(){const s=new Set();if(OVX)OVX.forEach((l,r)=>{s.add(r);l.forEach(o=>{o.sota.forEach(x=>s.add(x[0]));if(o.kind!=='2fer')o.kff.forEach(x=>s.add(x[0]))})});return s}
 /* PR1 Nov 2: guests do not get unreviewed 2-fer partners (same rule as kpc-park-control.js); the OVERLAPS chip is hidden for them */
 function PGUEST_(){return !!(window.KPCGate&&!window.KPCGate.member())}

@@ -1,5 +1,5 @@
 name: KPC app offline packs (by hand)
-# Nov 7 2026 (round 4, item 2; Brandon): BY HAND ONLY. No schedule, no workflow_run, so nothing starts it but a person.
+# Nov 7 2026 (round 4, item 2; Brandon): By hand, and (Dec 17 2026, Brandon) automatically after every successful 'Release map files (by hand)' run. No schedule.
 # Runs the two steps build_app_pack.js's header names:  bash .github/scripts/kpc_overlay.sh && node .github/scripts/build_app_pack.js
 # (the overlay lays KPC-Data's parkinfo + access over this checkout, read only), then reports the size and saves app/packs.
 # Size measured Nov 7 by a real local run: 52 files = 8.5 MB on disk, 1.7 MB gzipped (git stores them compressed; Kentucky is the largest, 2.8 MB).
@@ -15,6 +15,10 @@ on:
         description: 'commit (default) | release | none'
         required: false
         default: 'commit'
+  # Dec 17 2026 (Brandon approved automating): also rebuilds by itself after every successful "Release map files (by hand)" run.
+  workflow_run:
+    workflows: ['Release map files (by hand)']
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -22,6 +26,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   packs:
+    # a release run that failed or was cancelled starts nothing
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,6 +48,28 @@ jobs:
           echo "::notice title=App packs::$N state packs, ${MB} MB on disk, $((GZ/1024)) KB gzipped"
           { echo "**App packs:** $N state packs, ${MB} MB on disk, $((GZ/1024)) KB gzipped (save = ${{ inputs.save || 'commit' }})"; echo; ls -l app/packs | awk 'NR>1{printf "- %s %.0f KB\n",$9,$5/1024}'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$N" -ge 40 ] || { echo "::error title=App packs::only $N state packs came out; nothing is saved"; exit 1; }
+      - name: Keep only the packs that really changed
+        if: ${{ (inputs.save || 'commit') == 'commit' }}
+        # Dec 17 2026: every rebuild stamps today's date ('updated') on the packs; a pack whose only change is that date is put back,
+        # so an automatic run after a release saves only the states whose data changed.
+        run: |
+          python3 - <<'PYX'
+          import json, subprocess
+          ch = subprocess.run(['git', 'diff', '--name-only', '--', 'app/packs'], capture_output=True, text=True).stdout.split()
+          back = []
+          for f in ch:
+              old = subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, text=True)
+              if old.returncode: continue
+              try:
+                  a, b = json.loads(old.stdout), json.load(open(f, encoding='utf-8'))
+              except Exception:
+                  continue
+              if isinstance(a, dict) and isinstance(b, dict):
+                  a.pop('updated', None); b.pop('updated', None)
+              if a == b: back.append(f)
+          if back: subprocess.run(['git', 'checkout', '--'] + back, check=True)
+          print(f'::notice title=App packs::{len(ch) - len(back)} pack file(s) really changed; {len(back)} differed only by the date and were put back')
+          PYX
       - name: Save (commit)
         if: ${{ (inputs.save || 'commit') == 'commit' }}
         run: |
