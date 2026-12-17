@@ -25,7 +25,7 @@ for lab in ['Owner', 'Manager', 'Designation', 'Public access', 'GAP status', 'G
 check('RA = Restricted Access' in c and 'SFW = State Fish and Wildlife' in c and 'JNT = Joint' in c and 'SCA = State Conservation Area' in c, 'codes shown with their meaning')
 check('GAP 2 = managed for biodiversity' in c and '1,112 acres' in c and '2009' in c, 'GAP in words, acres, date established')
 check('objectIds=201323' in c and 'OBJECTID 201323' in c and 'KY0000140' in c, 'record id with a link')
-check('USGS PAD-US 4.0' in c and 'federal inventory of public lands' in c and 'confirm with the managing agency' in c, 'where this comes from')
+check('USGS PAD-US 4.1' in c and 'federal inventory of public lands' in c and 'confirm with the managing agency' in c, 'where this comes from')
 check('Public access: Open, which counts toward the public-access rule.' in o['hintOpen'], 'plain hint for open access')
 check(o['line'].startswith('PAD-US: Owner Kentucky Department of Fish and Wildlife Resources; Breckenridge County Fiscal Court (Joint)') and 'Access Restricted' in o['line'] and o['line'].endswith('Wildlife Management Area'), 'compact result line')
 check('Access Open' in o['lineOpen'] and o['none'] == 'PAD-US: no matching record', 'compact line variants')

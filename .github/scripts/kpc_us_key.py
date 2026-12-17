@@ -10,7 +10,7 @@ STATES='TN IN' picks states (default: every state + DC except KY). PAD-US's fire
 State_Nm='XX' only and filter here."""
 import json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request, pathlib
 
-Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query'
+Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 ALL = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
 STATES = (os.environ.get('STATES') or '').upper().replace(',', ' ').split() or ALL
 if os.environ.get('FINISH_ONLY'): STATES = []   # Oct 28 (key speed-up): the join job after the split jobs: only the all-state steps at the end
@@ -2101,7 +2101,7 @@ def _selfchk(st, parks, recs):
 
 
 P_ALL = {}
-PAD_MAP = SF.mapping('PAD-US/PAD_US/MapServer')
+PAD_MAP = SF.mapping('PAD-US/PAD_US_4_1/MapServer')
 FWS_MAP = SF.mapping(FWS)
 NPS_CODES = None
 def _nps_code(name):

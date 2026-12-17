@@ -29,7 +29,7 @@ HA, KM2, M2, AC = 2.4710538, 247.10538, 1 / 4046.8564, 1.0
 # key, match (regex on the layer url, or 'label:' + regex on the world source label), field names, unit of the acres field
 SOURCES = [
     # ---------------- United States, national
-    dict(key='padus', match=r'PAD-US/PAD_US/MapServer', id='Source_PAID', acres='GIS_Acres', unit=AC, owner='Own_Name', owner2='Loc_Own',
+    dict(key='padus', match=r'PAD-US/PAD_US(?:_4_1)?/MapServer', id='Source_PAID', acres='GIS_Acres', unit=AC, owner='Own_Name', owner2='Loc_Own',
          own_type='Own_Type', access='Pub_Access', verified=True, about='USGS PAD-US: Source_PAID = the provider\'s own id (kept across PAD-US versions)'),
     dict(key='fws_interest', match=r'FWSInterest', id='ORGCODE', acres='SUM_GISACRES', unit=AC, owner_const='U.S. Fish and Wildlife Service', basis='INTTYPE1',
          verified=False, about='USFWS land interest: ORGCODE = the refuge\'s FWS org code; INTTYPE1 = F fee / E easement / L lease / S secondary...'),
