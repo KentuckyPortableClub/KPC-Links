@@ -1,7 +1,7 @@
 {
- "about": "US-KY website export build 2026-12-15-100029. The Release promotes that state only when sha is b88c865930c7231264511c329c95ff98fd12a164 (the commit that holds data/pc-export/US-KY.export.json, the outline files and the band file) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 15 Dec 2026, for pull request 460, under the standing order to take a checked fix all the way to live. KPC Research Bot independently checked this build and passed it. The older KY map-pack YES stays in areas.KY.",
- "sha": "b88c865930c7231264511c329c95ff98fd12a164",
- "build": "2026-12-15-100029",
+ "about": "US-KY website export build 2026-12-17-140850. The Release promotes that state only when sha is e489c226fbb4f1f2d163b70d5c668377ccdab469 (the commit that holds data/pc-export/US-KY.export.json, the outline files and the band file) AND areas.US-KY RELEASE-READY is YES. The owner said yes on 17 Dec 2026, for pull request 469, under the standing order to take a checked fix all the way to live. KPC Research Bot independently checked this build and passed it for a Kentucky release. The older KY map-pack YES stays in areas.KY.",
+ "sha": "e489c226fbb4f1f2d163b70d5c668377ccdab469",
+ "build": "2026-12-17-140850",
  "areas": {
   "US-KY": {
    "RELEASE-READY": "YES",
@@ -9,8 +9,8 @@
    "parks": 195,
    "parks_with_outline": 195,
    "pin_only": 0,
-   "from": "PC website export build 2026-12-15-100029 (kpc_website_export 2 (2026-12-05)), made 2026-12-15T18:52:01-06:00. Manifest sha256 a396c759391c17d6e38e540c947c165dd1729300e05d6ee3dea37a2246cf399f.",
-   "checked_by": "KPC Research Bot (independent check of the 6:52:01 PM CT build, passed, 15 Dec 2026)"
+   "from": "PC website export build 2026-12-17-140850 (kpc_website_export 2 (2026-12-05)), made 2026-12-17T14:22:21-06:00. Manifest sha256 e99f1ab0442c68c060576c36dacaec9ab7826e4f099794d0ef104119f853e60e.",
+   "checked_by": "KPC Research Bot (independent check of the 2:22:21 PM CT build, passed for a Kentucky release, 17 Dec 2026)"
   },
   "KY": {
    "RELEASE-READY": "YES",
