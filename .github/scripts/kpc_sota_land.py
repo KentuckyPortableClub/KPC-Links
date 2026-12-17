@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 import kpc_net_guard; kpc_net_guard.install()
 
-Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query'
+Q = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 OUT = pathlib.Path('data/sota-land')
 STATE = OUT / 'state.json'
 LIMIT = float(os.environ.get('LAND_MINUTES') or 40) * 60

@@ -7,7 +7,7 @@ Des_Tp of every PAD-US record there (federal owns + state manages = layered = 2-
 POTA's type word comes from parkinfo. Usage: kpc_fers_layered.py [fers dir] [parkinfo dir]. Never fails."""
 import glob, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
-PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query'
+PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 UA = {'User-Agent': 'KPC park-map bot (kentuckyportableclub.github.io; ham radio club)'}
 FED = re.compile(r'national|federal|\bblm\b|bureau of land|wilderness|corps|usace|refuge', re.I)
 STATE = re.compile(r'state|provincial|wildlife management|\bwma\b|game land|fish and wildlife area|conservation area', re.I)

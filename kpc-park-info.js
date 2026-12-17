@@ -11,7 +11,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query';
+  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query';
   const MANG = { NPS: 'National Park Service', USFS: 'U.S. Forest Service', FWS: 'U.S. Fish & Wildlife Service', BLM: 'Bureau of Land Management', USACE: 'U.S. Army Corps of Engineers', TVA: 'Tennessee Valley Authority', BOR: 'Bureau of Reclamation', SPR: 'State parks agency', SDNR: 'State natural resources agency', SFW: 'State fish & wildlife agency', SDOF: 'State forestry agency', CITY: 'City', CNTY: 'County', NGO: 'Nonprofit', PVT: 'Private', SLB: 'State land board', JNT: 'Joint', REG: 'Regional agency', UNK: 'Unknown', DOD: 'Department of Defense', OTHS: 'Other state agency', SDC: 'State department of conservation', SPR2: 'State parks' };
   async function jget(u, opt) { const c = new AbortController(), t = setTimeout(() => c.abort(), 25000); try { const f = (/^data\/wwff\//.test(u) && window.KPC && KPC.dataUrl) ? KPC.dataUrl(u, Object.assign({ signal: c.signal }, opt || {})) : fetch(u, Object.assign({ signal: c.signal }, opt || {})); const r = await f; if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
   const kind = q => { q = q.trim().toUpperCase().replace(/\s+/g, '');
