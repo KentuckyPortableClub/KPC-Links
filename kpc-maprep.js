@@ -30,7 +30,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
   const B = window.KPCB, $ = id => document.getElementById(id), esc = B.esc;
-  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query';
+  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query';
   /* CANADA (Oct 24, Brandon: 'US + Canada only'): CPCAD = the Canadian Protected and Conserved Areas Database (Environment and Climate Change Canada),
      one national layer with owner type, governance type, managing authority and designation, like PAD-US. Every PAD-US request goes through q() /
      geoQ(), which translate the WHERE (State_Nm → LOC code, Unit_Nm/Loc_Nm → NAME_E) and map each record back to PAD-US field names (caRow), so the
@@ -282,7 +282,11 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     { svc: 'Ky_Public_Hunting_Areas_WGS84WM', id: 1, ag: 'Kentucky Fish & Wildlife', nm: 'AREANAME', web: p => p.DETAIL || (p.KDFWR_ID ? 'https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=' + p.KDFWR_ID : ''), acc: p => /^no/i.test(p.AreaOpen || '') ? 'RA' : 'OA', ds: p => p.WMA === 'Yes' ? 'Wildlife Management Area' : 'Public hunting area' },
     { svc: 'Ky_State_Parks_Features_WGS84WM', id: 8, ag: 'Kentucky State Parks', nm: 'PUBLIC_NAM', full: p => p.PUBLIC_NAM + (/park|site/i.test(p.PUBLIC_NAM) ? '' : /\/historic\//.test(p.HYPERLINK || '') ? ' State Historic Site' : /\/resort\//.test(p.HYPERLINK || '') ? ' State Resort Park' : ' State Park'), web: p => p.HYPERLINK || '', acc: () => 'OA', ds: p => /\/historic\//.test(p.HYPERLINK || '') ? 'State Historic Site' : 'State Park' },
     { svc: 'Ky_KNP_State_Nature_Preserves_WGS84WM', id: 0, ag: 'Office of Kentucky Nature Preserves', nm: 'MANAME', web: p => p.Webpage || '', acc: p => /open/i.test(p.PUB_ACCESS || '') ? 'OA' : p.PUB_ACCESS ? 'RA' : 'UK', ds: p => p.UNIT_TYPE || 'State Nature Preserve', own: p => p.MA_OWNER, mng: p => p.MNG_INST },
-    { svc: 'Ky_KNP_Natural_Areas_WGS84WM', id: 0, ag: 'Office of Kentucky Nature Preserves', nm: 'MANAME', web: p => p.Webpage || '', acc: p => /open/i.test(p.PUB_ACCESS || '') ? 'OA' : p.PUB_ACCESS ? 'RA' : 'UK', ds: p => p.UNIT_TYPE || 'State Natural Area', own: p => p.MA_OWNER, mng: p => p.MNG_INST }];
+    { svc: 'Ky_KNP_Natural_Areas_WGS84WM', id: 0, ag: 'Office of Kentucky Nature Preserves', nm: 'MANAME', web: p => p.Webpage || '', acc: p => /open/i.test(p.PUB_ACCESS || '') ? 'OA' : p.PUB_ACCESS ? 'RA' : 'UK', ds: p => p.UNIT_TYPE || 'State Natural Area', own: p => p.MA_OWNER, mng: p => p.MNG_INST },
+    /* Dec 17 2026 (Brandon: 'make sure ... mapping rep tool has all the layers'): the other Kentucky public-land layers on the state server, checked live with ?f=pjson */
+    { svc: 'Ky_StateForests_WGS84WM', id: 1, ag: 'Kentucky Division of Forestry', nm: 'NAME', full: p => /forest/i.test(p.NAME || '') ? p.NAME : p.NAME + ' State Forest', web: () => '', acc: () => 'OA', ds: () => 'State Forest' },
+    { svc: 'Ky_KNP_Wild_River_Corridors_WGS84WM', id: 0, ag: 'Office of Kentucky Nature Preserves', nm: 'MANAME', web: p => p.Webpage || '', acc: p => /open/i.test(p.PUB_ACCESS || '') ? 'OA' : p.PUB_ACCESS ? 'RA' : 'UK', ds: p => p.UNIT_TYPE || 'Wild River', own: p => p.MA_OWNER, mng: p => p.MNG_INST },
+    { svc: 'Ky_KNP_Heritage_Land_Conservation_Fund_WGS84WM', id: 0, ag: 'Kentucky Heritage Land Conservation Fund', nm: 'MANAME', web: p => p.Webpage || '', acc: p => /open/i.test(p.PUB_ACCESS || '') ? 'OA' : p.PUB_ACCESS ? 'RA' : 'UK', ds: p => p.UNIT_TYPE || 'Heritage Land Conservation Fund area', own: p => p.MA_OWNER, mng: p => p.MNG_INST }];
   /* Other states' own GIS layers (Oct 24): data/state-gis.json = { ST: [ {url, ag, kind, nm, web, ds, acc, own} ] }, curated from the
      'State GIS layer scan' workflow (data/state-gis-found.json). Same output shape as kyLive, so the name search, FIND PARKS TO ADD and
      the GIS MAP buttons use them the same way. A layer that does not answer is skipped. */

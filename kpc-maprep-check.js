@@ -10,7 +10,9 @@
   const $ = id => document.getElementById(id);
   const esc = s => (B() && B().esc) ? B().esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const INFO = 'ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go.';
-  const OVERLAP_NOTE = "⚠️ Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.";
+  /* Dec 17 2026 (Brandon: 'Mapping rep ... dont need the overlaps one is for finding new parks'): the Oct 10 ky-overlaps.geojson is no longer read here.
+     A Kentucky pin is checked against KPC's own released Kentucky key instead (data/outlines/US-KY*.geojson.gz + data/bands/US-KY.bands.geojson.gz,
+     read through kpcKeyOutlines like every other KPC map): every POTA park in Kentucky, with trail parks as their 2-fer band. */
   /* ids only — never draw these outlines (data/CREDITS-NC.md) */
   const BLOCKED = /newfoundland|tokyo|\bA10\b|sapad|cnhp|colorado natural heritage/i;
 
@@ -304,10 +306,10 @@
   async function ready() {
     if (pack) return pack;
     const b = B();
-    const [base, counties, ov, corps, owners] = await Promise.all([
+    const [base, counties, keyKY, corps, owners] = await Promise.all([
       b.ky(),
       b.jget('kpc-ky-counties.json').catch(() => []),
-      b.jget('ky-overlaps.geojson').catch(() => ({ features: [] })),
+      (window.kpcKeyOutlines && kpcKeyOutlines.load ? kpcKeyOutlines.load('KY') : Promise.resolve(null)).catch(() => null),
       b.jget('ky-usace.geojson').catch(() => ({ features: [] })),
       b.jget('data/ky-wma-owners.json').catch(() => null)
     ]);
@@ -319,8 +321,8 @@
       f._nm = (f.properties || {}).NAME || 'Army Corps land';
       feats.push(f);
     });
-    const overlaps = (ov.features || []).filter(f => f.geometry && b.ringsOf(f.geometry).length).map(f => { f._bb = b.bbox(f.geometry); return f; });
-    pack = { feats: feats.filter(f => f.geometry && !blocked(f)), counties: counties || [], overlaps, owners: (owners && owners.wmas) || {} };
+    const keyParks = ((keyKY && keyKY.features) || []).filter(f => f && f.geometry && (f.properties || {}).ref && b.ringsOf(f.geometry).length).map(f => { f._bb = f._bb || b.bbox(f.geometry); return f; });
+    pack = { feats: feats.filter(f => f.geometry && !blocked(f)), counties: counties || [], keyParks, owners: (owners && owners.wmas) || {} };
     return pack;
   }
 
@@ -333,9 +335,9 @@
     }
     return '';
   }
-  function overlapsAt(la, lo) {
+  function keyParksAt(la, lo) {   /* the POTA parks of KPC's Kentucky key whose outline (or trail band) holds this spot */
     const b = B(), out = [];
-    for (const f of (pack && pack.overlaps) || []) {
+    for (const f of (pack && pack.keyParks) || []) {
       const bb = f._bb;
       if (lo < bb[0] || lo > bb[2] || la < bb[1] || la > bb[3]) continue;
       if (b.inside(la, lo, f.geometry)) out.push(f);
@@ -378,7 +380,7 @@
     return locP;
   }
 
-  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0/query';
+  const PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query';
   const PAD_FIELDS = 'OBJECTID,Unit_Nm,Loc_Nm,Mang_Name,Mang_Type,Own_Name,Own_Type,Loc_Own,Loc_Mang,Des_Tp,GIS_Acres,Source_PAID,State_Nm,Pub_Access,Category,GAP_Sts,Loc_Ds,Date_Est,Comments,Agg_Src,GIS_Src,Src_Date';
   const KDFWR_SEARCH = 'https://app.fw.ky.gov/Public_Lands_Search/default.aspx';
   const TIER_WORD = { FED: 'federal', STAT: 'state', LOC: 'county or city', PVT: 'private', NGO: 'non-profit', TRIB: 'tribal', JNT: 'joint', DIST: 'district', UNK: 'not stated', TERR: 'territorial' };
@@ -791,11 +793,11 @@
     const rest = links.filter(([, url]) => url !== page && !skip.has(normU(url)));
     return h + (rest.length ? `<div class="mr-links">${rest.map(([lab, url]) => a(lab + ' ↗', url)).join('')}</div>` : '');
   }
-  function drawOnMap(la, lo, feats, overlaps) {
+  function drawOnMap(la, lo, feats, keyParks) {
     if (!map) return;
     if (drawLayer) { map.removeLayer(drawLayer); drawLayer = null; }
     const fc = { type: 'FeatureCollection', features: (feats || []).filter(f => f && f.geometry && !blocked(f)).map(f => ({ type: 'Feature', properties: { name: f._nm || '' }, geometry: f.geometry })) };
-    const ov = { type: 'FeatureCollection', features: (overlaps || []).map(f => ({ type: 'Feature', properties: {}, geometry: f.geometry })) };
+    const ov = { type: 'FeatureCollection', features: (keyParks || []).map(f => ({ type: 'Feature', properties: { name: ((f.properties || {}).ref || '') + ' ' + ((f.properties || {}).name || '') }, geometry: f.geometry })) };
     drawLayer = L.layerGroup();
     /* Nov 8 (Brandon 8:26 AM CST): a huge multi-part shape is drawn only for the parts near the place (speed); the whole shape is
        one tap away and comes back when the rep zooms out (KPCMapExtras.clipFC). */
@@ -812,7 +814,7 @@
         drawLayer.on('remove', () => { map.off('zoomend', onZoom); try { wb.remove(); } catch (e) {} });
       }
     }
-    if (ov.features.length) L.geoJSON(ov, { style: { color: '#6b4a10', weight: 2, dashArray: '6 4', fillOpacity: 0 } }).addTo(drawLayer);
+    if (ov.features.length) L.geoJSON(ov, { style: { color: '#5b2a86', weight: 2, dashArray: '6 4', fillOpacity: 0 }, onEachFeature: (ft, ly) => ly.bindTooltip(esc(ft.properties.name || ''), { sticky: true }) }).addTo(drawLayer);   /* KPC key: the POTA park(s) already here */
     drawLayer.addTo(map);
     const b = L.latLngBounds([[la, lo]]);
     try { if (cl.fc.features.length) b.extend(L.geoJSON(cl.fc).getBounds()); } catch (e) {}
@@ -891,12 +893,12 @@
 <div class="mr-sec mr-official"><h3>Official record</h3>${H && H.html ? H.html : ''}${official}</div>
 <div class="mr-sec"><h3>Official website and map</h3>${siteBlock(title, st, page, mapUrl, links, dirHtml)}</div>
 <div class="mr-sec"><h3>Rules checklist</h3>${rulesHtml(R, { name: title, place, county: ctx.county, hosts: hostsOf(links), padSearch })}${dirHtml}</div>
-${ctx.overlapHtml || L.note ? `<div class="mr-sec"><h3>Overlaps, 2-fers and club notes</h3>${ctx.overlapHtml || ''}${L.note ? `<p>${esc(L.note)}</p>` : ''}</div>` : ''}
+${ctx.overlapHtml || L.note ? `<div class="mr-sec"><h3>POTA parks already here and club notes</h3>${ctx.overlapHtml || ''}${L.note ? `<p>${esc(L.note)}</p>` : ''}</div>` : ''}
 <p class="mr-help mr-say"><b>A helper, not the final word.</b> Open the official links and check the land yourself before you submit a park. The agency page and the official record always win. ${INFO} <a href="kpc-about-info.html">About our information</a>. Map tiles © OpenStreetMap contributors, ODbL.</p>
 </section>`;
     box.hidden = false;
     wireRuleSearch(box, title);
-    if (f && Number.isFinite(ctx.la)) drawOnMap(ctx.la, ctx.lo, ctx.feats || [f], ctx.overlaps || []);
+    if (f && Number.isFinite(ctx.la)) drawOnMap(ctx.la, ctx.lo, ctx.feats || [f], ctx.keyParks || []);
   }
 
   async function contextFromFeature(f, extra) {
@@ -931,7 +933,7 @@ ${ctx.overlapHtml || L.note ? `<div class="mr-sec"><h3>Overlaps, 2-fers and club
       padNear: near.filter(a => (a._score || 0) >= 52).slice(0, 5),
       acres: acresOfFeat(f),
       edgeNote: Number.isFinite(edge.km) ? (inn ? 'A point on this check is inside the boundary. The nearest edge is about ' + feetOrMi(edge.km) + ' away.' : 'The point used here is about ' + feetOrMi(edge.km) + ' outside the boundary.') : '',
-      overlaps: Number.isFinite(la) ? overlapsAt(la, lo) : [],
+      keyParks: Number.isFinite(la) && (!extra.state || extra.state.code === 'KY') ? keyParksAt(la, lo) : [],
       query: extra.query || f._nm,
       title: f._nm
     };
@@ -978,8 +980,9 @@ ${ctx.overlapHtml || L.note ? `<div class="mr-sec"><h3>Overlaps, 2-fers and club
         ctx.edgeNote = row.inn ? 'Your pin is inside this boundary. The nearest edge is about ' + feetOrMi(row.edgeKm) + ' away.' : 'Your pin is about ' + feetOrMi(row.edgeKm) + ' outside this boundary.';
         ctx.pin = true;
         ctx.state = st;
-        const ov = overlapsAt(la, lo);
-        if (ov.length) ctx.overlapHtml = `<div class="mr-ov"><p><b>Overlap file.</b> Our file lists these parks together at this pin: ${ov.map(g => (g.properties.pota || []).map(x => esc(x[0] + ' ' + x[1])).join(', ') || esc((g.properties.areas || []).join(', '))).join('; ')}.</p><p>${esc(OVERLAP_NOTE)}</p></div>`;
+        const kp = ctx.keyParks || [];   /* Dec 17 2026: KPC's released Kentucky key (all POTA parks, trail parks as their band) */
+        kp.forEach(k => { const p = k.properties || {}; if (p.ref && !(ctx.pota || []).some(x => x.ref === p.ref)) ctx.pota = (ctx.pota || []).concat([{ ref: p.ref, name: p.name || p.ref }]); });
+        if (kp.length) ctx.overlapHtml = `<div class="mr-ov"><p><b>Already a POTA park here.</b> KPC's Kentucky key puts this pin inside: ${kp.map(k => esc(((k.properties || {}).ref || '') + ' ' + ((k.properties || {}).name || '') + (k._band ? ' (trail band)' : ''))).join('; ')}. Land inside an existing park is only new if it is a different agency's own area.</p></div>`;
         renderContext(ctx);
       } else {
         renderContext({ title: pad[0].Unit_Nm, la, lo, county: countyOf(la, lo), f: null, pota: [], padExact: pad[0], padNear: pad.slice(1, 5), pin: true, state: st, query: pad[0].Unit_Nm, edgeNote: 'PAD-US has a record at this pin in ' + st.name + '. It is not in the saved ' + st.name + ' layers.' });

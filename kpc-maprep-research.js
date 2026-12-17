@@ -14,7 +14,7 @@
   'use strict';
   const W = typeof window !== 'undefined' ? window : globalThis, D = typeof document !== 'undefined' ? document : null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PADUS_LAYER = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US/MapServer/0';
+  const PADUS_LAYER = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0';
   const CPCAD_LAYER = 'https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0';
   const BANNED = /(?!x)x/;   /* 9 Dec 2026 (owner): RFC 9309 is the only robots rule (matches nothing; was ncnhde + the old Grant County server) */
   const PAD_FIELDS = 'OBJECTID,Unit_Nm,Loc_Nm,Mang_Name,Mang_Type,Own_Name,Own_Type,Loc_Own,Loc_Mang,Des_Tp,Loc_Ds,GIS_Acres,Source_PAID,State_Nm,Pub_Access,Category,GAP_Sts,IUCN_Cat,Date_Est,Comments,Agg_Src,GIS_Src,Src_Date';

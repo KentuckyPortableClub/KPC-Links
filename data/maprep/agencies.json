@@ -995,8 +995,8 @@
      "name": "Kentucky State Parks",
      "home": {
       "url": "https://parks.ky.gov/",
-      "verified": false,
-      "source": "site agency table"
+      "verified": true,
+      "source": "confirmed by a plain read, Dec 17 2026 (robots.txt allows /)"
      },
      "finder": {
       "url": "https://parks.ky.gov/parks/find",
@@ -1017,8 +1017,8 @@
      "name": "Kentucky Department of Fish & Wildlife Resources",
      "home": {
       "url": "https://fw.ky.gov/",
-      "verified": false,
-      "source": "site agency table"
+      "verified": true,
+      "source": "confirmed by a plain read, Dec 17 2026 (robots.txt allows /)"
      },
      "finder": {
       "url": "https://app.fw.ky.gov/Public_Lands_Search/default.aspx",
@@ -1040,8 +1040,8 @@
      "name": "Kentucky Energy & Environment Cabinet (nature preserves, forestry)",
      "home": {
       "url": "https://eec.ky.gov/",
-      "verified": false,
-      "source": "site agency table"
+      "verified": true,
+      "source": "confirmed by a plain read, Dec 17 2026 (robots.txt allows /)"
      },
      "finder": {
       "url": "https://eec.ky.gov/Natural-Resources/Forestry/ky-state-forests/Pages/default.aspx",

@@ -3,9 +3,10 @@ Built 2026-11-06. Each line is a URL the Tool Box does not have, or a URL a plai
 missing = no URL stored. unverified = a URL is stored, but robots.txt or the site did not let a plain read confirm it.
 Round-3 confirmed URLs are filled in. Blocked, broken and unverified URLs from that return are not stored.
 Round-4 confirmed slots are filled in. Mirror hosts, bot-blocked rows, and the New Jersey finder were not stored. Tennessee State Parks GIS is the TDEC REST service only.
+Dec 17 2026: Kentucky's three unverified home pages (parks.ky.gov, fw.ky.gov, eec.ky.gov) were confirmed by a plain read and are marked verified; Kentucky has no gaps left.
 Do not use services.arcgis.com/33TOOklri9xpic7U. A robots 403 on services*.arcgis.com is a disallow. ArcGIS Hub needs a 60 second crawl delay.
 
-Places with at least one missing or unverified URL (53 of 64): AL, AK, AZ, AR, CO, DE, DC, FL, GA, IL, IA, KS, KY, LA, ME, MD, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, PA, RI, SC, TN, UT, VA, WA, WV, WI, AB, BC, MB, NB, NL, NT, NS, NU, ON, PE, QC, SK, YT
+Places with at least one missing or unverified URL (52 of 64): AL, AK, AZ, AR, CO, DE, DC, FL, GA, IL, IA, KS, LA, ME, MD, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, PA, RI, SC, TN, UT, VA, WA, WV, WI, AB, BC, MB, NB, NL, NT, NS, NU, ON, PE, QC, SK, YT
 
 AL | Alabama State Parks | gis | missing
 AK | Alaska Department of Fish & Game | finder | missing
@@ -37,9 +38,6 @@ IA | Iowa DNR (state parks, wildlife areas) | home | unverified | https://iowadn
 KS | Kansas Department of Wildlife & Parks | home | unverified | https://ksoutdoors.gov/
 KS | Kansas Department of Wildlife & Parks | finder | unverified | https://ksoutdoors.com/KDWP-Info/Locations/Wildlife-Areas
 KS | Kansas Department of Wildlife & Parks | gis | unverified | https://hub.kansasgis.org/pages/data-sharing
-KY | Kentucky State Parks | home | unverified | https://parks.ky.gov/
-KY | Kentucky Department of Fish & Wildlife Resources | home | unverified | https://fw.ky.gov/
-KY | Kentucky Energy & Environment Cabinet (nature preserves, forestry) | home | unverified | https://eec.ky.gov/
 LA | Louisiana State Parks | home | unverified | https://lastateparks.com/
 LA | Louisiana State Parks | finder | missing
 LA | Louisiana State Parks | gis | missing
