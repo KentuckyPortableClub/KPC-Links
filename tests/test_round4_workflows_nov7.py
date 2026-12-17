@@ -28,7 +28,7 @@ m = open(f'{R}/.github/workflows/kpc-ky-mapfiles.yml', encoding='utf-8').read()
 ck('refresh.py' in m and m.count('KPC_Kentucky_') >= 8, 'map files: runs refresh.py, saves only the four KPC_Kentucky files')
 # run the real refresh.py in a temp copy: files stay well-formed, every ref kept
 with tempfile.TemporaryDirectory() as t:
-    for f in ('kpc-ky-data.json', 'ky-overlaps.geojson', 'KPC_Kentucky_POTA_Parks.kml', 'KPC_Kentucky_POTA_Parks.gpx', 'KPC_Kentucky_KFF_References.kml', 'KPC_Kentucky_KFF_References.gpx'):
+    for f in ('kpc-ky-data.json', 'kpc-fers-v2-ky.json', 'KPC_Kentucky_POTA_Parks.kml', 'KPC_Kentucky_POTA_Parks.gpx', 'KPC_Kentucky_KFF_References.kml', 'KPC_Kentucky_KFF_References.gpx'):
         shutil.copy(f'{R}/{f}', t)
     os.makedirs(t + '/.claude/build/mapfiles'); shutil.copy(f'{R}/.claude/build/mapfiles/refresh.py', t + '/.claude/build/mapfiles/')
     r = subprocess.run([sys.executable, '.claude/build/mapfiles/refresh.py'], cwd=t, capture_output=True, text=True)

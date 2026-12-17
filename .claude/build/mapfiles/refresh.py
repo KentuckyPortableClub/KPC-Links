@@ -4,7 +4,7 @@ Keeps the access-point folders/waypoints and any 'Notes:' lines already in the f
 Run from the repo root: python3 .claude/build/mapfiles/refresh.py"""
 import json, re, html
 D = json.load(open('kpc-ky-data.json'))
-OV = json.load(open('ky-overlaps.geojson'))['features']
+FERS = json.load(open('kpc-fers-v2-ky.json'))['spots']   # Dec 17 2026 (Brandon): the live Dec 15 Kentucky 2-fer list (was the Oct 10 ky-overlaps.geojson)
 P = {p['c']: p for p in D['parks']}
 NAME = {**{p['c']: p['n'] for p in D['parks']}, **{k['c']: k['n'] for k in D['kff']}, **{s['c']: s['n'] for s in D['summits']}}
 x = lambda s: html.escape(str(s), quote=False)
@@ -12,11 +12,12 @@ def county(co):
     if not co: return 'County: see official site'
     return co + (' Counties' if '/' in co else ' County')
 UNC = {}
-for f in OV:
-    pr = f['properties']
-    if pr.get('kind') == 'unconfirmed':
-        refs = [r[0] for r in pr.get('pota', [])]
-        for r in refs: UNC.setdefault(r, set()).update(q for q in refs if q != r)
+for s in FERS:
+    refs = list(dict.fromkeys(s.get('refs') or []))
+    if len(refs) < 2: continue
+    for r in refs:
+        # partners already on the park's confirmed '2-fer (overlapping boundaries)' line (tf) are not repeated
+        UNC.setdefault(r, set()).update(q for q in refs if q != r and q not in (P.get(r, {}).get('tf') or []))
 def split(text, refpat):
     """return (ref pins text, others) for gpx; ref pin = name 'REF Name' without the access dot"""
     return text
