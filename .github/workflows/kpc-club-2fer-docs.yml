@@ -1,0 +1,50 @@
+name: Club Room 2-fer guide, GPX and map notes
+# Dec 2026 (Brandon approved): rebuilds the Club Room's Kentucky 2-fer documents from the live Kentucky 2-fer list
+# (kpc-fers-v2-ky.json) after every Kentucky release: KPC_Kentucky_POTA_2fers_3fers_Guide.pdf, KPC_KY_POTA_2fers_3fers.gpx,
+# kpc-multi-park-spots-extra.json (spot numbers, counties, Oct 2026 notes for kpc-multi-park-spots.html, which loads the
+# 2-fer list itself) and the ?v= on the guide/GPX links in kpc-club.html. Saves only when something changed, then starts
+# "Deploy Pages (Actions)" (a push with this job's token starts no other workflow). The builder has no clock in it, so an
+# unchanged list gives unchanged files and no commit.
+on:
+  workflow_run:
+    workflows: ["Release map files (by hand)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['kpc-fers-v2-ky.json', 'kpc-ky-counties.json', '.github/scripts/kpc_club_2fer_docs.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kpc-club-2fer-docs
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Tools
+        run: pip install -q reportlab==5.1.0 || pip install -q reportlab
+      - name: Build the guide PDF, GPX and map notes
+        run: python3 .github/scripts/kpc_club_2fer_docs.py
+      - name: Save if changed, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES="KPC_Kentucky_POTA_2fers_3fers_Guide.pdf KPC_KY_POTA_2fers_3fers.gpx kpc-multi-park-spots-extra.json kpc-club.html"
+          git add $FILES
+          if git diff --cached --quiet; then echo "::notice title=Club 2-fer docs::no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Club Room 2-fer guide, GPX and map notes from the current Kentucky 2-fer list"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:main && { echo "::notice title=Club 2-fer docs::saved (try $i)"; break; }
+            [ $i = 5 ] && { echo "::error title=Club 2-fer docs::could not push"; exit 1; }
+            sleep $((i*5)); git pull -q --rebase origin main || { git rebase --abort; git reset -q --hard origin/main; python3 .github/scripts/kpc_club_2fer_docs.py; git add $FILES; git diff --cached --quiet && exit 0; git commit -qm "Club Room 2-fer guide, GPX and map notes from the current Kentucky 2-fer list"; }
+          done
+          gh workflow run pages-deploy.yml --ref main && echo "::notice title=Club 2-fer docs::Deploy Pages started"
