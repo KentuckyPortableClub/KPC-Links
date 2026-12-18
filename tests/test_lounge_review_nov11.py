@@ -51,11 +51,11 @@ check(out == 'https://a.gov/x||HTTP://b.org||', 'okUrl(): only http(s) addresses
 check('okUrl(o.web)' in lounge and 'okUrl(h.link)' in lounge, 'activators lounge: the official website and hours links use okUrl')
 # the page source the two pages are built from (.claude/build/hunt/main.html) carries the same page edits
 main = rd('.claude/build/hunt/main.html')
-check('<input id="lgSt"' in main and '<input id="fSt"' not in main and 'aria-label="Park numbers to add to my chase list"' in main and 'kpc-hunt.js?v=20261130c' in main, '.claude/build/hunt/main.html: same state-box id, labels and script version as the built pages')
+check('<input id="lgSt"' in main and '<input id="fSt"' not in main and 'aria-label="Park numbers to add to my chase list"' in main and 'kpc-hunt.js?v=20261218b' in main, '.claude/build/hunt/main.html: same state-box id, labels and script version as the built pages')
 # page versions bumped for every file changed
 for n in ('kpc-hunters.html', 'kpc-hunt.html'):
     for f in ('kpc-hunt.js', 'kpc-hunt-x.js', 'kpc-hunt.css', 'kpc-lounge-radio.js'):
-        check(('%s?v=%s' % (f, '20261130c' if f == 'kpc-hunt.js' else '20261119f' if f == 'kpc-hunt-x.js' else '20261119d' if f == 'kpc-lounge-radio.js' else '20261119c' if f == 'kpc-hunt.css' else '20261111r')) in PAGES[n], n + ' loads ' + f + ' with the new version')   # kpc-hunt.js: Nov 30 2026, the version the live pages already used
+        check(('%s?v=%s' % (f, '20261218b' if f == 'kpc-hunt.js' else '20261119f' if f == 'kpc-hunt-x.js' else '20261119d' if f == 'kpc-lounge-radio.js' else '20261119c' if f == 'kpc-hunt.css' else '20261111r')) in PAGES[n], n + ' loads ' + f + ' with the new version')   # kpc-hunt.js: Nov 30 2026, the version the live pages already used
 check('kpc-lounge.js?v=20261218a' in PAGES['kpc-activators-lounge.html'] and all('kpc-lounge-tabs.js?v=20261218a' in t for t in PAGES.values() if 'kpc-lounge-tabs.js' in t), 'activators lounge and tab strip versions bumped')
 # nothing in these files talks to a host the club never contacts, and no login is in them
 HOST = re.compile(r'services[0-9]*(-[a-z0-9]+)?\.arcgis\.com|apps\.fs\.usda\.gov|ncnhde\.natureserve\.org|33TOOklri9xpic7U')

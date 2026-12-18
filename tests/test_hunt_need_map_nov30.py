@@ -32,7 +32,7 @@ ok(ak == 1, 'Alaska keeps its one existing fitBounds special case (found %s)' % 
 
 for page in ('kpc-hunters-need.html', 'kpc-hunt-need.html'):
     t = (HERE / page).read_text(encoding='utf-8')
-    ok('kpc-hunt.js?v=20261130c' in t, f'{page} loads the bumped hunt.js')
+    ok('kpc-hunt.js?v=20261218b' in t, f'{page} loads the bumped hunt.js')
     ok('id="nMap"' in t and 'id="nLmap"' in (HERE / 'kpc-hunt.css').read_text(encoding='utf-8') or 'nLmap' in (HERE / 'kpc-hunt.css').read_text(encoding='utf-8'),
        f'{page} still has the state map container and CSS height')
 
