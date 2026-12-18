@@ -656,12 +656,12 @@
   /* ---------- GPS walk-in / dropped pin ---------- */
   function status(p, acc, isPin) {
     if (!cur) return; var lat = p[0], lon = p[1], g = $('ovGps'), cls = 'out', t = '', body = '', who = isPin ? 'the pin' : 'you', look = isPin ? ' looks' : ' look';
-    var inPatch = null, dPatch = 1e12; cur.rings.forEach(function (x) { var inn = inPatch(x, lon, lat), d = edgeM(lon, lat, x.ring, true); if (inn && !inPatch) inPatch = x; dPatch = Math.min(dPatch, d); });
+    var hitPatch = null, dPatch = 1e12; cur.rings.forEach(function (x) { var inn = inPatch(x, lon, lat), d = edgeM(lon, lat, x.ring, true); if (inn && !hitPatch) hitPatch = x; dPatch = Math.min(dPatch, d); });
     var B = window.KPCB, n = parks.length, ins = parks.map(function (q) { if (q.bank) return cur.rings.some(function (x) { return x.bank && pip(lon, lat, x.ring); }); var A = q.fsAll || q.fs; if (!A || !A.length || !B) return null; return A.some(function (f) { return B.inside(lat, lon, f.geometry); }); });
     var known = ins.filter(function (x) { return x !== null; }).length, k = ins.filter(Boolean).length, accM = acc / YD;
-    if (inPatch) {
+    if (hitPatch) {
       if (accM > dPatch) { cls = 'edge'; t = '⚠️ TOO CLOSE TO THE EDGE TO TELL'; body = 'GPS is good to about ±' + Math.round(acc) + ' yards and the edge of the lit patch is ' + Math.round(dPatch * YD) + ' yards away. Step farther in; we never guess.'; }
-      else { cls = 'in'; t = '✅ By our maps ' + who + look + ' inside ' + (n === 2 ? 'both outlines' : 'all ' + n + ' outlines'); var s = inPatch.s;
+      else { cls = 'in'; t = '✅ By our maps ' + who + look + ' inside ' + (n === 2 ? 'both outlines' : 'all ' + n + ' outlines'); var s = hitPatch.s;
         body = 'About ' + Math.round(dPatch * YD) + ' yards to the edge of the lit patch.' + (s.wide_m ? ' Patch ' + Math.round(s.wide_m * YD) + ' yards across.' : '') + ' Last checked ' + esc(s.checked || '') + '.<br><b>Keep your whole station inside the lit patch: radio, antenna, operator.</b>'; }
       if (!isPin) { lastIn = true; leftUntil = 0; }
     } else {
