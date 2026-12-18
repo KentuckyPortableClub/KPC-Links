@@ -3,7 +3,11 @@
 include more then ky ...this is world page'). Built from our weekly world copies (data/wwff/<PFX>.json and
 data/sota/t/*.json) into data/names/<c>.json, one file per first letter of each word in a name (a-z, '0' for digits):
 [[ref, name, lat, lon], ...]. A page searching 'black mountain' loads only the file for 'b' (its first word) and
-filters it. POTA names come from POTA's own lookup, so they are not here. Never fails."""
+filters it. POTA names come from POTA's own lookup, so they are not here. ø, æ, ß, ł and the same set are spelled
+out (øvre → ovre) so the file letter matches the Activators Lounge search. There is no separate weekly job in this
+repo: kpc_wwff_dir.py and kpc_sota_dir.py rebuild this index when they finish, and the old files stay until then.
+The lounge also checks the old letter (the one that dropped those letters) so a search still hits today's files.
+Never fails."""
 import glob
 import json
 import pathlib
@@ -13,10 +17,20 @@ import unicodedata
 
 OUT = pathlib.Path('data/names')
 SKIP = {'the', 'of', 'and', 'de', 'la', 'le', 'du', 'des', 'di', 'del', 'da', 'von', 'der', 'van', 'mount', 'mt'}
+# Letters that do not split into a plain letter plus a mark. kpc-lounge.js foldName() uses this same table,
+# in this order, after lowercasing and before NFKD. tests/test_page_drift.py checks the two stay identical.
+_SPECIAL = (
+    ('æ', 'ae'), ('œ', 'oe'), ('ø', 'o'), ('ß', 'ss'), ('ł', 'l'), ('đ', 'd'),
+    ('ð', 'd'), ('þ', 'th'), ('ħ', 'h'), ('ı', 'i'), ('ŋ', 'ng'), ('ĸ', 'k'),
+)
 
 
 def fold(s):
-    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    s = str(s).lower()
+    for a, b in _SPECIAL:
+        if a in s:
+            s = s.replace(a, b)
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
 
 
 def main():

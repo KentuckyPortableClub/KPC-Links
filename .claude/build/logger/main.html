@@ -5,6 +5,7 @@
 <link rel="apple-touch-icon" href="kpc-icon-180.png">
 @@HEADER@@
 <main id="lg" data-keep-light data-tab="log" data-rt="spots">
+<a href="logger-beta/kpc-logger-beta.html" style="display:block;max-width:1240px;margin:10px auto 0;padding:10px 16px;border-radius:12px;border:1px solid #d5a63a;background:linear-gradient(90deg,rgba(232,184,74,.22),rgba(232,184,74,.06));color:#f0c96b;font:900 13px/1.4 Arial,sans-serif;letter-spacing:.8px;text-decoration:none;box-sizing:border-box">You are on the OLD KPC Logger. The KPC Logger now opens the new one (beta) by itself. Back to the new logger ›</a>
 <section class="lg-hero"><div class="lg-pic" role="img" aria-label="The four KPC founders operating at a campsite over the lake"></div><div class="lg-in">
 <p class="lg-eyebrow">KPC MEMBERS ROOM • BETA</p>
 <h1>KPC <span>Logger</span></h1>
@@ -69,7 +70,8 @@
  <label>Power (W)<input id="myPwr" inputmode="decimal" placeholder="100"></label>
  <label class="wide">Other operators logging with you (optional)<input id="myOps" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their calls, like K4TEST, W4KIDS"></label>
 </div>
-<label class="lg-chk" id="myShareL" hidden><input type="checkbox" id="myShare"> We all use ONE station call (my call above). Leave this off when everyone uses their own call, so each operator gets their own POTA file and credit.</label>
+<label class="lg-chk" id="myShareL" hidden><input type="checkbox" id="myShare"> We all use ONE station call (my call above, like a club call). Each contact still records who was at the radio (OPERATOR). Leave this off when everyone uses their own call, so each operator gets their own POTA file and credit.</label>
+<label class="lg-chk"><input type="checkbox" id="myAuto"> Add an automatic comment that shows on QRZ: “POTA activation at US-0050 · Hopkins County, KY” (+ the operator under a club call), and the counties (US) in the file.</label>
 <div class="lg-sug" id="myParkSug" hidden></div>
 <p class="lg-park" id="myParkInfo"></p>
 <div class="lg-row"><button type="button" class="lg-btn gold sm" id="myNearB">📍 PARKS NEAR ME (GPS)</button><button type="button" class="lg-btn line sm" id="myGps">GRID FROM MY GPS</button><span class="lg-mu" id="myGpsMsg"></span></div>
@@ -215,4 +217,4 @@
 @@FOOTER@@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="kpc-fx.js?v=20261017a"></script>
-<script src="kpc-cat.js?v=20261107a"></script><script src="kpc-logger.js?v=20261111s"></script><script src="kpc-ft8-wasm.js?v=20261118a"></script><script src="kpc-ft8.js?v=20261118a"></script><script src="kpc-logger-ft8.js?v=20261119b"></script><script src="kpc-digi.js?v=20261118a"></script><script src="kpc-digi-ui.js?v=20261118a"></script><script src="kpc-voicekeyer.js?v=20261018a"></script><script src="kpc-gdrive.js?v=20261018a"></script>
+<script src="kpc-cat.js?v=20261110a"></script><script src="kpc-logger.js?v=20261111s"></script><script src="kpc-ft8-wasm.js?v=20261118a"></script><script src="kpc-ft8.js?v=20261118a"></script><script src="kpc-logger-ft8.js?v=20261119b"></script><script src="kpc-digi.js?v=20261118a"></script><script src="kpc-digi-ui.js?v=20261118a"></script><script src="kpc-voicekeyer.js?v=20261018a"></script><script src="kpc-gdrive.js?v=20261018a"></script>

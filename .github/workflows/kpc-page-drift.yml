@@ -1,0 +1,45 @@
+name: KPC page drift check
+# A pull request that edits a page, a build source, or the lounge scripts must keep the build source
+# level with the live page and use one ?v= tag per script. Reads files only. No schedule, so it emails
+# only when it fails.
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'kpc-lounge.js'
+      - 'kpc-facilities.js'
+      - 'kpc-lounge-tabs.js'
+      - '.github/scripts/kpc_name_index.py'
+      - '.github/scripts/kpc_wwff_dir.py'
+      - '.github/scripts/kpc_sota_dir.py'
+      - 'tests/test_page_drift.py'
+      - 'tests/test_lounge_review_nov11.py'
+      - 'tests/test_lounges_carbon_nov19.py'
+      - '.github/workflows/kpc-page-drift.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: page-drift-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build sources, cache tags, and the lounge name fold
+        run: python3 tests/test_page_drift.py
+      - name: Activators and Hunters lounge checks
+        run: |
+          python3 tests/test_lounge_review_nov11.py
+          python3 tests/test_lounges_carbon_nov19.py
+          python3 tests/test_lounge_round3_log_nov18.py

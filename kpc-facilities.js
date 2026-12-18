@@ -20,7 +20,8 @@
     '.kfa a{display:block;padding:4px 0;color:#1d5a3a;text-decoration:none;border-top:1px solid rgba(0,0,0,.07);overflow-wrap:anywhere}.kfa small{display:block;margin-top:6px;color:#5f6a5f;font-size:12px}' +
     'html[data-theme="dark"] .kfa{background:#16201a;border-color:#2c4234;color:#e4efe6}html[data-theme="dark"] .kfa b.kfa-h,html[data-theme="dark"] .kfa summary,html[data-theme="dark"] .kfa a{color:#8fd3a6}html[data-theme="dark"] .kfa small{color:#a9b7ab}';
   document.head.appendChild(css);
-  const dir = (la, lo) => 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo;
+  const coord = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+  const dir = (la, lo) => { const a = coord(la), b = coord(lo); return a == null || b == null ? '' : 'https://www.google.com/maps/dir/?api=1&destination=' + a + ',' + b; };
   async function html(ref, o) {
     o = o || {};
     const [d, g] = await Promise.all([load(), sum2()]), p0 = d && d.parks && d.parks[ref], s = g && g.parks && g.parks[ref];
@@ -35,11 +36,11 @@
     const sum = [line2, sh.length ? sh.length + ' picnic shelter' + (sh.length > 1 ? 's' : '') : '', rr.length ? rr.length + ' restroom / bath house' + (rr.length > 1 ? 's' : '') : '',
       th.length ? th.length + ' trailhead' + (th.length > 1 ? 's' : '') + (thP ? ' (' + thP + ' with parking' + (thR ? ', ' + thR + ' with restrooms' : '') + ')' : '') : ''].filter(Boolean).join(' · ');
     if (o.print) {
-      const li = (L, n, f) => L.slice(0, n).map(x => '<li>' + f(x) + ' — ' + x[0].toFixed(5) + ', ' + x[1].toFixed(5) + '</li>').join('');
+      const li = (L, n, f) => L.filter(x => coord(x[0]) != null && coord(x[1]) != null).slice(0, n).map(x => '<li>' + f(x) + ' — ' + coord(x[0]).toFixed(5) + ', ' + coord(x[1]).toFixed(5) + '</li>').join('');
       return '<ul class="ps-list"><li><b>' + esc(sum) + '</b></li>' + (s && s.note ? '<li>' + esc(s.note) + '</li>' : '') + li(sh, 3, x => 'Shelter: ' + esc(x[2])) + li(rr, 2, x => 'Restroom: ' + esc(x[2])) +
         li(th.filter(t => t[4]), 3, x => 'Trailhead: ' + esc(x[3] || x[2]) + (x[5] ? ' (restrooms)' : '')) + '<li style="font-size:12px">' + src.replace(/<[^>]+>/g, '') + (s && s.link && s.src === 'official park page' ? ' (' + esc(s.link) + ')' : '') + '. Confirm on site.</li></ul>';
     }
-    const a = (L, f) => L.map(x => '<a href="' + dir(x[0], x[1]) + '" target="_blank" rel="noopener">' + f(x) + ' ›</a>').join('');
+    const a = (L, f) => L.filter(x => dir(x[0], x[1])).map(x => '<a href="' + dir(x[0], x[1]) + '" target="_blank" rel="noopener">' + f(x) + ' ›</a>').join('');
     const near = isFinite(o.la) ? ' (nearest first)' : '';
     return '<div class="kfa"><b class="kfa-h">🧺 SHELTERS, RESTROOMS &amp; TRAILHEADS</b><span class="kfa-n">' + esc(sum) + '</span>' + (s && s.note ? '<div>' + esc(s.note) + '</div>' : '') +
       (sh.length ? '<details><summary>Shelters' + near + '</summary>' + a(sh, x => esc(x[2])) + '</details>' : '') +

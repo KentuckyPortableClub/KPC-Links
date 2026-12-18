@@ -125,3 +125,8 @@ for fn in t.glob('*.json'):
     if fn.name not in tk: fn.unlink()
 (d / 'index.json').write_text(json.dumps(sorted(out), separators=(',', ':')), encoding='utf-8')
 print('::notice title=WWFF directory::%d programs, %d active refs, KFF %d' % (len(out), sum(len(v) for v in out.values()), len(out.get('KFF', []))))
+try:
+    import kpc_name_index
+    kpc_name_index.main()
+except Exception as e:  # noqa: BLE001
+    print('::warning title=Name index::WWFF copy is saved; the name index was not rebuilt: %s' % e)
