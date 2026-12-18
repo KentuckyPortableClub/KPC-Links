@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-17 19:54",
- "pending": [],
+ "updated": "2026-12-18 01:41",
+ "pending": [
+  {
+   "kind": "open",
+   "who": "MISP",
+   "title": "Park Closed Due to Adverse Weather Conditions",
+   "refs": [
+    "US-7708"
+   ]
+  }
+ ],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
    "who": "Kentucky State Parks",
@@ -745,21 +754,6 @@
    "announced": true,
    "refs": []
   },
-  "nps-07861199-E056-4CEC-8B41-469961C5554E": {
-   "who": "MISP",
-   "title": "Park Closed Due to Adverse Weather Conditions",
-   "text": "Mill Springs Battlefield National Monument has closed today Thursday, December 17, 2026, at 10 am out of an abundance of caution due to a winter weather advisory and deteriorating road conditions. This closure includes all buildings, parking lots, and trails. This alert will be updated as conditions change.",
-   "link": "https://www.nps.gov/",
-   "routine": false,
-   "cat": "park closure",
-   "first": "2026-12-17",
-   "runs": 2,
-   "missing": 1,
-   "announced": true,
-   "refs": [
-    "US-7708"
-   ]
-  },
   "fs-supervisors-office-stearns-redbird-district-offices-closed-d": {
    "who": "Daniel Boone National Forest",
    "title": "Supervisor's Office, Stearns & Redbird District Offices closed, Dec 17",
@@ -768,7 +762,7 @@
    "routine": true,
    "first": "2026-12-17",
    "runs": 2,
-   "missing": 0,
+   "missing": 1,
    "announced": true,
    "refs": []
   },
