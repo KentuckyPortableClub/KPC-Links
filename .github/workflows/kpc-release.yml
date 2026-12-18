@@ -4,6 +4,9 @@ name: Release map files (by hand)
 # Nov 11 (job 3, needs the owner's OK): CA also releases the Canada park outlines (data/canada-bounds, listed in
 # data/released/canada-bounds/INDEX.json); KY releases data/ky-answer-key.json and the root ky-*.geojson layers (data/released/ky/).
 # By hand only: no schedule, no push trigger, and no other workflow starts it. One commit per run.
+# Dec 18 2026: the save below uses the job token, so Deploy Pages does not start from that save.
+# kpc-pages-after-release.yml starts Deploy Pages once the follow-up saves have finished.
+# Nothing in this file starts itself. Only KentuckyPortableClub can run it, from the Actions tab.
 # Nov 13 (KPC owner): release is per area (country, state or province). A green, graded, no-worse-than-live
 # area is promoted alone; a held or failed area keeps its live data and never blocks the others. The live
 # record in RELEASED.json says which build each area came from. US-42797939226 is never released.

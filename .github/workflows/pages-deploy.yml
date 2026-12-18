@@ -9,6 +9,9 @@ name: Deploy Pages (Actions)
 # another workflow from such a push, so NOTHING a bot saved here went live until a person pushed. Now a timer (every 2 hours,
 # like KPC-Data's kpc-pages-sync) publishes when something the site reads changed since the last live copy, and skips
 # otherwise. Bookkeeping (bot notes, status, the watchdog, workflow files) never counts as a site change, for the timer or a push.
+# Dec 18 2026: a release save is the same kind of job-token save, so this push trigger does not see it. kpc-pages-after-release.yml
+# starts this workflow once, after the release follow-ups finish, by workflow_dispatch (the job token is allowed to do that).
+# This file has no workflow_run trigger, so a release does not deploy twice and a deploy cannot start another deploy.
 on:
   push:
     branches: [main]

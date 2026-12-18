@@ -1,0 +1,41 @@
+name: Deploy Pages after a release
+# Dec 18 2026. Release map files (by hand) stays manual: only the owner runs it, and only
+# KentuckyPortableClub is allowed. That run saves with the job token, so Deploy Pages does not
+# start from the save (GitHub does not start a push workflow from the job token).
+# The Kentucky map files, the app packs and the Club Room 2-fer docs may then save more files
+# the live site serves, also with the job token (a push still starts no deploy).
+# This waits until those three have finished for this release, then starts Deploy Pages once.
+# Deploy Pages checks out main at that moment, so the live site gets the release and the follow-up
+# saves together. One start, no loop: Deploy Pages does not start a release, and this file does not
+# listen to Deploy Pages. A failed or cancelled release starts nothing here.
+on:
+  workflow_run:
+    workflows: ['Release map files (by hand)']
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  # one waiter per release run, so a second release cannot cancel the first one's publish
+  group: kpc-pages-after-release-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Wait for the release follow-ups, then start Deploy Pages once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE_ID: ${{ github.event.workflow_run.id }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+          RELEASE_AT: ${{ github.event.workflow_run.updated_at }}
+          RELEASE_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: python3 .github/scripts/kpc_pages_after_release.py
