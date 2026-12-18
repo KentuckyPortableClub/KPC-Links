@@ -12,3 +12,6 @@ a.b[href="radio-check.html"]{display:none!important}
 .kw-ph{flex:1 1 100%;margin:4px 0 0}
 /* Lounge round stage 2 (Nov 18 2026): app-only switches stay off on the website (kpc-web-pre.js turns them off) */
 #stAutoSpot, #dgRun, #dgHunt, #dgBoth, .btns.autob, label:has(#shShowAuto), label:has(#stVmon), #stLvlHelp, [data-lvlh], [data-lvk] { display: none !important; }
+/* Dec 18: on a phone the header squeezed the "Log" title down to "L.", and the MY LOGS name "Every contact (the regular logger)" was cut off with "..." */
+@media (max-width:480px){header.top{gap:4px;padding-left:8px;padding-right:8px}header.top .ttl{flex:0 0 auto;overflow:visible}}
+@media (max-width:520px){.logbar .t b{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.2}}
