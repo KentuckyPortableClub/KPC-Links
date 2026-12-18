@@ -37,10 +37,16 @@
   function placeRow(code) { const G = W.KPCMapLogic; return (G && G.placeByCode && G.placeByCode(code)) || ((G && G.placeRows) ? G.placeRows().find(r => r.code === code) : null); }
   function keyPath(code, region) { return region === 'CA' ? 'data/ca-key/CA-' + code + '.json' : region === 'world' ? 'data/world-key/' + code + '.json' : 'data/us-key/US-' + code + '.json'; }
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return String(u || '').slice(0, 40); } };
+  /* A state camp file is published only when that state's index names it. Kentucky has neither list, so a Kentucky lookup must not ask for the missing files. Federal camps stay one file per state. */
+  async function listedCamp(folder, code) {
+    const idx = await once('data/' + folder + '/index.json');
+    if (!idx || !idx.states || !idx.states[code]) return null;
+    return once('data/' + folder + '/US-' + code + '.json');
+  }
   async function clubLayers(code) {
     const row = placeRow(code) || { code: code, region: 'US', name: code }, R = row.region || 'US', area = (R === 'CA' ? 'CA-' : R === 'world' ? 'W-' : 'US-') + code;
     const [key, sg, lc, tl, cs, cf, cm] = await Promise.all([once(keyPath(code, R)), once('data/state-gis.json'), once('data/key-layers-landclass-approved.json'), once('data/trails-layers.json'),
-      R === 'US' ? once('data/campstate/US-' + code + '.json') : null, R === 'US' ? once('data/campfed/US-' + code + '.json') : null, R === 'US' ? once('data/campstate-manual/US-' + code + '.json') : null]);
+      R === 'US' ? listedCamp('campstate', code) : null, R === 'US' ? once('data/campfed/US-' + code + '.json') : null, R === 'US' ? listedCamp('campstate-manual', code) : null]);
     const out = [];
     const P = (key && key.parks) || {}, n = Object.keys(P).length, o = Object.keys(P).filter(r => P[r] && (P[r].m || []).length && P[r].g !== 'pin').length;
     if (n) out.push({ id: 'key', title: 'Park outlines (our answer key)', detail: o + ' of ' + n + ' parks have an official outline', source: 'Official agency and PAD-US records, drawn on each result' });
