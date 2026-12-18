@@ -1,0 +1,38 @@
+{
+"US-13694":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"John Satterfield",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-16",
+"firstActivator":"K4NJN",
+"firstHuntDate":"2026-12-16",
+"firstHunter":"KE1N",
+"grid4":"FM03",
+"grid6":"FM03il",
+"latitude":33.4771,
+"locationDesc":"US-SC",
+"locationName":"South Carolina",
+"longitude":-79.2902,
+"name":"Ramsey Grove",
+"parkComments":"Soft Open Monday through Friday, 8 a.m. to 5 p.m.",
+"parkId":150840,
+"parkURLs":null,
+"parktypeDesc":"State Park",
+"parktypeId":101,
+"reference":"US-13694",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":31,
+"website":"https://southcarolinaparks.com/ramsey-grove"
+},
+"saved":1797592291
+}
+}

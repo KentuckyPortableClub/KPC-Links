@@ -714,7 +714,7 @@
 },
 {
 "locationDesc":"BG-SF",
-"parks":21
+"parks":22
 },
 {
 "locationDesc":"BG-SH",
@@ -1434,7 +1434,7 @@
 },
 {
 "locationDesc":"CH-VD",
-"parks":28
+"parks":29
 },
 {
 "locationDesc":"CH-VS",
@@ -4622,7 +4622,7 @@
 },
 {
 "locationDesc":"IT-LM",
-"parks":227
+"parks":225
 },
 {
 "locationDesc":"IT-LZ",
@@ -10466,7 +10466,7 @@
 },
 {
 "locationDesc":"US-SC",
-"parks":167
+"parks":168
 },
 {
 "locationDesc":"US-SD",
@@ -11073,6 +11073,6 @@
 "parks":8
 }
 ],
-"saved":1797507689,
+"saved":1797592287,
 "source":"all_parks_ext.csv"
 }
