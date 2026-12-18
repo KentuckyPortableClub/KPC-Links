@@ -163,7 +163,7 @@
   "N4BDW": {
    "parks": 133,
    "counties": 67,
-   "acts": 495
+   "acts": 498
   },
   "KQ4HZK": {
    "parks": 90,
@@ -1154,7 +1154,8 @@
   "K4ZSR|20261121",
   "KQ4HZK|20261121",
   "KQ4HZK|20261126",
-  "N4BDW|20261127"
+  "N4BDW|20261127",
+  "N4BDW|20261215"
  ],
  "pages": [
   "about.html",
