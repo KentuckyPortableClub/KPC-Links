@@ -601,17 +601,11 @@
   "kpc-hunters.yml|2026-12-18T07:07:00+00:00": "2026-12-18T07:51+00:00 started",
   "kpc-park-notes.yml|2026-12-18T06:41:00+00:00": "2026-12-18T07:51+00:00 started",
   "kpc-research-helpers.yml|2026-12-18T05:23:00+00:00": "2026-12-18T07:51+00:00 skipped (not restarted)",
-  "pages-deploy.yml|2026-12-18T06:41:00+00:00": "2026-12-18T07:51+00:00 started"
+  "pages-deploy.yml|2026-12-18T06:41:00+00:00": "2026-12-18T07:51+00:00 started",
+  "kpc-campground-notes.yml|2026-12-18T07:53:00+00:00": "2026-12-18T08:36+00:00 started"
  },
- "last": "2026-12-18T07:51+00:00",
+ "last": "2026-12-18T08:36+00:00",
  "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 18 07:18 UTC)",
-  "kpc-boards.yml (missed Dec 18 07:14 UTC)",
-  "kpc-discord-watch.yml (missed Dec 18 06:47 UTC)",
-  "kpc-fb-comments.yml (missed Dec 18 06:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Dec 18 07:07 UTC)",
-  "kpc-park-notes.yml (missed Dec 18 06:41 UTC)",
-  "kpc-research-helpers.yml (missed Dec 18 05:23 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Dec 18 06:41 UTC)"
+  "kpc-campground-notes.yml (missed Dec 18 07:53 UTC)"
  ]
 }
