@@ -105,7 +105,7 @@
       MAP = KPCMap.create($('trCv'), { sat: T.sat, draw(ctx, P, z, o) {
         const L = found(), S = T.stops;
         ctx.lineJoin = 'round';
-        if (PICK) { const x = ALL.find(y => y.p.ref === PICK); if (x) for (const ol of x.ol) { const g = ol.g, polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        if (PICK) { const x = ALL.find(y => y.p.ref === PICK); if (x) for (const ol of x.ol) { const g = ol.g, polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : g.type === 'LineString' ? [[g.coordinates]] : g.type === 'MultiLineString' ? [g.coordinates] : [];   /* Dec 9: a trail is a line */
           for (const poly of polys) { ctx.beginPath(); for (const r of poly) r.forEach((c, i) => { const [px, py] = P(c[1], c[0]); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }); ctx.setLineDash(ol.src === 'official' ? [] : [6, 4]); ctx.lineWidth = 2.5; ctx.strokeStyle = '#E8B84A'; ctx.stroke(); ctx.setLineDash([]); } } }
         for (const x of L.slice(0, 1500)) { const [px, py] = P(x.p.la, x.p.lo); if (px < -10 || py < -10 || px > o.w + 10 || py > o.h + 10) continue;
           if (x.prog !== 'pota' && !inTrip(x.p.ref)) KPCParks.progMark(ctx, px, py, x.p, z >= 9 ? 4 : 3);
