@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-18 01:41",
- "pending": [
-  {
-   "kind": "open",
-   "who": "MISP",
-   "title": "Park Closed Due to Adverse Weather Conditions",
-   "refs": [
-    "US-7708"
-   ]
-  }
- ],
+ "updated": "2026-12-18 06:31",
+ "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
    "who": "Kentucky State Parks",
@@ -751,18 +742,6 @@
    "first": "2026-12-15",
    "runs": 2,
    "missing": 0,
-   "announced": true,
-   "refs": []
-  },
-  "fs-supervisors-office-stearns-redbird-district-offices-closed-d": {
-   "who": "Daniel Boone National Forest",
-   "title": "Supervisor's Office, Stearns & Redbird District Offices closed, Dec 17",
-   "text": "The Supervisor's Office (Winchester, KY), Redbird Ranger District Office (Big Creek, KY) and Stearns Ranger District Office (Whitley City, KY) are closed for inclement weather, Thursday, December 17, 2026.",
-   "link": "https://www.fs.usda.gov/r08/danielboone/alerts/supervisors-office-stearns-redbird-district-offices-closed-dec-17",
-   "routine": true,
-   "first": "2026-12-17",
-   "runs": 2,
-   "missing": 1,
    "announced": true,
    "refs": []
   },
