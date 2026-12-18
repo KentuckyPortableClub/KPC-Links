@@ -3,14 +3,14 @@
    - WEATHER HERE: my spot (GPS when the device has it, else my grid) → the National Weather Service (api.weather.gov, US
      only, free, no key): temperature, sky, wind + gusts, rain chance for the next 6 hours, and a THUNDER line. Honest about
      what it is: the NWS forecast + warnings for this point, NOT a live lightning detector. A thunderstorm / tornado WARNING
-     here also goes to the alerts (AP.notify) and shows as a red line on the LOG screen. Sunset, the gray line and UTC.
+     here also goes to the alerts (AP.notify) and shows as a red line on the LOG screen. Sunset, the grey line and UTC.
    - SPACE WEATHER: solar flux, Kp, A, X-ray, Bz, solar wind — each with a plain word, tap a tile for what it means.
      NOAA SWPC (services.swpc.noaa.gov, the same feeds the website's space weather page and Lounges read), every 5 minutes
      while the tab is open, kept on the device so the last reading shows with no signal.
    - WHERE SHOULD I START: band · now · in 3 hours · what to expect = the app's rule of thumb (KPCProp.bands: flux, Kp,
      day or night at my grid) + how many spots each band has had in the last 30 minutes (real activity). Not a promise.
    - BAND PLAN: band chips, my class from STATION (Tech / General / Advanced / Extra, can be changed here to look), the band
-     as a bar with what my class may use (AP.bandPlan, the same table the license checks use), FT8 / FT4 dials; tap a
+     as a bar with what my class may use (AP.bandPlan, the same table the licence checks use), FT8 / FT4 dials; tap a
      part = the radio goes there (CAT) and the LOG line follows. 'Always check the full FCC chart.'
    - PLAN AN ACTIVATION: the next 3 days: NWS daytime forecast here + NOAA's 3-day geomagnetic / radio-blackout outlook.
    - NOAA ALERTS: NOAA space-weather scales (R / S / G) now, and NWS weather warnings here; big ones also as a phone alert.
@@ -166,10 +166,10 @@
   function card(id, title, body) { return `<section class="card cdc" id="${id}"><h2>${title}</h2>${body}</section>`; }
   function sunLine() {
     const P = G.KPCProp, me = AP.gridLL && AP.gridLL(AP.myGrid()), now = Date.now();
-    if (!P || !me) return `<p class="hint">UTC <b>${new Date().toISOString().slice(11, 16)}</b>. Set your grid for sunset and the gray line.</p>`;
+    if (!P || !me) return `<p class="hint">UTC <b>${new Date().toISOString().slice(11, 16)}</b>. Set your grid for sunset and the grey line.</p>`;
     const rs = P.riseSet(me.la, me.lo, now), nx = [rs.rise, rs.set].filter(t => t && t > now).sort((a, b) => a - b)[0];
     const gl = nx ? Math.round((nx - now) / 60000) : null;
-    return `<div class="cdrow"><span><i>SUNRISE</i><b>${rs.rise ? lt(rs.rise) : '—'}</b></span><span><i>SUNSET</i><b>${rs.set ? lt(rs.set) : '—'}</b></span><span><i>GRAY LINE</i><b>${gl == null ? '—' : gl <= 30 ? 'now' : gl < 90 ? 'in ' + gl + ' min' : 'in ' + Math.round(gl / 60) + ' h'}</b></span><span><i>UTC</i><b>${new Date().toISOString().slice(11, 16)}</b></span></div>`;
+    return `<div class="cdrow"><span><i>SUNRISE</i><b>${rs.rise ? lt(rs.rise) : '—'}</b></span><span><i>SUNSET</i><b>${rs.set ? lt(rs.set) : '—'}</b></span><span><i>GREY LINE</i><b>${gl == null ? '—' : gl <= 30 ? 'now' : gl < 90 ? 'in ' + gl + ' min' : 'in ' + Math.round(gl / 60) + ' h'}</b></span><span><i>UTC</i><b>${new Date().toISOString().slice(11, 16)}</b></span></div>`;
   }
   function wxHtml(wx) {
     if (!wx || wx.err) return `<p class="hint">${esc((wx && wx.err) || 'Loading the weather…')}</p>` + sunLine();

@@ -5,7 +5,7 @@
    Protocol (one line each): 'P <az> <el>' turn → 'RPRT 0'; 'p' → two lines az / el; 'S' stop.
    STATION → 🧭 Rotator: ON, where rotctld is, TURN TO, STOP, short / long path, and 'turn the beam when I tap a spot'
    (AP 'spot-tune' from kpc-spots.js). Bearing = great circle from MY grid to the spot's grid / position, else the call's
-   country center (CTY.DAT through kpc-contest.js), else it says it doesn't know where that is. Phones / browsers: no raw TCP,
+   country centre (CTY.DAT through kpc-contest.js), else it says it doesn't know where that is. Phones / browsers: no raw TCP,
    so the card says it needs the Windows app. Settings: localStorage kpcAppRot. */
 (function (G) {
   'use strict';
@@ -24,7 +24,7 @@
   function bearing(a, b) { const y = Math.sin((b.lo - a.lo) * rad) * Math.cos(b.la * rad), x = Math.cos(a.la * rad) * Math.sin(b.la * rad) - Math.sin(a.la * rad) * Math.cos(b.la * rad) * Math.cos((b.lo - a.lo) * rad); return (Math.atan2(y, x) / rad + 360) % 360; }
   function km(a, b) { const h = Math.sin((b.la - a.la) * rad / 2) ** 2 + Math.cos(a.la * rad) * Math.cos(b.la * rad) * Math.sin((b.lo - a.lo) * rad / 2) ** 2; return 6371 * 2 * Math.asin(Math.sqrt(h)); }
   const me = () => { const g = AP.myGrid && AP.myGrid(); return g ? AP.gridLL(g) : null; };
-  /* where a spot / call is: its grid, its own position, or its country's center */
+  /* where a spot / call is: its grid, its own position, or its country's centre */
   function placeOf(s) {
     if (!s) return null;
     if (s.grid || s.g) { const p = AP.gridLL(s.grid || s.g); if (p) return Object.assign(p, { how: 'grid' }); }
@@ -69,7 +69,7 @@
   let fT = null;
   function follow() { clearInterval(fT); let n = 0; fT = setInterval(async () => { n++; await read(); if (n > 45 || (ST.target != null && ST.az != null && Math.abs(((ST.az - ST.target + 540) % 360) - 180) <= 2)) { clearInterval(fT); if (n <= 45) ST.target = null; paint(); } }, 1500); }
 
-  AP.on('spot-tune', s => { if (!R.on || !R.auto) return; const h = headingTo(s); if (!h) { AP.toast('🧭 No place known for ' + esc(s.call || 'that spot') + ' (no grid; load CTY.DAT for country headings).', 3500); return; } turn(h.az, s.call + ' · ' + AP.dist(h.km) + (h.how === 'country' ? ', country center' : '')); });
+  AP.on('spot-tune', s => { if (!R.on || !R.auto) return; const h = headingTo(s); if (!h) { AP.toast('🧭 No place known for ' + esc(s.call || 'that spot') + ' (no grid; load CTY.DAT for country headings).', 3500); return; } turn(h.az, s.call + ' · ' + AP.dist(h.km) + (h.how === 'country' ? ', country centre' : '')); });
 
   /* ---------------- STATION → 🧭 Rotator ---------------- */
   /* the compass + the status line only (never the boxes: no redraw under the member's fingers) */
@@ -92,7 +92,7 @@
       <button type="button" class="b upsw${R.auto ? ' on' : ''}" id="roAuto"><b>${R.auto ? 'ON' : 'OFF'}</b> <span>Turn the beam when I tap a spot</span></button>
       <button type="button" class="b upsw${R.lp ? ' on' : ''}" id="roLp"><b>${R.lp ? 'ON' : 'OFF'}</b> <span>Long path (the other way round)</span></button>
       <div class="st" id="roSt"></div>
-      <p class="hint">Start Hamlib's rotctld for your controller first, e.g. <code>rotctld -m 603 -r COM5 -t 4533</code> (603 = Yaesu GS-232B; <code>rotctld -l</code> lists them all: Hy-Gain DCU-1 / Rotor-EZ, SPID, Green Heron …). Headings use your grid (STATION → My station) and the spot's grid; with only a call sign it aims at the country's center (load CTY.DAT on the CONTEST tab). Beam offset = how far the beam points off the rotator's 0° (set it once).</p></div>`;
+      <p class="hint">Start Hamlib's rotctld for your controller first, e.g. <code>rotctld -m 603 -r COM5 -t 4533</code> (603 = Yaesu GS-232B; <code>rotctld -l</code> lists them all: Hy-Gain DCU-1 / Rotor-EZ, SPID, Green Heron …). Headings use your grid (STATION → My station) and the spot's grid; with only a call sign it aims at the country's centre (load CTY.DAT on the CONTEST tab). Beam offset = how far the beam points off the rotator's 0° (set it once).</p></div>`;
     $('roOn').onclick = () => { R.on = !R.on; save(); draw(); if (R.on && pc) read(); };
     paint(); if (!R.on) return;
     $('roHost').onchange = () => { R.host = $('roHost').value.trim() || '127.0.0.1'; save(); if (ST.id && KN()) KN().tcpClose(ST.id); ST.conn = false; };
