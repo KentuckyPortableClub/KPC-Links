@@ -249,7 +249,7 @@
     g.fill(); g.stroke(); g.restore();
   }
   /* lines: me → each station heard direct (thin, solid); a packet that came through digipeaters is drawn hop by hop
-     (station → digi → … → me, dashed) when the digi's own position is known, else one dashed line labeled with the digi */
+     (station → digi → … → me, dashed) when the digi's own position is known, else one dashed line labelled with the digi */
   function drawLinks(g, P, me, o) {
     if (!me) return;
     const [mx, my] = P(me.lat, me.lon), pos = c => { const d = STA.get(c) || [...STA.values()].find(s => s.call.split('-')[0] === String(c).split('-')[0]); return d && d.lat != null ? d : null; };

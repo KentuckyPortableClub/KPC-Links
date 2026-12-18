@@ -1,5 +1,6 @@
 /* KPC app: OFFLINE PARK PACKS (Fable, Oct 22; Brandon: 'our biggest edge'). STATION → Parks: download a state once
-   (Kentucky comes with every park's outline, labeled official or approximate; other states come with pins) and the app
+   (every state comes with its pins; a state whose outlines the website has RELEASED gets those outlines too, labelled official
+   or approximate, and they are kept up to date by refresh(): see 'the website's RELEASED outlines' below) and the app
    keeps it on the phone. AM I IN THE PARK then works from GPS with no signal; NEXT PARK lists what is close, with
    directions handed to the phone's maps app. The packs are built on the website side (.github/scripts/build_app_pack.js). */
 (function (G) {
@@ -21,10 +22,12 @@
   /* ---------------- geometry ---------------- */
   function inRing(x, y, r) { let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi + 1e-15) + xi) ins = !ins; } return ins; }
   const polys = g => g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  /* Dec 9 2026: a trail is a LINE in the released outlines (no inside): drawn as a line, and only the distance to it is given */
+  const lines = g => g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
   function inside(la, lo, g) { for (const p of polys(g)) { if (!p.length || !inRing(lo, la, p[0])) continue; if (p.slice(1).some(h => inRing(lo, la, h))) continue; return true; } return false; }
   function edgeKm(la, lo, g) {
     const sx = 111.195 * Math.cos(la * Math.PI / 180), sy = 111.195; let best = Infinity;
-    for (const p of polys(g)) for (const r of p) for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i], dx = (b[0] - a[0]) * sx, dy = (b[1] - a[1]) * sy, x = (lo - a[0]) * sx, y = (la - a[1]) * sy, t = Math.max(0, Math.min(1, (x * dx + y * dy) / ((dx * dx + dy * dy) || 1))), d = Math.hypot(x - t * dx, y - t * dy); if (d < best) best = d; }
+    for (const p of polys(g).concat(lines(g).map(l => [l]))) for (const r of p) for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i], dx = (b[0] - a[0]) * sx, dy = (b[1] - a[1]) * sy, x = (lo - a[0]) * sx, y = (la - a[1]) * sy, t = Math.max(0, Math.min(1, (x * dx + y * dy) / ((dx * dx + dy * dy) || 1))), d = Math.hypot(x - t * dx, y - t * dy); if (d < best) best = d; }
     return best;
   }
   const geo = (la1, lo1, la2, lo2) => G.KPCAX25 ? KPCAX25.geo(la1, lo1, la2, lo2) : { km: 111.195 * Math.hypot(la2 - la1, (lo2 - lo1) * Math.cos(la1 * Math.PI / 180)), deg: 0 };
@@ -71,6 +74,99 @@
   const activated = ref => G.KPCLog ? (KPCLog.activated ? KPCLog.activated(ref) : [...KPCLog.all().values()].some(q => !q.d && (q.myrefs || []).includes(ref))) : false;
   async function name(ref) { for (const st of Object.keys(HAVE)) { const p = await get(st); const x = p && p.parks.find(q => q.ref === ref); if (x) return x.name; } return ''; }
 
+  /* ---------------- the website's RELEASED outlines (Dec 9 2026, Brandon: 'make sure the offline maps in the app work with the
+     new key maps that are live now and it gets the auto updates') ----------------
+     The website's maps read only RELEASED files: data/released/RELEASED.json lists, per working name, the released file(s) and each
+     one's version (kpc_release.py, the by-hand Release). The app now reads the SAME list: a state whose outlines are released
+     (outlines/US-XX.geojson.gz, in parts when over 1 MB) gets those outlines on the device, labelled official / approximate from
+     the file's own grade ('pin' and 'point-circle' are not outlines). A state not released = the pack as it is (pins). Nothing is
+     stored twice on the website: the app reads the released files themselves. refresh() asks RELEASED.json about once a day and
+     downloads a state's outlines again only when their version changed (or they were taken back). Same join rules as the
+     website's KPCREL: every part of the same save (kpc_part N + tag) or nothing, never half a state; a big outline in pieces
+     (kpc_piece) is put back together in order. */
+  const REL0 = 'https://kentuckyportableclub.github.io/KPC-Links/data/released/';
+  async function bytes(url, ms) {
+    if (AP.net.canRaw()) { const r = await AP.net.raw(url, { ms, bin: true, max: 48 * 1024 * 1024 }); if (r.ok && r.bytes && r.bytes.length) return r.bytes; }
+    const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return new Uint8Array(await r.arrayBuffer());
+  }
+  async function unJson(u8) {
+    if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
+      if (typeof DecompressionStream !== 'function') throw new Error('this device cannot unpack .gz files');
+      return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    }
+    return JSON.parse(new TextDecoder().decode(u8));
+  }
+  async function relIndex() {   /* null = could not read it (offline / broken): nothing is changed then */
+    try { const d = await unJson(await bytes(REL0 + 'RELEASED.json?t=' + Date.now().toString(36), 30000)); return d && d.areas && typeof d.areas === 'object' && !Array.isArray(d.areas) ? d : null; } catch (e) { console.warn('released list', e && e.message); return null; }
+  }
+  const relFiles = (d, st) => { const fs = d && d.areas && d.areas.US && (d.files || {})['outlines/US-' + st + '.geojson.gz']; return Array.isArray(fs) ? fs.filter(f => Array.isArray(f) && typeof f[0] === 'string') : []; };
+  const relTag = fs => fs.map(f => f[0] + '@' + f[1]).join('|');
+  function relJoin(docs) {
+    const k0 = docs[0] && docs[0].kpc_part;
+    if (docs.some(x => !x || !Array.isArray(x.features))) return null;
+    if (k0 ? (docs.length !== k0[1] || docs.some((x, i) => { const k = x.kpc_part || []; return k[0] !== i + 1 || k[1] !== k0[1] || k[2] !== k0[2]; })) : docs.length !== 1) return null;
+    const by = {}, out = []; let ok = true;
+    for (const f of [].concat(...docs.map(x => x.features))) {
+      const k = f && f.kpc_piece; if (!k) { out.push(f); continue; }
+      const r = (f.properties || {}).ref; let g = by[r];
+      if (!g) { g = by[r] = { f: Object.assign({}, f, { geometry: { type: 'MultiPolygon', coordinates: [] } }), n: k[1], got: 0 }; delete g.f.kpc_piece; out.push(g.f); }
+      if (k[0] !== g.got + 1 || k[1] !== g.n) ok = false;
+      g.f.geometry.coordinates = g.f.geometry.coordinates.concat((f.geometry || {}).coordinates || []); g.got++;
+    }
+    return ok && Object.values(by).every(g => g.got === g.n) ? out : null;
+  }
+  async function relOutlines(st, d) {   /* -> {tag, outlines, n, approx} ; throws when a released file does not come down whole */
+    const fs = relFiles(d, st); if (!fs.length) return { tag: '', outlines: null, n: 0, approx: 0 };
+    const docs = []; for (const f of fs) docs.push(await unJson(await bytes(REL0 + f[0] + '?v=' + encodeURIComponent(f[1]), 120000)));
+    const feats = relJoin(docs); if (!feats) throw new Error('the released outline files of ' + st + ' did not fit together');
+    const outlines = {}; let approx = 0;
+    for (const f of feats) {
+      const q = f.properties || {}, grade = q.g || 'official', g = f.geometry;
+      if (!q.ref || !g || !/^(official|approximate)$/.test(grade)) continue;
+      if (!polys(g).length && !lines(g).length) continue;
+      const src = grade === 'official' ? 'official' : 'approx'; if (src === 'approx') approx++;
+      (outlines[q.ref] = outlines[q.ref] || []).push({ g, src, layer: [].concat(q.layers || q.layer || []).join(', ') || q.via || '', agency: q.agency || '', note: src === 'approx' ? 'approximate outline, not official' : '', line: !polys(g).length });
+    }
+    return { tag: relTag(fs), outlines, n: Object.keys(outlines).length, approx };
+  }
+  async function withRel(st, pack, d) {   /* puts the released outlines (or none, when taken back) on a pack; false = nothing changed */
+    if (!d) return false;
+    const fs = relFiles(d, st), tag = relTag(fs);
+    if (tag === (pack.rel || '')) return false;
+    const r = await relOutlines(st, d);
+    if (r.outlines) { pack.outlines = r.outlines; pack.rel = r.tag; pack.relAt = (d.areas.US || {}).time || new Date().toISOString(); pack.olFrom = 'the KPC website\'s released maps'; }
+    else if (pack.rel) { pack.outlines = {}; pack.rel = ''; pack.relAt = new Date().toISOString(); pack.olFrom = ''; }
+    else return false;
+    return true;
+  }
+  /* Dec 9 2026 (Brandon: 'Can it not use the park list we download nightly for its updates?'): the park LIST (names + POTA's own
+     pins) comes from the website's daily copy of POTA's park lists (the park-list job, kpc_pota_parklists.py, 10:00 UTC:
+     data/pota/saved/parks/US-XX.json.gz + export-index.json = {locations: {'US-KY': [count, hash]}}). refresh() reads the small
+     index once and downloads a state's list only when its hash changed. A new park is added (POTA's pin, its web page); a park
+     already on the device keeps its access points, county, kind and links, and takes POTA's current name and pin; a park no
+     longer on POTA's list leaves the device, unless the new list is much shorter than the old one (a bad day: nothing removed). */
+  const PL0 = 'https://kentuckyportableclub.github.io/KPC-Links/data/pota/saved/';
+  async function plIndex() { try { const d = await unJson(await bytes(PL0 + 'export-index.json?t=' + Date.now().toString(36), 30000)); return d && d.locations && typeof d.locations === 'object' ? d : null; } catch (e) { console.warn('park list index', e && e.message); return null; } }
+  async function withList(st, pack, ix) {   /* -> {added, gone} when the list changed, else null */
+    const e = ix && ix.locations && ix.locations['US-' + st]; if (!Array.isArray(e) || !e[1]) return null;
+    const h = String(e[1]); if (pack.plh === h) return null;
+    const j = await unJson(await bytes(PL0 + 'parks/US-' + st + '.json.gz?v=' + encodeURIComponent(h), 60000));
+    const L = j && Array.isArray(j.data) ? j.data.filter(x => x && x.reference) : null;
+    if (!L || !L.length) throw new Error('the park list of ' + st + ' came down empty');
+    const by = new Map((pack.parks || []).map(q => [q.ref, q])), out = []; let added = 0;
+    for (const x of L) {
+      const la = +x.latitude, lo = +x.longitude, pin = isFinite(la) && isFinite(lo) && (la || lo), o = by.get(x.reference);
+      if (o) { if (x.name) o.name = x.name; if (pin) { o.la = la; o.lo = lo; } if (!o.web && x.website) o.web = x.website; out.push(o); by.delete(x.reference); }
+      else if (pin) { out.push({ ref: x.reference, name: x.name || x.reference, la, lo, kind: '', co: '', web: x.website || '', off: '', camp: '', ap: [], kff: [], sota: [], fresh: 1 }); added++; }
+    }
+    const short = L.length < 0.8 * (pack.parks || []).length;   /* a list much shorter than before = a bad day at POTA: take no park away */
+    if (short) for (const q of by.values()) out.push(q);
+    const gone = short ? 0 : by.size;
+    pack.parks = out; pack.plh = h; pack.plAt = j.saved ? new Date(j.saved * 1000).toISOString() : new Date().toISOString();
+    return { added, gone };
+  }
+  const keep = (st, pack, n) => { HAVE[st] = { when: Date.now(), parks: pack.parks.length, outlines: Object.keys(pack.outlines || {}).length, bytes: n || JSON.stringify(pack).length, rel: pack.rel ? 1 : 0 }; SV('kpcPacks', HAVE); };
+
   /* ---------------- download ---------------- */
   async function download(st, quiet) {   /* quiet (Nov 18, the app getting your state's pack by itself): no 'Downloading…' and no red line when it fails */
     st = String(st || '').toUpperCase(); if (!STATES.includes(st)) return false;
@@ -83,7 +179,10 @@
       if (!txt) { try { const r = await AP.net.fetch(url, {}, 90000); if (!r.ok) throw new Error('HTTP ' + r.status); txt = await r.text(); } catch (e) { throw new Error((why ? why + '; then ' : '') + (e.message || e)); } }
       let pack; try { pack = JSON.parse(txt); } catch (e) { throw new Error('the file came down broken (' + txt.length + ' bytes)'); }
       if (!pack || !pack.parks) throw new Error('not a park pack');
-      await put(st, pack); HAVE[st] = { when: Date.now(), parks: pack.parks.length, outlines: Object.keys(pack.outlines || {}).length, bytes: JSON.stringify(pack).length }; SV('kpcPacks', HAVE);
+      pack.src = txt.length;
+      try { await withList(st, pack, await plIndex()); } catch (e) { console.warn('park list', st, e && e.message); }   /* today's POTA list: new parks in, retired ones out */
+      try { await withRel(st, pack, await relIndex()); } catch (e) { console.warn('released outlines', st, e && e.message); }   /* pins still come down when the outlines do not: refresh() tries again */
+      await put(st, pack); keep(st, pack);
       AP.toast('✅ ' + st + ' is on this device: ' + pack.parks.length + ' parks' + (HAVE[st].outlines ? ', ' + HAVE[st].outlines + ' with outlines' : ' (pins only)') + '. Works with no signal now.', 6000, 'log');
       draw(); return true;
     } catch (e) { if (quiet) { console.warn('pack (by itself, will try again later)', st, e && e.message); return false; } AP.toast('Could not download ' + st + ': ' + esc(e.message || e) + (AP.net.online() ? '' : ' (this device says it is offline)'), 8000, 'bad'); console.warn('pack', st, e); return false; }
@@ -93,13 +192,13 @@
   function draw() {
     const el = $('pkList'); if (!el) return;
     const L = Object.keys(HAVE).sort();
-    el.innerHTML = L.length ? L.map(st => `<div class="op"><b>${st}</b> <i>${HAVE[st].parks} parks${HAVE[st].outlines ? ' · ' + HAVE[st].outlines + ' outlines' : ' · pins only'} · ${(HAVE[st].bytes / 1e6).toFixed(1)} MB · ${new Date(HAVE[st].when).toISOString().slice(0, 10)}</i><button type="button" class="ic sm" data-pkdel="${st}">✕</button></div>`).join('')
+    el.innerHTML = L.length ? L.map(st => `<div class="op"><b>${st}</b> <i>${HAVE[st].parks} parks${HAVE[st].outlines ? ' · ' + HAVE[st].outlines + ' outlines' + (HAVE[st].rel ? ' (KPC maps)' : '') : ' · pins only'} · ${(HAVE[st].bytes / 1e6).toFixed(1)} MB · ${new Date(HAVE[st].when).toISOString().slice(0, 10)}</i><button type="button" class="ic sm" data-pkdel="${st}">✕</button></div>`).join('')
       : '<p class="hint">Nothing downloaded yet. Pick a state and press DOWNLOAD while you have signal; it stays on this device.</p>';
     el.querySelectorAll('[data-pkdel]').forEach(b => { b.onclick = () => del(b.dataset.pkdel); });
-    const sel = $('pkState'); if (sel && !sel.options.length) sel.innerHTML = STATES.map(s => `<option value="${s}"${s === 'KY' ? ' selected' : ''}>${s}${s === 'KY' ? ' (with outlines)' : ''}</option>`).join('');
+    const sel = $('pkState'); if (sel && !sel.options.length) sel.innerHTML = STATES.map(s => `<option value="${s}"${s === 'KY' ? ' selected' : ''}>${s}</option>`).join('');
     ['pkHere', 'pkNext', 'pkMap'].forEach(id => { const b = $(id); if (b) { b.disabled = !L.length; b.title = L.length ? '' : 'Download a state first.'; } });
   }
-  /* where am I: the GPS, or on a PC with none, the grid square typed in MY STATION (its center: rough, and the answer says so) */
+  /* where am I: the GPS, or on a PC with none, the grid square typed in MY STATION (its centre: rough, and the answer says so) */
   const gridCenter = g => { g = String(g || '').toUpperCase(); if (g.length < 4) return null; const lon = (g.charCodeAt(0) - 65) * 20 - 180 + (+g[2]) * 2 + (g.length >= 6 ? (g.charCodeAt(4) - 65) / 12 + 1 / 24 : 1), lat = (g.charCodeAt(1) - 65) * 10 - 90 + (+g[3]) + (g.length >= 6 ? (g.charCodeAt(5) - 65) / 24 + 1 / 48 : 0.5); return { la: lat, lo: lon, acc: g.length >= 6 ? 3000 : 50000, grid: g }; };
   async function gps() { try { return await AP.gps({ maxAge: 15000 }); } catch (e) { const c = gridCenter(AP.me().grid); if (c && AP.pc) return c; throw e; } }
   async function here() {
@@ -111,7 +210,7 @@
       box.className = 'st ok';
       box.innerHTML = w.inside.map(p => `✅ You are inside ${line(p)} — ${p.src === 'official' ? 'official outline (' + esc(p.agency || p.layer) + ')' : '<b>approximate</b> outline (' + esc(p.layer) + ')'}${p.note ? ' · ' + esc(p.note) : ''}` + (w.inside.length > 1 ? '' : '')).join('<br>') +
         `<div class="row"><button type="button" class="b gold sm" id="pkUse">USE ${esc(w.inside.map(p => p.ref).join(' '))} AS MY PARK</button></div>` +
-        `<small>${pos.grid ? 'From your grid square ' + esc(pos.grid) + ' (rough: no GPS on this computer)' : 'GPS ±' + Math.round((pos.acc || 0) * 3.28084) + ' ft'} · ${pos.la.toFixed(5)}, ${pos.lo.toFixed(5)}</small>`;
+        `<small>${pos.grid ? 'From your grid square ' + esc(pos.grid) + ' (rough: no GPS on this computer)' : 'GPS ±' + Math.round(pos.acc || 0) + ' m'} · ${pos.la.toFixed(5)}, ${pos.lo.toFixed(5)}</small>`;
       $('pkUse').onclick = () => { AP.S.ref = w.inside.map(p => p.ref).join(' '); AP.save(); $('stRef').value = AP.S.ref; AP.fire('me'); AP.toast('My park = ' + esc(AP.S.ref), 3000, 'log'); };
       return;
     }
@@ -152,6 +251,10 @@
         const off = ol.src !== 'official', on = pick && pick.p.ref === x.p.ref;
         if (on) { ctx.fillStyle = 'rgba(232,184,74,.22)'; ctx.fill('evenodd'); }   /* Brandon Oct 22: 'remove shading on the maps' — lines only (the picked park is lit) */
         ctx.setLineDash(off ? [6, 4] : []); ctx.lineWidth = on ? 3 : 2; ctx.strokeStyle = on ? '#E8B84A' : off ? '#ffaa3c' : '#3fb950'; ctx.stroke(); ctx.setLineDash([]);
+      }
+      for (const x of all) for (const ol of x.ol) for (const ln of lines(ol.g)) {   /* Dec 9: trails are lines */
+        ctx.beginPath(); ln.forEach((c, i) => { const [px, py] = P(c[1], c[0]); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+        const on = pick && pick.p.ref === x.p.ref; ctx.setLineDash(ol.src !== 'official' ? [6, 4] : []); ctx.lineWidth = on ? 4 : 3; ctx.strokeStyle = on ? '#E8B84A' : ol.src !== 'official' ? '#ffaa3c' : '#3fb950'; ctx.stroke(); ctx.setLineDash([]);
       }
       ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
       for (const x of all) {
@@ -206,22 +309,32 @@
     if (!force && Date.now() - (RF.at || 0) < 20 * 3600000) return { checked: 0, updated: [] };
     RF.at = Date.now(); SV('kpcPacksRf', RF);
     const out = { checked: 0, updated: [] };
+    const d = await relIndex();   /* once per refresh: which outlines the website has released, and their versions */
+    const ix = await plIndex();   /* and which states' POTA park lists changed (the website's nightly copy) */
+    let added = 0, gone = 0;
     for (const st of Object.keys(HAVE)) {
       try {
+        let pack = await get(st), changed = false, n = 0;
         const url = URL0 + 'US-' + st + '.json', h = RF.etag[st] ? { 'if-none-match': RF.etag[st] } : {};
-        const r = await AP.net.raw(url, { ms: 90000, headers: h }); out.checked++;
-        if (r.status === 304) continue;
-        if (!r.ok) continue;
-        const et = hdr(r.headers, 'etag'); let pack = null; try { pack = JSON.parse(r.text); } catch (e) {}
-        if (!pack || !pack.parks) continue;
-        const old = await get(st);
-        if (et) RF.etag[st] = et;
-        if (old && old.updated === pack.updated && old.parks.length === pack.parks.length && JSON.stringify(old).length === r.text.length) continue;
-        await put(st, pack); HAVE[st] = { when: Date.now(), parks: pack.parks.length, outlines: Object.keys(pack.outlines || {}).length, bytes: r.text.length }; SV('kpcPacks', HAVE); out.updated.push(st);
+        const r = await AP.net.raw(url, { ms: 90000, headers: h, max: 16 * 1024 * 1024 }); out.checked++;
+        if (r.ok && r.status !== 304) {
+          const et = hdr(r.headers, 'etag'); let np = null; try { np = JSON.parse(r.text); } catch (e) {}
+          if (np && np.parks) {
+            if (et) RF.etag[st] = et;
+            if (!(pack && pack.updated === np.updated && pack.src === r.text.length)) {   /* the same pack file as last time (the parks themselves change through withList) */
+              if (pack && pack.rel) { np.outlines = pack.outlines; np.rel = pack.rel; np.relAt = pack.relAt; np.olFrom = pack.olFrom; }   /* the released outlines stay; withRel decides below */
+              np.src = r.text.length; pack = np; changed = true;
+            }
+          }
+        }
+        if (pack && ix) { try { const c = await withList(st, pack, ix); if (c) { changed = true; added += c.added; gone += c.gone; } } catch (e) { console.warn('park list', st, e && e.message); } }
+        if (pack && d) { try { if (await withRel(st, pack, d)) changed = true; } catch (e) { console.warn('released outlines', st, e && e.message); } }
+        if (pack && changed) { await put(st, pack); keep(st, pack, n); out.updated.push(st); }
       } catch (e) {}
     }
     SV('kpcPacksRf', RF); draw();
-    if (out.updated.length) AP.toast('🌲 Park list updated from the KPC website: ' + out.updated.join(', ') + '. Works with no signal.', 4000, 'log');
+    out.added = added; out.gone = gone;
+    if (out.updated.length) AP.toast('🌲 Parks updated from the KPC website: ' + out.updated.join(', ') + (added ? ' · ' + added + ' new park' + (added > 1 ? 's' : '') : '') + (gone ? ' · ' + gone + ' retired' : '') + '. Works with no signal.', 5000, 'log');
     return out;
   }
   /* Nov 18 (Opus, Fable's start-up find): with no internet the app said 'Getting the parks of KY…' and then a red 'Could not download
@@ -298,5 +411,5 @@
   if (b2) b2.onclick = here;
   if (b3) b3.onclick = next;
   draw();
-  G.KPCParks = { others, othersOn, PROG, progSave, progTag, progCol, progMark, progChips, progWire, mapView, download, del, get, loaded, whereAmI, name, inside, edgeKm, have: () => HAVE, STATES, url: URL0, refresh, myState, nearBox, stateNear, parkCheck, _rf: RF };
+  G.KPCParks = { plIndex, withList, relIndex, relOutlines, relJoin, lines, others, othersOn, PROG, progSave, progTag, progCol, progMark, progChips, progWire, mapView, download, del, get, loaded, whereAmI, name, inside, edgeKm, have: () => HAVE, STATES, url: URL0, refresh, myState, nearBox, stateNear, parkCheck, _rf: RF };
 })(window);

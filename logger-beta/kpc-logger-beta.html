@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <script src="../kpc-gate.js"></script>
-<script src="kpc-web-pre.js?v=202611201703"></script>
+<script src="kpc-web-pre.js?v=202612092333"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KPC"><link rel="apple-touch-icon" href="img/kpc-logo.png">
 <meta name="color-scheme" content="dark light">
 <title>KPC Logger (beta) | KPC</title>
-<link rel="stylesheet" href="app.css?v=0915a">
-<link rel="stylesheet" href="kpc-web.css?v=202611201703">
+<link rel="stylesheet" href="app.css?v=0916d">
+<link rel="stylesheet" href="kpc-web.css?v=202612092333">
 <script src="kpc-flavor.js?v=20261028b"></script>
 <script>try{if((window.KPC_FLAVOR&&KPC_FLAVOR.lite)||/[?&]lite=1/.test(location.search))document.documentElement.dataset.lite='1';}catch(e){}</script>
 <script>try{var t=localStorage.getItem('kpcTheme');if(t)document.documentElement.dataset.theme=t;document.documentElement.dataset.style=localStorage.getItem('kpcStyle')||'lodge';}catch(e){document.documentElement.dataset.style='lodge'}</script>
@@ -275,8 +275,8 @@ window.KPC_FRESH=true;e.onclick=go;setTimeout(go,matchMedia('(prefers-reduced-mo
       <label class="e">PARK NUMBER (OPTIONAL)<input id="stRef" name="kpc-my-parks" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="US-0785 US-1234"></label>
       <label class="e">I AM<select id="stRole"><option value="act">Activating a park</option><option value="hunt">Hunting from home</option></select></label>
       <label class="e">SEND AS<select id="stAs"></select></label>
-      <label class="e">MY LICENSE CLASS<select id="stCls"><option value="">(not set)</option><option value="T">Technician</option><option value="G">General</option><option value="A">Advanced</option><option value="E">Extra</option></select></label>
-      <label class="e">DISTANCES IN<select id="stUnits"><option value="mi">Miles and feet</option></select></label>
+      <label class="e">MY LICENCE CLASS<select id="stCls"><option value="">(not set)</option><option value="T">Technician</option><option value="G">General</option><option value="A">Advanced</option><option value="E">Extra</option></select></label>
+      <label class="e">DISTANCES IN<select id="stUnits"><option value="mi">Miles and feet</option><option value="km">Kilometres</option></select></label>
       <label class="e">MY POWER (W)<input id="stPwr" inputmode="decimal" maxlength="5" placeholder="20"></label>
       <label class="e">MY RIG<input id="stMyRig" maxlength="40" placeholder="FT-710"></label>
       <label class="e">MY ANTENNA<input id="stAnt" maxlength="40" placeholder="EFHW on a 31 ft pole"></label>
@@ -381,7 +381,7 @@ window.KPC_FRESH=true;e.onclick=go;setTimeout(go,matchMedia('(prefers-reduced-mo
       <button type="button" class="b gold" id="pkMap" disabled>🗺 MAP OF MY PARKS</button>
     </div>
     <div class="st" id="pkOut" hidden></div>
-    <p class="hint">Download a state once while you have signal; the parks stay on this device. Kentucky comes with every park's outline (official, or marked approximate); other states come with pins for now. AM I IN THE PARK works from GPS with no signal.</p>
+    <p class="hint">Download a state once while you have signal; the parks stay on this device. A state whose maps are live on the KPC website comes with every park's outline from those maps (official, or marked approximate), and the app picks up new map releases by itself about once a day; other states come with pins for now. AM I IN THE PARK works from GPS with no signal.</p>
   </section>
 
   <section class="card" data-lite="off" data-grp="parks offline field ready no signal trip backup" id="fdCard">
@@ -412,7 +412,7 @@ window.KPC_FRESH=true;e.onclick=go;setTimeout(go,matchMedia('(prefers-reduced-mo
     <div class="st" id="stClk">Clock: checking…</div>
     <div class="row"><button type="button" class="b" id="stClkCal" hidden>⏱ CALIBRATE</button></div>
     <p class="hint">FT8 needs this device's clock right within about a second. If it drifts, turn on "set time automatically" in Android or Windows settings.</p>
-    <p class="hint">How the FT8 screen works: it listens to the radio's sound and shows everyone it hears every 15 seconds (FT4: 7.5 s). Tap a line to call that station — the six messages fill in and TX turns on. With <b>Auto</b> on it answers by itself (grid → report → R-report → RR73 → 73) and the contact drops into your log. Decoder: ft8_lib by Karlis Goba (MIT license).</p>
+    <p class="hint">How the FT8 screen works: it listens to the radio's sound and shows everyone it hears every 15 seconds (FT4: 7.5 s). Tap a line to call that station — the six messages fill in and TX turns on. With <b>Auto</b> on it answers by itself (grid → report → R-report → RR73 → 73) and the contact drops into your log. Decoder: ft8_lib by Karlis Goba (MIT licence).</p>
     <div class="st" id="stUpd" hidden></div>
     <div class="row"><button type="button" class="b" id="stUpdNow">⬆ CHECK FOR A NEW BUILD</button></div>
     <div class="row"><button type="button" class="b" id="stReport">📋 COPY A REPORT FOR THE BUILDERS</button></div>
@@ -457,27 +457,27 @@ window.KPC_FRESH=true;e.onclick=go;setTimeout(go,matchMedia('(prefers-reduced-mo
 <script src="kpc-sec.js?v=20261118a"></script>
 <script src="kpc-nr.js?v=20261118c"></script><script src="kpc-native.js?v=097a"></script>
 <script src="kpc-ft8-wasm.js?v=20261118c"></script><script src="kpc-ft8.js?v=20261118a"></script>
-<script src="kpc-cat.js?v=099a"></script>
+<script src="kpc-cat.js?v=0916c"></script>
 <script src="kpc-fake.js?v=097a"></script>
-<script src="kpc-app.js?v=20261206a"></script>
+<script src="kpc-app.js?v=1209b"></script>
 <script src="kpc-log.js?v=0913a"></script><script src="kpc-voice.js?v=20261118w"></script>
 <script src="kpc-mode.js?v=20261118z"></script>
 <script src="kpc-digi.js?v=099a"></script>
 <script>/* KPC Lite (kpc-flavor.js) leaves these out: APRS and the step-5 modes; uploads, park packs and the remote link below. */
 if(!document.documentElement.dataset.lite)document.write('<script src="kpc-ax25.js?v=20261028b"><\/script><script src="kpc-aprs.js?v=20261028b"><\/script><script src="kpc-dsp.js?v=20261118c"><\/script><script src="kpc-modes5.js?v=0916a"><\/script>');</script>
-<script src="kpc-cont.js?v=20261028b"></script><script src="kpc-spots.js?v=20261206a"></script>
+<script src="kpc-cont.js?v=20261028b"></script><script src="kpc-spots.js?v=0916d"></script>
 <script src="kpc-sources.js?v=0910a"></script>
 <script>if(!document.documentElement.dataset.lite)document.write('<script src="kpc-uploads.js?v=20261118y"><\/script>');</script>
 <script src="kpc-map.js?v=20261118p"></script><script src="kpc-prop.js?v=20261118p"></script><script src="kpc-cond.js?v=098a"></script>
-<script>if(!document.documentElement.dataset.lite)document.write('<script src="kpc-parks.js?v=20261206a"><\/script>');</script>
-<script src="kpc-alerts.js?v=098a"></script>
+<script>if(!document.documentElement.dataset.lite)document.write('<script src="kpc-parks.js?v=1209b"><\/script>');</script>
+<script src="kpc-alerts.js?v=1209a"></script><script src="kpc-conop.js?v=1209a"></script>
 <script src="kpc-meters.js?v=0915a"></script>
-<script src="kpc-spotme.js?v=20261117a"></script><script src="kpc-logcheck.js?v=20261117a"></script>
+<script src="kpc-spotme.js?v=1209a"></script><script src="kpc-logcheck.js?v=20261117a"></script>
 <script src="kpc-pota.js?v=20261118z"></script>
 <script src="kpc-radio.js?v=0915a"></script>
-<script src="kpc-qsomap.js?v=20261028b"></script><script src="kpc-trip.js?v=0915a"></script><script src="kpc-field.js?v=20261118c"></script><script src="kpc-hear.js?v=20261118c"></script>
-<script src="kpc-contest.js?v=098a"></script><script src="kpc-skim.js?v=20261106b"></script><script src="kpc-scope.js?v=0915a"></script><script src="kpc-rotor.js?v=20261106a"></script><script src="kpc-kiwi.js?v=20261110a"></script><script src="kpc-rigx.js?v=0916b"></script><script src="kpc-sdr.js?v=0915a"></script><script src="kpc-help.js?v=0916b"></script>
+<script src="kpc-qsomap.js?v=20261028b"></script><script src="kpc-trip.js?v=1209a"></script><script src="kpc-field.js?v=20261118c"></script><script src="kpc-hear.js?v=20261118c"></script>
+<script src="kpc-contest.js?v=098a"></script><script src="kpc-skim.js?v=20261106b"></script><script src="kpc-scope.js?v=0915a"></script><script src="kpc-rotor.js?v=20261106a"></script><script src="kpc-kiwi.js?v=20261110a"></script><script src="kpc-rigx.js?v=0916b"></script><script src="kpc-sdr.js?v=0915a"></script><script src="kpc-help.js?v=1209a"></script>
 <script src="kpc-qr.js?v=20261119a"></script><script src="kpc-tidy.js?v=20261110a"></script>
-<script src="kpc-web.js?v=202611201703"></script>
+<script src="kpc-web.js?v=202612092333"></script>
 </body>
 </html>

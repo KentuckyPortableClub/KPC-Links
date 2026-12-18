@@ -5,7 +5,7 @@
    NOTHING shows until it is switched on: STATION → 🏆 CONTESTING = one ON/OFF + a switch per part (the "pick your options"):
      log      = contest logging: the exchange boxes on the LOG line, dupe + new-multiplier check while typing, score, rates,
                 Cabrillo file, contest ADIF tags
-     map      = BAND MAP + WATERFALL of who is where (spots + skimmers, colored new mult / needed / dupe / busted)
+     map      = BAND MAP + WATERFALL of who is where (spots + skimmers, coloured new mult / needed / dupe / busted)
      skim     = SKIMMERS BY REGION: every RBN skimmer heard in the US and Canada, by ARRL division / call area / section,
                 and WHO HEARS ME (kpc-skim.js)
      cos      = LIVE SCORE to the Contest Online Scoreboard (contestonlinescore.com), every 2 minutes while online
@@ -40,7 +40,7 @@
   const on = f => CF.on && (!f || CF.feat[f]);
 
   /* ======================================================================== ARRL / RAC SECTIONS (85: 71 US + 14 RAC, 2025 list)
-     [abbr, name, country, state, call area, ARRL division or RAC region, lat, lon] — lat/lon = a rough center, only used to put a
+     [abbr, name, country, state, call area, ARRL division or RAC region, lat, lon] — lat/lon = a rough centre, only used to put a
      skimmer in its nearest section when the call book gives no state */
   const SEC = [
     ['CT', 'Connecticut', 'US', 'CT', '1', 'New England', 41.6, -72.7], ['EMA', 'Eastern Massachusetts', 'US', 'MA', '1', 'New England', 42.3, -71.2], ['ME', 'Maine', 'US', 'ME', '1', 'New England', 44.6, -69.6], ['NH', 'New Hampshire', 'US', 'NH', '1', 'New England', 43.2, -71.5], ['RI', 'Rhode Island', 'US', 'RI', '1', 'New England', 41.7, -71.5], ['VT', 'Vermont', 'US', 'VT', '1', 'New England', 44.2, -72.8], ['WMA', 'Western Massachusetts', 'US', 'MA', '1', 'New England', 42.3, -72.6],
@@ -127,7 +127,7 @@
     if (CTY) {
       const ex = CTY.exact.get(c.replace(/\/(P|M|MM|AM|QRP|[0-9])$/, ''));
       if (ex) hit = ex; else for (let n = Math.min(look.length, CTY.max); n > 0 && !hit; n--) hit = CTY.pfx.get(look.slice(0, n)) || null;
-      if (hit) { v.dxcc = hit.e.dxcc; v.cty = hit.e.name; v.cont = hit.cont || hit.e.cont; v.cq = hit.cq || hit.e.cq; v.itu = hit.itu || hit.e.itu; v.la = hit.e.la; v.lo = hit.e.lo; }   /* Nov 6: la/lo = the country's center (the rotator's fallback) */
+      if (hit) { v.dxcc = hit.e.dxcc; v.cty = hit.e.name; v.cont = hit.cont || hit.e.cont; v.cq = hit.cq || hit.e.cq; v.itu = hit.itu || hit.e.itu; v.la = hit.e.la; v.lo = hit.e.lo; }   /* Nov 6: la/lo = the country's centre (the rotator's fallback) */
     }
     if (!hit) for (let n = Math.min(look.length, 3); n > 0; n--) { const m = MINI.get(look.slice(0, n)); if (m) { v.dxcc = m.dxcc; v.cont = m.cont; v.cq = m.cq; break; } }
     IC.set(c, v); return v;
@@ -312,7 +312,7 @@
     const x = { call: norm(call), band: String(band || '').toLowerCase(), mode: String(mode || '').toUpperCase(), mc: mcOf(mode), r: r || {}, s: {} };
     return D.mults(x, { my: myInfo() }).filter(h => h.v && !R.mults.has(mkey(h, x)));
   }
-  /* the color of a spot on the band map: 'dupe' | 'mult' | 'need' | 'no' (does not count) */
+  /* the colour of a spot on the band map: 'dupe' | 'mult' | 'need' | 'no' (does not count) */
   function status(call, band, mode) {
     if (dupeOf(call, band, mode)) return 'dupe';
     const D = def(), x = { call: norm(call), band: String(band || '').toLowerCase(), mode: String(mode || '').toUpperCase(), mc: mcOf(mode), r: history(call) || {}, s: {} };
@@ -642,7 +642,7 @@
   }
 
   /* ======================================================================== STATION → 🏆 CONTESTING (the options) */
-  const FEAT = [['log', '📝 Contest logging', 'exchange boxes on the LOG line, DUPE / NEW check, score, Cabrillo'], ['map', '🌊 Band map + waterfall', 'who is where on the band, colored by what you still need'],
+  const FEAT = [['log', '📝 Contest logging', 'exchange boxes on the LOG line, DUPE / NEW check, score, Cabrillo'], ['map', '🌊 Band map + waterfall', 'who is where on the band, coloured by what you still need'],
     ['skim', '📡 Skimmers by region', 'every US + Canada skimmer that hears the band, by region, and who hears you'], ['cos', '📈 Live score', 'post your score to the Contest Online Scoreboard'], ['share', '🤝 Field Day / multi-op', 'share one contest log between the PC and phones on the same WiFi']];
   function stationCard() {
     const st = $('scrStation'); if (!st) return;
