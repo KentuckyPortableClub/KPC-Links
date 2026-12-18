@@ -1,104 +1,6 @@
 {
- "updated": "2026-12-17T11:42:26Z",
+ "updated": "2026-12-18T11:11:44Z",
  "week": [
-  {
-   "name": "Walk for the Bacon QRP Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h49bf",
-   "when": "0000Z-0100Z, Dec 17 and 0200Z-0300Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-17T00:00Z",
-     "2026-12-17T01:00Z"
-    ],
-    [
-     "2026-12-18T02:00Z",
-     "2026-12-18T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NTC QSO Party",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1h0p",
-   "when": "1900Z-2000Z, Dec 17",
-   "segs": [
-    [
-     "2026-12-17T19:00Z",
-     "2026-12-17T20:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QSOPARTY"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC FT4 Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hou39",
-   "when": "0100Z-0130Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T01:00Z",
-     "2026-12-18T01:30Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Weekly RTTY Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hpoyp",
-   "when": "0145Z-0215Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T01:45Z",
-     "2026-12-18T02:15Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ilu6u",
-   "when": "0200Z-0330Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T02:00Z",
-     "2026-12-18T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnyos",
-   "when": "0230Z-0300Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T02:30Z",
-     "2026-12-18T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "AGB-Party Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4gu5",
@@ -436,49 +338,41 @@
    ],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbbsi",
+   "when": "0300Z-0400Z, Dec 24",
+   "segs": [
+    [
+     "2026-12-24T03:00Z",
+     "2026-12-24T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcede",
+   "when": "0700Z-0800Z, Dec 24",
+   "segs": [
+    [
+     "2026-12-24T07:00Z",
+     "2026-12-24T08:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "Walk for the Bacon QRP Contest",
-   "url": "https://qrpcontest.com/pigwalk20",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-17T00:00Z",
-     "2026-12-18T03:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "14",
-   "exch": "Max 13 WPM; RST, SPC, name, mbr or pwr"
-  },
-  {
-   "name": "NTC QSO Party",
-   "url": "https://pi4ntc.nl",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-17T19:00Z",
-     "2026-12-17T20:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QSOPARTY"
-   ],
-   "src": "CORRAL",
-   "bands": "3.5-14",
-   "exch": "Max 25 WPM; RST, name, mbr or \"NM\""
-  },
   {
    "name": "AGB-Party Contest",
    "url": "https://www.ev5agb.com",
@@ -1421,7 +1315,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (29)",
-  "CORRAL": "ok (15)"
+  "WA7BNM": "ok (25)",
+  "CORRAL": "ok (13)"
  }
 }
