@@ -28,3 +28,8 @@ for k, rows in tiles.items():
 for fn in t.glob('*.json'):
     if fn.name not in keep: fn.unlink()
 print('::notice title=SOTA summits::%d valid summits in %d tiles' % (n, len(tiles)))
+try:
+    import kpc_name_index
+    kpc_name_index.main()
+except Exception as e:  # noqa: BLE001
+    print('::warning title=Name index::SOTA copy is saved; the name index was not rebuilt: %s' % e)

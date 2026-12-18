@@ -7,7 +7,7 @@ python3 .claude/build/assemble.py .claude/build/hunt/main.html kpc-hunt.html "VI
 python3 - <<'P'
 s=open('kpc-hunt.html').read()
 if 'noindex' not in s: s=s.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">',1)
-if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261018d"></script>',1)
+if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261111f2"></script>',1)
 open('kpc-hunt.html','w').write(s)
 P
 sed 's/<main id="hl" data-keep-light data-theme="lodge">/<main id="hl" data-keep-light data-theme="lodge" data-public="1">/' .claude/build/hunt/main.html > /tmp/kpc-hunters-main.html
@@ -21,7 +21,7 @@ python3 - <<'P'
 for f in ('kpc-hunt-need.html',):
     s=open(f).read()
     if 'noindex' not in s: s=s.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">',1)
-    if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261018d"></script>',1)
+    if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261111f2"></script>',1)
     open(f,'w').write(s)
 s=open('kpc-hunters.html').read()
 # PUBLIC since Oct 19 2026 (Brandon: 'release'): no noindex on kpc-hunters.html
@@ -33,7 +33,7 @@ python3 .claude/build/assemble.py .claude/build/hunt-cat/main.html kpc-hunt-cat.
 python3 - <<'P'
 s=open('kpc-hunt-cat.html').read()
 if 'noindex' not in s: s=s.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">',1)
-if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261018d"></script>',1)
+if 'kpc-vip.js' not in s: s=s.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261111f2"></script>',1)
 open('kpc-hunt-cat.html','w').write(s)
 P
 # BETA TEST ROOM (Brandon Oct 18: 'beta test room with no way out with hunters lounge vip'): the VIP Lounge pages for testers,
@@ -50,7 +50,7 @@ import re
 for f in ('kpc-beta-room.html', 'kpc-beta-need.html', 'kpc-beta-cat.html'):
     s = open(f).read()
     if 'noindex' not in s: s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">', 1)
-    if 'kpc-room.js' not in s: s = s.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261018d" data-lock="room"></script>\n<script src="kpc-room.js?v=20261018a"></script>', 1)
+    if 'kpc-room.js' not in s: s = s.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,nofollow">\n<script src="kpc-vip.js?v=20261111f2" data-lock="room"></script>\n<script src="kpc-room.js?v=20261018a"></script>', 1)
     for a, b in (('kpc-hunt-need.html', 'kpc-beta-need.html'), ('kpc-hunt-cat.html', 'kpc-beta-cat.html'), ('kpc-hunters.html', 'kpc-beta-room.html'), ('kpc-hunt.html', 'kpc-beta-room.html')):
         s = re.sub(r'(href=")' + re.escape(a), r'\1' + b, s)
     open(f, 'w').write(s)

@@ -24,6 +24,24 @@
   const B = () => window.KPCB;
   /* Nov 11: a web address from a data file only becomes a link when it is http(s) (a javascript: address would run when tapped) */
   const okUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+  /* Same letter table as kpc_name_index.py fold(). ø æ œ ß ł and the rest are spelled out;
+     letters that already split into a plain letter plus a mark (é, ñ) are handled by NFKD.
+     foldLegacy is the old index, which dropped those letters. A word that STARTS with one
+     (Øvre) is still filed under the old letter until the directory scripts rebuild data/names. */
+  const SKIPN = new Set(['the', 'of', 'and', 'de', 'la', 'le', 'du', 'des', 'di', 'del', 'da', 'von', 'der', 'van', 'mount', 'mt']);
+  const SPECIAL = [['æ', 'ae'], ['œ', 'oe'], ['ø', 'o'], ['ß', 'ss'], ['ł', 'l'], ['đ', 'd'], ['ð', 'd'], ['þ', 'th'], ['ħ', 'h'], ['ı', 'i'], ['ŋ', 'ng'], ['ĸ', 'k']];
+  function foldName(t) {
+    let s = String(t).toLowerCase();
+    for (let i = 0; i < SPECIAL.length; i++) if (s.indexOf(SPECIAL[i][0]) >= 0) s = s.split(SPECIAL[i][0]).join(SPECIAL[i][1]);
+    return s.normalize('NFKD').replace(/[^\x00-\x7F]/g, '');
+  }
+  function foldLegacy(t) { return String(t).normalize('NFKD').replace(/[^\x00-\x7F]/g, '').toLowerCase(); }
+  function nameFile(folded) {
+    const w = String(folded).match(/[a-z0-9]+/g) || [], key = w.find(x => x.length >= 2 && !SKIPN.has(x));
+    if (!key) return '';
+    return /\d/.test(key[0]) ? '0' : key[0];
+  }
 
   /* ---------------- the search ---------------- */
   function msg(h) { $('lgPick').innerHTML = '<p class="lg-msg">' + h + '</p>'; }
@@ -31,16 +49,15 @@
   async function matches(q, potaN, nameN) {
     const out = [];
     try { const L = await j('https://api.pota.app/lookup?search=' + encodeURIComponent(q) + '&size=' + potaN); (L || []).filter(x => x.type === 'park').forEach(x => out.push({ prog: 'POTA', ref: x.value, name: String(x.display || '').replace(/^\S+\s+/, '') })); } catch (e) {}
-    /* WWFF + SOTA names for the whole world: data/names/<first letter>.json (kpc_name_index.py, weekly) */
+    /* WWFF + SOTA names for the whole world: data/names/<first letter>.json (kpc_name_index.py) */
     try {
-      const fold = t => String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      const SK = new Set(['the', 'of', 'and', 'de', 'la', 'le', 'du', 'des', 'di', 'del', 'da', 'von', 'der', 'van', 'mount', 'mt']);
-      const w = fold(q).match(/[a-z0-9]+/g) || [], key = w.find(x => x.length >= 2 && !SK.has(x));
-      if (key) {
-        const f = /\d/.test(key[0]) ? '0' : key[0]; search.nm = search.nm || {};
-        if (!search.nm[f]) search.nm[f] = j('data/names/' + f + '.json', 30000).catch(() => []);
-        const L = await search.nm[f];
-        L.filter(r => { const n = fold(r[1]); return w.every(x => n.includes(x)); }).slice(0, nameN).forEach(r => out.push({ prog: progOf(r[0]), ref: r[0], name: r[1], la: r[2], lo: r[3] }));
+      const w = foldName(q).match(/[a-z0-9]+/g) || [];
+      const files = [nameFile(foldName(q)), nameFile(foldLegacy(q))].filter((f, i, a) => f && a.indexOf(f) === i);
+      if (w.length && files.length) {
+        search.nm = search.nm || {};
+        const lists = await Promise.all(files.map(f => search.nm[f] || (search.nm[f] = j('data/names/' + f + '.json', 30000).catch(() => []))));
+        const seen = new Set();
+        [].concat.apply([], lists).filter(r => r && !seen.has(r[0]) && seen.add(r[0]) && w.every(x => foldName(r[1]).includes(x))).slice(0, nameN).forEach(r => out.push({ prog: progOf(r[0]), ref: r[0], name: r[1], la: r[2], lo: r[3] }));
       }
     } catch (e) {}
     return out;
@@ -129,9 +146,9 @@
         else if (o.st && o.st !== 'KY') { const d = await j('data/access/US-' + o.st + '.json').catch(() => null); ap = (d && d.parks && d.parks[o.ref]) || []; }
       } catch (e) {}
       const el = $('lgAp'); if (!el || !ap.length) return;
-      ap = ap.slice().sort((x, y) => (x[3] === 'place') - (y[3] === 'place'));   // the park's own points first
+      ap = ap.filter(a => num(a[0]) != null && num(a[1]) != null).sort((x, y) => (x[3] === 'place') - (y[3] === 'place'));   // the park's own points first; a coordinate that is not a number never becomes a link
       const n = 4, more = ap.length > n;
-      el.innerHTML = '<div class="lg-ap"><b>🅿 OFFICIAL PARKING &amp; ACCESS</b>' + ap.slice(0, n).map(a => '<a href="https://www.google.com/maps/dir/?api=1&destination=' + a[0] + ',' + a[1] + '" target="_blank" rel="noopener">' + esc(a[3] === 'place' ? 'Nearby public access, not the park\u2019s own: ' + String(a[2] || 'access point').replace(/\b(park\s+)?entrances?\b/ig, 'access').replace(/^\w/, c => c.toLowerCase()) : (a[2] || 'Access point')) + ' ›</a>').join('') +
+      el.innerHTML = '<div class="lg-ap"><b>🅿 OFFICIAL PARKING &amp; ACCESS</b>' + ap.slice(0, n).map(a => '<a href="https://www.google.com/maps/dir/?api=1&destination=' + num(a[0]) + ',' + num(a[1]) + '" target="_blank" rel="noopener">' + esc(a[3] === 'place' ? 'Nearby public access, not the park\u2019s own: ' + String(a[2] || 'access point').replace(/\b(park\s+)?entrances?\b/ig, 'access').replace(/^\w/, c => c.toLowerCase()) : (a[2] || 'Access point')) + ' ›</a>').join('') +
         (more ? '<a href="kpc-kit.html?ref=' + R + '">All ' + ap.length + ' on the Activation Kit map ›</a>' : '') + '</div>';
     })();
     /* SOTA: public land or not (data/sota-land/<area>.json from the nightly check of the national public-lands map) */

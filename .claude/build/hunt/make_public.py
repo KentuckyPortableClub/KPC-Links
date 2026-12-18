@@ -14,7 +14,7 @@ def one(s, a, b):
     return s.replace(a, b)
 def build(v):
     v = one(v, '<meta name="robots" content="noindex,nofollow">\n', '')
-    v = one(v, '<script src="kpc-vip.js?v=20261018d"></script>\n', '')
+    v = one(v, '<script src="kpc-vip.js?v=20261111f2"></script>\n', '')
     v = one(v, '<title>VIP Hunters Lounge | KPC</title>', '<title>Hunters Lounge | KPC</title>')
     v = one(v, '<meta property="og:title" content="VIP Hunters Lounge | KPC">', '<meta property="og:title" content="Hunters Lounge | KPC">')
     v, n1 = re.subn(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % DESC, v)
