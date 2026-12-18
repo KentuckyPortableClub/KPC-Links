@@ -102,16 +102,35 @@
   function download(text, fn, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
   const base = () => name.replace(/\.(adi|adif|csv)$/i, '') || 'log';
   /* POTA-style save (docs.pota.app 'Submitting logs': CALL@PARK-YYYYMMDD.adi; one park + one activating call per upload) */
+  /* every park in a comma list (a 2-fer: US-1277,US-0050), not only the first */
+  function parkRefs(r) {
+    const raw = String((r && (r.MY_SIG_INFO || r.MY_POTA_REF)) || '').toUpperCase().trim();
+    const parks = [...new Set(raw.split(/[,\s]+/).filter(Boolean))];
+    return parks.length ? parks : ['NO-PARK'];
+  }
+  /* split 'one' keeps a single file. Otherwise each park gets its own file, and that file's copy names only that park. */
+  function potaGroups(list, split) {
+    const g = {};
+    (list || []).forEach(r => {
+      const st = String(r.STATION_CALLSIGN || r.OPERATOR || 'CALL').toUpperCase(), d = String(r.QSO_DATE || '');
+      const parks = split === 'one' ? [null] : parkRefs(r);
+      parks.forEach(park => {
+        const row = park == null || park === 'NO-PARK' ? Object.assign({}, r) : Object.assign({}, r, { MY_SIG: 'POTA', MY_SIG_INFO: park, MY_POTA_REF: park });
+        const k = split === 'one' ? 'ALL' : split === 'day' ? park + '|' + st + '|' + d : park + '|' + st;
+        (g[k] = g[k] || []).push(row);
+      });
+    });
+    return g;
+  }
   function potaSave() {
-    const my = String(S.mycall || '').toUpperCase().trim(), g = {};
+    const my = String(S.mycall || '').toUpperCase().trim();
     const list = recs.map(r => { const o = Object.assign({}, r);
       if (S.potaAddSig && (o.MY_SIG_INFO || o.MY_POTA_REF) && !o.MY_SIG) o.MY_SIG = 'POTA';
       if (S.potaAddSig && !o.MY_SIG_INFO && o.MY_POTA_REF) o.MY_SIG_INFO = o.MY_POTA_REF;
       if (S.p2p && (o.POTA_REF || o.SIG_INFO) && !o.SIG) { o.SIG = 'POTA'; if (!o.SIG_INFO) o.SIG_INFO = o.POTA_REF; }
       if (!o.STATION_CALLSIGN && my) o.STATION_CALLSIGN = my; return o; });
-    list.forEach(r => { const park = String(r.MY_SIG_INFO || '').toUpperCase().split(/[,\s]+/)[0] || 'NO-PARK', st = String(r.STATION_CALLSIGN || r.OPERATOR || my || 'CALL').toUpperCase(), d = String(r.QSO_DATE || '');
-      const k = S.potaSplit === 'one' ? 'ALL' : S.potaSplit === 'day' ? park + '|' + st + '|' + d : park + '|' + st; (g[k] = g[k] || []).push(r); });
-    const files = Object.entries(g).map(([k, L]) => { const r0 = L[0], park = String(r0.MY_SIG_INFO || '').toUpperCase().split(/[,\s]+/)[0] || 'NO-PARK', call = String(r0.STATION_CALLSIGN || r0.OPERATOR || my || 'CALL').toUpperCase().replace(/\//g, '-'), d = String(L.map(r => r.QSO_DATE || '').sort()[0] || '');
+    const g = potaGroups(list, S.potaSplit);
+    const files = Object.entries(g).map(([k, L]) => { const r0 = L[0], park = S.potaSplit === 'one' ? parkRefs(r0)[0] : k.split('|')[0], call = String(r0.STATION_CALLSIGN || r0.OPERATOR || my || 'CALL').toUpperCase().replace(/\//g, '-'), d = String(L.map(r => r.QSO_DATE || '').sort()[0] || '');
       const fn = (S.potaSplit === 'one' ? base() + '-pota' : String(S.potaName || DEF.potaName).replace('{CALL}', call).replace('{PARK}', park).replace('{DATE}', d).replace('{STATE}', r0.MY_STATE || '')).replace(/[^A-Za-z0-9@._+-]/g, '_') + '.adi'; return { fn, L }; });
     files.forEach((f, j) => setTimeout(() => download(A.write(header, f.L), f.fn), j * 450));
     say(files.length + ' POTA file' + (files.length > 1 ? 's' : '') + ' saved: ' + files.map(f => f.fn + ' (' + f.L.length + ')').join(', ') + '. Upload each on POTA → My Log Uploads.' + (files.some(f => /NO-PARK/.test(f.fn)) ? ' One has no park (MY_SIG_INFO): set it before you upload.' : ''));
@@ -388,4 +407,5 @@
   /* a log handed over by the N4KPC uploader: check it for N4KPC */
   try { const h = JSON.parse(sessionStorage.getItem('kpcAdifHand') || 'null'); if (h && h.text) { sessionStorage.removeItem('kpcAdifHand'); S.qrzOn = true; S.qrz = 'N4KPC'; fillS(); load(h.text, h.name); setTab('check'); } } catch (e) {}
   setTab(tab); grid();
+  window.KPCPotaFiles = { parkRefs, potaGroups };
 })();

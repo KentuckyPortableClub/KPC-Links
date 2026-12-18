@@ -1260,7 +1260,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       o += af('CALL', q.call) + af('QSO_DATE', q.d) + af('TIME_ON', q.tm) + af('FREQ', +q.f > 0 ? q.f : '') + af('BAND', +q.f > 0 && bandOf(+q.f * 1000) !== 'OTHER' ? bandOf(+q.f * 1000) : q.band) + af('MODE', md) + af('SUBMODE', sm) + af('RST_SENT', q.rs) + af('RST_RCVD', q.rr)
         + af('TIME_OFF', q.tm) + af('STATION_CALLSIGN', q.my || CALL) + af('OPERATOR', q.my || CALL) + af('MY_GRIDSQUARE', q.grid || myGrid())
         + af('POTA_REF', pota.join(',')) + af('WWFF_REF', wwff[0] || '') + af('SOTA_REF', sota[0] || '')
-        + (pota.length ? af('SIG', 'POTA') + af('SIG_INFO', pota.join(',')) : wwff.length ? af('SIG', 'WWFF') + af('SIG_INFO', wwff[0]) : '')
+        + (pota.length ? af('SIG', 'POTA') + af('SIG_INFO', pota.join(',')) : wwff.length ? af('SIG', 'WWFF') + af('SIG_INFO', wwff[0]) : sota.length ? af('SIG', 'SOTA') + af('SIG_INFO', sota[0]) : '')
         + af('NAME', q.on || '') + af('QTH', q.qth || '') + af('GRIDSQUARE', q.tg || '') + af('COUNTRY', q.cty || '') + (isFinite(q.la) && isFinite(q.lo) ? af('LAT', adLL(q.la, 'N', 'S')) + af('LON', adLL(q.lo, 'E', 'W')) : '') + af('STATE', /^[A-Z]{2}$/.test(q.st || '') && ST[q.st] ? q.st : '') + af('COMMENT', [refs.join(' '), q.name].filter(Boolean).join(' ').slice(0, 120)) + af('NOTES', q.note) + '<EOR>\n';
     });
     return o;
@@ -1302,13 +1302,19 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   $('lgAdif').onclick = () => exp(false); $('lgNew').onclick = () => exp(true);
   $('lgCsv').onclick = () => { const h = 'date_utc,time_utc,call,freq_mhz,band,mode,ref,name,state,rst_sent,rst_rcvd,note\n'; download(`KPC-hunting-log-${CALL || 'mine'}.csv`, h + Q.q.map(q => [fmtD(q.d), fmtT(q.tm), q.call, q.f, q.band, q.mode, q.ref, q.name, q.st, q.rs, q.rr, q.note].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
+  /* a contact already saved, or repeated later in this same file, is kept once */
+  function newFromFile(have, L) {
+    const key = q => [base(q.call), q.d, q.tm, q.band, String(q.ref || '').replace(/\s/g, '')].join('|');
+    const seen = new Set((have || []).map(key)), add = [];
+    (L || []).forEach(q => { const k = key(q); if (seen.has(k)) return; seen.add(k); add.push(q); });
+    return add;
+  }
   $('lgLoad').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const L = parseAdif(await f.text()); if (!L.length) { toast('No contacts found in that file.' + (parseAdif.bad ? ` ${parseAdif.bad} damaged line${parseAdif.bad === 1 ? '' : 's'} left out (no call or no date).` : '')); return; }
-    const key = q => [base(q.call), q.d, q.tm, q.band, String(q.ref || '').replace(/\s/g, '')].join('|'), have = new Set(Q.q.map(key));
-    const add = L.filter(q => !have.has(key(q))); Q.q = Q.q.concat(add);
+    const add = newFromFile(Q.q, L); Q.q = Q.q.concat(add);
     add.forEach(q => String(q.ref || '').split(/[ ,]+/).filter(Boolean).forEach(r => WK.add(r))); saveLog(); logInfo();
-    await qSave(); qList(); toast(`↥ ${add.length} contact${add.length === 1 ? '' : 's'} added (${L.length - add.length} already in your log)${parseAdif.bad ? `. ${parseAdif.bad} damaged line${parseAdif.bad === 1 ? ' was' : 's were'} left out (no call or no date)` : ''}.`);
+    await qSave(); qList(); toast(`↥ ${add.length} contact${add.length === 1 ? '' : 's'} added (${L.length - add.length} already in your log or repeated in the file)${parseAdif.bad ? `. ${parseAdif.bad} damaged line${parseAdif.bad === 1 ? ' was' : 's were'} left out (no call or no date)` : ''}.`);
   };
   $('lgMy').onchange = () => { CALL = base($('lgMy').value); $('lgMy').value = CALL; $('hCall').value = CALL; put('kpcMyCall', CALL); myStats(); topDraw(); myCallBar(); };
   $('lgGrid').onchange = () => { Q.grid = $('lgGrid').value.trim().toUpperCase().slice(0, 6); $('lgGrid').value = Q.grid; qSave(); };
@@ -2036,5 +2042,5 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     station: () => openModal('lgModal'), tab: () => {}
   };
   (window.KPCVIP ? window.KPCVIP.ready : Promise.resolve()).then(startApp);
-  window.KPCHunt = { scan, nref, adif, parseAdif, splitCalls, splitRec, rstFor, sameSpot, groupCalls, fill: s => dkFill(s), draw: () => draw(), qzOne, keyOf, needParks, needCopy };
+  window.KPCHunt = { scan, nref, adif, parseAdif, splitCalls, splitRec, rstFor, sameSpot, groupCalls, fill: s => dkFill(s), draw: () => draw(), qzOne, keyOf, needParks, needCopy, newFromFile };
 })();
