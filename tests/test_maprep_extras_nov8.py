@@ -23,10 +23,13 @@ const fc = { type: 'FeatureCollection', features: [{ type: 'Feature', properties
 const c = X.clipFC(fc, 37, -85);
 const small = X.clipFC({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: parts.slice(0, 3) } }] }, 37, -85);
 (async () => {
-  const va = await X.clubLayers('VA'), co = await X.clubLayers('CO');
+  const va = await X.clubLayers('VA'), co = await X.clubLayers('CO'), ky = await X.clubLayers('KY');
   const rs = await X.research('US-0150'), rsNo = await X.research(process.env.NOREF || 'US-0150'), ov = await X.overrides('us');
   console.log(JSON.stringify({ clipped: c.clipped, kept: c.fc.features[0].geometry.coordinates.length, whole: fc.features[0].geometry.coordinates.length, poly: c.fc.features[1].geometry.type,
-    small: small.clipped, va: va.layers.map(l => l.id), co: co.layers.map(l => l.id), coCamps: (co.layers.find(l => l.id === 'camps') || {}).pts ? 1 : 0, rs: rs.map(x => x[0]), rsText: rs.map(x => x[1]), rsNo: rsNo.map(x => x[1]),
+    small: small.clipped, va: va.layers.map(l => l.id), co: co.layers.map(l => l.id), coCamps: (co.layers.find(l => l.id === 'camps') || {}).pts ? 1 : 0,
+    kyCamps: ((ky.layers.find(l => l.id === 'camps') || {}).source) || '',
+    campAsks: asked.filter(u => /camp(state|fed)/.test(String(u))),
+    rs: rs.map(x => x[0]), rsText: rs.map(x => x[1]), rsNo: rsNo.map(x => x[1]),
     n: ov && ov.parks ? Object.keys(ov.parks).length : -1, failed: ov && ov.failed || '', parks: ov && ov.parks || null, asked: asked.filter(u => /overrides/.test(u)) }));
 })();
 """
@@ -42,6 +45,9 @@ o = run(NOREF=noref)
 check(o.get('clipped') and 0 < o.get('kept', 0) < 10 and o.get('whole') == 40, f"40-part shape drawn as {o.get('kept')} parts near the pin; the caller keeps the whole shape")
 check(o.get('poly') == 'Polygon' and o.get('small') is False, 'small shapes and single polygons are untouched')
 check('key' in o.get('co', []) and any(x.startswith('sg') for x in o.get('co', [])) and o.get('coCamps') == 1, 'Colorado: answer-key outlines, state key layers and campgrounds listed (camp points can be shown)')
+asks = [str(u).split('?')[0] for u in o.get('campAsks') or []]
+check(not any(u.endswith('data/campstate/US-KY.json') or u.endswith('data/campstate-manual/US-KY.json') for u in asks), 'Kentucky: unpublished state camp files are not requested ' + str(asks))
+check(any(u.endswith('data/campfed/US-KY.json') for u in asks) and 'Recreation.gov' in (o.get('kyCamps') or ''), 'Kentucky: the federal camp file still loads and its camps are listed')
 check('vabird' in o.get('va', []), 'Virginia lists the birding trail sites')
 check('Recommended next step' in o.get('rs', []) and 'Signed decision' in o.get('rs', []), 'Research on US-0150: recommendation and signed decision')
 # Nov 12 (KPC-Links #151): the manifest + parts, put together in the page

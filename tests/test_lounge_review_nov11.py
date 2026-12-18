@@ -24,8 +24,13 @@ check('${short ? \'\' : esc(base(s.call))' in hunt, 'award chips: the activator 
 for n, t in PAGES.items():
     ids = re.findall(r'\bid="([^"]+)"', t); dup = sorted({i for i in ids if ids.count(i) > 1})
     check(not dup, n + ': no id used twice %s' % dup)
+SHEET = ('kpc-hunters.html', 'kpc-hunt.html', 'kpc-hunt-need.html', 'kpc-hunters-need.html', 'kpc-beta-room.html', 'kpc-beta-need.html')
+for n in SHEET:
+    text = PAGES[n] if n in PAGES else rd(n)
+    ids = re.findall(r'\bid="([^"]+)"', text); dup = sorted({i for i in ids if ids.count(i) > 1})
+    check(not dup, n + ': no id used twice %s' % dup)
+    check('<input id="lgSt"' in text and '<input id="fSt"' not in text, n + ': the log sheet STATE box is #lgSt, and the spot filter keeps the only #fSt')
 for n in ('kpc-hunters.html', 'kpc-hunt.html'):
-    check('<input id="lgSt"' in PAGES[n] and '<input id="fSt"' not in PAGES[n], n + ': the log sheet STATE box is #lgSt')
     check('aria-label="Call sign to add to my favorites"' in PAGES[n] and 'aria-label="Park numbers to add to my chase list"' in PAGES[n], n + ': favorites and chase boxes have a name for screen readers')
 check("const shSt = () => document.getElementById('lgSt') ||" in hunt and "$('fSt').value = x.st" not in hunt and "st: $('fSt').value" not in hunt, 'kpc-hunt.js reads and writes the sheet state through shSt()')
 # one run at a time
