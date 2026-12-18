@@ -1,13 +1,15 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
+  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-pages-sync.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
   "kpc-band-alerts.yml",
-  "kpc-boards.yml",
   "kpc-bot-queue.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
   "kpc-ky-usace.yml",
   "kpc-pota-discord.yml",
@@ -55,7 +57,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-18T11:11+00:00",
+ "checked": "2026-12-18T15:57+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -513,7 +515,7 @@
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5429622
+   "b": 5429723
   },
   "L:kpc-events-auto.json": {
    "b": 19744
@@ -561,7 +563,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 162933
+   "b": 162763
   },
   "D:data/intake": {
    "b": 39695215,
