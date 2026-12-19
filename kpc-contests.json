@@ -1,48 +1,6 @@
 {
- "updated": "2026-12-18T11:11:44Z",
+ "updated": "2026-12-19T11:11:54Z",
  "week": [
-  {
-   "name": "AGB-Party Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h4gu5",
-   "when": "1600Z-1700Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T16:00Z",
-     "2026-12-18T17:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Russian 160-Meter DX Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003jm1yi",
-   "when": "1800Z-2059Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T18:00Z",
-     "2026-12-18T20:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003he48p",
-   "when": "2000Z-2100Z, Dec 18",
-   "segs": [
-    [
-     "2026-12-18T20:00Z",
-     "2026-12-18T21:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Feld Hell Sprint",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0lxw",
@@ -370,29 +328,69 @@
    ],
    "kinds": [],
    "src": "WA7BNM"
-  }
- ],
- "month": [
+  },
   {
-   "name": "AGB-Party Contest",
-   "url": "https://www.ev5agb.com",
-   "when": "",
+   "name": "NCCC FT4 Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hp1t1",
+   "when": "0100Z-0130Z, Dec 25",
    "segs": [
     [
-     "2026-12-18T16:00Z",
-     "2026-12-18T17:01Z"
+     "2026-12-25T01:00Z",
+     "2026-12-25T01:30Z"
     ]
    ],
    "modes": [
-    "CW",
-    "PHONE",
     "DIGITAL"
    ],
    "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5,7",
-   "exch": "RST, serial, mbr"
+   "src": "WA7BNM"
   },
+  {
+   "name": "Weekly RTTY Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hpwoh",
+   "when": "0145Z-0215Z, Dec 25",
+   "segs": [
+    [
+     "2026-12-25T01:45Z",
+     "2026-12-25T02:15Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ho6ek",
+   "when": "0230Z-0300Z, Dec 25",
+   "segs": [
+    [
+     "2026-12-25T02:30Z",
+     "2026-12-25T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hebyh",
+   "when": "2000Z-2100Z, Dec 25",
+   "segs": [
+    [
+     "2026-12-25T20:00Z",
+     "2026-12-25T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  }
+ ],
+ "month": [
   {
    "name": "Feld Hell Sprint",
    "url": "https://sites.google.com/site/feldhellclub",
@@ -1315,7 +1313,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (25)",
-  "CORRAL": "ok (13)"
+  "WA7BNM": "ok (26)",
+  "CORRAL": "ok (12)"
  }
 }
