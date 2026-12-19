@@ -288,6 +288,69 @@ body.field .page-jump-nav{display:none!important}
 }
 </style>
 <link rel="stylesheet" href="kpc-guide-print.css">
+<style id="kgm-fold-style">
+/* folded Map, Parking & Overlaps (KY guide) */
+.kgm-fold{margin:12px 0 0;max-width:100%}
+.kgm-btn{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;background:#1c3a2a;color:#fff;border:1.5px solid #1c3a2a;border-radius:999px;padding:7px 14px;font:900 11.5px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;text-align:left}
+.kgm-btn:hover{filter:brightness(1.15)}
+.kgm-btn[aria-expanded="true"]{background:#d5a63a;border-color:#d5a63a;color:#070707}
+.kgm-chev{display:inline-block;width:10px;font-size:12px}
+.kgm-count{font-weight:700;letter-spacing:.3px;opacity:.85;text-transform:none}
+.kgm{margin:10px 0 2px;background:#070707;color:#f5f0e4;border:1px solid #d5a63a;border-radius:10px;padding:12px;font:14px/1.45 Arial,Helvetica,sans-serif;max-width:100%;box-sizing:border-box;overflow:hidden}
+.kgm[hidden]{display:none!important}
+.kgm *{box-sizing:border-box}
+.kgm-loading{margin:4px 0;color:#cfc7b4}
+.kgm-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.kgm-title{margin:0;font:700 17px/1.25 Georgia,serif;color:#f0c96b}
+.kgm-sub{margin:2px 0 0;font-size:12px;color:#cfc7b4}
+.kgm-layers{display:flex;border:1px solid #d5a63a;border-radius:6px;overflow:hidden}
+.kgm-layers button{background:#141414;color:#f5f0e4;border:0;padding:6px 12px;font:800 12px Arial,Helvetica,sans-serif;letter-spacing:.5px;cursor:pointer}
+.kgm-layers button[aria-pressed="true"]{background:#d5a63a;color:#070707}
+.kgm-map{height:360px;width:100%;border-radius:8px;background:#1b1b1b;border:1px solid #3a3322}
+.kgm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 4px;font-size:12px;color:#e6dfcf}
+.kgm-legend i{display:inline-block;width:18px;height:18px;border-radius:50%;text-align:center;font:800 11px/18px Arial,sans-serif;font-style:normal;margin-right:5px;vertical-align:middle;border:2px solid #fff}
+.kgm-legend .sw{display:inline-block;width:18px;height:12px;border:2px solid #f0c96b;background:rgba(29,90,58,.45);vertical-align:middle;margin-right:5px}
+.kgm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.kgm-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;background:#161616;color:#f5f0e4;border:1px solid #4a4028;border-radius:999px;padding:5px 10px 5px 6px;font:600 12.5px Arial,Helvetica,sans-serif;cursor:pointer;max-width:100%;text-align:left}
+.kgm-chip:hover{border-color:#d5a63a}
+.kgm-chip[aria-pressed="true"]{background:#2a2414;border-color:#f0c96b;color:#f0c96b}
+.kgm-badge{flex:none;display:inline-block;width:20px;height:20px;border-radius:50%;text-align:center;font:800 12px/20px Arial,sans-serif;color:#fff}
+.kgm-p{background:#1f6fd1}.kgm-a{background:#1d8a4a}.kgm-m{background:#7a5a12}
+.kgm-pin{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);color:#fff;font:800 14px/22px Arial,sans-serif;text-align:center}
+.kgm-pin.sel{border-color:#f0c96b;box-shadow:0 0 0 3px #f0c96b,0 1px 4px rgba(0,0,0,.6)}
+.kgm-spot{background:#121212;border:1px solid #3a3322;border-left:5px solid #d5a63a;border-radius:8px;padding:10px 12px}
+.kgm-spot h4{margin:0 0 4px;font:700 16px/1.3 Georgia,serif;color:#f0c96b}
+.kgm-spot p{margin:2px 0;color:#f5f0e4;font-size:13.5px}
+.kgm-spot .kgm-type{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#070707;background:#d5a63a;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.kgm-spot .kgm-src,.kgm-ov .kgm-src{color:#bdb5a3;font-size:12px;overflow-wrap:anywhere}
+.kgm-gps{font-family:Consolas,Menlo,monospace}
+.kgm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kgm-actions a,.kgm-actions button{background:#d5a63a;color:#070707;border:0;border-radius:6px;padding:8px 12px;font:800 12.5px Arial,Helvetica,sans-serif;letter-spacing:.3px;text-decoration:none;cursor:pointer}
+.kgm-actions a.alt{background:#1d5a3a;color:#fff}
+.kgm-actions button{background:#2b2b2b;color:#f0c96b;border:1px solid #d5a63a}
+.kgm .leaflet-popup-content-wrapper,.kgm .leaflet-popup-tip{background:#121212;color:#f5f0e4}
+.kgm .leaflet-popup-content{margin:10px 12px;font:13px/1.4 Arial,Helvetica,sans-serif}
+.kgm .leaflet-popup-content b{color:#f0c96b}
+.kgm .leaflet-control-attribution{font-size:10px}
+.kgm-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.kgm-tag{display:inline-block;font:700 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.3px;border-radius:4px;padding:2px 6px;background:#22301f;color:#bfe3b0;border:1px solid #3f6b3a}
+.kgm-tag.drive{background:#1b2a40;color:#a9ccff;border-color:#34558a}
+.kgm-chip .kgm-tag{font-size:10.5px;padding:1px 5px}
+.kgm-o{background:#c2410c}
+.kgm-legend .sw.ov{border:2px dashed #ff8a4c;background:rgba(255,138,76,.35)}
+.kgm-toggle{display:inline-flex;align-items:center;gap:6px;background:#161616;color:#f5f0e4;border:1px solid #4a4028;border-radius:6px;padding:6px 10px;font:800 12px Arial,Helvetica,sans-serif;cursor:pointer}
+.kgm-toggle[aria-pressed="false"]{opacity:.55}
+.kgm-ov{margin-top:10px;background:#121212;border:1px solid #3a3322;border-left:5px solid #ff8a4c;border-radius:8px;padding:10px 12px}
+.kgm-ov h4{margin:0 0 6px;font:700 16px/1.3 Georgia,serif;color:#ffb088}
+.kgm-ov p{margin:3px 0;font-size:13px;color:#f5f0e4}
+.kgm-ov ul{margin:4px 0 4px 18px;padding:0}
+.kgm-ov li{margin:4px 0;font-size:13px;color:#f5f0e4;overflow-wrap:anywhere}
+.kgm-ov a{color:#f0c96b}
+.kgm-ov button.kgm-ovbtn{background:#2b2b2b;color:#ffb088;border:1px solid #ff8a4c;border-radius:6px;padding:3px 8px;font:800 11.5px Arial,Helvetica,sans-serif;cursor:pointer;margin-left:4px}
+.kgm-badge-ov{display:inline-block;background:#c2410c;color:#fff;border-radius:4px;padding:1px 7px;font:800 11px Arial,sans-serif;letter-spacing:1px;margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.kgm-top{flex-direction:column;align-items:flex-start}.kgm-top>div:first-child{width:100%}.kgm-map{height:300px}.kgm{padding:10px}}
+@media print{.kgm,.kgm-fold{display:none!important}}
+</style>
 <style>
 .g-toggle{display:inline-flex;border:1px solid #cbbf9f;border-radius:8px;overflow:hidden;background:#fff}
 .g-toggle button{min-height:44px;padding:8px 14px;border:0;background:#fff;color:#5f5a51;font:900 12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
@@ -471,6 +534,7 @@ body.field .page-jump-nav{display:none!important}
 <script src="kpc-reports.js?v=20261028b" defer></script>
 <script src="kpc-padus-layer.js?v=20261217a" defer></script>
 <script src="kpc-guide-pota.js?v=20261111zr" defer></script>
+<script src="kpc-guide-fold-map.js?v=20261218a" defer></script>
 <script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
