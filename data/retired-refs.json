@@ -12895,6 +12895,11 @@
    "d": "2026-10-24",
    "src": "us"
   },
+  "US-6682": {
+   "n": "RV Griffin Reserve State Conservation Area",
+   "d": "2026-12-19",
+   "src": "us"
+  },
   "US-7566": {
    "n": "Arnold Hollow Wildlife Management Area",
    "d": "2026-11-29",
@@ -12907,5 +12912,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }
