@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kentucky POTA Field Resource (Test Clone: Parking &amp; Access Map) | KPC</title>
+<!-- KPC icons & share preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
+<link rel="apple-touch-icon" href="kpc-icon-180.png">
+<meta property="og:site_name" content="Kentucky Portable Club">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kentucky POTA Field Resource | KPC">
+<meta property="og:description" content="Every Kentucky POTA park on one page, numerical or A-Z: official maps, websites, entrances, access points, camping, 2-fers and 3-fers, Wild River corridors, nearby parks and regional maps. Search it, or print it as the KPC field guide.">
+<meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-guide-pota.html">
+<meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /KPC icons -->
+<meta name="description" content="Every Kentucky POTA park on one page, numerical or A-Z: official maps, websites, entrances, access points, camping, 2-fers and 3-fers, Wild River corridors, nearby parks and regional maps. Search it, or print it as the KPC field guide.">
+<style>
+:root{--black:#070707;--black-2:#111;--gold:#d5a63a;--gold-light:#f0c96b;--cream:#f5f0e4;--cream-2:#ebe3d1;--ink:#171717;--muted:#68635a;--green:#1d5a3a;--max:1200px;--nav-height:78px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.55}a{text-decoration:none;color:inherit}
+.site-nav{position:sticky;top:0;z-index:1000;background:#070707;border-bottom:1px solid rgba(213,166,58,.55);box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.nav-inner{width:min(var(--max),100%);min-height:var(--nav-height);margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}.brand-text{color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;line-height:1.1}.brand-text small{display:block;margin-top:4px;color:var(--gold-light);font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:5px}.nav-links a{color:#fff;padding:11px 10px;font-size:13px;font-weight:800;letter-spacing:.7px;border-bottom:2px solid transparent;transition:.2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--gold-light);border-bottom-color:var(--gold)}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:var(--black-2);color:#fff;cursor:pointer;font-size:22px}
+.hero{position:relative;min-height:500px;display:flex;align-items:center;overflow:hidden;background:var(--black) url("parks.png") center/cover no-repeat;color:#fff;border-bottom:1px solid rgba(213,166,58,.45)}
+.hero:before{content:"";position:absolute;width:620px;height:620px;right:-170px;top:-180px;border:1px solid rgba(213,166,58,.35);border-radius:50%;box-shadow:0 0 0 55px rgba(213,166,58,.035),0 0 0 110px rgba(213,166,58,.025)}
+.hero:after{content:none}
+.hero-inner{position:relative;z-index:2;width:min(var(--max),100%);margin:auto;padding:90px 24px 84px}.hero-logo{width:min(360px,78vw);margin-bottom:24px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}.eyebrow{margin:0 0 12px;color:var(--gold-light);font-size:13px;font-weight:900;letter-spacing:4px}.hero h1{max-width:800px;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,6.2vw,76px);line-height:1.02;letter-spacing:-1.8px}.hero h1 span{color:var(--gold-light)}.hero-copy{max-width:720px;margin:22px 0 0;color:#eee9dd;font-size:clamp(16px,2vw,20px)}
+.section{padding:82px 24px}.section-inner{width:min(var(--max),100%);margin:auto}.section-heading{text-align:center;margin-bottom:42px}.kicker{color:var(--green);font-size:12px;font-weight:900;letter-spacing:4px}.section h2{margin:7px 0 12px;color:var(--black);font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4vw,48px);line-height:1.08}.section-heading p{max-width:760px;margin:0 auto;color:var(--muted);font-size:17px}
+.intro{background:var(--cream);border-bottom:1px solid #d9cfbd}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}.intro-copy h2{margin:7px 0 18px}.intro-copy p{color:var(--muted);font-size:18px;margin:0}.intro-panel{padding:34px;background:var(--black);border:1px solid var(--gold);box-shadow:12px 12px 0 var(--gold);color:#fff;position:relative;overflow:hidden}.intro-panel:after{content:"";position:absolute;width:230px;height:230px;right:-90px;top:-90px;border:1px solid rgba(213,166,58,.45);border-radius:50%}.intro-panel .mark{position:relative;z-index:1;color:var(--gold-light);font-size:12px;font-weight:900;letter-spacing:3px}.intro-panel h3{position:relative;z-index:1;margin:10px 0 10px;font:700 30px/1.1 Georgia,serif}.intro-panel p{position:relative;z-index:1;margin:0;color:#c9c5bc}.intro-panel .line{position:relative;z-index:1;width:70px;height:3px;background:var(--gold);margin:20px 0}
+.features{background:#fffaf0}.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.card{min-height:285px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #d8cfbf;background:#fff;color:var(--ink);box-shadow:0 12px 28px rgba(0,0,0,.07);transition:.2s;position:relative;overflow:hidden}.card:before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;background:var(--gold)}.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.12);border-color:var(--gold)}.card-top{position:relative;z-index:1}.card-num{color:var(--green);font-size:12px;font-weight:900;letter-spacing:3px}.card h3{margin:8px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1.1}.card p{margin:0;color:var(--muted);font-size:15px;max-width:520px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:1px;background:var(--gold);color:#0b0b0b;transition:.2s;align-self:flex-start;margin-top:24px}.btn:hover{background:var(--gold-light);transform:translateY(-2px)}
+.dark{background:var(--black);color:#fff;border-top:1px solid rgba(213,166,58,.45);border-bottom:1px solid rgba(213,166,58,.45)}.dark .section-heading p{color:#bcb8ae}.dark h2{color:#fff}.dark .card{background:#151515;border-color:#363636;color:#fff}.dark .card p{color:#bcb8ae}.dark .card h3{color:#fff}.dark .card:before{background:var(--gold)}
+.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.map-box{padding:30px;border:1px solid #363636;background:#151515}.map-box h3{margin:8px 0 10px;color:#fff;font:700 25px/1.1 Georgia,serif}.map-box p{margin:0;color:#bcb8ae}.map-box .btn{margin-top:22px}
+.pota-card{min-height:310px}
+.pdf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pdf-actions .btn{margin-top:0}.pdf-actions .alt{background:#fff;border:1px solid var(--gold);color:#171717}
+.warning{background:var(--cream-2);border-top:1px solid #d1c6b3}.warning-box{border-left:6px solid var(--gold);background:#fff;padding:30px;box-shadow:0 10px 24px rgba(0,0,0,.06)}.warning-box h3{margin:0 0 10px;font:700 28px/1.1 Georgia,serif}.warning-box p{margin:0;color:var(--muted)}
+.final{padding:76px 24px;text-align:center;background:var(--cream-2)}.final h2{margin:0;color:var(--black);font-family:Georgia,serif;font-size:clamp(30px,4vw,44px)}.final p{margin:10px 0 24px;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:2px}
+footer{padding:28px 24px;text-align:center;background:#050505;color:#9b978e;border-top:1px solid #292929;font-size:13px}footer strong{color:var(--gold-light)}
+@media(min-width:901px){.hero-logo{position:absolute;left:-400px;top:calc(50% - 22px);transform:translateY(-50%);justify-self:auto;margin-bottom:0}}
+@media(max-width:1000px){.nav-links a{padding-inline:7px;font-size:12px}.intro-grid{gap:38px}}
+@media(max-width:900px){.hero-logo{display:block;width:min(290px,58vw);margin-left:auto;margin-right:auto}}
+@media(max-width:760px){:root{--nav-height:70px}.nav-inner{min-height:70px;padding:8px 18px}.brand img{width:52px;height:52px}.menu-toggle{display:block}.nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;padding:10px 18px 16px;background:#070707;border-bottom:1px solid rgba(213,166,58,.45);box-shadow:0 15px 25px rgba(0,0,0,.22)}.nav-links.open{display:flex}.nav-links a{padding:13px 5px;border-bottom:1px solid #292929}.nav-links a:last-child{border-bottom:0}.hero{min-height:500px;background:url("parks-mobile.png") center/cover no-repeat}.hero-inner{padding:70px 20px 55px}.hero-logo{width:min(290px,58vw)}.section{padding:68px 20px}.intro-grid,.map-grid{grid-template-columns:1fr}.intro-panel{max-width:520px;margin:auto}.card-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.hero-logo{width:min(250px,64vw)}}
+@media(max-width:520px){.hero h1{font-size:42px}.hero-copy{font-size:16px}.card{min-height:300px}.card h3{font-size:25px}.pdf-actions{flex-direction:column}.pdf-actions .btn{width:100%}}
+@media(max-width:380px){.brand-text small{display:none}}
+
+/* Added official trail and Wild River resource sections */
+.resource-note{background:#fff7df;border-left:5px solid var(--gold);padding:18px 22px;margin:0 0 28px;color:#332c1f}
+.resource-note p{margin:0}.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.resource-item{padding:26px;border:1px solid #d8cfbf;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.045)}
+.resource-item h3{font:700 25px/1.18 Georgia,serif;margin:8px 0 12px}.resource-item p{color:#5f5a51;margin:0 0 12px}
+.resource-item .meta{font-size:12px;font-weight:900;letter-spacing:1.4px;color:var(--green)}
+.resource-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.resource-actions .btn{margin:0;font-size:11px;min-height:40px}
+.resource-actions .secondary{background:#f8f4eb;border:1px solid #c9ad6b}
+.river-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0}
+.river-list article{padding:18px 20px;background:#fff;border:1px solid #d8cfbf}.river-list strong{display:block;font:700 20px Georgia,serif}.river-list span{display:block;margin-top:7px;color:#5f5a51;font-size:14px}
+@media(max-width:760px){.resource-grid,.river-list{grid-template-columns:1fr}}
+/* Quick jump links, trail cards, map files */
+.jump{background:var(--black);border-bottom:1px solid rgba(213,166,58,.45);position:sticky;top:var(--nav-height);z-index:900}
+.jump-inner{width:min(var(--max),100%);margin:auto;padding:10px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.jump-inner::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;padding:8px 14px;border:1px solid #3a3a3a;border-radius:999px;color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;transition:.2s}
+.jump a:hover{border-color:var(--gold);color:var(--gold-light)}
+section[id]{scroll-margin-top:calc(var(--nav-height) + 60px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn-row .btn{margin-top:0}
+.trail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.trail-grid .resource-item:last-child:nth-child(odd){grid-column:1/-1}
+.twofer{margin:14px 0 0;padding:12px 14px;background:#fff7df;border-left:4px solid var(--gold);font-size:14px;color:#332c1f}
+.twofer b{color:var(--green);letter-spacing:1px;font-size:12px}
+.files-card .pdf-actions .btn{min-width:0}
+.file-group{margin-top:16px}.file-group .card-num{margin-bottom:8px}
+.warning-box .btn-row .btn{font-size:11px;min-height:40px}
+@media(max-width:760px){.jump{top:70px}.trail-grid{grid-template-columns:1fr}.btn-row{flex-direction:column}.btn-row .btn{width:100%}}
+.dark .kicker,.dark .card-num{color:var(--gold-light)}
+/* On The Air Now bar */
+.onair{background:#0d2419;border-bottom:1px solid rgba(213,166,58,.45);color:#fff}
+.onair-inner{width:min(var(--max),100%);margin:auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.onair-title{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:3px;color:var(--gold-light);white-space:nowrap}
+.onair .dot{width:10px;height:10px;border-radius:50%;background:#3ecf6e;animation:pulse 1.8s infinite}
+.onair .dot.off{background:#8a8a8a;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,110,.6)}70%{box-shadow:0 0 0 9px rgba(62,207,110,0)}100%{box-shadow:0 0 0 0 rgba(62,207,110,0)}}
+.onair-count{font-size:14px;color:#e9eee9}.onair-count b{color:#fff}
+.onair-list{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.onair-list::-webkit-scrollbar{display:none}
+.onair-chip{flex:0 0 auto;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px;white-space:nowrap}
+.onair-chip b{color:var(--gold-light)}.onair-chip.club{border-color:var(--gold);background:rgba(213,166,58,.14)}
+.onair .btn{margin:0;min-height:38px;padding:8px 14px;font-size:11px;white-space:nowrap}
+@media(max-width:760px){.onair-inner{padding:12px 18px;gap:8px 10px}.onair-title{order:1}.onair .btn{order:2;margin-left:auto}.onair-count{order:3;flex-basis:100%}.onair-list{order:4;flex-basis:100%}}
+
+/* KPC shared About-style footer and below-hero page links */
+.page-jump-nav{background:#101010;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);position:relative;z-index:2}
+.page-jump-nav a{display:inline-block;color:#fff;text-decoration:none;padding:10px 13px;border:1px solid rgba(255,255,255,.29);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.7px;line-height:1.3;transition:background .2s,border-color .2s}
+.page-jump-nav a:hover,.page-jump-nav a:focus-visible{background:#3c321a;border-color:#d6b96c;color:#fff}
+section[id]{scroll-margin-top:100px}
+footer.kpc-about-footer{padding:38px 24px!important;background:#070707!important;color:#fff!important;display:flex!important;justify-content:space-between!important;gap:24px!important;align-items:center!important;text-align:left!important;font-family:inherit!important}
+footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}
+footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px;letter-spacing:normal}
+footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}
+footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}
+footer.kpc-about-footer .footer-actions a:hover,footer.kpc-about-footer .footer-actions a:focus-visible{border-color:#e5c87b;color:#e5c87b}
+@media(max-width:600px){footer.kpc-about-footer{flex-direction:column!important;align-items:flex-start!important}.page-jump-nav{padding:10px 12px;gap:7px}.page-jump-nav a{padding:9px 10px;font-size:10px}}
+body.field .page-jump-nav{display:none!important}
+
+</style>
+<link rel="stylesheet" href="kpc-nav.css?v=20261030a">
+<style id="kpc-hero-logo-fix">@media(min-width:901px) and (max-width:2039px){.hero .hero-logo,.hero .hero-mark{display:none!important}}</style>
+<style>
+[hidden]{display:none!important}
+.hero{min-height:380px;background:linear-gradient(90deg,rgba(7,7,7,.9) 0%,rgba(7,7,7,.66) 45%,rgba(7,7,7,.25) 80%,rgba(7,7,7,.1) 100%),url("toolbox.jpg") center 55%/cover no-repeat #070707}
+@media(max-width:760px){.hero{min-height:340px;background:linear-gradient(180deg,rgba(7,7,7,.45) 0%,rgba(7,7,7,.8) 55%,rgba(7,7,7,.92) 100%),url("toolbox-mobile.jpg") center 60%/cover no-repeat #070707}}
+.xj{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px;background:#101010;border-bottom:1px solid #2a2a2a}
+.xj a{padding:9px 13px;border:1px solid rgba(255,255,255,.28);border-radius:6px;color:#fff;font-size:11px;font-weight:900;letter-spacing:.7px}
+.xj a:hover{border-color:var(--gold);color:var(--gold-light)}
+.x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.x3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.x4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.xc{background:#fff;border:1px solid #d8cfbf;border-top:4px solid var(--gold);padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.06);min-width:0}
+.xc .k{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--green)}
+.xc h3{margin:6px 0 8px;font:700 22px/1.15 Georgia,serif}
+.xc p,.xc li{color:var(--muted);font-size:15px}.xc p{margin:0 0 8px}.xc ul,.xc ol{margin:0 0 8px;padding-left:18px}.xc li{margin:0 0 5px}
+.xc b{color:#171717}
+.dark .xc{background:#151515;border-color:#363636;border-top-color:var(--gold)}.dark .xc h3,.dark .xc b{color:#fff}.dark .xc p,.dark .xc li{color:#bcb8ae}.dark .xc .k{color:#7fd39a}
+.xc svg,.fig svg{display:block;width:100%;height:auto;background:#fbf8f1;border:1px solid #e1d7c3;border-radius:8px;margin:12px 0}
+.pill{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 7px;border-radius:4px;background:#efe6d2;color:#5f5a51;margin-left:6px;vertical-align:2px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.spec td{padding:7px 4px;border-bottom:1px solid #eee5d3;vertical-align:top;color:#3b372f}
+.spec td:first-child{font-size:10px;font-weight:900;letter-spacing:1px;color:#6d6658;width:40%;padding-top:9px}
+.dark .spec td{border-color:#2a2a2a;color:#ddd}
+/* calculator */
+.xd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.xd-in{background:#121212;border:1px solid #2f2f2f;border-radius:10px;padding:18px}
+.xd-in label{display:block;font-size:11px;font-weight:900;letter-spacing:1.3px;color:#cfc6b2;margin:12px 0 6px}
+.xd-in label:first-child{margin-top:0}
+.xd-in select,.xd-in input{width:100%;min-height:46px;padding:9px 12px;border-radius:7px;border:1px solid #444;background:#1a1a1a;color:#fff;font:600 16px Arial,sans-serif}
+.xd-in .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.xd-in .hint{font-size:12px;color:#9c968a;margin:5px 0 0}
+.xd-out{background:#fff;border-radius:10px;padding:20px;color:var(--ink);min-width:0}
+.xd-out h3{margin:0 0 4px;font:700 24px Georgia,serif}
+.xd-out .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.xd-t{width:100%;border-collapse:collapse;font-size:15px}
+.xd-t td{padding:8px 4px;border-bottom:1px solid #eee5d3;vertical-align:top}
+.xd-t td:first-child{font-size:11px;font-weight:900;letter-spacing:1px;color:#6d6658;width:42%;padding-top:10px}
+.xd-t b{font-size:17px}
+.big{font:700 34px/1.1 Georgia,serif;color:#171717}
+.xd-warn{margin-top:12px;padding:10px 12px;background:#fff1ec;border-left:4px solid #d2693c;color:#5a2a17;font-size:14px}
+.xd-ok{margin-top:12px;padding:10px 12px;background:#eef7ef;border-left:4px solid #2e8b3a;color:#1d3d22;font-size:14px}
+.tbl-wrap{overflow-x:auto;margin-top:12px}
+.tapt{width:100%;border-collapse:collapse;font-size:14px;min-width:340px}
+.tapt th{background:#1d1d1d;color:#cfc6b2;font-size:10px;letter-spacing:1.2px;text-align:left;padding:8px}
+.tapt td{padding:8px;border-bottom:1px solid #eee5d3}
+.tapt td:first-child{font-weight:900}
+.tips{columns:2 320px;column-gap:24px;padding-left:18px}
+.tips li{break-inside:avoid;margin:0 0 12px;color:var(--muted);font-size:15px}.tips b{color:#171717}
+.dark .tips li{color:#bcb8ae}.dark .tips b{color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px;color:var(--muted);font-size:15px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;text-align:center;line-height:28px;font-size:14px}
+.steps b{color:#171717}
+.rel{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.rel a{padding:11px 15px;border:1px solid #cdbf9f;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.7px;color:#171717;background:#fff}
+.rel a:hover{border-color:var(--gold)}
+.src{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}.src a{color:var(--green);text-decoration:underline}
+@media(max-width:1000px){.x3,.x4{grid-template-columns:repeat(2,minmax(0,1fr))}.xd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.x2,.x3,.x4{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+[hidden]{display:none!important}
+.hero{min-height:360px;background:linear-gradient(90deg,rgba(7,7,7,.9) 0%,rgba(7,7,7,.66) 45%,rgba(7,7,7,.25) 80%,rgba(7,7,7,.1) 100%),url("resources.jpg") center 50%/cover no-repeat #070707}
+@media(max-width:760px){.hero{min-height:340px;background:linear-gradient(180deg,rgba(7,7,7,.45) 0%,rgba(7,7,7,.8) 55%,rgba(7,7,7,.92) 100%),url("resources-mobile.jpg") center 50%/cover no-repeat #070707}}
+.hero .pdf-actions .btn{margin-top:0}
+.g-wrap{width:min(1100px,100%);margin:0 auto;padding:0 16px;box-sizing:border-box}
+.g-sec{padding:34px 0 10px}
+.g-kick{font-size:11px;font-weight:900;letter-spacing:2.5px;color:var(--green)}
+.g-sec h2,.g-h2{margin:6px 0 8px;font:700 clamp(28px,4vw,40px)/1.1 Georgia,"Times New Roman",serif;color:var(--black)}
+.g-sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.g-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g-box{background:#fff;border:1px solid #e0d5bd;border-left:5px solid var(--green);border-radius:10px;padding:16px 18px;min-width:0}
+.g-box h3{margin:0 0 6px;font-size:11px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.g-box p{margin:0 0 8px;color:#3b372f;font-size:15px}.g-box p:last-child{margin-bottom:0}
+.g-box.warn{grid-column:1/-1;background:#f3b73a;border:0;border-left:6px solid #9a6a10;color:#1b1b1b}
+.g-box.warn h3{font:700 22px Georgia,serif;letter-spacing:0;color:#111;text-transform:uppercase}.g-box.warn p{color:#1b1b1b;font-weight:700}
+.g-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.g-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1px solid #e0d5bd;border-radius:12px;padding:16px 8px;min-width:0}
+.g-tile b{font:700 20px Georgia,serif;color:#1c3a2a}.g-tile span{font-size:11px;font-weight:900;letter-spacing:1px;color:#5f5a51}.g-tile small{font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--green)}
+.g-tile:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.g-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#e9b13a;border-radius:999px;padding:9px 16px;margin:10px 0;font-size:11px;font-weight:900;letter-spacing:1.4px;color:#1b1b1b}
+.g-bar a{padding:4px 8px;border-radius:999px}.g-bar a:hover{background:rgba(255,255,255,.4)}
+.g-bar .lead{margin-right:auto;letter-spacing:2px}
+.g-how{background:#1c3a2a;color:#e8efe9;border-radius:12px;border-left:6px solid var(--gold);padding:18px 20px;margin:14px 0}
+.g-how h3{margin:0 0 10px;font-size:11px;font-weight:900;letter-spacing:2px;color:var(--gold-light)}
+.g-how dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:7px 18px;margin:0;font-size:14px}
+.g-how dt{font-weight:900;color:var(--gold-light);font-size:12px;letter-spacing:.6px;padding-top:2px}.g-how dd{margin:0}
+.g-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0 0}
+.g-links a{display:block;text-align:center;padding:12px 14px;border-radius:999px;background:#13261c;border:1px solid var(--gold);color:var(--gold-light);font-size:11px;font-weight:900;letter-spacing:1.4px}
+.g-links a.gold{background:var(--gold);color:#111}
+.g-links a:hover{filter:brightness(1.12)}
+/* tools bar */
+.g-tools{position:sticky;top:var(--nav-height,78px);z-index:50;background:rgba(245,240,228,.97);border-bottom:1px solid #d9cfbd;box-shadow:0 6px 14px rgba(0,0,0,.05);margin-top:24px}
+.g-tools .g-wrap{padding-top:10px;padding-bottom:8px}
+.g-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g-row input,.g-row select{font:600 16px Arial,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #cbbf9f;border-radius:8px;background:#fff;color:#171717;min-width:0}
+.g-row input{flex:1 1 220px}.g-row select{flex:0 1 230px;max-width:100%}
+.g-row button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #cbbf9f;background:#fff;font:900 12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.g-count{font-size:12px;font-weight:900;letter-spacing:1px;color:#5f5a51;margin:6px 0 4px}
+.g-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.g-jump a{padding:6px 9px;border:1px solid #cbbf9f;border-radius:6px;background:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;color:#1c3a2a}
+.g-jump a:hover{border-color:var(--gold)}
+/* maps */
+.g-mapbox{background:#fffdf7;border:1px solid #e0d5bd;border-radius:12px;padding:16px;margin:0 0 18px;scroll-margin-top:215px}
+.g-mapbox h3{margin:4px 0 2px;font:700 26px/1.15 Georgia,serif}
+.g-map{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e0d5bd;background:#dbe6ee}
+.g-map .m-co{font:italic 9px Arial,sans-serif;fill:#9a9486;text-anchor:middle}
+.g-map .m-t{font:8.5px Arial,sans-serif;fill:#222}.g-map .m-t.big{font:bold 11px Arial,sans-serif}
+.g-map .m-p{font:bold 8px Arial,sans-serif;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.2px}
+.g-map a:hover circle{stroke:#111}
+.g-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:12px;font-weight:700;color:#3b372f}
+.g-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}.g-legend i.town{width:6px;height:6px;background:#161616}
+.g-foot{margin:2px 0 0;font-size:11px;color:#7a7468}
+/* county index */
+.g-co{background:#fff;border:1px solid #e0d5bd;border-radius:10px;padding:12px 16px;margin:0 0 10px}
+.g-co-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.g-co-h h3{margin:0;font:700 19px Georgia,serif}.g-co-h span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#5f5a51;white-space:nowrap}
+.g-co p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#2b2b2b}.g-co a b{color:var(--green)}.g-co a:hover{text-decoration:underline}
+/* cards */
+.g-banner{background:#13261c;color:var(--gold-light);text-align:center;border-radius:8px;padding:9px 14px;font-size:11px;font-weight:900;letter-spacing:1.6px;margin:8px 0 14px}
+.g-grp-h{margin:22px 0 10px;font:700 26px Georgia,serif;color:#1c3a2a;scroll-margin-top:215px}
+.g-card{background:#fff;border:1px solid #e0d5bd;border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.04);scroll-margin-top:215px;min-width:0}
+.g-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.g-code{display:inline-block;background:#e9b13a;color:#1b1b1b;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.g-head h3{margin:0;font:700 21px/1.2 Georgia,serif;min-width:0;overflow-wrap:anywhere}.g-head h3 a:hover{text-decoration:underline}
+.g-meta{margin:4px 0 8px;color:#5f5a51;font-size:14px}
+.g-btns{display:flex;flex-wrap:wrap;gap:7px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:1px;border:1.5px solid #1c3a2a;background:#fff;color:#1c3a2a;white-space:nowrap}
+.b:hover{filter:brightness(.95)}
+.b-osm{background:#2f6b4c;border-color:#2f6b4c;color:#fff}.b-web{background:#13261c;border-color:#13261c;color:#fff}
+.b-wx{background:#dfeaf5;border-color:#9bb6d1;color:#24486b}.b-near{background:#fff4cf;border-color:#e9b13a;color:#3b2c06}
+.b-map{background:#13261c;border-color:#e9b13a;color:var(--gold-light)}.b-pota,.b-gold{background:#e9b13a;border-color:#e9b13a;color:#1b1b1b}
+.g-line{margin:9px 0 0;font-size:13.5px;line-height:1.55;color:#2b2b2b;overflow-wrap:anywhere}
+.g-line>b:first-child{font-size:11px;letter-spacing:.8px;color:#1c3a2a;margin-right:4px}
+.g-line a{color:var(--green);font-weight:700;text-decoration:underline;text-decoration-thickness:1px}
+.g-dim{color:#7a7468}
+.g-none{background:#fff;border:1px dashed #cbbf9f;border-radius:10px;padding:16px;color:#5f5a51}
+/* nearby */
+.g-nb{border-bottom:1px solid #e6dcc6;padding:9px 2px;scroll-margin-top:215px}
+.g-nb-h{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:14px}
+.g-nb-h a:first-child{color:#1c3a2a;min-width:0;overflow-wrap:anywhere}.g-back{font-size:10px;letter-spacing:1px;color:var(--green);white-space:nowrap;padding-top:2px}
+.g-nb p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#2b2b2b;overflow-wrap:anywhere}
+.g-nb p b{font-size:10.5px;letter-spacing:.8px;color:#5f5a51}.g-nb p a{color:var(--green);font-weight:700}
+.g-endnote{text-align:center;font-size:11px;font-weight:900;letter-spacing:1.4px;color:#5f5a51;margin:26px 0 8px}
+.g-err{background:#fff1ec;border-left:4px solid #d2693c;color:#5a2a17;padding:12px 14px;margin:16px 0;border-radius:6px}
+/* print cover */
+.g-cover{text-align:center;padding:10mm 0 6mm}
+.g-cover .top{display:flex;justify-content:space-between;font-size:8pt;font-weight:900;letter-spacing:2px;color:#9a6a10}
+.g-cover img{width:42mm;height:42mm;margin:8mm auto 4mm;display:block;border-radius:50%}
+.g-cover h1{margin:0;font:700 34pt/1.05 Georgia,serif;color:#13261c}.g-cover .sub{font:700 20pt Georgia,serif;color:#b9861c;margin:2mm 0 4mm}
+.g-cover .k{font-size:9pt;font-weight:900;letter-spacing:3px;color:#13261c}.g-cover .k2{font-size:9pt;color:#5f5a51;margin-top:1mm}
+@media(max-width:900px){.g-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g-intro{grid-template-columns:minmax(0,1fr)}.g-how dl{grid-template-columns:minmax(0,1fr)}.g-how dd{margin-bottom:6px}.g-bar{border-radius:12px}.g-head h3{font-size:19px}.b{padding:6px 11px}}
+@media(max-width:760px){.g-tools{position:static}.g-mapbox,.g-grp-h,.g-card,.g-nb{scroll-margin-top:84px}}
+@media screen{.g-off{display:none!important}}
+@media print{
+  .hero,.g-tools,.g-back,.kpc-disc{display:none!important}
+  .g-wrap{padding:0;width:100%}
+  .g-sec{padding:4mm 0 0}
+  .g-card,.g-mapbox,.g-co,.g-box,.g-how{box-shadow:none}
+  .g-card{padding:3mm 4mm;margin:0 0 3mm;border-radius:8px}
+  .g-mapbox{padding:3mm;border:0}
+  .g-map{max-height:205mm;width:auto;max-width:100%;margin:0 auto}
+  .g-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g-intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+  .g-box{padding:3mm 4mm}.g-box p{font-size:9.5pt}
+  .g-cover{padding:4mm 0 2mm}.g-cover img{width:34mm;height:34mm;margin:5mm auto 3mm}
+  .b{min-height:0;padding:1.2mm 3.2mm;font-size:7pt}
+  .g-head h3{font-size:14pt}.g-meta{font-size:9pt;margin:1mm 0 2mm}.g-line{font-size:8.5pt}
+  .g-nb{padding:1.5mm 0}.g-nb p{font-size:8pt}.g-nb-h{font-size:9pt}
+  .g-co p{font-size:8.5pt}
+  .g-grp-h{margin:0 0 3mm}
+  .g-how{padding:3mm 4mm;margin:3mm 0}.g-how dl{font-size:8.5pt;gap:1mm 4mm;grid-template-columns:minmax(0,46mm) minmax(0,1fr)}.g-how dt{font-size:7.5pt}
+  .g-tiles{gap:2.5mm;margin:3mm 0}.g-tile{padding:2.5mm 2mm}.g-tile b{font-size:13pt}
+  .g-bar{padding:1.5mm 4mm;margin:2mm 0}.g-links{gap:2.5mm;margin-top:2mm}.g-links a{padding:2mm 3mm}
+  .g-sub{font-size:9.5pt;margin-bottom:2mm}.g-sec h2{font-size:22pt}
+  .g-url::after{content:" (" attr(href) ")";font-weight:400;font-size:7pt;letter-spacing:0}
+  .kpc-disclaim{margin:0 0 4mm!important;padding:0!important}
+  .g-line a,.g-nb p a{text-decoration:none}
+}
+</style>
+<link rel="stylesheet" href="kpc-guide-print.css">
+<style>
+.g-toggle{display:inline-flex;border:1px solid #cbbf9f;border-radius:8px;overflow:hidden;background:#fff}
+.g-toggle button{min-height:44px;padding:8px 14px;border:0;background:#fff;color:#5f5a51;font:900 12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.g-toggle button+button{border-left:1px solid #cbbf9f}
+.g-toggle button.on{background:#13261c;color:var(--gold-light)}
+.hero .g-toggle{margin-top:14px;border-color:rgba(255,255,255,.4);background:transparent}.hero .g-toggle button{background:transparent;color:#fff}.hero .g-toggle button+button{border-color:rgba(255,255,255,.4)}.hero .g-toggle button.on{background:var(--gold);color:#111}
+.g-tiles.az{grid-template-columns:repeat(6,minmax(0,1fr))}.g-tile.none{opacity:.45}
+@media(max-width:640px){.g-tiles.az{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.g-fh{margin:18px 0 8px;font:700 19px Georgia,serif}
+.g-frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:#fff;border:1px solid #e0d5bd;border-radius:9px;padding:9px 12px;margin:0 0 7px}
+.g-pill{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 8px;border-radius:999px;background:#f3dfa6;color:#1b1b1b;white-space:nowrap}.g-pill.three{background:#e9b13a}
+.g-frefs{font-weight:900;font-size:13px;color:var(--green);overflow-wrap:anywhere}.g-frefs a:hover{text-decoration:underline}
+.g-fnames{font-size:13px;color:#2b2b2b;overflow-wrap:anywhere}
+.g-fpin{text-align:right;font-size:12px;color:#5f5a51;display:flex;flex-direction:column;align-items:flex-end}
+.g-pinlink{font-weight:900;color:var(--green);white-space:nowrap}.g-pinlink:hover{text-decoration:underline}.g-fpin small{font-size:11px}
+.g-ftail{font-size:13px;color:#5f5a51;margin:12px 0 0}.g-ftail b{color:#171717}
+.g-wr{background:#fff;border:1px solid #e0d5bd;border-radius:12px;padding:12px 16px;margin:0 0 10px;scroll-margin-top:215px}
+.g-wr-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.g-wr-h h3{margin:0;font:700 19px Georgia,serif;flex:1 1 200px}
+.g-wn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#13261c;color:var(--gold-light);font-weight:900;border:2px solid #e9b13a}
+.g-map .m-n{font:bold 12px Arial,sans-serif;fill:#f0c96b;text-anchor:middle}
+.g-offmap{font-size:12px;color:#5f5a51;margin:6px 0 0}.g-offmap a{color:var(--green);font-weight:700}
+@media(max-width:640px){.g-frow{grid-template-columns:auto minmax(0,1fr)}.g-fpin{grid-column:1/-1;align-items:flex-start;text-align:left}}
+@media(max-width:760px){.g-wr{scroll-margin-top:84px}}
+@media print{#find .g-tiles:not(.az){grid-template-columns:repeat(5,minmax(0,1fr))}#find .g-how dl{font-size:8pt;gap:.6mm 4mm}#find .g-links{break-inside:avoid}.g-frow{padding:1.6mm 3mm;margin:0 0 1.5mm}.g-fnames,.g-frefs{font-size:8pt}.g-fpin{font-size:7.5pt}.g-fh{font-size:12pt;margin:3mm 0 2mm}.g-ftail{font-size:8pt}.g-wr{padding:2.5mm 4mm}.g-wr-h h3{font-size:12pt}.g-tiles.az{grid-template-columns:repeat(6,minmax(0,1fr))}.g-tiles.az .g-tile{padding:1.5mm}}
+</style>
+</head>
+<body>
+<!-- ===== TEST CLONE ADDITION: clickable parking & access map for Natural Bridge State Park (US-1286). Only on this test page. ===== -->
+<style id="kgm-style">
+.kgm-banner{background:#070707;color:#f5f0e4;border-bottom:3px solid #d5a63a;padding:10px 16px;font:14px/1.45 Arial,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+.kgm-banner b{color:#f0c96b;letter-spacing:1px}
+.kgm-banner span{min-width:0}
+.kgm-jump{background:#d5a63a;color:#070707;border:0;border-radius:6px;padding:8px 14px;font:800 13px Arial,Helvetica,sans-serif;letter-spacing:.5px;cursor:pointer;text-decoration:none;display:inline-block}
+.kgm-jump:hover{background:#f0c96b}
+.kgm{margin:12px 0 4px;background:#070707;color:#f5f0e4;border:1px solid #d5a63a;border-radius:10px;padding:12px;font:14px/1.45 Arial,Helvetica,sans-serif;max-width:100%;box-sizing:border-box;overflow:hidden}
+.kgm *{box-sizing:border-box}
+.kgm-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.kgm-title{margin:0;font:700 17px/1.25 Georgia,serif;color:#f0c96b}
+.kgm-sub{margin:2px 0 0;font-size:12px;color:#cfc7b4}
+.kgm-layers{display:flex;border:1px solid #d5a63a;border-radius:6px;overflow:hidden}
+.kgm-layers button{background:#141414;color:#f5f0e4;border:0;padding:6px 12px;font:800 12px Arial,Helvetica,sans-serif;letter-spacing:.5px;cursor:pointer}
+.kgm-layers button[aria-pressed="true"]{background:#d5a63a;color:#070707}
+.kgm-map{height:290px;width:100%;border-radius:8px;background:#1b1b1b;border:1px solid #3a3322}
+.kgm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 4px;font-size:12px;color:#e6dfcf}
+.kgm-legend i{display:inline-block;width:18px;height:18px;border-radius:50%;text-align:center;font:800 11px/18px Arial,sans-serif;font-style:normal;margin-right:5px;vertical-align:middle;border:2px solid #fff}
+.kgm-legend .sw{display:inline-block;width:18px;height:12px;border:2px solid #f0c96b;background:rgba(29,90,58,.45);vertical-align:middle;margin-right:5px}
+.kgm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.kgm-chip{display:inline-flex;align-items:center;gap:6px;background:#161616;color:#f5f0e4;border:1px solid #4a4028;border-radius:999px;padding:5px 10px 5px 6px;font:600 12.5px Arial,Helvetica,sans-serif;cursor:pointer;max-width:100%;text-align:left}
+.kgm-chip:hover{border-color:#d5a63a}
+.kgm-chip[aria-pressed="true"]{background:#2a2414;border-color:#f0c96b;color:#f0c96b}
+.kgm-badge{flex:none;display:inline-block;width:20px;height:20px;border-radius:50%;text-align:center;font:800 12px/20px Arial,sans-serif;color:#fff}
+.kgm-p{background:#1f6fd1}.kgm-a{background:#1d8a4a}
+.kgm-pin{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);color:#fff;font:800 14px/22px Arial,sans-serif;text-align:center}
+.kgm-pin.sel{border-color:#f0c96b;box-shadow:0 0 0 3px #f0c96b,0 1px 4px rgba(0,0,0,.6)}
+.kgm-spot{background:#121212;border:1px solid #3a3322;border-left:5px solid #d5a63a;border-radius:8px;padding:10px 12px}
+.kgm-spot h4{margin:0 0 4px;font:700 16px/1.3 Georgia,serif;color:#f0c96b}
+.kgm-spot p{margin:2px 0;color:#f5f0e4;font-size:13.5px}
+.kgm-spot .kgm-type{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#070707;background:#d5a63a;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.kgm-spot .kgm-src{color:#bdb5a3;font-size:12px}
+.kgm-gps{font-family:Consolas,Menlo,monospace}
+.kgm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kgm-actions a,.kgm-actions button{background:#d5a63a;color:#070707;border:0;border-radius:6px;padding:8px 12px;font:800 12.5px Arial,Helvetica,sans-serif;letter-spacing:.3px;text-decoration:none;cursor:pointer}
+.kgm-actions a.alt,.kgm-actions button{background:#1d5a3a;color:#fff}
+.kgm-actions button{background:#2b2b2b;color:#f0c96b;border:1px solid #d5a63a}
+.kgm .leaflet-popup-content-wrapper,.kgm .leaflet-popup-tip{background:#121212;color:#f5f0e4}
+.kgm .leaflet-popup-content{margin:10px 12px;font:13px/1.4 Arial,Helvetica,sans-serif}
+.kgm .leaflet-popup-content b{color:#f0c96b}
+.kgm .leaflet-control-attribution{font-size:10px}
+.kgm-map{height:360px}
+.kgm-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.kgm-tag{display:inline-block;font:700 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.3px;border-radius:4px;padding:2px 6px;background:#22301f;color:#bfe3b0;border:1px solid #3f6b3a}
+.kgm-tag.drive{background:#1b2a40;color:#a9ccff;border-color:#34558a}
+.kgm-chip .kgm-tag{font-size:10.5px;padding:1px 5px}
+.kgm-o{background:#c2410c}
+.kgm-legend .sw.ov{border:2px dashed #ff8a4c;background:rgba(255,138,76,.35)}
+.kgm-toggle{display:inline-flex;align-items:center;gap:6px;background:#161616;color:#f5f0e4;border:1px solid #4a4028;border-radius:6px;padding:6px 10px;font:800 12px Arial,Helvetica,sans-serif;cursor:pointer}
+.kgm-toggle[aria-pressed="false"]{opacity:.55}
+.kgm-ov{margin-top:10px;background:#121212;border:1px solid #3a3322;border-left:5px solid #ff8a4c;border-radius:8px;padding:10px 12px}
+.kgm-ov h4{margin:0 0 6px;font:700 16px/1.3 Georgia,serif;color:#ffb088}
+.kgm-ov p{margin:3px 0;font-size:13px;color:#f5f0e4}
+.kgm-ov ul{margin:4px 0 4px 18px;padding:0}
+.kgm-ov li{margin:4px 0;font-size:13px;color:#f5f0e4}
+.kgm-ov a{color:#f0c96b}
+.kgm-ov button.kgm-ovbtn{background:#2b2b2b;color:#ffb088;border:1px solid #ff8a4c;border-radius:6px;padding:3px 8px;font:800 11.5px Arial,Helvetica,sans-serif;cursor:pointer;margin-left:4px}
+.kgm-ov .kgm-src{color:#bdb5a3;font-size:12px}
+.kgm-badge-ov{display:inline-block;background:#c2410c;color:#fff;border-radius:4px;padding:1px 7px;font:800 11px Arial,sans-serif;letter-spacing:1px;margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.kgm-top{flex-direction:column;align-items:flex-start}.kgm-top>div:first-child{width:100%}.kgm-map{height:300px}.kgm{padding:10px}.kgm-banner{font-size:13px}}
+@media print{.kgm,.kgm-banner{display:none!important}}
+</style>
+<div class="kgm-banner no-print" id="kgmBanner" role="note"><span><b>TEST CLONE</b> &middot; New clickable parking &amp; access map on <b>Natural Bridge State Park (US-1286)</b> only. The regular KY guide is unchanged.</span> <a class="kgm-jump" id="kgmJump" href="#s-US-1286">JUMP TO TEST PARK &darr;</a></div>
+<script id="kgm-data" type="application/json">{"ref":"US-1286","name":"Natural Bridge State Park","outline":{"type":"MultiPolygon","coordinates":[[[[-83.67676,37.76698],[-83.67673,37.76732],[-83.6776,37.76765],[-83.67825,37.76845],[-83.67883,37.7688],[-83.67939,37.76871],[-83.68014,37.76848],[-83.68033,37.76863],[-83.68001,37.7692],[-83.67977,37.76954],[-83.6793,37.76982],[-83.67861,37.77038],[-83.67811,37.77043],[-83.67756,37.77043],[-83.67779,37.77098],[-83.67829,37.77192],[-83.67833,37.77235],[-83.67873,37.77273],[-83.67947,37.77288],[-83.67951,37.77238],[-83.68006,37.77215],[-83.68002,37.77179],[-83.68161,37.77191],[-83.68192,37.77188],[-83.68232,37.77179],[-83.68273,37.77165],[-83.68292,37.77144],[-83.68312,37.77133],[-83.6832,37.77129],[-83.68351,37.77123],[-83.68386,37.77133],[-83.68443,37.77172],[-83.68481,37.7715],[-83.68543,37.77122],[-83.68572,37.77054],[-83.6857,37.77033],[-83.68577,37.76939],[-83.68593,37.76892],[-83.68636,37.76867],[-83.68707,37.76852],[-83.68693,37.76808],[-83.68719,37.76764],[-83.68742,37.7674],[-83.68749,37.7671],[-83.68741,37.76695],[-83.68738,37.76674],[-83.68732,37.76663],[-83.68757,37.76618],[-83.68814,37.76603],[-83.68864,37.76556],[-83.6887,37.76539],[-83.6886,37.76469],[-83.6889,37.76432],[-83.68937,37.76404],[-83.68979,37.76371],[-83.69038,37.76356],[-83.6909,37.76377],[-83.6913,37.76403],[-83.69202,37.76397],[-83.69242,37.76344],[-83.69288,37.76344],[-83.6932,37.76349],[-83.69341,37.7636],[-83.69384,37.76365],[-83.69414,37.76353],[-83.69424,37.76292],[-83.69423,37.76251],[-83.69434,37.76203],[-83.69475,37.7617],[-83.69517,37.76146],[-83.69328,37.74792],[-83.6944,37.74788],[-83.69623,37.74834],[-83.69659,37.74862],[-83.69683,37.74997],[-83.69697,37.75052],[-83.69865,37.75094],[-83.69887,37.75072],[-83.69897,37.75034],[-83.69948,37.7503],[-83.69982,37.75039],[-83.70036,37.7503],[-83.70062,37.75035],[-83.70101,37.7506],[-83.70096,37.75113],[-83.70101,37.7515],[-83.70099,37.75169],[-83.70079,37.75205],[-83.70087,37.75319],[-83.70094,37.75343],[-83.70161,37.75396],[-83.70079,37.75481],[-83.70213,37.75603],[-83.70179,37.75624],[-83.70134,37.75671],[-83.70127,37.75702],[-83.70137,37.75727],[-83.70152,37.75794],[-83.70114,37.75817],[-83.70102,37.75847],[-83.70106,37.7588],[-83.70143,37.75932],[-83.70157,37.75971],[-83.70204,37.7601],[-83.7018,37.76038],[-83.70155,37.76058],[-83.70095,37.76072],[-83.70026,37.76107],[-83.70048,37.76138],[-83.70106,37.76188],[-83.70162,37.76183],[-83.70242,37.76195],[-83.70272,37.76243],[-83.70269,37.76256],[-83.7033,37.76342],[-83.70382,37.76336],[-83.70424,37.76326],[-83.70486,37.76322],[-83.70517,37.76366],[-83.70557,37.76407],[-83.70606,37.76449],[-83.70624,37.765],[-83.70639,37.76549],[-83.70564,37.76607],[-83.70622,37.76659],[-83.70656,37.76715],[-83.70637,37.76779],[-83.70755,37.76809],[-83.70781,37.76807],[-83.70784,37.76826],[-83.70767,37.76873],[-83.70758,37.7692],[-83.70734,37.76935],[-83.70658,37.76967],[-83.70618,37.77007],[-83.70606,37.77066],[-83.70591,37.77111],[-83.70555,37.77146],[-83.70507,37.77171],[-83.70483,37.77212],[-83.70478,37.77233],[-83.70461,37.77257],[-83.70428,37.77289],[-83.70489,37.77298],[-83.7053,37.77311],[-83.70548,37.77324],[-83.70574,37.77405],[-83.70611,37.77414],[-83.70635,37.77414],[-83.70695,37.77423],[-83.70739,37.77421],[-83.70749,37.77366],[-83.70764,37.77321],[-83.70777,37.77262],[-83.70824,37.77232],[-83.70884,37.77247],[-83.71,37.77258],[-83.71065,37.77251],[-83.71121,37.77232],[-83.7116,37.77243],[-83.71187,37.77228],[-83.71298,37.77191],[-83.7136,37.77189],[-83.71409,37.77221],[-83.71472,37.77238],[-83.71501,37.77279],[-83.71539,37.77307],[-83.71591,37.77389],[-83.71651,37.77371],[-83.71704,37.77366],[-83.71788,37.77381],[-83.71754,37.77411],[-83.71704,37.77439],[-83.71657,37.77471],[-83.71594,37.77464],[-83.71529,37.77488],[-83.71465,37.77496],[-83.71457,37.77492],[-83.71412,37.77506],[-83.71363,37.77524],[-83.7133,37.77553],[-83.71186,37.77615],[-83.71173,37.77625],[-83.71148,37.77637],[-83.71101,37.77654],[-83.71027,37.77592],[-83.71004,37.77605],[-83.71036,37.77655],[-83.71091,37.777],[-83.71098,37.77727],[-83.71092,37.77752],[-83.71005,37.77823],[-83.70922,37.77879],[-83.70882,37.77901],[-83.70862,37.77939],[-83.70894,37.77989],[-83.70941,37.78007],[-83.71009,37.78016],[-83.71115,37.78055],[-83.71185,37.78113],[-83.71177,37.78138],[-83.7118,37.78154],[-83.71168,37.78166],[-83.71141,37.78174],[-83.71031,37.78216],[-83.70976,37.78245],[-83.70945,37.78273],[-83.70945,37.7831],[-83.70924,37.78328],[-83.70843,37.78386],[-83.70816,37.78381],[-83.70786,37.78389],[-83.70753,37.78366],[-83.70692,37.78353],[-83.70629,37.78349],[-83.70593,37.78374],[-83.70572,37.78374],[-83.70525,37.78357],[-83.70453,37.78363],[-83.7036,37.78412],[-83.70311,37.78399],[-83.70289,37.78411],[-83.70249,37.78422],[-83.70197,37.78448],[-83.70179,37.78468],[-83.70141,37.78472],[-83.70087,37.78466],[-83.70041,37.78428],[-83.70012,37.78424],[-83.69939,37.78391],[-83.69897,37.7851],[-83.69883,37.78531],[-83.69881,37.78573],[-83.69873,37.78596],[-83.69852,37.78603],[-83.6984,37.78621],[-83.69797,37.78657],[-83.69763,37.78697],[-83.69745,37.78708],[-83.6972,37.78718],[-83.69714,37.78718],[-83.69704,37.787],[-83.6966,37.78708],[-83.69645,37.78768],[-83.69645,37.78797],[-83.69632,37.78824],[-83.69631,37.78832],[-83.69453,37.78854],[-83.69394,37.78792],[-83.69329,37.78761],[-83.69295,37.78741],[-83.69241,37.78685],[-83.69221,37.78652],[-83.69227,37.78651],[-83.69185,37.78624],[-83.69229,37.78625],[-83.69209,37.78518],[-83.69179,37.78521],[-83.69176,37.78491],[-83.69173,37.7849],[-83.69175,37.78436],[-83.69183,37.78404],[-83.69189,37.78354],[-83.69183,37.78339],[-83.69198,37.78337],[-83.69191,37.78318],[-83.69195,37.78316],[-83.69185,37.78294],[-83.69079,37.78241],[-83.68999,37.78242],[-83.68914,37.78291],[-83.68798,37.78323],[-83.68665,37.78336],[-83.68589,37.78332],[-83.68462,37.78337],[-83.68387,37.78329],[-83.68337,37.78305],[-83.68275,37.78253],[-83.68191,37.78092],[-83.68111,37.78116],[-83.68037,37.78164],[-83.67981,37.78191],[-83.67934,37.7822],[-83.67891,37.78233],[-83.67817,37.78245],[-83.67781,37.78235],[-83.67688,37.78292],[-83.67596,37.78456],[-83.67582,37.78493],[-83.67509,37.78646],[-83.67506,37.78695],[-83.67453,37.78777],[-83.67405,37.7881],[-83.67361,37.78785],[-83.67302,37.78764],[-83.67205,37.78705],[-83.67166,37.78689],[-83.67193,37.78647],[-83.67207,37.78604],[-83.67254,37.78559],[-83.67153,37.78472],[-83.6695,37.78176],[-83.67065,37.78016],[-83.6693,37.78068],[-83.66883,37.78059],[-83.6689,37.77996],[-83.66823,37.77983],[-83.66712,37.77996],[-83.66667,37.77942],[-83.66641,37.77895],[-83.66675,37.7785],[-83.66738,37.77828],[-83.66815,37.77823],[-83.66852,37.77823],[-83.66884,37.77798],[-83.66916,37.77751],[-83.66869,37.77647],[-83.66909,37.77615],[-83.6697,37.77601],[-83.6705,37.77619],[-83.67157,37.7768],[-83.67201,37.7764],[-83.67289,37.77639],[-83.67295,37.77589],[-83.67319,37.77556],[-83.67291,37.77526],[-83.67275,37.77556],[-83.67266,37.77594],[-83.67244,37.77614],[-83.67149,37.77628],[-83.67016,37.77592],[-83.66986,37.77576],[-83.66944,37.77478],[-83.66949,37.77436],[-83.67009,37.77358],[-83.6702,37.77335],[-83.67001,37.77311],[-83.6696,37.77246],[-83.66962,37.77231],[-83.66978,37.77197],[-83.66954,37.77124],[-83.66969,37.77103],[-83.66925,37.77127],[-83.66953,37.77191],[-83.66943,37.77215],[-83.6689,37.77232],[-83.66861,37.77248],[-83.66964,37.77298],[-83.66997,37.77322],[-83.6698,37.77368],[-83.66899,37.77432],[-83.66862,37.77456],[-83.66849,37.77489],[-83.66808,37.77516],[-83.66752,37.77527],[-83.66716,37.77506],[-83.66714,37.77489],[-83.66689,37.77482],[-83.66669,37.77485],[-83.66656,37.77508],[-83.66658,37.7754],[-83.66686,37.77581],[-83.66683,37.77627],[-83.6665,37.77665],[-83.66623,37.77705],[-83.66591,37.77719],[-83.66484,37.7779],[-83.66441,37.77813],[-83.66378,37.7782],[-83.66283,37.77857],[-83.66236,37.77844],[-83.66208,37.77846],[-83.66209,37.77828],[-83.66245,37.77803],[-83.66219,37.7777],[-83.66244,37.77715],[-83.66275,37.77689],[-83.66338,37.77623],[-83.66342,37.77575],[-83.66379,37.77529],[-83.66257,37.77506],[-83.66238,37.77483],[-83.66266,37.77441],[-83.66283,37.77356],[-83.66326,37.77327],[-83.66377,37.77309],[-83.66425,37.77299],[-83.66383,37.77287],[-83.66339,37.77265],[-83.66331,37.7722],[-83.66326,37.77217],[-83.66277,37.7725],[-83.6623,37.77328],[-83.66184,37.77323],[-83.66143,37.77295],[-83.6615,37.77342],[-83.66145,37.77374],[-83.66122,37.77416],[-83.66108,37.77454],[-83.66064,37.77473],[-83.66055,37.77531],[-83.66026,37.77564],[-83.65906,37.77616],[-83.6585,37.776],[-83.65807,37.77573],[-83.65796,37.77542],[-83.65948,37.77487],[-83.65991,37.77453],[-83.66041,37.77393],[-83.6604,37.77223],[-83.66054,37.77158],[-83.66059,37.76998],[-83.66092,37.76898],[-83.66119,37.76844],[-83.6621,37.76817],[-83.66226,37.76775],[-83.66255,37.76719],[-83.66263,37.76676],[-83.6624,37.76641],[-83.66192,37.76614],[-83.66131,37.76596],[-83.66073,37.76571],[-83.65938,37.76576],[-83.65904,37.7656],[-83.65883,37.76508],[-83.65851,37.76484],[-83.65778,37.76485],[-83.65692,37.7649],[-83.65626,37.76482],[-83.65734,37.76353],[-83.65813,37.76266],[-83.65985,37.7612],[-83.66003,37.76153],[-83.66013,37.76191],[-83.66048,37.76229],[-83.66068,37.76263],[-83.66105,37.7629],[-83.66188,37.76291],[-83.66233,37.76289],[-83.66312,37.76308],[-83.6636,37.76389],[-83.66329,37.76418],[-83.66325,37.76451],[-83.6634,37.76472],[-83.66363,37.76496],[-83.66405,37.76471],[-83.66433,37.76438],[-83.66493,37.76472],[-83.66554,37.7648],[-83.6658,37.76498],[-83.66572,37.76579],[-83.66536,37.76597],[-83.66538,37.76628],[-83.66522,37.76666],[-83.66527,37.76696],[-83.66517,37.76723],[-83.6653,37.76719],[-83.66557,37.76696],[-83.66576,37.76652],[-83.66656,37.76616],[-83.6667,37.76562],[-83.66733,37.76528],[-83.66742,37.76549],[-83.66802,37.76579],[-83.66875,37.76584],[-83.66913,37.76591],[-83.66944,37.76608],[-83.66972,37.76644],[-83.67001,37.76648],[-83.67092,37.76645],[-83.67123,37.76632],[-83.67277,37.76647],[-83.67404,37.76479],[-83.67263,37.76421],[-83.67211,37.76419],[-83.67173,37.76407],[-83.6716,37.76369],[-83.67131,37.76374],[-83.67098,37.76344],[-83.67068,37.76306],[-83.67028,37.76278],[-83.67024,37.76237],[-83.67037,37.762],[-83.67043,37.76142],[-83.67065,37.76097],[-83.67123,37.76051],[-83.67148,37.76023],[-83.67122,37.75972],[-83.67096,37.75956],[-83.67051,37.75907],[-83.67034,37.75859],[-83.67057,37.75858],[-83.67179,37.75794],[-83.67248,37.75735],[-83.67304,37.75706],[-83.67343,37.75706],[-83.67373,37.75696],[-83.67485,37.75685],[-83.67507,37.75702],[-83.67529,37.75713],[-83.67528,37.7576],[-83.67476,37.75796],[-83.67405,37.75857],[-83.67373,37.7589],[-83.674,37.75915],[-83.6746,37.75934],[-83.67445,37.75949],[-83.67453,37.75989],[-83.67422,37.76006],[-83.67419,37.76033],[-83.67423,37.76049],[-83.67416,37.76067],[-83.67387,37.76086],[-83.67448,37.76091],[-83.67448,37.76116],[-83.67463,37.76118],[-83.67467,37.76128],[-83.67457,37.76139],[-83.67469,37.76151],[-83.67468,37.7616],[-83.67462,37.76171],[-83.67471,37.76185],[-83.67474,37.76204],[-83.67523,37.76241],[-83.67575,37.7623],[-83.67683,37.76075],[-83.67634,37.76017],[-83.67643,37.75983],[-83.6769,37.75936],[-83.67751,37.75916],[-83.67785,37.75926],[-83.67843,37.7593],[-83.6786,37.75928],[-83.67875,37.75915],[-83.67858,37.75891],[-83.67736,37.7584],[-83.67752,37.75824],[-83.67799,37.75813],[-83.67883,37.75758],[-83.68123,37.75906],[-83.68077,37.75937],[-83.6856,37.76157],[-83.68783,37.76306],[-83.68293,37.76528],[-83.68253,37.76535],[-83.68156,37.76601],[-83.68103,37.76614],[-83.68054,37.76643],[-83.6802,37.7667],[-83.67968,37.76689],[-83.67927,37.76711],[-83.67879,37.76727],[-83.67827,37.767],[-83.67767,37.76634],[-83.67736,37.76667],[-83.67686,37.76683],[-83.67676,37.76698]],[[-83.67768,37.76632],[-83.67832,37.76541],[-83.67764,37.76533],[-83.67695,37.76532],[-83.67654,37.76606],[-83.67767,37.76634],[-83.67768,37.76632]]]]},"spots":[{"name":"Trailhead parking: Lakeside","kind":"P","type":"Parking (trailhead)","lat":37.7774,"lon":-83.67704,"note":"Trailhead parking at Lakeside. OpenStreetMap has a parking point named \"Natural Bridge Trail Parking\" about 80 ft away.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = No"},{"name":"Trailhead parking: The Original","kind":"P","type":"Parking (trailhead)","lat":37.77552,"lon":-83.67822,"note":"Trailhead parking for The Original trail.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead","Restrooms"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = Yes"},{"name":"Trailhead parking: Hemlock Lodge Access To Original","kind":"P","type":"Parking (trailhead)","lat":37.77645,"lon":-83.68099,"note":"Trailhead parking at the Hemlock Lodge access to The Original trail. Hemlock Lodge is about 280 ft away.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead","Restrooms"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = Yes"},{"name":"Trailhead parking: Henson's Arch","kind":"P","type":"Parking (trailhead)","lat":37.77985,"lon":-83.67369,"note":"Trailhead parking for Henson's Arch, near Whittleton Campground.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead","Restrooms"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = Yes"},{"name":"Trailhead parking: Hood's Branch","kind":"P","type":"Parking (trailhead)","lat":37.78154,"lon":-83.69115,"note":"Trailhead parking at Hood's Branch.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead","Restrooms"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = Yes"},{"name":"Trailhead parking: Low Gap","kind":"P","type":"Parking (trailhead)","lat":37.78213,"lon":-83.68937,"note":"Trailhead parking at Low Gap.","src":"KPC Kentucky park data (kpc-ky-data.json); checked inside the KPC outline","tags":["Drive-up: parking at trailhead","Restrooms"],"tagsrc":"Kentucky State Parks GIS trailheads (data/ky-park-features.json): PARKING = Yes, RESTROOMS = Yes"},{"name":"Mill Creek Lake boat ramp","kind":"A","type":"Access (boat ramp)","lat":37.76674,"lon":-83.67305,"note":"Boat ramp on Mill Creek Lake. OpenStreetMap shows a slipway about 40 ft away.","src":"KPC Kentucky park data (kpc-ky-data.json), from Kentucky Fish and Wildlife (KDFWR); checked inside the KPC outline","tags":["Boat ramp"],"tagsrc":"KPC Kentucky park data: KDFWR boat ramp; OpenStreetMap slipway about 40 ft away"},{"name":"Middle Fork Red River Access","kind":"A","type":"Access (bank fishing)","lat":37.77444,"lon":-83.67712,"note":"Bank fishing access on the Middle Fork of the Red River.","src":"KPC Kentucky park data (kpc-ky-data.json), from Kentucky Fish and Wildlife (KDFWR); checked inside the KPC outline","tags":["Bank fishing access"],"tagsrc":"KPC Kentucky park data: KDFWR fishing access (bank)"},{"name":"Middle Fork Red River Bank Access 1","kind":"A","type":"Access (bank fishing)","lat":37.78035,"lon":-83.68043,"note":"Bank fishing access on the Middle Fork of the Red River.","src":"KPC Kentucky park data (kpc-ky-data.json), from Kentucky Fish and Wildlife (KDFWR); checked inside the KPC outline","tags":["Bank fishing access"],"tagsrc":"KPC Kentucky park data: KDFWR fishing access (bank)"},{"name":"Middle Fork Red River Bank Access 3","kind":"A","type":"Access (bank fishing)","lat":37.76687,"lon":-83.67565,"note":"Bank fishing access on the Middle Fork of the Red River, near the Mill Creek Lake boat ramp.","src":"KPC Kentucky park data (kpc-ky-data.json), from Kentucky Fish and Wildlife (KDFWR); checked inside the KPC outline","tags":["Bank fishing access"],"tagsrc":"KPC Kentucky park data: KDFWR fishing access (bank)"}],"overlaps":[{"id":"US-1286+US-11181@37.7493,-83.6967/trail","refs":["US-1286","US-11181"],"names":["Natural Bridge State Park","Sheltowee Trace National Recreation Trail"],"kind":"trail","answer":"may overlap: trail (100-ft rule)","notice":"Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.","center":[37.749267,-83.696697],"lenft":4537,"zone":{"type":"Polygon","coordinates":[[[-83.6944,37.74788],[-83.69624,37.74834],[-83.69659,37.74862],[-83.69697,37.75052],[-83.69865,37.75094],[-83.69887,37.75072],[-83.69897,37.75034],[-83.69948,37.7503],[-83.69982,37.75039],[-83.7,37.75036],[-83.7,37.7506],[-83.6996,37.75066],[-83.69889,37.75096],[-83.69831,37.75108],[-83.69793,37.75103],[-83.69715,37.75071],[-83.6969,37.75054],[-83.69666,37.75026],[-83.69654,37.75002],[-83.69623,37.74884],[-83.69598,37.74856],[-83.69513,37.7483],[-83.69331,37.74813],[-83.69328,37.74792],[-83.6944,37.74788]]]}},{"id":"US-1286+US-11181@37.7679,-83.6871/trail","refs":["US-1286","US-11181"],"names":["Natural Bridge State Park","Sheltowee Trace National Recreation Trail"],"kind":"trail","answer":"may overlap: trail (100-ft rule)","notice":"Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.","center":[37.767933,-83.687063],"lenft":19406,"zone":{"type":"MultiPolygon","coordinates":[[[[-83.70101,37.7515],[-83.70099,37.75169],[-83.70079,37.75205],[-83.70087,37.75319],[-83.70094,37.75343],[-83.70161,37.75396],[-83.7008,37.7548],[-83.70079,37.75444],[-83.70107,37.7539],[-83.70097,37.75373],[-83.70068,37.75348],[-83.70047,37.7532],[-83.7004,37.75297],[-83.70049,37.75199],[-83.70065,37.75155],[-83.70056,37.75071],[-83.70052,37.75065],[-83.70021,37.75057],[-83.7,37.7506],[-83.7,37.75036],[-83.70036,37.7503],[-83.70062,37.75035],[-83.70101,37.7506],[-83.70096,37.75113],[-83.70101,37.7515]]],[[[-83.70134,37.75671],[-83.70127,37.75702],[-83.70152,37.75794],[-83.70114,37.75817],[-83.70102,37.75847],[-83.70106,37.7588],[-83.70143,37.75932],[-83.70157,37.75971],[-83.70204,37.7601],[-83.70155,37.76058],[-83.70095,37.76072],[-83.70026,37.76107],[-83.70036,37.76121],[-83.7,37.76117],[-83.69961,37.76105],[-83.69918,37.76108],[-83.69879,37.76142],[-83.69818,37.76167],[-83.69764,37.76166],[-83.69666,37.76133],[-83.69637,37.76129],[-83.69561,37.76141],[-83.69529,37.76161],[-83.69495,37.76167],[-83.69461,37.7621],[-83.69448,37.763],[-83.69422,37.7635],[-83.69408,37.76361],[-83.69363,37.7638],[-83.6926,37.76384],[-83.69235,37.76401],[-83.69211,37.7641],[-83.6915,37.76418],[-83.69112,37.76415],[-83.69026,37.76384],[-83.68986,37.764],[-83.68923,37.76437],[-83.68912,37.76472],[-83.689,37.76558],[-83.68859,37.76606],[-83.68784,37.76647],[-83.68765,37.76695],[-83.68766,37.76744],[-83.6873,37.76821],[-83.68707,37.7685],[-83.68693,37.76808],[-83.68719,37.76764],[-83.68742,37.7674],[-83.68749,37.7671],[-83.68732,37.76663],[-83.68757,37.76618],[-83.68814,37.76603],[-83.68864,37.76556],[-83.6887,37.76539],[-83.6886,37.76469],[-83.6889,37.76432],[-83.68937,37.76404],[-83.68979,37.76371],[-83.69038,37.76356],[-83.6909,37.76377],[-83.6913,37.76403],[-83.69202,37.76397],[-83.69242,37.76344],[-83.69288,37.76344],[-83.6932,37.76349],[-83.69341,37.7636],[-83.69384,37.76365],[-83.69414,37.76353],[-83.69424,37.76292],[-83.69423,37.76251],[-83.69434,37.76203],[-83.69475,37.7617],[-83.69517,37.76146],[-83.69511,37.76103],[-83.69532,37.7609],[-83.69639,37.76074],[-83.69686,37.7608],[-83.69782,37.76112],[-83.69803,37.76112],[-83.69836,37.76098],[-83.69872,37.76066],[-83.69896,37.76054],[-83.69973,37.76049],[-83.7,37.7606],[-83.70041,37.76067],[-83.70104,37.76042],[-83.7014,37.76019],[-83.70095,37.75915],[-83.70072,37.75821],[-83.70082,37.75795],[-83.70109,37.75762],[-83.70099,37.75706],[-83.70104,37.75673],[-83.70117,37.75648],[-83.70158,37.75601],[-83.70149,37.75586],[-83.70101,37.75534],[-83.7008,37.75482],[-83.70213,37.75603],[-83.70179,37.75624],[-83.70134,37.75671]]],[[[-83.68443,37.77172],[-83.68543,37.77122],[-83.68572,37.77054],[-83.68577,37.76939],[-83.68593,37.76892],[-83.68636,37.76867],[-83.68705,37.76852],[-83.68688,37.76873],[-83.68645,37.76906],[-83.68628,37.76931],[-83.68602,37.7707],[-83.68556,37.77156],[-83.68433,37.77192],[-83.68395,37.77182],[-83.68341,37.77156],[-83.68343,37.77206],[-83.68322,37.7724],[-83.68289,37.77253],[-83.68216,37.77253],[-83.68174,37.7727],[-83.68168,37.77332],[-83.6815,37.7741],[-83.68135,37.77432],[-83.68121,37.77442],[-83.68087,37.77448],[-83.68061,37.77445],[-83.68033,37.7743],[-83.68009,37.77392],[-83.67994,37.77397],[-83.67976,37.77414],[-83.67969,37.77466],[-83.67959,37.77494],[-83.6796,37.77513],[-83.67948,37.77526],[-83.67913,37.77537],[-83.67831,37.77524],[-83.67772,37.77492],[-83.6776,37.7747],[-83.67727,37.77475],[-83.67659,37.77461],[-83.67655,37.77514],[-83.67663,37.77553],[-83.67709,37.77584],[-83.67742,37.77625],[-83.67745,37.77683],[-83.67718,37.77723],[-83.67646,37.77777],[-83.67626,37.77808],[-83.67614,37.77892],[-83.67619,37.77969],[-83.67615,37.77982],[-83.67605,37.77992],[-83.67528,37.78029],[-83.6745,37.78059],[-83.67397,37.78124],[-83.67388,37.78187],[-83.67372,37.78244],[-83.6736,37.78269],[-83.67334,37.78293],[-83.6729,37.78315],[-83.6724,37.78329],[-83.6719,37.7836],[-83.67169,37.78364],[-83.67135,37.78383],[-83.67117,37.78385],[-83.67089,37.78379],[-83.67049,37.78321],[-83.67084,37.78317],[-83.67116,37.78328],[-83.67133,37.78312],[-83.6716,37.78309],[-83.67205,37.78281],[-83.67258,37.78266],[-83.67274,37.78254],[-83.67286,37.78238],[-83.67304,37.7823],[-83.67319,37.7818],[-83.6733,37.78109],[-83.67341,37.78087],[-83.67371,37.7806],[-83.67395,37.78026],[-83.67421,37.78007],[-83.67494,37.77981],[-83.67546,37.77956],[-83.67544,37.77887],[-83.6756,37.77791],[-83.6759,37.77744],[-83.67662,37.7769],[-83.67678,37.77668],[-83.67676,37.77646],[-83.67657,37.77622],[-83.67606,37.77587],[-83.67597,37.77575],[-83.67586,37.77521],[-83.67585,37.77486],[-83.67597,37.77432],[-83.67613,37.77417],[-83.67645,37.77406],[-83.67674,37.77406],[-83.67718,37.77416],[-83.67732,37.7737],[-83.67756,37.77331],[-83.67767,37.77285],[-83.67785,37.77272],[-83.67819,37.77269],[-83.67834,37.77275],[-83.6785,37.77291],[-83.67856,37.7732],[-83.67852,37.7735],[-83.67824,37.77437],[-83.67828,37.77457],[-83.67861,37.77474],[-83.67892,37.7748],[-83.67911,37.77394],[-83.67924,37.77374],[-83.67955,37.77351],[-83.67985,37.77338],[-83.68032,37.77338],[-83.68063,37.77356],[-83.68085,37.7739],[-83.68099,37.77325],[-83.68103,37.77269],[-83.68114,37.77235],[-83.68128,37.77224],[-83.68194,37.772],[-83.68224,37.77196],[-83.68273,37.77198],[-83.68271,37.77166],[-83.68292,37.77144],[-83.68312,37.77133],[-83.68351,37.77123],[-83.68386,37.77133],[-83.68443,37.77172]]]]}}]}</script>
+<script>
+(function(){
+  'use strict';
+  var ovMarkers = {}, ovGroup = null;
+  var D = JSON.parse(document.getElementById('kgm-data').textContent);
+  var REF = D.ref, CARD = 's-' + REF, built = false, map = null, markers = {}, street = null, sat = null, sel = -1;
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function gps(s){ return s.lat.toFixed(6) + ', ' + s.lon.toFixed(6); }
+  function loadLeaflet(cb){
+    if (window.L) return cb();
+    var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    c.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; c.crossOrigin = ''; document.head.appendChild(c);
+    var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; s.crossOrigin = ''; s.onload = cb;
+    s.onerror = function(){ var m = document.getElementById('kgmMap'); if (m) m.textContent = 'The map could not load. The spot list below still works.'; };
+    document.head.appendChild(s);
+  }
+
+  function tagHtml(s){ return (s.tags && s.tags.length) ? '<span class="kgm-tags">' + s.tags.map(function(t){ return '<span class="kgm-tag' + (/^Drive-up/.test(t) ? ' drive' : '') + '">' + esc(t) + '</span>'; }).join('') + '</span>' : ''; }
+  function popupHtml(s){
+    return '<b>' + esc(s.name) + '</b><br>' + esc(s.type) + '<br>' + tagHtml(s) + '<span class="kgm-gps">' + gps(s) + '</span><br>' +
+      '<a style="color:#f0c96b" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">Google Maps directions</a> &middot; ' +
+      '<a style="color:#f0c96b" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=' + s.lat + ',' + s.lon + '">Apple Maps</a>';
+  }
+
+  function copyText(t, btn){
+    function ok(){ var o = btn.getAttribute('data-label'); btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = o; }, 1600); }
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch(e) {} document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+  }
+
+  function show(i, openPopup){
+    sel = i; var s = D.spots[i];
+    var box = document.getElementById('kgmSpot');
+    box.innerHTML = '<span class="kgm-type">' + esc(s.type.toUpperCase()) + '</span>' +
+      '<h4>' + esc(s.name) + '</h4>' + tagHtml(s) +
+      '<p>GPS: <span class="kgm-gps" id="kgmGps">' + gps(s) + '</span></p>' +
+      '<p>' + esc(s.note) + '</p>' +
+      '<p class="kgm-src">Source: ' + esc(s.src) + (s.tagsrc ? '<br>Tags: ' + esc(s.tagsrc) : '') + '</p>' +
+      '<div class="kgm-actions">' +
+      '<a target="_blank" rel="noopener" id="kgmG" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">GOOGLE MAPS DIRECTIONS</a>' +
+      '<a class="alt" target="_blank" rel="noopener" id="kgmA" href="https://maps.apple.com/?daddr=' + s.lat + ',' + s.lon + '">APPLE MAPS</a>' +
+      '<button type="button" id="kgmCopy" data-label="COPY GPS">COPY GPS</button></div>';
+    document.getElementById('kgmCopy').addEventListener('click', function(){ copyText(gps(s), this); });
+    [].forEach.call(document.querySelectorAll('.kgm-chip'), function(c){ c.setAttribute('aria-pressed', c.hasAttribute('data-i') && +c.getAttribute('data-i') === i ? 'true' : 'false'); });
+    Object.keys(markers).forEach(function(k){ var el = markers[k].getElement(); if (el) { var pin = el.querySelector('.kgm-pin'); if (pin) pin.classList.toggle('sel', +k === i); } });
+    if (map && markers[i]) {
+      markers[i].setPopupContent(popupHtml(s));
+      if (openPopup) markers[i].openPopup();
+    }
+  }
+
+  function lenTxt(ft){ return ft >= 5280 ? (ft / 5280).toFixed(1) + ' mi (' + ft.toLocaleString('en-US') + ' ft)' : ft.toLocaleString('en-US') + ' ft'; }
+  function showOverlap(j, zoom){
+    [].forEach.call(document.querySelectorAll('.kgm-ovchip'), function(c){ c.setAttribute('aria-pressed', +c.getAttribute('data-j') === j ? 'true' : 'false'); });
+    if (map && ovGroup && !map.hasLayer(ovGroup)) { ovGroup.addTo(map); var t = document.getElementById('kgmOvToggle'); t.setAttribute('aria-pressed', 'true'); t.textContent = '2-FER OVERLAPS: SHOWN'; }
+    if (map && zoom) { map.fitBounds(L.geoJSON(D.overlaps[j].zone).getBounds(), { padding: [20, 20], maxZoom: 16 }); }
+  }
+
+  function setLayer(which){
+    if (!map) return;
+    if (which === 'sat') { if (map.hasLayer(street)) map.removeLayer(street); sat.addTo(map); sat.bringToBack(); }
+    else { if (map.hasLayer(sat)) map.removeLayer(sat); street.addTo(map); street.bringToBack(); }
+    document.getElementById('kgmStreet').setAttribute('aria-pressed', which === 'sat' ? 'false' : 'true');
+    document.getElementById('kgmSat').setAttribute('aria-pressed', which === 'sat' ? 'true' : 'false');
+  }
+
+  function initMap(){
+    var L = window.L; if (!L || map) return;
+    map = L.map('kgmMap', { scrollWheelZoom: false });
+    street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+    sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' });
+    street.addTo(map);
+    var outline = L.geoJSON(D.outline, { style: { color: '#f0c96b', weight: 2, fillColor: '#1d5a3a', fillOpacity: 0.18 }, interactive: false }).addTo(map);
+    D.spots.forEach(function(s, i){
+      var letter = s.kind === 'P' ? 'P' : 'A';
+      var icon = L.divIcon({ className: '', html: '<div class="kgm-pin ' + (s.kind === 'P' ? 'kgm-p' : 'kgm-a') + '">' + letter + '</div>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13] });
+      var m = L.marker([s.lat, s.lon], { icon: icon, title: s.name, alt: s.name, keyboard: true }).addTo(map);
+      m.bindPopup(popupHtml(s));
+      m.on('click', function(){ show(i, false); });
+      markers[i] = m;
+    });
+    var ovLayer = L.layerGroup().addTo(map);
+    (D.overlaps || []).forEach(function(o, j){
+      L.geoJSON(o.zone, { style: { color: '#ff8a4c', weight: 2, dashArray: '5,4', fillColor: '#ff8a4c', fillOpacity: 0.35 } }).on('click', function(){ showOverlap(j); }).addTo(ovLayer);
+      var icon = L.divIcon({ className: '', html: '<div class="kgm-pin kgm-o">2</div>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13] });
+      var mk = L.marker(o.center, { icon: icon, title: '2-fer overlap: ' + o.names.join(' + '), alt: '2-fer overlap', keyboard: true, zIndexOffset: 500 }).addTo(ovLayer);
+      mk.bindPopup('<b>2-FER OVERLAP</b><br>' + esc(o.names[0]) + ' (' + esc(o.refs[0]) + ')<br>+ ' + esc(o.names.slice(1).join(' + ')) + ' (' + esc(o.refs.slice(1).join(', ')) + ')<br>' + esc(o.answer) + '<br><a style="color:#f0c96b" href="kpc-overlap-finder.html?id=' + encodeURIComponent(o.id) + '">Open in Overlap Finder</a>');
+      mk.on('click', function(){ showOverlap(j); });
+      ovMarkers[j] = mk;
+    });
+    ovGroup = ovLayer;
+    var ob = outline.getBounds();
+    (D.overlaps || []).forEach(function(o){ ob = ob.extend(L.geoJSON(o.zone).getBounds()); });
+    function fit(){ map.invalidateSize(); map.fitBounds(ob, { padding: [12, 12] }); }
+    fit();
+    if (window.ResizeObserver) { var fitted = false; new ResizeObserver(function(){ if (!fitted && document.getElementById('kgmMap').clientWidth > 0) { fitted = true; fit(); } else map.invalidateSize(); }).observe(document.getElementById('kgmMap')); }
+    document.getElementById('kgmStreet').addEventListener('click', function(){ setLayer('street'); });
+    document.getElementById('kgmSat').addEventListener('click', function(){ setLayer('sat'); });
+    if (sel >= 0) show(sel, false);
+    setTimeout(fit, 300); setTimeout(fit, 1200);
+  }
+
+  function build(){
+    if (built) return true;
+    var card = document.getElementById(CARD);
+    if (!card) return false;
+    built = true;
+    var box = document.createElement('section');
+    box.className = 'kgm no-print'; box.id = 'kgmPanel'; box.setAttribute('aria-label', 'Parking and access map for ' + D.name);
+    box.innerHTML = '<div class="kgm-top"><div><h3 class="kgm-title"><span class="kgm-badge-ov">2-FER</span>Parking, Access &amp; Overlaps Map (test)</h3><p class="kgm-sub">Tap a pin or a spot below to plan your trip. Orange "2" pins and dashed orange areas are 2-fer overlap spots.</p></div>' +
+      '<div class="kgm-layers" role="group" aria-label="Map view"><button type="button" id="kgmStreet" aria-pressed="true">MAP</button><button type="button" id="kgmSat" aria-pressed="false">SATELLITE</button></div></div>' +
+      '<div class="kgm-map" id="kgmMap"></div>' +
+      '<div class="kgm-legend"><span><i class="kgm-p">P</i>Parking / trailhead parking</span><span><i class="kgm-a">A</i>Access (boat ramp, fishing access)</span><span><span class="sw"></span>KPC park outline</span><span><i class="kgm-o">2</i>2-fer overlap spot</span><span><span class="sw ov"></span>2-fer overlap area</span></div>' +
+      '<div style="margin:2px 0 6px"><button type="button" class="kgm-toggle" id="kgmOvToggle" aria-pressed="true">2-FER OVERLAPS: SHOWN</button></div>' +
+      '<div class="kgm-chips" id="kgmChips">' + D.spots.map(function(s, i){ return '<button type="button" class="kgm-chip" data-i="' + i + '" aria-pressed="false"><span class="kgm-badge ' + (s.kind === 'P' ? 'kgm-p' : 'kgm-a') + '">' + s.kind + '</span>' + esc(s.name) + (s.tags || []).map(function(t){ return '<span class="kgm-tag' + (/^Drive-up/.test(t) ? ' drive' : '') + '">' + esc(t) + '</span>'; }).join('') + '</button>'; }).join('') +
+        (D.overlaps || []).map(function(o, j){ return '<button type="button" class="kgm-chip kgm-ovchip" data-j="' + j + '" aria-pressed="false"><span class="kgm-badge kgm-o">2</span>2-fer: ' + esc(o.names.slice(1).join(' + ')) + ' (spot ' + (j + 1) + ')</button>'; }).join('') + '</div>' +
+      '<div class="kgm-spot" id="kgmSpot" aria-live="polite"><p>Pick a parking or access spot on the map or in the list to see its GPS and directions.</p></div>' +
+      '<div class="kgm-ov" id="kgmOv"><h4><span class="kgm-badge-ov">2-FER</span>Overlaps / 2-fer for ' + esc(D.name) + ' (' + esc(REF) + ')</h4>' +
+      (function(){ var partners = {}; (D.overlaps || []).forEach(function(o){ o.refs.forEach(function(r, k){ if (r !== REF) partners[r] = o.names[k]; }); });
+        var pk = Object.keys(partners);
+        return '<p>Overlapping park' + (pk.length === 1 ? '' : 's') + ': ' + pk.map(function(r){ return '<a href="kpc-guide-pota.html#s-' + esc(r) + '">' + esc(r) + ' ' + esc(partners[r]) + '</a>'; }).join(', ') + ' &middot; ' + (D.overlaps || []).length + ' overlap spots in the KPC 2-fer data.</p>'; })() +
+      '<ul>' + (D.overlaps || []).map(function(o, j){ return '<li><b>Spot ' + (j + 1) + ':</b> ' + esc(o.refs.join(' + ')) + ' &middot; ' + esc(o.answer) + (o.lenft ? ' &middot; trail stretch about ' + lenTxt(o.lenft) : '') + ' &middot; GPS <span class="kgm-gps">' + o.center[0].toFixed(6) + ', ' + o.center[1].toFixed(6) + '</span> <button type="button" class="kgm-ovbtn" data-j="' + j + '">SHOW ON MAP</button> <a href="kpc-overlap-finder.html?id=' + encodeURIComponent(o.id) + '">OVERLAP FINDER &rsaquo;</a></li>'; }).join('') + '</ul>' +
+      '<p class="kgm-src">' + esc(((D.overlaps || [])[0] || {}).notice || '') + ' Source: kpc-fers-v2-ky.json.</p></div>';
+    var anchor = card.querySelector('.g-btns');
+    if (anchor && anchor.nextSibling) card.insertBefore(box, anchor.nextSibling); else card.appendChild(box);
+    [].forEach.call(box.querySelectorAll('.kgm-chip'), function(c){ c.addEventListener('click', function(){ var i = +c.getAttribute('data-i'); show(i, true); if (map && markers[i]) map.panTo(markers[i].getLatLng()); }); });
+    [].forEach.call(box.querySelectorAll('.kgm-ovchip, .kgm-ovbtn'), function(c){ c.addEventListener('click', function(){ var j = +c.getAttribute('data-j'); showOverlap(j, true); if (ovMarkers[j]) ovMarkers[j].openPopup(); if (c.classList.contains('kgm-ovbtn')) document.getElementById('kgmMap').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    var tg = document.getElementById('kgmOvToggle');
+    tg.addEventListener('click', function(){ if (!map || !ovGroup) return; var on = map.hasLayer(ovGroup); if (on) map.removeLayer(ovGroup); else ovGroup.addTo(map); tg.setAttribute('aria-pressed', on ? 'false' : 'true'); tg.textContent = on ? '2-FER OVERLAPS: HIDDEN' : '2-FER OVERLAPS: SHOWN'; });
+    loadLeaflet(initMap);
+    return true;
+  }
+
+  function jump(e){
+    var card = document.getElementById(CARD);
+    if (!card) return;
+    if (e) e.preventDefault();
+    var search = document.getElementById('gSearch'), reg = document.getElementById('gRegion');
+    if (card.classList.contains('g-off')) { if (search) search.value = ''; if (reg) reg.value = ''; if (search) search.dispatchEvent(new Event('input')); }
+    build();
+    var target = document.getElementById('kgmPanel') || card;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + CARD); } catch (x) {}
+  }
+
+  function start(){
+    var j = document.getElementById('kgmJump'); if (j) j.addEventListener('click', jump);
+    if (build()) { if (location.hash === '#' + CARD) setTimeout(function(){ jump(); }, 300); return; }
+    var host = document.getElementById('gCards') || document.body;
+    var mo = new MutationObserver(function(){ if (build()) { mo.disconnect(); if (location.hash === '#' + CARD) setTimeout(function(){ jump(); }, 300); } });
+    mo.observe(host, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!-- ===== END TEST CLONE ADDITION ===== -->
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KPC Home">
+      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
+      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
+    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="campout.html">Campout</a>
+      <a href="parks.html">KY Parks</a>
+      <a href="events.html">Events</a>
+      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
+      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
+      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
+      <div class="nav-more" id="kpcNavMore">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Operating</div>
+            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
+            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
+            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Learning</div>
+            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
+            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
+            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
+            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
+            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-drop-label">Club</div>
+            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
+            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
+            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
+            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
+            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
+            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
+            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
+            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
+          </div>
+          <div class="nav-drop-section">
+            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero no-print"><div class="hero-inner"><p class="eyebrow">KENTUCKY PORTABLE CLUB • FIELD RESOURCE</p><h1>KENTUCKY <span>POTA</span></h1><p class="hero-copy">Parks • Public Lands • Trails • Forests • Wildlife Areas. Every Kentucky POTA park with its official map, website, access points, camping, 2-fers and 3-fers, nearby parks and a map of each region.</p>
+
+<div class="g-toggle" role="group" aria-label="Card order"><button type="button" data-order="num" aria-pressed="true">NUMERICAL</button><button type="button" data-order="az" aria-pressed="false">A–Z</button></div></div></section>
+<div class="g-wrap"><div class="g-cover g-print-only"><div class="top"><span>KENTUCKY PORTABLE CLUB • KPC</span><span>PROVIDED BY BRANDON WHITE • KZ4CP</span></div><img src="KPC-logo.png" alt="KPC logo"><h1>KENTUCKY POTA</h1><div class="sub">Field Resource</div><div class="k" id="gOrderK">NUMERICAL ORDER • US-####</div><div class="k2">Parks • Public Lands • Trails • Forests • Wildlife Areas</div></div></div>
+<aside class="kpc-disclaim" role="note" style="max-width:1160px;margin:18px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:12px 16px;color:#1c1c1c;font:14px/1.55 Arial,Helvetica,sans-serif"><b>We’re volunteers working from public maps, and we make mistakes.</b> Before you activate, check the official park map, make sure the land is public and open, and follow each program’s rules. Your activation is your responsibility. See something wrong? <a href="contact.html" style="color:#1d5a3a;font-weight:700">Let us know</a>.<br>ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html" style="color:#1d5a3a;font-weight:700">About our information</a></div></aside>
+<div class="g-wrap">
+<p class="g-err" id="gErr" hidden></p>
+
+<section class="g-sec" id="about">
+<div class="g-intro">
+ <div class="g-box"><h3>UPDATED LINK SYSTEM</h3><p>POTA references now point directly to the Next POTA park information page at next.pota.app/park/US-####. Camping, resort, and cabin buttons are direct hyperlinks. Utilities are listed with notes such as “Water only” or “Electric + Water + Sewer” where established.</p><p class="g-dim" style="font-size:13px">On this page the list of <span id="gTotal">195</span> parks comes from the club’s live Kentucky data file, so it stays current. <span id="gUpdated"></span></p></div>
+ <div class="g-box"><h3>FIELD-USE NOTE</h3><p>Always verify current park operations, campground closures, permits, hunting restrictions, and activation boundaries before travel.</p></div>
+ <div class="g-box warn g-keep"><h3>Maps: Use the Official Map First</h3><p>Dark OFFICIAL MAP buttons (gold outline) open maps published by the managing agency (KDFWR, Kentucky State Parks, Nature Preserves, Forestry, NPS, USFS, USFWS). Use them first for activation boundaries.</p><p>OSM BOUNDARY buttons open OpenStreetMap, a community-edited source. Its boundaries may be incomplete, outdated or wrong — never rely on them alone. When in doubt, confirm with the agency.</p></div>
+</div>
+</section>
+
+<section class="g-sec g-break" id="find">
+<div class="g-kick" id="gKick1">KENTUCKY POTA FIELD RESOURCE • NUMERICAL</div>
+<h2>Find a Park</h2>
+<p class="g-sub"><span id="gFindSub">Tap a number range to jump to that section.</span> Every park number opens its Next POTA page; NEARBY jumps to that park’s nearby-parks list.</p>
+<div class="g-tiles" id="gTiles"></div>
+<div class="g-bar"><a class="lead" href="#fers">2-FERS &amp; 3-FERS INDEX →</a><a href="#wild">WILD RIVERS →</a></div>
+<div class="g-bar"><a class="lead" href="#maps">REGIONAL MAPS →</a><span id="gRegChips" style="display:contents"></span></div>
+<div class="g-how g-keep"><h3>HOW TO READ EACH CARD</h3><dl>
+ <dt>US-####</dt><dd>Opens the park’s Next POTA information page.</dd>
+ <dt>OFFICIAL MAP</dt><dd>Agency map (PDF or page). AREA MAP / BROCHURE = nearby map or brochure.</dd>
+ <dt>Park name / WEBSITE</dt><dd>Official park or land-manager website.</dd>
+ <dt>GPS</dt><dd>The park’s GPS point in Google Maps, for directions.</dd>
+ <dt>OSM BOUNDARY</dt><dd>OpenStreetMap at the park — community-edited boundaries.</dd>
+ <dt>POTA MAP</dt><dd>POTA map (used where no official site is linked).</dd>
+ <dt>WEATHER</dt><dd>The Weather Channel forecast for the park’s GPS point.</dd>
+ <dt>ENTRANCE</dt><dd>Official Fish &amp; Wildlife entrance point in Google Maps.</dd>
+ <dt>ACCESS POINTS</dt><dd>Official parking/access pins in the KPC map file (KML/GPX).</dd>
+ <dt>NEARBY</dt><dd>Jumps to this park’s nearby-parks list (nearest + all within 25 mi).</dd>
+ <dt>CAMPING • RESORT • CABINS</dt><dd>Shown only where available; each opens its linked page.</dd>
+ <dt>2-FER</dt><dd>⚠️ Parks' boundaries may overlap here, but we can't confirm it. Check both official boundary maps and make your own call before you count it.</dd>
+ <dt>ALSO</dt><dd>WWFF (KFF) references and SOTA summits at or near the park. These are other programs, not 2-fers.</dd>
+</dl></div>
+<div class="g-links"><a class="g-url" href="https://potamap.us/?state=US-KY" target="_blank" rel="noopener">POTAMAP.US →</a><a href="https://www.arcgis.com/apps/mapviewer/index.html?url=https%3A%2F%2Fkygisserver.ky.gov%2Farcgis%2Frest%2Fservices%2FWGS84WM_Services%2FKy_KNP_Wild_River_Corridors_WGS84WM%2FMapServer" target="_blank" rel="noopener">KY WILD RIVER MAP →</a><a class="g-url" href="https://kentuckyportableclub.github.io/KPC-Links/finder.html">PARK COMMANDER →</a><a class="g-url" href="https://kentuckyportableclub.github.io/KPC-Links/parks.html">KPC PARKS PAGE →</a></div>
+</section>
+
+
+</div>
+
+<div class="g-tools no-print"><div class="g-wrap">
+ <div class="g-row"><div class="g-toggle" role="group" aria-label="Card order"><button type="button" data-order="num" aria-pressed="true">NUMERICAL</button><button type="button" data-order="az" aria-pressed="false">A–Z</button></div><input id="gSearch" type="search" placeholder="Search park, US- or KFF number, county…" aria-label="Search parks" autocomplete="off"><select id="gRegion" aria-label="Region"></select><button id="gClear" type="button">CLEAR</button></div>
+ <div class="g-count" id="gCount" aria-live="polite">Loading parks…</div>
+ <nav class="g-jump" id="gJump" aria-label="Jump to section"></nav>
+</div></div>
+
+<div class="g-wrap">
+<section class="g-sec g-break" id="maps">
+<div class="g-kick">REGIONAL MAPS</div>
+<h2>Parks by Region</h2>
+<p class="g-sub">Six Kentucky regions. Pins are colored by park type; tap a pin to open its card.</p>
+<div id="gMaps"></div>
+<p class="g-offmap" id="gOffMap"></p>
+</section>
+
+<section class="g-sec g-break" id="cards">
+<div class="g-kick" id="gKick3">KENTUCKY POTA FIELD RESOURCE • NUMERICAL</div>
+<h2>The Parks</h2>
+<div class="g-banner">USE THE OFFICIAL MAP FIRST • OSM BOUNDARIES ARE COMMUNITY-EDITED AND MAY BE INACCURATE</div>
+<p class="g-none no-print" id="gNone" hidden>No parks match. Try a shorter search or pick “All regions”.</p>
+<div id="gCards"></div>
+</section>
+
+<section class="g-sec g-break" id="fers">
+<div class="g-kick" id="gKick2">KENTUCKY POTA FIELD RESOURCE • 2-FERS &amp; 3-FERS INDEX</div>
+<h2>Kentucky 2-Fers &amp; 3-Fers Index</h2>
+<div class="g-box warn g-keep" role="note" style="margin:12px 0"><p><b>Please read: this is a research aid, not a ruling.</b> The Park Overlap Finder shows places where our maps suggest the boundaries of two or more POTA parks may overlap. It is a starting point for your own research only. The Kentucky Portable Club cannot confirm or deny that any location listed here is a valid multi-park activation site. Park boundaries change, maps can be out of date or imprecise, and private land, closures and local rules may apply even inside a boundary. Before you count an activation, check each park's official boundary map from the managing agency, make sure you are on public land that is open to the public, and follow POTA's activation rules. POTA sets the rules, and activations run on the honor system: it's up to each activator to follow them. You are responsible for confirming your own location. KPC is an independent ham radio club, not part of Parks on the Air®.</p></div>
+<div class="g-banner">GPS POINTS ARE NOT EXACT • THEY ONLY GET YOU TO THE AREA • DO YOUR OWN RESEARCH • CONFIRM EVERY BOUNDARY ON THE OFFICIAL MAP</div>
+<div class="g-box warn g-keep" style="margin:12px 0"><h3>About these GPS points</h3><p><strong>The GPS points in this index are not exact activation spots.</strong> They are rough guide pins put together by KPC to get you to the general area where two or three parks may meet. Nobody has confirmed you can set up right at that point. Before you count a 2-fer or 3-fer, check every park's official map and boundary, make sure you and your gear are on public land inside each park (within 100 ft of the trail or water for trail and river parks), and follow each program's rules.</p></div>
+<p class="g-sub" id="gFersLead"></p>
+<div id="gFers"></div>
+<p class="g-ftail" id="gFersTail"></p>
+</section>
+
+<section class="g-sec g-break" id="wild">
+<div class="g-kick">KENTUCKY WILD RIVERS • OFFICE OF KENTUCKY NATURE PRESERVES</div>
+<h2 id="gWildTitle">Kentucky Wild River Corridors</h2>
+<p class="g-sub" id="gWildSub"></p>
+<div class="g-mapbox g-keep" id="gWildMap"></div>
+<div class="g-links"><a class="gold" href="https://www.arcgis.com/apps/mapviewer/index.html?url=https%3A%2F%2Fkygisserver.ky.gov%2Farcgis%2Frest%2Fservices%2FWGS84WM_Services%2FKy_KNP_Wild_River_Corridors_WGS84WM%2FMapServer" target="_blank" rel="noopener">OPEN THE INTERACTIVE KENTUCKY WILD RIVER MAP (ArcGIS • KY GIS) →</a></div>
+<p class="g-foot" style="margin-top:8px">Wild River corridor outlines: Office of Kentucky Nature Preserves via Kentucky state GIS. Simplified for display — use the official map for boundaries.</p>
+<h3 class="g-fh" id="gWildDT">Wild River Details</h3>
+<p class="g-sub" id="gWildDX"></p>
+<div id="gWild"></div>
+</section>
+
+<section class="g-sec g-break" id="nearby">
+<div class="g-kick">KENTUCKY POTA FIELD RESOURCE</div>
+<h2>Nearby Parks</h2>
+<p class="g-sub">Each park’s closest neighbor and every park within 25 miles. Tap any park to jump to its card; tap a heading to go back to that park. Distances are straight-line miles (as the crow flies) between each park’s GPS point — not driving distance.</p>
+<div id="gNearby"></div>
+</section>
+<p class="g-endnote">KPC KENTUCKY POTA RESOURCE • VERIFY CURRENT RULES, ACCESS, MAPS, PERMITS, AND SEASONAL CONDITIONS BEFORE TRAVEL.</p>
+
+</div>
+</main>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-reports.js?v=20261028b" defer></script>
+<script src="kpc-padus-layer.js?v=20261217a" defer></script>
+<script src="kpc-guide-pota.js?v=20261111zr" defer></script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+  var more=document.getElementById('kpcNavMore');
+  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+})();
+</script>
+<script src="kpc-announce.js?v=20261016a" defer></script>
+</body></html>
