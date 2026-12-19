@@ -3,11 +3,10 @@
      kpc-ky-data.json              park pin (la/lo) and listed access points (ap)
      data/ky-park-features.json    Kentucky State Parks GIS trailheads (PARKING / RESTROOMS), matched only at the same point
      data/outlines/US-KY*.geojson.gz (parts listed in data/pc-export/US-KY.export.json)   KPC park outlines
-     kpc-fers-v2-ky.json           KPC 2-fer overlap spots (members only, like the guide's own 2-fer lines) */
+     kpc-fers-v2-ky.json           KPC 2-fer overlap spots (shown to everyone) */
 (function () {
   'use strict';
   var LABEL = 'Map, Parking & Overlaps';
-  var GUEST = !!(window.KPCGate && !window.KPCGate.member());
   var PARKS = null, FEAT = null, OUT = null, FERS = null, OUTP = null, FERSP = null, LEAF = null;
   var PANELS = {};   // ref -> state
   var OPEN = {};     // ref -> true while unfolded (kept across re-sorts)
@@ -51,7 +50,6 @@
     return OUTP;
   }
   function loadFers() {
-    if (GUEST) return Promise.resolve([]);
     if (FERSP) return FERSP;
     FERSP = getJSON('kpc-fers-v2-ky.json').then(function (d) { FERS = d.spots || []; return FERS; }, function () { FERS = []; return FERS; });
     return FERSP;
@@ -169,7 +167,7 @@
 
   /* ---------- overlaps ---------- */
   function overlapsFor(ref) {
-    if (GUEST || !FERS) return [];
+    if (!FERS) return [];
     return FERS.filter(function (s) { return (s.refs || []).indexOf(ref) >= 0; }).map(function (s) {
       var zone = null;
       if (Array.isArray(s.zone) && s.zone.length) zone = { type: 'MultiPolygon', coordinates: s.zone };
@@ -296,7 +294,7 @@
     }).join('') + (!S.length ? '<button type="button" class="kgm-chip" data-i="-1" aria-pressed="false"><span class="kgm-badge kgm-m">&#9733;</span>' + esc(p.n) + ' main pin</button>' : '') +
       OV.map(function (o, j) { return '<button type="button" class="kgm-chip kgm-ovchip" data-j="' + j + '" aria-pressed="false"><span class="kgm-badge kgm-o">2</span>2-fer: ' + esc(o.names.filter(function (n, k) { return o.refs[k] !== ref; }).join(' + ')) + ' (spot ' + (j + 1) + ')</button>'; }).join('');
     var ovHtml = '';
-    if (!GUEST && OV.length) {
+    if (OV.length) {
       var partners = {};
       OV.forEach(function (o) { o.refs.forEach(function (r, k) { if (r !== ref) partners[r] = o.names[k]; }); });
       var pk = Object.keys(partners);
