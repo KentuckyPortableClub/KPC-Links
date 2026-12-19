@@ -593,16 +593,6 @@
   "kpc-reports.yml|2026-12-19T03:29:00+00:00": "2026-12-19T04:05+00:00 started",
   "pages-deploy.yml|2026-12-19T02:41:00+00:00": "2026-12-19T04:05+00:00 started"
  },
- "last": "2026-12-19T04:05+00:00",
- "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 19 03:18 UTC)",
-  "kpc-boards.yml (missed Dec 19 03:14 UTC)",
-  "kpc-campground-notes.yml (missed Dec 19 01:53 UTC)",
-  "kpc-community.yml (missed Dec 19 02:17 UTC)",
-  "kpc-discord-watch.yml (missed Dec 19 02:47 UTC)",
-  "kpc-fb-comments.yml (missed Dec 19 02:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Dec 19 03:07 UTC)",
-  "kpc-reports.yml (missed Dec 19 03:29 UTC)",
-  "pages-deploy.yml (missed Dec 19 02:41 UTC)"
- ]
+ "last": "2026-12-19T04:56+00:00",
+ "last_restarted": []
 }
