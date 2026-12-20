@@ -1,20 +1,26 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
+  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-pages-sync.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-boards.yml",
   "kpc-bot-queue.yml",
-  "kpc-fb-comments.yml",
+  "kpc-discord-watch.yml",
   "kpc-hunters.json",
   "kpc-ky-usace.yml",
-  "kpc-pota-discord.yml",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
   "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
   "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
+  "links:https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/FeatureServer/6",
+  "links:https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58",
   "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
@@ -37,8 +43,10 @@
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
   "links:https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Non_State_Park_Natural_Areas_June_2023/FeatureServer/10",
   "links:https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Catskill_Park_Boundary/FeatureServer/0",
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/1",
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
-  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -48,7 +56,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-20T11:14+00:00",
+ "checked": "2026-12-20T15:44+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -151,28 +159,28 @@
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1 → server error: User couldn't access this resource 'hosted/ndsp_state_park_b",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1 → server error: User couldn't access this resource 'hosted/nevada_state_park",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0 → server error: User couldn't access this resource 'hosted/scorprecareas_mas",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0 → server error: User couldn't access this resource 'hosted/scorp_recreation_",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
@@ -207,14 +215,14 @@
      "chat": 2,
      "twice": true,
      "msg": "trails-layers.json: https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/FeatureServer/6 → server error: 9017$SITE_NOT_INITIALIZED",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58",
      "chat": 2,
      "twice": true,
      "msg": "trails-layers.json: https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58 → HTTP 403",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
@@ -343,13 +351,6 @@
      "confirmed": true
     },
     {
-     "key": "links:https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0 → HTTP 503",
-     "confirmed": false
-    },
-    {
      "key": "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1",
      "chat": 2,
      "twice": true,
@@ -382,21 +383,21 @@
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/1 → server error: Layer not found",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2 → server error: Layer not found",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5 → server error: Layer not found",
-     "confirmed": false
+     "confirmed": true
     }
    ],
    "notes": [
@@ -422,7 +423,7 @@
     }
    ],
    "ok": [
-    "616 of 656 map-server / data addresses answered"
+    "617 of 656 map-server / data addresses answered"
    ]
   }
  },
@@ -455,7 +456,6 @@
   "links:https://services1.arcgis.com/CNPdEkvnGl65jCX8/ArcGIS/rest/services/Idaho_Centennial_Trail_Official_Route/FeatureServer/52",
   "links:https://services1.arcgis.com/WOPmQY9FJsLgGOzw/arcgis/rest/services/BuildingsStructures_Reservations/FeatureServer/0",
   "links:https://services1.arcgis.com/WOPmQY9FJsLgGOzw/arcgis/rest/services/Trailheads_Statewide/FeatureServer/0",
-  "links:https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0",
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1",
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
   "links:https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Non_State_Park_Natural_Areas_June_2023/FeatureServer/10",
@@ -481,7 +481,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10256410
+   "b": 10256495
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -559,7 +559,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 161763
+   "b": 161815
   },
   "D:data/intake": {
    "b": 39695215,
