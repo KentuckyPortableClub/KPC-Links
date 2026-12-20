@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-20T12:45:24Z",
+ "updated": "2026-12-20T15:51:50Z",
  "week": [
-  {
-   "name": "9A DX Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5j8e",
-   "when": "1400Z, Dec 19 to 1400Z, Dec 20",
-   "segs": [
-    [
-     "2026-12-19T14:00Z",
-     "2026-12-20T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "ARRL Rookie Roundup, CW",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5bqu",
@@ -405,25 +391,6 @@
   }
  ],
  "month": [
-  {
-   "name": "Croatian DX Contest",
-   "url": "https://www.hamradio.hr",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-19T14:00Z",
-     "2026-12-20T14:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RS(T), 9A county or ITU zone"
-  },
   {
    "name": "ARRL Rookie Roundup, CW",
    "url": "https://www.arrl.org/rookie-roundup",
@@ -1291,7 +1258,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (27)",
-  "CORRAL": "ok (10)"
+  "WA7BNM": "ok (26)",
+  "CORRAL": "ok (9)"
  }
 }
