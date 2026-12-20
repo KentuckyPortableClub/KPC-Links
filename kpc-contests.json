@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-19T11:11:54Z",
+ "updated": "2026-12-20T12:45:24Z",
  "week": [
-  {
-   "name": "Feld Hell Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h0lxw",
-   "when": "0000Z-2359Z, Dec 19",
-   "segs": [
-    [
-     "2026-12-19T00:00Z",
-     "2026-12-19T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "OK DX RTTY Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h6tj0",
-   "when": "0000Z-2400Z, Dec 19",
-   "segs": [
-    [
-     "2026-12-19T00:00Z",
-     "2026-12-20T00:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "9A DX Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5j8e",
@@ -388,45 +358,53 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "DARC Christmas Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5qya",
+   "when": "0830Z-1059Z, Dec 26",
+   "segs": [
+    [
+     "2026-12-26T08:30Z",
+     "2026-12-26T10:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Stew Perry Topband Challenge",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7oe7",
+   "when": "1500Z, Dec 26 to 1500Z, Dec 27",
+   "segs": [
+    [
+     "2026-12-26T15:00Z",
+     "2026-12-27T15:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Original QRP Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7191",
+   "when": "1500Z, Dec 26 to 1500Z, Dec 27",
+   "segs": [
+    [
+     "2026-12-26T15:00Z",
+     "2026-12-27T15:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "Feld Hell Sprint",
-   "url": "https://sites.google.com/site/feldhellclub",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-19T00:00Z",
-     "2026-12-20T00:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28,50",
-   "exch": "See rules"
-  },
-  {
-   "name": "OK DX RTTY Contest",
-   "url": "https://okrtty.crk.cz",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-19T00:00Z",
-     "2026-12-20T00:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "RST, CQ zone"
-  },
   {
    "name": "Croatian DX Contest",
    "url": "https://www.hamradio.hr",
@@ -1313,7 +1291,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (26)",
-  "CORRAL": "ok (12)"
+  "WA7BNM": "ok (27)",
+  "CORRAL": "ok (10)"
  }
 }
