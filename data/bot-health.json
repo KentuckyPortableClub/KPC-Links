@@ -2,25 +2,19 @@
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-pages-sync.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
-  "kpc-band-alerts.yml",
   "kpc-bot-queue.yml",
-  "kpc-discord-relay.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
-  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
+  "kpc-pota-discord.yml",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
-  "links:https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
-  "links:https://gis.rvca.ca/arcgis/rest/services/RVCA_ConservationArea_Service/MapServer/8",
   "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
   "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
-  "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
-  "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0",
-  "links:https://maps2.grca.on.ca/server/rest/services/Hosted/LANDMGNT_CA_Lands/FeatureServer/0",
-  "links:https://maps2.grca.on.ca/server/rest/services/ORCA_Public/ORCA_Annual_Report_CAs/MapServer/2",
   "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
@@ -43,23 +37,22 @@
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
   "links:https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Non_State_Park_Natural_Areas_June_2023/FeatureServer/10",
   "links:https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Catskill_Park_Boundary/FeatureServer/0",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/195",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
+  "refs:gone:US-FL:US-6682",
   "refs:gone:US-NV:US-13465,US-13477,US-13479",
   "refs:gone:US-TN:US-7566",
   "refs:gone:trails:US-11232,US-11234,US-11954,US-4237,US-8324",
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-19T15:11+00:00",
+ "checked": "2026-12-20T11:14+00:00",
  "weekly": {
   "site": {
    "part": "site",
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "problems": [
     {
      "key": "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
@@ -86,7 +79,7 @@
   },
   "refs": {
    "part": "refs",
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "problems": [
     {
      "key": "refs:gone:CA-SI:CA-0120",
@@ -97,6 +90,11 @@
      "key": "refs:gone:CA-SP:CA-0122",
      "chat": 2,
      "msg": "CA-SP: 1 park number(s) POTA no longer lists, still in our data: CA-0122 (answer key)"
+    },
+    {
+     "key": "refs:gone:US-FL:US-6682",
+     "chat": 2,
+     "msg": "US-FL: 1 park number(s) POTA no longer lists, still in our data: US-6682 (answer key)"
     },
     {
      "key": "refs:gone:US-NV:US-13465,US-13477,US-13479",
@@ -117,6 +115,10 @@
    "notes": [
     {
      "chat": 2,
+     "msg": "US-CA: 1 name(s) differ from POTA (renamed or spelled differently): US-4463 ours \"San Bernardino National Forest\" / POTA \"John Wayne National Forest\""
+    },
+    {
+     "chat": 2,
      "msg": "US-FL: 1 name(s) differ from POTA (renamed or spelled differently): US-4619 ours \"Deep Creek State Forest\" / POTA \"Nocatee Wilderness Preserve\""
     },
     {
@@ -130,21 +132,46 @@
     {
      "chat": 2,
      "msg": "US-MT: 1 name(s) differ from POTA (renamed or spelled differently): US-12925 ours \"Thoreau State Beach\" / POTA \"Thibodeau State Fish and Wildlife Area\""
+    },
+    {
+     "chat": 2,
+     "msg": "US-PA: 1 name(s) differ from POTA (renamed or spelled differently): US-9719 ours \"Susquehanna Riverlands State Park\" / POTA \"Susquehanna Cliffs State Park\""
     }
    ],
    "ok": [
-    "18973 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
+    "18977 current US + Canada parks compared with the answer keys, access points, 2-fer spots, state camps and trails"
    ]
   },
   "links": {
    "part": "links",
-   "date": "2026-12-13",
+   "date": "2026-12-20",
    "problems": [
     {
-     "key": "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SpecialInterestManagementArea_01/MapServer/0",
+     "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SpecialInterestManagementArea_01/MapServer/0 → server error: Layer not found",
+     "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1 → server error: User couldn't access this resource 'hosted/ndsp_state_park_b",
+     "confirmed": false
+    },
+    {
+     "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
+     "chat": 2,
+     "twice": true,
+     "msg": "access-layers.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1 → server error: User couldn't access this resource 'hosted/nevada_state_park",
+     "confirmed": false
+    },
+    {
+     "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0 → server error: User couldn't access this resource 'hosted/scorprecareas_mas",
+     "confirmed": false
+    },
+    {
+     "key": "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0 → server error: User couldn't access this resource 'hosted/scorp_recreation_",
      "confirmed": false
     },
     {
@@ -155,24 +182,10 @@
      "confirmed": true
     },
     {
-     "key": "links:https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0 → HTTP 522",
-     "confirmed": true
-    },
-    {
      "key": "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0 → server error: Token Required",
-     "confirmed": true
-    },
-    {
-     "key": "links:https://gis.rvca.ca/arcgis/rest/services/RVCA_ConservationArea_Service/MapServer/8",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://gis.rvca.ca/arcgis/rest/services/RVCA_ConservationArea_Service/MapServer/8 → no answer (<urlopen error timed out>)",
      "confirmed": true
     },
     {
@@ -190,32 +203,18 @@
      "confirmed": true
     },
     {
-     "key": "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+     "key": "links:https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/FeatureServer/6",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0 → HTTP 503",
-     "confirmed": true
+     "msg": "trails-layers.json: https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/FeatureServer/6 → server error: 9017$SITE_NOT_INITIALIZED",
+     "confirmed": false
     },
     {
-     "key": "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0",
+     "key": "links:https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0 → HTTP 503",
-     "confirmed": true
-    },
-    {
-     "key": "links:https://maps2.grca.on.ca/server/rest/services/Hosted/LANDMGNT_CA_Lands/FeatureServer/0",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://maps2.grca.on.ca/server/rest/services/Hosted/LANDMGNT_CA_Lands/FeatureServer/0 → no answer (<urlopen error timed out>)",
-     "confirmed": true
-    },
-    {
-     "key": "links:https://maps2.grca.on.ca/server/rest/services/ORCA_Public/ORCA_Annual_Report_CAs/MapServer/2",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://maps2.grca.on.ca/server/rest/services/ORCA_Public/ORCA_Annual_Report_CAs/MapServer/2 → no answer (<urlopen error timed out>)",
-     "confirmed": true
+     "msg": "trails-layers.json: https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58 → HTTP 403",
+     "confirmed": false
     },
     {
      "key": "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
@@ -228,21 +227,21 @@
      "key": "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1",
      "chat": 2,
      "twice": true,
-     "msg": "access-layers.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1 → no answer (Remote end closed connection without response)",
+     "msg": "access-layers.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1 → no answer (<urlopen error [Errno 111] Connection refused>)",
      "confirmed": true
     },
     {
      "key": "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3 → no answer (Remote end closed connection without response)",
+     "msg": "state-gis.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3 → no answer (<urlopen error [Errno 111] Connection refused>)",
      "confirmed": true
     },
     {
      "key": "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Marine_Fisheries_Map_Layers/FeatureServer/2",
      "chat": 2,
      "twice": true,
-     "msg": "access-layers.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Marine_Fisheries_Map_Layers/FeatureServer/2 → no answer (Remote end closed connection without response)",
+     "msg": "access-layers.json: https://risegis.ri.gov/hosting/rest/services/RIDEM/Marine_Fisheries_Map_Layers/FeatureServer/2 → no answer (<urlopen error [Errno 111] Connection refused>)",
      "confirmed": true
     },
     {
@@ -344,17 +343,24 @@
      "confirmed": true
     },
     {
+     "key": "links:https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0",
+     "chat": 2,
+     "twice": true,
+     "msg": "state-gis.json: https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0 → HTTP 503",
+     "confirmed": false
+    },
+    {
      "key": "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1",
      "chat": 2,
      "twice": true,
-     "msg": "access-layers.json: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1 → server error: Item does not exist or is inaccessible.",
+     "msg": "access-layers.json: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1 → server error: Invalid URL",
      "confirmed": true
     },
     {
      "key": "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5 → server error: Item does not exist or is inaccessible.",
+     "msg": "state-gis.json: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5 → server error: Invalid URL",
      "confirmed": true
     },
     {
@@ -372,32 +378,25 @@
      "confirmed": true
     },
     {
-     "key": "links:https://tnmap.tn.gov/arcgis/rest/services/ENVIRONMENTAL/TWRA/MapServer/3",
+     "key": "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/1",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://tnmap.tn.gov/arcgis/rest/services/ENVIRONMENTAL/TWRA/MapServer/3 → no answer (<urlopen error timed out>)",
+     "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/1 → server error: Layer not found",
      "confirmed": false
     },
     {
-     "key": "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/195",
+     "key": "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/195 → HTTP 504",
-     "confirmed": true
+     "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2 → server error: Layer not found",
+     "confirmed": false
     },
     {
-     "key": "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
+     "key": "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
      "chat": 2,
      "twice": true,
-     "msg": "state-gis.json: https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206 → HTTP 504",
-     "confirmed": true
-    },
-    {
-     "key": "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16",
-     "chat": 2,
-     "twice": true,
-     "msg": "state-gis.json: https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16 → HTTP 504",
-     "confirmed": true
+     "msg": "access-layers.json: https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5 → server error: Layer not found",
+     "confirmed": false
     }
    ],
    "notes": [
@@ -423,22 +422,21 @@
     }
    ],
    "ok": [
-    "615 of 656 map-server / data addresses answered"
+    "616 of 656 map-server / data addresses answered"
    ]
   }
  },
  "link_fail_prev": [
-  "links:https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_SpecialInterestManagementArea_01/MapServer/0",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
+  "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORP_Recreation_Areas/FeatureServer/0",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
-  "links:https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Nature_Legacy_Protected_Areas/MapServer/0",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
-  "links:https://gis.rvca.ca/arcgis/rest/services/RVCA_ConservationArea_Service/MapServer/8",
   "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
   "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
-  "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
-  "links:https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_State_Parks/FeatureServer/0",
-  "links:https://maps2.grca.on.ca/server/rest/services/Hosted/LANDMGNT_CA_Lands/FeatureServer/0",
-  "links:https://maps2.grca.on.ca/server/rest/services/ORCA_Public/ORCA_Annual_Report_CAs/MapServer/2",
+  "links:https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/FeatureServer/6",
+  "links:https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58",
   "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
@@ -457,18 +455,18 @@
   "links:https://services1.arcgis.com/CNPdEkvnGl65jCX8/ArcGIS/rest/services/Idaho_Centennial_Trail_Official_Route/FeatureServer/52",
   "links:https://services1.arcgis.com/WOPmQY9FJsLgGOzw/arcgis/rest/services/BuildingsStructures_Reservations/FeatureServer/0",
   "links:https://services1.arcgis.com/WOPmQY9FJsLgGOzw/arcgis/rest/services/Trailheads_Statewide/FeatureServer/0",
+  "links:https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/ABCA_Properties/FeatureServer/0",
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/1",
   "links:https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/dnrParksAndRecreation/FeatureServer/5",
   "links:https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Non_State_Park_Natural_Areas_June_2023/FeatureServer/10",
   "links:https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Catskill_Park_Boundary/FeatureServer/0",
-  "links:https://tnmap.tn.gov/arcgis/rest/services/ENVIRONMENTAL/TWRA/MapServer/3",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/195",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Environment_LCC/MapServer/206",
-  "links:https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/PlanningCadastre_LCC/MapServer/16"
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/1",
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
+  "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5"
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2903
+   "b": 2901
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -483,7 +481,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10256621
+   "b": 10256410
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -546,7 +544,7 @@
    "b": 5301176
   },
   "D:data/wwff": {
-   "b": 11805558
+   "b": 11804486
   },
   "D:data/review/scoreboard.json": {
    "b": 137418
@@ -561,7 +559,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 161815
+   "b": 161763
   },
   "D:data/intake": {
    "b": 39695215,
