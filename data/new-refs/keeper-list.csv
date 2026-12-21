@@ -1,8 +1,5 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13695,Blaine Preserve Scientific Reserve,45.1389,-93.1767,POTA,new,2026-12-21,50821037625,kpc_new_refs
 US-13694,Ramsey Grove State Park,33.4771,-79.2902,POTA,new,2026-12-18,50327349803,kpc_new_refs
 US-13693,St. Francis Sunken Lands Water Trail State Trail,35.6027,-90.462,POTA,new,2026-12-16,49830650275,kpc_new_refs
 US-13692,Leer and Griffen Creek State Fish and Wildlife Area,44.5688,-89.178,POTA,new,2026-12-16,49830650275,kpc_new_refs
-US-9719,Susquehanna Cliffs State Park,40.0496,-76.6365,POTA,renamed,2026-12-14,49309802619,kpc_new_refs
-US-4463,John Wayne National Forest,34.2637,-116.905,POTA,renamed,2026-12-14,49309802619,kpc_new_refs
-US-13691,Welaka National Fish Hatchery,29.442,-81.6502,POTA,new,2026-12-14,49309802619,kpc_new_refs
-US-13690,Housatonic State Forest,41.8424,-73.3858,POTA,new,2026-12-14,49309802619,kpc_new_refs
