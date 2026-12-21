@@ -1,4 +1,4 @@
-{"about":"WWFF -> POTA cross reference (KFF, part 2 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-12-15","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"proposed":123,"confirmed":3095,"conflict":42,"none":280},"rows":[
+{"about":"WWFF -> POTA cross reference (KFF, part 2 of 2), written by .github/scripts/kpc_wwff_links.py; only status confirmed is used by the site (locations.json column 8 / data/canada.json). checked_date = the day this row last got its current answer.","credit":"VEFF-POTA cross reference list by VE3ZN (Aug 2025); KFF-POTA cross reference (2018); KFF County Database, KA2LHO et al., 2025-02-08","checked":"2026-12-21","columns":["wwff_ref","wwff_name","region","pota_ref","link_source","status","distance_km","checked_date","note"],"counts":{"proposed":123,"confirmed":3095,"conflict":42,"none":280},"rows":[
 ["KFF-4000","Saxis","VA","US-4000","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
 ["KFF-4001","Stewarts Creek","VA","US-4001","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
 ["KFF-4002","Turkeycock","VA","US-4002","community-KFF-2025+community-KFF-2018","proposed","","2026-11-14","POTA park not on today's POTA list"],
@@ -1204,7 +1204,7 @@
 ["KFF-5211","Kearsarge Mountain","NH","US-4918","repo+community-KFF-2025+rule-name-distance","confirmed",1.96,"2026-11-14",""],
 ["KFF-5212","Low","NH","US-4927","repo+community-KFF-2025","confirmed",2.69,"2026-11-14",""],
 ["KFF-5213","Mast Yard","NH","US-4930","repo+community-KFF-2025+rule-same-name-close-pin","confirmed",0.17,"2026-11-14",""],
-["KFF-5214","Max Israel","NH","US-4931","repo+community-KFF-2025","confirmed",27.12,"2026-11-14",""],
+["KFF-5214","Max Israel","NH","US-4931","repo+community-KFF-2025+rule-name-distance","confirmed",2.69,"2026-12-21",""],
 ["KFF-5215","Merrimack River","NH","US-4933","repo+community-KFF-2025","confirmed",26.66,"2026-11-14",""],
 ["KFF-5216","Merriman","NH","US-4934","repo+community-KFF-2025","confirmed",20.92,"2026-11-14",""],
 ["KFF-5217","Nash Stream","NH","US-4936","repo+community-KFF-2025","confirmed",20.15,"2026-11-14",""],
