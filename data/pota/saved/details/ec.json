@@ -1,0 +1,34 @@
+{
+"US-13695":{
+"data":{
+"accessMethods":"Other",
+"accessibility":null,
+"activationMethods":"Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Wayne Oliver",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"EN35",
+"grid6":"EN35jd",
+"latitude":45.1389,
+"locationDesc":"US-MN",
+"locationName":"Minnesota",
+"longitude":-93.1767,
+"name":"Blaine Preserve",
+"parkComments":"Please review all SNA rules on website",
+"parkId":150844,
+"parkURLs":null,
+"parktypeDesc":"Scientific Reserve",
+"parktypeId":267,
+"reference":"US-13695",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.dnr.state.mn.us/snas/detail.html?id=sna02036#map"
+},
+"saved":1797853490
+}
+}

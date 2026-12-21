@@ -10880,11 +10880,6 @@
    "d": "2026-12-18",
    "src": "world"
   },
-  "IT-0845": {
-   "n": "P.L.I.S. del Molgora Other Conservation Area",
-   "d": "2026-12-18",
-   "src": "world"
-  },
   "LU-0002": {
    "n": "Öewersauer Nature Park",
    "d": "2026-11-11",
@@ -12912,5 +12907,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-19"
+ "updated": "2026-12-21"
 }
