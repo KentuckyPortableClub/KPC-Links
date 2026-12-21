@@ -1,52 +1,6 @@
 {
- "updated": "2026-12-20T15:51:50Z",
+ "updated": "2026-12-21T11:45:05Z",
  "week": [
-  {
-   "name": "ARRL Rookie Roundup, CW",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5bqu",
-   "when": "1800Z-2359Z, Dec 20",
-   "segs": [
-    [
-     "2026-12-20T18:00Z",
-     "2026-12-20T23:59Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Run for the Bacon QRP Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1ohd",
-   "when": "2300Z, Dec 20 to 0100Z, Dec 21",
-   "segs": [
-    [
-     "2026-12-20T23:00Z",
-     "2026-12-21T01:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hd9dl",
-   "when": "0000Z-0100Z, Dec 21",
-   "segs": [
-    [
-     "2026-12-21T00:00Z",
-     "2026-12-21T01:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "ICWC Medium Speed Test",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hez4w",
@@ -388,47 +342,37 @@
     "QRP"
    ],
    "src": "WA7BNM"
+  },
+  {
+   "name": "RAC Winter Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003dhxkt",
+   "when": "0000Z-2359Z, Dec 27",
+   "segs": [
+    [
+     "2026-12-27T00:00Z",
+     "2026-12-27T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "RAEM Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7goh",
+   "when": "0000Z-1159Z, Dec 27",
+   "segs": [
+    [
+     "2026-12-27T00:00Z",
+     "2026-12-27T11:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "ARRL Rookie Roundup, CW",
-   "url": "https://www.arrl.org/rookie-roundup",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-20T18:00Z",
-     "2026-12-21T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "Name, 2-digit year first licensed, SPC"
-  },
-  {
-   "name": "Run for the Bacon QRP Contest",
-   "url": "https://qrpcontest.com/pigrun",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-20T23:00Z",
-     "2026-12-21T01:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "1.8-28",
-   "exch": "RST, SPC, mbr or pwr"
-  },
   {
    "name": "SKCC Sprint",
    "url": "https://www.skccgroup.com",
@@ -1258,7 +1202,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (26)",
-  "CORRAL": "ok (9)"
+  "WA7BNM": "ok (25)",
+  "CORRAL": "ok (7)"
  }
 }
