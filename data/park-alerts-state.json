@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 19:47",
+ "updated": "2026-12-20 20:31",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -752,9 +752,9 @@
    "routine": true,
    "cat": "information",
    "first": "2026-12-20",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": []
   },
   "nps-72801394-32D2-4B73-91F9-4F6FAAE7D67D": {
@@ -765,9 +765,9 @@
    "routine": true,
    "cat": "information",
    "first": "2026-12-20",
-   "runs": 1,
+   "runs": 2,
    "missing": 0,
-   "announced": false,
+   "announced": true,
    "refs": []
   }
  },
