@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 14:55",
+ "updated": "2026-12-20 19:47",
  "pending": [],
  "seen": {
   "ky-b423d248-c5ae-49de-a4f7-3cbdccde5227": {
@@ -742,6 +742,32 @@
    "runs": 2,
    "missing": 0,
    "announced": true,
+   "refs": []
+  },
+  "nps-9BDCE5F4-5E13-4B53-8CF0-00B3D76F677B": {
+   "who": "MACA",
+   "title": "Expect Horses on Houchin Ferry Road North Starting Dec. 21",
+   "text": "Horseback riding is permitted on Houchin Ferry Road North beginning Dec. 21, 2026. All users should expect to encounter horses, vehicles, bicyclists, and pedestrians on this shared roadway. The speed limit is 15 mph. Use caution around curves, hills, wildlife, and areas with limited visibility.",
+   "link": "https://www.nps.gov/maca/planyourvisit/directions.htm#onthisPage-1",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-12-20",
+   "runs": 1,
+   "missing": 0,
+   "announced": false,
+   "refs": []
+  },
+  "nps-72801394-32D2-4B73-91F9-4F6FAAE7D67D": {
+   "who": "FODO",
+   "title": "Facilities will close for Christmas and New Year's holidays. Park will be accessible for visitors.",
+   "text": "The park Visitor Center, historic Dover Hotel and Carriage House, will be closed for the Christmas and New Year's holidays: December 25 and January 1. The National Park grounds, trails, and roads will be open, 8:00 am - 4:30 pm.",
+   "link": "https://www.nps.gov/",
+   "routine": true,
+   "cat": "information",
+   "first": "2026-12-20",
+   "runs": 1,
+   "missing": 0,
+   "announced": false,
    "refs": []
   }
  },
