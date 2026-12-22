@@ -34,5 +34,37 @@
 "website":"https://ctparks.com/parks/housatonic-state-forest"
 },
 "saved":1797249700
+},
+"US-13699":{
+"data":{
+"accessMethods":"Automobile,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"hanneyv",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DM49",
+"grid6":"DM49dv",
+"latitude":39.8874,
+"locationDesc":"US-UT",
+"locationName":"Utah",
+"longitude":-111.692,
+"name":"Nebo Loop Scenic Byway -",
+"parkComments":"Must activate within 100' of the Byway inside FS boundary. Also:https://www.fs.usda.gov/wildflowers/regions/intermountain/MtNebo/index.shtml",
+"parkId":150886,
+"parkURLs":null,
+"parktypeDesc":"National Parkway",
+"parktypeId":43,
+"reference":"US-13699",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/nebo-loop-national-scenic-byway"
+},
+"saved":1797960230
 }
 }

@@ -1,0 +1,34 @@
+{
+"US-13698":{
+"data":{
+"accessMethods":"Foot,Other",
+"accessibility":null,
+"activationMethods":"Other,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"hanneyv",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DM48",
+"grid6":"DM48nr",
+"latitude":38.7295,
+"locationDesc":"US-UT",
+"locationName":"Utah",
+"longitude":-110.91,
+"name":"Red's Canyon",
+"parkComments":"Read 'Rules & Regulations' on the web site regarding access laws.\n",
+"parkId":150885,
+"parkURLs":null,
+"parktypeDesc":"BLM Wilderness Area",
+"parktypeId":312,
+"reference":"US-13698",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://wilderness.net/visit-wilderness/?ID=800"
+},
+"saved":1797960228
+}
+}
