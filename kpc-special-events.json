@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-21T11:44:56Z",
+ "updated": "2026-12-22T12:32:01Z",
  "stations": [
-  {
-   "title": "95th Anniversary of Tri-Town Radio Amateur Club",
-   "start": "2026-12-15",
-   "end": "2026-12-21",
-   "times": "0000Z-2359Z",
-   "call": "W9VT",
-   "calls": [
-    "W9VT"
-   ],
-   "where": "Homewood, IL",
-   "st": "IL",
-   "by": "Tri-Town Radio Amateur Club",
-   "freqs": "7.240 14.240",
-   "qsl": "Certificate",
-   "url": "http://w9vt.org",
-   "note": ", Homewood, IL. Tri-Town Radio Amateur Club. 7.240 14.240. Certificate. Tricia Jaggard N9WDG, 17609 Golfview Ave, Homewood, IL 60430. Look for us on Facebook, QRZ, LoTW- W9VT- may be on other frequencies- please look us up for more information"
-  },
   {
    "title": "Sp4 James T Davis Commemorative FOX hunting Event",
    "start": "2026-12-22",
@@ -397,6 +380,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (20)"
+  "ARRL": "ok (19)"
  }
 }
