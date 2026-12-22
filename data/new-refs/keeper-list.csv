@@ -1,4 +1,10 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13701,Robbers Roost Flats / Little Y BLM Backcountry Airstrip,38.3713,-110.308,POTA,new,2026-12-22,51151294303,kpc_new_refs
+US-13700,Mirror Lake Scenic Byway National Parkway,40.6258,-110.946,POTA,new,2026-12-22,51151294303,kpc_new_refs
+US-13699,Nebo Loop Scenic Byway - National Parkway,39.8874,-111.692,POTA,new,2026-12-22,51151294303,kpc_new_refs
+US-13698,Red's Canyon BLM Wilderness Area,38.7295,-110.91,POTA,new,2026-12-22,51151294303,kpc_new_refs
+US-13697,Sids Mountain BLM Wilderness Area,39.0496,-110.788,POTA,new,2026-12-22,51151294303,kpc_new_refs
+US-13696,San Rafael Reef BLM Wilderness Area,38.8253,-110.549,POTA,new,2026-12-22,51151294303,kpc_new_refs
 US-13695,Blaine Preserve Scientific Reserve,45.1389,-93.1767,POTA,new,2026-12-21,50821037625,kpc_new_refs
 US-13694,Ramsey Grove State Park,33.4771,-79.2902,POTA,new,2026-12-18,50327349803,kpc_new_refs
 US-13693,St. Francis Sunken Lands Water Trail State Trail,35.6027,-90.462,POTA,new,2026-12-16,49830650275,kpc_new_refs
