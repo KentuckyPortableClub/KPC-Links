@@ -1,18 +1,18 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
-  "kpc-boards.yml",
+  "kpc-band-alerts.yml",
   "kpc-bot-queue.yml",
+  "kpc-discord-relay.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
-  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
-  "kpc-park-alerts.yml",
-  "kpc-pota-discord.yml",
+  "kpc-watchdog.yml",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
@@ -49,6 +49,7 @@
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -58,7 +59,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-21T19:28+00:00",
+ "checked": "2026-12-22T12:31+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -468,7 +469,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2901
+   "b": 2902
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -483,7 +484,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10257656
+   "b": 10257436
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -519,7 +520,7 @@
    "b": 19744
   },
   "L:kpc-special-events.json": {
-   "b": 13439
+   "b": 12818
   },
   "L:kpc-youtube.json": {
    "b": 2947
@@ -537,7 +538,7 @@
    "b": 1697496
   },
   "D:data/parkinfo": {
-   "b": 15344531
+   "b": 15351097
   },
   "D:data/trails": {
    "b": 32086761
@@ -561,7 +562,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 164149
+   "b": 163024
   },
   "D:data/intake": {
    "b": 39695215,
