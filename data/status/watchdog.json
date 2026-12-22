@@ -554,13 +554,6 @@
   "kpc-hunters.yml|2026-12-22T06:07:00+00:00": "2026-12-22T06:33+00:00 started",
   "kpc-research-helpers.yml|2026-12-22T05:23:00+00:00": "2026-12-22T06:33+00:00 skipped (not restarted)"
  },
- "last": "2026-12-22T06:33+00:00",
- "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 22 05:48 UTC)",
-  "kpc-boards.yml (missed Dec 22 05:44 UTC)",
-  "kpc-discord-watch.yml (missed Dec 22 05:47 UTC)",
-  "kpc-fb-comments.yml (missed Dec 22 04:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "kpc-hunters.yml (missed Dec 22 06:07 UTC)",
-  "kpc-research-helpers.yml (missed Dec 22 05:23 UTC, NOT restarted: its next scheduled run catches up)"
- ]
+ "last": "2026-12-22T06:55+00:00",
+ "last_restarted": []
 }
