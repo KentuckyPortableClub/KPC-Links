@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-23T11:24:13Z",
+ "updated": "2026-12-23T17:35:04Z",
  "week": [
-  {
-   "name": "A1Club AWT",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkz6j",
-   "when": "1145Z-1300Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T11:45Z",
-     "2026-12-23T13:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h96mq",
-   "when": "1300Z-1400Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T13:00Z",
-     "2026-12-23T14:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Mini-Test 40",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hm1rb",
@@ -2130,7 +2100,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (27)",
+  "WA7BNM": "ok (25)",
   "CORRAL": "ok (55)"
  }
 }
