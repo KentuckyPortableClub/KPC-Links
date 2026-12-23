@@ -34,5 +34,37 @@
 "website":"https://outdoornebraska.gov/conservation/land-management/wildlife-management-areas/"
 },
 "saved":1796642531
+},
+"US-13702":{
+"data":{
+"accessMethods":"Automobile,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Other",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"hanneyv",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DN52",
+"grid6":"DN52jg",
+"latitude":42.2575,
+"locationDesc":"US-WY",
+"locationName":"Wyoming",
+"longitude":-109.228,
+"name":"True Parting Of The Ways",
+"parkComments":"See \"Site Information\" on the website for directions.",
+"parkId":150894,
+"parkURLs":null,
+"parktypeDesc":"Historic Site",
+"parktypeId":296,
+"reference":"US-13702",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://www.nps.gov/places/true-parting-of-the-ways.htm"
+},
+"saved":1798045258
 }
 }
