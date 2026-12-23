@@ -1,68 +1,6 @@
 {
- "updated": "2026-12-22T12:32:11Z",
+ "updated": "2026-12-23T11:24:13Z",
  "week": [
-  {
-   "name": "Tuesday's Telegraphy Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqrkk",
-   "when": "1930Z-2030Z, Dec 22",
-   "segs": [
-    [
-     "2026-12-22T19:30Z",
-     "2026-12-22T20:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "SKCC Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h1w89",
-   "when": "0000Z-0200Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T00:00Z",
-     "2026-12-23T02:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QRP Fox Hunt",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003im1wm",
-   "when": "0200Z-0330Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T02:00Z",
-     "2026-12-23T03:30Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Phone Weekly Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hjwi9",
-   "when": "0230Z-0300Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T02:30Z",
-     "2026-12-23T03:00Z"
-    ]
-   ],
-   "modes": [
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "A1Club AWT",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hkz6j",
@@ -398,27 +336,65 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "Worldwide Sideband Activity Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hj1pc",
+   "when": "0100Z-0159Z, Dec 29",
+   "segs": [
+    [
+     "2026-12-29T01:00Z",
+     "2026-12-29T01:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QCX Challenge",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003htjro",
+   "when": "0300Z-0400Z, Dec 29",
+   "segs": [
+    [
+     "2026-12-29T03:00Z",
+     "2026-12-29T04:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hh4ao",
+   "when": "0300Z-0400Z, Dec 29",
+   "segs": [
+    [
+     "2026-12-29T03:00Z",
+     "2026-12-29T04:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Tuesday's Telegraphy Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqzac",
+   "when": "1930Z-2030Z, Dec 29",
+   "segs": [
+    [
+     "2026-12-29T19:30Z",
+     "2026-12-29T20:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "SKCC Sprint",
-   "url": "https://www.skccgroup.com",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-23T00:00Z",
-     "2026-12-23T02:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28,50",
-   "exch": "RST, SPC, name, mbr or \"none\""
-  },
   {
    "name": "DARC Christmas Contest",
    "url": "https://www.darc.de",
@@ -532,6 +508,930 @@
    "src": "CORRAL",
    "bands": "3.5-28",
    "exch": "RS(T), age (avg age for multiops)"
+  },
+  {
+   "name": "AGB New Year Snowball Contest",
+   "url": "https://www.qsl.net/eu1eu/agb_nysb.htm",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-01T00:00Z",
+     "2027-01-01T01:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5",
+   "exch": "RST, serial, mbr (if any)"
+  },
+  {
+   "name": "SARTG New Year RTTY Contest",
+   "url": "https://www.sartg.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-01T08:00Z",
+     "2027-01-01T11:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RST, serial, name, happy new year (native language)"
+  },
+  {
+   "name": "AGCW Happy New Year Contest",
+   "url": "https://www.agcw.de",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-01T09:00Z",
+     "2027-01-01T12:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, serial, mbr (if any)"
+  },
+  {
+   "name": "AGCW VHF/UHF Contest",
+   "url": "https://www.agcw.de",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-01T14:00Z",
+     "2027-01-01T18:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "144,432",
+   "exch": "RST, serial, pwr class, 6-char grid"
+  },
+  {
+   "name": "IRTS 80m Counties Contest",
+   "url": "https://www.irts.ie",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-01T17:00Z",
+     "2027-01-01T18:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5",
+   "exch": "RS(T), serial, EI/GI county"
+  },
+  {
+   "name": "PODXS 070 Club PSKFest",
+   "url": "https://www.podxs070.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T00:00Z",
+     "2027-01-03T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, SPC"
+  },
+  {
+   "name": "Marconi Club ARI Loano QSO Party Day",
+   "url": "https://www.marconiclub.it",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T07:00Z",
+     "2027-01-02T21:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, “MC” and mbr or serial"
+  },
+  {
+   "name": "WW PMC Contest",
+   "url": "https://www.s59dcd.si",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T12:00Z",
+     "2027-01-03T12:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RS(T), PMC abbrev or CQ zone"
+  },
+  {
+   "name": "FT4 Field Day",
+   "url": "https://ft4fd.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T12:00Z",
+     "2027-01-03T12:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "Signal report, grid square"
+  },
+  {
+   "name": "ARRL Kids Day 24,28,2-m rptrs",
+   "url": "https://www.arrl.org/kids-day",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-03T00:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-14,18,21,",
+   "exch": "Name, age, QTH, favorite color"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "url": "https://www.arrl.org/rtty-roundup",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-04T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "W/VE: RST, SP; non-W/VE: RST, serial"
+  },
+  {
+   "name": "EUCW 160m Contest",
+   "url": "https://www.uft.net",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-02T20:00Z",
+     "2027-01-03T07:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8",
+   "exch": "RST, name, club or “NM”"
+  },
+  {
+   "name": "ARS Spartan Sprint",
+   "url": "https://ars-qrp.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-05T01:00Z",
+     "2027-01-05T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, SPC, pwr"
+  },
+  {
+   "name": "UKEICC 80m Contest",
+   "url": "https://www.ukeicc.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-06T20:00Z",
+     "2027-01-06T21:01Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5",
+   "exch": "6-char grid"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://ft8activity-na.net",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-07T00:00Z",
+     "2027-01-07T05:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "144",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Walk for the Bacon QRP Contest",
+   "url": "https://qrpcontest.com/pigwalk40",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-07T00:00Z",
+     "2027-01-08T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "7",
+   "exch": "Max 13 WPM; RST, SPC, name, mbr or pwr"
+  },
+  {
+   "name": "NRAU 10m Activity Contest",
+   "url": "https://nrau.net",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-07T18:00Z",
+     "2027-01-07T22:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "28",
+   "exch": "RS(T), 6-char grid"
+  },
+  {
+   "name": "SKCC Sprint Europe",
+   "url": "https://www.skccgroup.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-07T20:00Z",
+     "2027-01-07T22:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "RST, SPC, name, mbr or “none”"
+  },
+  {
+   "name": "YB DX Contest",
+   "url": "https://ybdxcontest.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-09T00:00Z",
+     "2027-01-10T00:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RS, serial"
+  },
+  {
+   "name": "Old New Year Contest",
+   "url": "https://www.contest.ru/old-new-year-contest",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-09T05:00Z",
+     "2027-01-09T09:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RS(T), sum of operator age and years on air"
+  },
+  {
+   "name": "UBA PSK63 Preix Contest",
+   "url": "https://www.uba.be",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-09T12:00Z",
+     "2027-01-10T12:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RSQ, UBA section or serial"
+  },
+  {
+   "name": "SKCC Weekend Sprintathon",
+   "url": "https://www.skccgroup.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-09T12:00Z",
+     "2027-01-11T00:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "RST, SPC, name, mbr or “none”"
+  },
+  {
+   "name": "North American QSO Party, CW",
+   "url": "https://www.ncjweb.com/NAQP-Rules.pdf",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-09T18:00Z",
+     "2027-01-10T06:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "Name, SPC"
+  },
+  {
+   "name": "NRAU-Baltic Contest, SSB",
+   "url": "https://www.nraubaltic.eu",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-10T06:00Z",
+     "2027-01-10T08:01Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RST, serial, 2-letter fylke/län/province/ region"
+  },
+  {
+   "name": "NRAU-Baltic Contest, CW",
+   "url": "https://www.nraubaltic.eu",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-10T08:30Z",
+     "2027-01-10T10:31Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RST, serial, 2-letter fylke/län/province/ region"
+  },
+  {
+   "name": "DARC 10m Contest",
+   "url": "https://www.darc.de",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-10T09:00Z",
+     "2027-01-10T11:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "28",
+   "exch": "RS(T), serial, DOK (if any)"
+  },
+  {
+   "name": "4 States QRP Group Second Sunday Sprint",
+   "url": "https://www.4sqrp.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-11T01:00Z",
+     "2027-01-11T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RS(T), SPC, mbr or pwr"
+  },
+  {
+   "name": "DARC RTTY Sprint",
+   "url": "https://www.darc.de",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-12T18:00Z",
+     "2027-01-12T19:30Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5,7",
+   "exch": "RST, DOK or serial"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://ft8activity-na.net",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-14T00:00Z",
+     "2027-01-14T05:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "432",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Hungarian DX Contest",
+   "url": "https://ha-dx.com/en/contest-rules",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T12:00Z",
+     "2027-01-17T12:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RS(T), 2-letter HA county or serial"
+  },
+  {
+   "name": "PRO Digi Contest",
+   "url": "https://proradiocontestclub.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T12:00Z",
+     "2027-01-17T12:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, serial, “M” (if mbr)"
+  },
+  {
+   "name": "North American QSO Party, SSB",
+   "url": "https://www.ncjweb.com/NAQP-Rules.pdf",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T18:00Z",
+     "2027-01-17T06:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "Name, SPC"
+  },
+  {
+   "name": "NA Collegiate Championship, SSB",
+   "url": "https://www.w9smc.com/nacc",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T18:00Z",
+     "2027-01-17T06:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "Name, SPC (if NA)"
+  },
+  {
+   "name": "ARRL January VHF Contest",
+   "url": "https://www.arrl.org/january-vhf",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T19:00Z",
+     "2027-01-18T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "50 and up",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Feld Hell Sprint",
+   "url": "https://sites.google.com/site/feldhellclub",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-16T20:00Z",
+     "2027-01-17T06:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-7",
+   "exch": "See rules"
+  },
+  {
+   "name": "Run for the Bacon QRP Contest",
+   "url": "https://qrpcontest.com/pigrun",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-17T23:00Z",
+     "2027-01-18T01:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "RSGB FT4 Contest",
+   "url": "https://www.rsgbcc.org",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-18T20:00Z",
+     "2027-01-18T22:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "Signal report"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://ft8activity-na.net",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-21T00:00Z",
+     "2027-01-21T05:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "CORRAL",
+   "bands": "1296",
+   "exch": "4-char grid"
+  },
+  {
+   "name": "Walk for the Bacon QRP Contest",
+   "url": "https://qrpcontest.com/pigwalk20",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-21T00:00Z",
+     "2027-01-22T03:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "CORRAL",
+   "bands": "14",
+   "exch": "Max 13 WPM; RST, SPC, name, mbr or pwr"
+  },
+  {
+   "name": "NAQCC CW Sprint",
+   "url": "https://naqcc.info/sprint_rules.html",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-21T01:30Z",
+     "2027-01-21T03:31Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "RST, SPC, mbr or pwr"
+  },
+  {
+   "name": "NTC QSO Party",
+   "url": "https://pi4ntc.nl/ntcqp",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-21T19:00Z",
+     "2027-01-21T20:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "CORRAL",
+   "bands": "3.5-14",
+   "exch": "Max 25 WPM; RST, mbr or “NM”"
+  },
+  {
+   "name": "BARTG RTTY Sprint",
+   "url": "https://bartg.org.uk",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-23T12:00Z",
+     "2027-01-24T12:01Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "Serial (no signal report)"
+  },
+  {
+   "name": "Winter Field Day",
+   "url": "https://www.winterfieldday.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-23T16:00Z",
+     "2027-01-24T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "No WARC",
+   "exch": "Category, ARRL Section, MX or DX"
+  },
+  {
+   "name": "Australia Day Contest",
+   "url": "https://www.wia.org.au",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-25T22:00Z",
+     "2027-01-26T10:01Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28",
+   "exch": "RST, 4-char grid"
+  },
+  {
+   "name": "SKCC Sprint",
+   "url": "https://www.skccgroup.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-27T00:00Z",
+     "2027-01-27T02:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8-28,50",
+   "exch": "RST, SPC, name, mbr or “none”"
+  },
+  {
+   "name": "UKEICC 80m Contest",
+   "url": "https://www.ukeicc.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-27T20:00Z",
+     "2027-01-27T21:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5",
+   "exch": "6-char grid"
+  },
+  {
+   "name": "CQ 160m Contest, CW",
+   "url": "https://www.cq160.com",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-29T22:00Z",
+     "2027-01-31T22:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "1.8",
+   "exch": "RST, SP or CQ zone"
+  },
+  {
+   "name": "REF Contest, CW",
+   "url": "https://concours.r-e-f.org",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-30T06:00Z",
+     "2027-01-31T18:01Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, French dept or serial"
+  },
+  {
+   "name": "UBA DX Contest, SSB",
+   "url": "https://www.uba.be",
+   "when": "",
+   "segs": [
+    [
+     "2027-01-30T13:00Z",
+     "2027-01-31T13:01Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "CORRAL",
+   "bands": "3.5-28",
+   "exch": "RST, serial, ON section (if ON)"
   }
  ],
  "big": [
@@ -1231,6 +2131,6 @@
  ],
  "status": {
   "WA7BNM": "ok (27)",
-  "CORRAL": "ok (7)"
+  "CORRAL": "ok (55)"
  }
 }

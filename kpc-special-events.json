@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-22T12:32:01Z",
+ "updated": "2026-12-23T11:23:44Z",
  "stations": [
-  {
-   "title": "Sp4 James T Davis Commemorative FOX hunting Event",
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "times": "1600Z-2359Z",
-   "call": "WB0SFT",
-   "calls": [
-    "WB0SFT"
-   ],
-   "where": "Merriam, KS",
-   "st": "KS",
-   "by": "WB0SFT William Becknell ARC",
-   "freqs": "7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320",
-   "qsl": "Certificate",
-   "url": "http://wb0sft.org",
-   "note": ", Merriam, KS. WB0SFT William Becknell ARC . 7.074 FT8 7.200 - 7.260 14.074 FT8 14.280 - 14.320. Certificate. WB0SFT at QRZ.com, WB0SFT.org , Overland Park, KS 66206."
-  },
   {
    "title": "Green Valley Amateur Radio Club Christmas Event",
    "start": "2026-12-27",
@@ -380,6 +363,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (19)"
+  "ARRL": "ok (18)"
  }
 }
