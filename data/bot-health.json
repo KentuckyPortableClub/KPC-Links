@@ -1,17 +1,17 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
   "kpc-bot-queue.yml",
-  "kpc-discord-watch.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
-  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
   "kpc-pota-discord.yml",
+  "kpc-watchdog.yml",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
@@ -48,6 +48,7 @@
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -57,7 +58,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-22T17:15+00:00",
+ "checked": "2026-12-23T10:21+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -467,7 +468,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2902
+   "b": 2901
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -482,7 +483,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10257436
+   "b": 10344122
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -512,7 +513,7 @@
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5429718
+   "b": 5430423
   },
   "L:kpc-events-auto.json": {
    "b": 19744
@@ -530,7 +531,7 @@
    "b": 684
   },
   "D:data/leaders": {
-   "b": 557400
+   "b": 557403
   },
   "D:data/sota-land": {
    "b": 1697496
@@ -560,7 +561,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 163840
+   "b": 162986
   },
   "D:data/intake": {
    "b": 39695215,
