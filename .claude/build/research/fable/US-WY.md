@@ -29,3 +29,4 @@ ONE ROW PER PARK from now on: update the park's row in place (add to its cells),
 ## chat 9 DRIVING-ROUTE LAYER lines (Oct 31; BLM Wyoming scenic backways, line layer, R5)
 LAYER | US-10884 | BLM Wyoming State Office | https://gis.blm.gov/wyarcgis/rest/services/Recreation/BLM_WY_ScenicBackways_HUB/FeatureServer/0 | name field: ROUTE_NAME | T-2 SURE: 'Red Gulch/Alkali' = record 'Red Gulch/Alkali Back Country Byway'
 LAYER | US-10900 | BLM Wyoming State Office | https://gis.blm.gov/wyarcgis/rest/services/Recreation/BLM_WY_ScenicBackways_HUB/FeatureServer/0 | name field: ROUTE_NAME | T-2 SURE: 'South Bighorn/Red Wall' = record 'South Bighorns/Red Wall Scenic Backway' (plural folded)
+| US-13702 | True Parting Of The Ways Historic Site | new park (POTA, found 2026-12-23); pin 42.2575, -109.228 | R-G7 step 1 | why-not: new park, no outline yet (GIS hunter areas-run + look-up read started) | 10 (bot) | 2026-12-23 |
