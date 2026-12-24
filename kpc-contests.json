@@ -1,82 +1,6 @@
 {
- "updated": "2026-12-23T17:35:04Z",
+ "updated": "2026-12-24T11:46:46Z",
  "week": [
-  {
-   "name": "Mini-Test 40",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hm1rb",
-   "when": "1700Z-1759Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T17:00Z",
-     "2026-12-23T17:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Mini-Test 80",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hn4c8",
-   "when": "1800Z-1859Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T18:00Z",
-     "2026-12-23T18:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ha97m",
-   "when": "1900Z-2000Z, Dec 23",
-   "segs": [
-    [
-     "2026-12-23T19:00Z",
-     "2026-12-23T20:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbbsi",
-   "when": "0300Z-0400Z, Dec 24",
-   "segs": [
-    [
-     "2026-12-24T03:00Z",
-     "2026-12-24T04:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "CWops Test (CWT)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcede",
-   "when": "0700Z-0800Z, Dec 24",
-   "segs": [
-    [
-     "2026-12-24T07:00Z",
-     "2026-12-24T08:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "NCCC FT4 Sprint",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hp1t1",
@@ -360,6 +284,96 @@
     ]
    ],
    "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Phone Weekly Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hk481",
+   "when": "0230Z-0300Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T02:30Z",
+     "2026-12-30T03:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "A1Club AWT",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hl6wb",
+   "when": "1145Z-1300Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T11:45Z",
+     "2026-12-30T13:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9eci",
+   "when": "1300Z-1400Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T13:00Z",
+     "2026-12-30T14:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 40",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hm9h3",
+   "when": "1700Z-1759Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T17:00Z",
+     "2026-12-30T17:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Mini-Test 80",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnc20",
+   "when": "1800Z-1859Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T18:00Z",
+     "2026-12-30T18:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hagxe",
+   "when": "1900Z-2000Z, Dec 30",
+   "segs": [
+    [
+     "2026-12-30T19:00Z",
+     "2026-12-30T20:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
    "kinds": [],
    "src": "WA7BNM"
   }
@@ -2100,7 +2114,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (25)",
+  "WA7BNM": "ok (26)",
   "CORRAL": "ok (55)"
  }
 }
