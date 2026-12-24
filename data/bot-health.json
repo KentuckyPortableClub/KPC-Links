@@ -1,14 +1,20 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
+  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-pages-sync.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
   "kpc-bot-queue.yml",
+  "kpc-fb-comments.yml",
   "kpc-hunters.json",
+  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
   "kpc-pota-discord.yml",
+  "kpc-watchdog.yml",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
@@ -45,6 +51,7 @@
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
+  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -54,7 +61,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-24T11:46+00:00",
+ "checked": "2026-12-24T16:52+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -557,7 +564,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 162183
+   "b": 162990
   },
   "D:data/intake": {
    "b": 39695215,
