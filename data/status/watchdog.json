@@ -529,13 +529,11 @@
   "kpc-boards.yml|2026-12-24T08:14:00+00:00": "2026-12-24T08:42+00:00 started",
   "kpc-community.yml|2026-12-24T08:17:00+00:00": "2026-12-24T08:42+00:00 started",
   "kpc-fb-comments.yml|2026-12-24T06:32:00+00:00": "2026-12-24T08:42+00:00 skipped (not restarted)",
-  "pages-deploy.yml|2026-12-24T06:41:00+00:00": "2026-12-24T08:42+00:00 started"
+  "pages-deploy.yml|2026-12-24T06:41:00+00:00": "2026-12-24T08:42+00:00 started",
+  "kpc-band-alerts.yml|2026-12-24T08:18:00+00:00": "2026-12-24T09:07+00:00 started"
  },
- "last": "2026-12-24T08:42+00:00",
+ "last": "2026-12-24T09:07+00:00",
  "last_restarted": [
-  "kpc-boards.yml (missed Dec 24 08:14 UTC)",
-  "kpc-community.yml (missed Dec 24 08:17 UTC)",
-  "kpc-fb-comments.yml (missed Dec 24 06:32 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Dec 24 06:41 UTC)"
+  "kpc-band-alerts.yml (missed Dec 24 08:18 UTC)"
  ]
 }
