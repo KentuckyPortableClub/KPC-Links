@@ -1,9 +1,5 @@
 {
  "restarted": {
-  "kpc-band-alerts.yml|2026-12-17T18:18:00+00:00": "2026-12-17T18:57+00:00 started",
-  "kpc-boards.yml|2026-12-17T18:14:00+00:00": "2026-12-17T18:57+00:00 started",
-  "kpc-discord-watch.yml|2026-12-17T17:47:00+00:00": "2026-12-17T18:57+00:00 started",
-  "kpc-fb-comments.yml|2026-12-17T18:32:00+00:00": "2026-12-17T18:57+00:00 skipped (not restarted)",
   "kpc-approvals.yml|2026-12-17T21:02:00+00:00": "2026-12-17T21:51+00:00 started",
   "kpc-band-alerts.yml|2026-12-17T21:18:00+00:00": "2026-12-17T21:51+00:00 started",
   "kpc-campground-notes.yml|2026-12-17T19:53:00+00:00": "2026-12-17T21:51+00:00 started",
@@ -532,10 +528,21 @@
   "kpc-whats-new.yml|2026-12-24T16:07:00+00:00": "2026-12-24T16:56+00:00 skipped (not restarted)",
   "pages-deploy.yml|2026-12-24T14:41:00+00:00": "2026-12-24T16:56+00:00 started",
   "kpc-fb-comments.yml|2026-12-24T16:32:00+00:00": "2026-12-24T17:11+00:00 skipped (not restarted)",
-  "kpc-discord-watch.yml|2026-12-24T16:47:00+00:00": "2026-12-24T17:23+00:00 started"
+  "kpc-discord-watch.yml|2026-12-24T16:47:00+00:00": "2026-12-24T17:23+00:00 started",
+  "kpc-band-alerts.yml|2026-12-24T19:18:00+00:00": "2026-12-24T20:01+00:00 started",
+  "kpc-boards.yml|2026-12-24T19:14:00+00:00": "2026-12-24T20:01+00:00 started",
+  "kpc-discord-watch.yml|2026-12-24T18:47:00+00:00": "2026-12-24T20:01+00:00 started",
+  "kpc-fb-comments.yml|2026-12-24T18:32:00+00:00": "2026-12-24T20:01+00:00 skipped (not restarted)",
+  "kpc-hunters.yml|2026-12-24T19:07:00+00:00": "2026-12-24T20:01+00:00 started",
+  "pages-deploy.yml|2026-12-24T18:41:00+00:00": "2026-12-24T20:01+00:00 started"
  },
- "last": "2026-12-24T17:23+00:00",
+ "last": "2026-12-24T20:01+00:00",
  "last_restarted": [
-  "kpc-discord-watch.yml (missed Dec 24 16:47 UTC)"
+  "kpc-band-alerts.yml (missed Dec 24 19:18 UTC)",
+  "kpc-boards.yml (missed Dec 24 19:14 UTC)",
+  "kpc-discord-watch.yml (missed Dec 24 18:47 UTC)",
+  "kpc-fb-comments.yml (missed Dec 24 18:32 UTC, NOT restarted: its next scheduled run catches up)",
+  "kpc-hunters.yml (missed Dec 24 19:07 UTC)",
+  "pages-deploy.yml (missed Dec 24 18:41 UTC)"
  ]
 }
