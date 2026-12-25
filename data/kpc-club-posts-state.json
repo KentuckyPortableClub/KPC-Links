@@ -23,9 +23,10 @@
  "holidays_done": [
   "halloween-2026",
   "veterans-day-2026",
-  "thanksgiving-2026"
+  "thanksgiving-2026",
+  "christmas-2026"
  ],
- "holiday_on": "2026-11-26",
+ "holiday_on": "2026-12-25",
  "busy_2026-11-07": "2026-11-05",
  "busy_2026-11-21": "2026-11-19",
  "busy_2026-11-28": "2026-11-26",
