@@ -36,6 +36,27 @@ WATCHDOG_SKIP = {'kpc-youtube-comments.yml', 'kpc-whats-new.yml',
                  'kpc-discord-relay.yml', 'kpc-research-helpers.yml'}
 
 
+# Dec 26 2026: only REAL runs of the post/comment workflows count as "the slot ran". A practice (dry_run) by-hand run after a
+# missed slot must not stop the catch-up. Practice runs carry "(dry run)" in their run name (run-name: in those workflows).
+# Runs from before that run name existed have no marker, so a by-hand run from before it is not trusted either (the runs API
+# does not show inputs, so a practice run and a real by-hand run look the same). Scheduled runs always count.
+DRY_RUN_MARK = '(dry run)'
+POST_WORKFLOWS = {'kpc-club-posts.yml', 'kpc-social.yml', 'kpc-fb-comments.yml'}
+RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 17, 30, tzinfo=dt.timezone.utc)   # set to just after this change was pushed
+
+
+def counts_as_run(run):
+    """-> True when this run of a post/comment workflow is a real one (scheduled, or started by hand with dry_run false)."""
+    if DRY_RUN_MARK in str(run.get('display_title') or ''): return False
+    if run.get('event') == 'workflow_dispatch':
+        try:
+            rt = dt.datetime.strptime(str(run.get('created_at', ''))[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            return True
+        if rt < RUN_NAME_SINCE: return False
+    return True
+
+
 def restart_inputs(name, cron, path=None):
     """-> the inputs to send for this workflow's missed cron ('@<cron>' keys pick per-schedule inputs).
     Nov 2 review (G11): a workflow that declares the input 'as_schedule' also gets the missed cron, so its 'is this the
@@ -118,8 +139,16 @@ def main():
         if key in done: continue
         checked += 1
         since = (t - dt.timedelta(minutes=15)).strftime('%Y-%m-%dT%H:%M:%SZ')
-        rc, runs = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?created=>={since}&per_page=5', '--jq', '.total_count')
-        if rc != 0 or not runs.strip() or int(runs.strip() or 0) > 0: continue
+        if name in POST_WORKFLOWS:   # Dec 26: practice runs do not count as the slot having run
+            rc, runs = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?created=>={since}&per_page=50', '--jq',
+                          '[.workflow_runs[] | {event, created_at, display_title}]')
+            if rc != 0: continue
+            try: n_real = sum(1 for r in json.loads(runs) if counts_as_run(r))
+            except ValueError: continue
+            if n_real > 0: continue
+        else:
+            rc, runs = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?created=>={since}&per_page=5', '--jq', '.total_count')
+            if rc != 0 or not runs.strip() or int(runs.strip() or 0) > 0: continue
         rc_act, active_n = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?per_page=5', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length')
         if rc_act != 0 or int((active_n or '0').strip() or 0) > 0: continue
         args = [f'repos/{REPO}/actions/workflows/{wid}/dispatches', '-X', 'POST', '-f', 'ref=main']

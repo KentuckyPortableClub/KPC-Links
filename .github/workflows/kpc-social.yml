@@ -1,4 +1,5 @@
 name: KPC Social Posts
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true') && 'KPC Social Posts (dry run)' || 'KPC Social Posts' }}
 # Automatic posts to the KPC Discord and the KPC Facebook Page:
 #   Every morning  - campout countdown (60/30/14/7/1 days), member milestones, new photo albums,
 #                    new guide/tool pages (the first one goes out with the Oct 21, 2026 go-live)

@@ -1,4 +1,5 @@
 name: KPC club posts
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true') && 'KPC club posts (dry run)' || 'KPC club posts' }}
 # Three small club posts in ONE job, so there is only one scheduled workflow for the lot:
 #   Park of the Week (Thursdays), the quiet ones (Mondays), and the weather before a KPC event.
 # Runs once a day. Never fails, never emails. Run it by hand with 'only' to test one of them.
