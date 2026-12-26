@@ -1,15 +1,17 @@
 {
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
-  "KPC-Data/kpc-copy-from-links.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-pages-sync.yml",
+  "KPC-Data/kpc-workshop.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-band-alerts.yml",
   "kpc-bot-queue.yml",
   "kpc-hunters.json",
-  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
+  "kpc-pota-discord.yml",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/NDSP_State_Park_Bondaries/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/Nevada_State_Parks_Reservation_Web_Map/FeatureServer/1",
   "links:https://arcgis.water.nv.gov/arcgis/rest/services/Hosted/SCORPRecAreas_Master/FeatureServer/0",
@@ -55,7 +57,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-25T16:52+00:00",
+ "checked": "2026-12-26T11:31+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -465,7 +467,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2903
+   "b": 2902
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -480,7 +482,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10302121
+   "b": 10302669
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -558,7 +560,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 162890
+   "b": 161682
   },
   "D:data/intake": {
    "b": 39695215,
