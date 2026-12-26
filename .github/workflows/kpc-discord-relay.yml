@@ -209,7 +209,7 @@ jobs:
               # in its run name; by-hand runs from before that run name existed carry no marker, so they are not trusted.
               def counts_as_run(r, rt):
                   if '(dry run)' in str(r.get('display_title') or ''): return False
-                  if r.get('event') == 'workflow_dispatch' and rt < dt.datetime(2026, 12, 26, 17, 30, tzinfo=dt.timezone.utc): return False
+                  if r.get('event') == 'workflow_dispatch' and rt < dt.datetime(2026, 12, 26, 16, 50, tzinfo=dt.timezone.utc): return False
                   return True
               ran = False
               for r in runs:

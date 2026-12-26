@@ -42,7 +42,7 @@ WATCHDOG_SKIP = {'kpc-youtube-comments.yml', 'kpc-whats-new.yml',
 # does not show inputs, so a practice run and a real by-hand run look the same). Scheduled runs always count.
 DRY_RUN_MARK = '(dry run)'
 POST_WORKFLOWS = {'kpc-club-posts.yml', 'kpc-social.yml', 'kpc-fb-comments.yml'}
-RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 17, 30, tzinfo=dt.timezone.utc)   # set to just after this change was pushed
+RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 16, 50, tzinfo=dt.timezone.utc)   # set to just after this change was pushed
 
 
 def counts_as_run(run):
