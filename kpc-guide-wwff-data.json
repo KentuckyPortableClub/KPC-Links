@@ -81,7 +81,7 @@
    "counties": "Marshall",
    "type": "National Wildlife Refuge",
    "potaName": "Clarks River National Wildlife Refuge",
-   "nameUrl": "https://www.fws.gov/refuge/clarks-river",
+   "nameUrl": "https://www.fws.gov/locations/clarks-river-national-wildlife-refuge",
    "pota": [
     "US-0295"
    ],
@@ -92,7 +92,7 @@
     },
     {
      "k": "web",
-     "url": "https://www.fws.gov/refuge/clarks-river"
+     "url": "https://www.fws.gov/locations/clarks-river-national-wildlife-refuge"
     },
     {
      "k": "entrance",
@@ -1526,14 +1526,14 @@
    "counties": "Bell",
    "type": "State Park",
    "potaName": "Pine Mountain State Park",
-   "nameUrl": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799",
    "pota": [
     "US-1288"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     },
     {
      "k": "camp",
@@ -1541,11 +1541,11 @@
     },
     {
      "k": "resort",
-     "url": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     },
     {
      "k": "cabins",
-     "url": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "url": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     }
    ],
    "gps": [
@@ -1694,14 +1694,14 @@
    "counties": "Knox",
    "type": "State Historic Site",
    "potaName": "Dr. Thomas Walker State Historic Site",
-   "nameUrl": "https://parks.ky.gov/barbourville/parks/historic/dr-thomas-walker-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/dr-thomas-walker-state-historic-site-7801",
    "pota": [
     "US-3782"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/barbourville/parks/historic/dr-thomas-walker-state-historic-site"
+     "url": "https://parks.ky.gov/explore/dr-thomas-walker-state-historic-site-7801"
     }
    ],
    "gps": [
@@ -1772,14 +1772,14 @@
    "counties": "Fayette",
    "type": "State Historic Site",
    "potaName": "Waveland State Historic Site",
-   "nameUrl": "https://parks.ky.gov/lexington/parks/historic/waveland-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/waveland-state-historic-site-7805",
    "pota": [
     "US-3786"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://parks.ky.gov/lexington/parks/historic/waveland-state-historic-site"
+     "url": "https://parks.ky.gov/explore/waveland-state-historic-site-7805"
     }
    ],
    "gps": [
@@ -2162,7 +2162,7 @@
    "counties": "Menifee / Wolfe",
    "type": "Wilderness",
    "potaName": "Clifty Wilderness Area",
-   "nameUrl": "https://www.fs.usda.gov/recarea/dbnf/recarea/?recid=39460",
+   "nameUrl": "https://www.fs.usda.gov/r08/danielboone/recreation/clifty-wilderness",
    "pota": [
     "US-3801"
    ],
@@ -2173,7 +2173,7 @@
     },
     {
      "k": "web",
-     "url": "https://www.fs.usda.gov/recarea/dbnf/recarea/?recid=39460"
+     "url": "https://www.fs.usda.gov/r08/danielboone/recreation/clifty-wilderness"
     }
    ],
    "gps": [
@@ -3618,7 +3618,7 @@
    "counties": "Bath / Clay / Estill / Harlan / Jackson / Laurel / Lee / Menifee / Leslie / McCreary / Morgan / Perry / Powell / Pulaski / Owsley / Rockcastle / Rowan / Wayne / Whitley / Wolfe",
    "type": "National Forest",
    "potaName": "Daniel Boone National Forest",
-   "nameUrl": "https://www.fs.usda.gov/dbnf/",
+   "nameUrl": "DBNF",
    "pota": [
     "US-4484"
    ],
@@ -3629,7 +3629,7 @@
     },
     {
      "k": "web",
-     "url": "https://www.fs.usda.gov/dbnf/"
+     "url": "DBNF"
     },
     {
      "k": "entrance",
@@ -3637,7 +3637,7 @@
     },
     {
      "k": "camp",
-     "url": "https://www.fs.usda.gov/dbnf/"
+     "url": "DBNF"
     }
    ],
    "gps": [
@@ -3701,14 +3701,14 @@
    "counties": "Letcher / Pike",
    "type": "National Forest",
    "potaName": "George Washington & Jefferson National Forest",
-   "nameUrl": "https://www.fs.usda.gov/gwj",
+   "nameUrl": "https://www.fs.usda.gov/r08/gwj",
    "pota": [
     "US-4526"
    ],
    "links": [
     {
      "k": "web",
-     "url": "https://www.fs.usda.gov/gwj"
+     "url": "https://www.fs.usda.gov/r08/gwj"
     }
    ],
    "gps": [
@@ -3733,7 +3733,7 @@
    "counties": "Henderson",
    "type": "National Wildlife Refuge",
    "potaName": "Green River National Wildlife Refuge",
-   "nameUrl": "https://www.fws.gov/refuge/green-river/visit-us/locations/green-river-national-wildlife-refuge",
+   "nameUrl": "https://www.fws.gov/locations/green-river-national-wildlife-refuge",
    "pota": [
     "US-10098"
    ],
@@ -3744,7 +3744,7 @@
     },
     {
      "k": "web",
-     "url": "https://www.fws.gov/refuge/green-river/visit-us/locations/green-river-national-wildlife-refuge"
+     "url": "https://www.fws.gov/locations/green-river-national-wildlife-refuge"
     }
    ],
    "gps": [
@@ -4601,7 +4601,7 @@
    "counties": "Powell / Wolfe",
    "type": "National / NPS",
    "potaName": "Red River National Wild and Scenic River",
-   "nameUrl": "https://www.fs.usda.gov/recarea/dbnf/recreation/recarea/?recid=39548",
+   "nameUrl": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge",
    "pota": [
     "US-10104"
    ],
@@ -4612,7 +4612,7 @@
     },
     {
      "k": "web",
-     "url": "https://www.fs.usda.gov/recarea/dbnf/recreation/recarea/?recid=39548"
+     "url": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge"
     }
    ],
    "gps": [

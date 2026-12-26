@@ -129,7 +129,7 @@
    "night": "Yes—campground mid-March to mid-November; equestrian campsites year-round"
   },
   "US-1288": {
-   "link": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park",
+   "link": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799",
    "night": "Yes—lodge/cottages; verify campground status from current official page"
   },
   "US-1289": {
@@ -162,7 +162,7 @@
    "night": "No overnight access confirmed at Fort Heiman unit"
   },
   "US-10098": {
-   "link": "https://www.fws.gov/refuge/green-river/visit-us"
+   "link": "https://www.fws.gov/locations/green-river-national-wildlife-refuge"
   },
   "US-4572": {
    "link": "https://www.nps.gov/lecl/planyourvisit/fees.htm"
@@ -173,10 +173,10 @@
    "done": 1
   },
   "US-10104": {
-   "link": "https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5294940.pdf"
+   "link": "https://www.fs.usda.gov/r08/danielboone/passes"
   },
   "US-0538": {
-   "link": "https://www.fws.gov/refuge/reelfoot/visit-us"
+   "link": "https://www.fws.gov/locations/reelfoot-national-wildlife-refuge"
   },
   "US-10111": {
    "link": "https://eec.ky.gov/Nature-Preserves/Locations/Pages/Rock-Creek-Wild-River.aspx"
@@ -335,7 +335,7 @@
    "done": 1
   },
   "US-3782": {
-   "link": "https://parks.ky.gov/barbourville/parks/historic/dr-thomas-walker-state-historic-site",
+   "link": "https://parks.ky.gov/explore/dr-thomas-walker-state-historic-site-7801",
    "night": "No overnight option confirmed from source reviewed"
   },
   "US-7890": {
@@ -364,12 +364,12 @@
    "done": 1
   },
   "US-3786": {
-   "link": "https://parks.ky.gov/lexington/parks/historic/waveland-state-historic-site",
+   "link": "https://parks.ky.gov/explore/waveland-state-historic-site-7805",
    "night": "No overnight use confirmed",
    "extra": "Mansion tours may cost"
   },
   "US-3787": {
-   "link": "https://whitehall.eku.edu",
+   "link": "https://visitrichmondky.com/listing/white-hall-state-historic-house/",
    "night": "No overnight use confirmed"
   },
   "US-3788": {
@@ -656,7 +656,7 @@
    "done": 1
   },
   "US-3801": {
-   "link": "https://www.fs.usda.gov/recarea/dbnf/recarea/?recid=39460"
+   "link": "https://www.fs.usda.gov/r08/danielboone/recreation/clifty-wilderness"
   },
   "US-3802": {
    "link": "https://bggreensource.org/buckley/",
@@ -666,10 +666,10 @@
    "done": 1
   },
   "US-4484": {
-   "link": "https://www.fs.usda.gov/dbnf/"
+   "link": "DBNF"
   },
   "US-4526": {
-   "link": "https://www.fs.usda.gov/gwj"
+   "link": "https://www.fs.usda.gov/r08/gwj"
   },
   "US-13601": {
    "link": "https://app.fw.ky.gov/fisheries/waterbodydetail.aspx?wid=56",
@@ -724,12 +724,12 @@
    "night": "Yes—designated campgrounds or backcountry sites with valid reservation/permit"
   },
   "US-0295": {
-   "link": "https://www.fws.gov/refuge/clarks-river/visit-us",
+   "link": "https://www.fws.gov/locations/clarks-river-national-wildlife-refuge",
    "hours": "Sunrise to Sunset",
    "night": "No camping; permitted hunting-season exception to public access hours"
   },
   "US-0608": {
-   "link": "https://www.fws.gov/rivers/carp/carp/refuge/ohio-river-islands/visit-us",
+   "link": "https://www.fws.gov/locations/ohio-river-islands-national-wildlife-refuge",
    "hours": "1 hour before sunrise to 1 hour after sunset",
    "night": "No camping; overnight mooring on islands prohibited"
   },

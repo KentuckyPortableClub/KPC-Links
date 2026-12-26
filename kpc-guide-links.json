@@ -43,7 +43,7 @@
           "links": [
             {"name": "National Weather Service", "url": "https://www.weather.gov/", "label": "weather.gov"},
             {"name": "NWS Lightning Safety", "url": "https://www.weather.gov/safety/lightning", "label": "Lightning Safety"},
-            {"name": "NOAA Space Weather Prediction Center", "url": "https://www.swpc.noaa.gov/", "label": "swpc.noaa.gov"},
+            {"name": "NOAA Space Weather Prediction Center", "url": "https://www.spaceweather.gov/", "label": "swpc.noaa.gov"},
             {"name": "NOAA Space Weather Products", "url": "https://services.swpc.noaa.gov/products/", "label": "SWPC Products"}
           ]
         },
@@ -62,7 +62,7 @@
           "links": [
             {"name": "Portable-Antennas.com", "url": "https://portable-antennas.com/", "label": "portable-antennas.com"}
           ],
-          "note": "Use the <a href=\"KPC_Portable_Operating_and_Camping_Checklists_PRIN_261005_091747.pdf\">KPC Portable Operating &amp; Camping Checklist</a> and <a href=\"kpc-guide-safety.html\">KPC Portable Operations Safety Guide</a> alongside these external resources."
+          "note": "Use the <a href=\"https://kentuckyportableclub.github.io/KPC-Data/pdf/KPC_Portable_Operating_and_Camping_Checklists_PRIN_261005_091747.pdf\">KPC Portable Operating &amp; Camping Checklist</a> and <a href=\"kpc-guide-safety.html\">KPC Portable Operations Safety Guide</a> alongside these external resources."
         }
       ],
       "notes": [

@@ -30,7 +30,7 @@
   const STATION = {
     UK: ['WLAP 630', 'https://wlap.iheart.com/'], UL: ['93.9 THE VILLE', 'https://www.939theville.com/'], WKU: ['WKLX 100.7', 'https://bighitsbg.com/'],
     EKU: ['EKU LISTEN LIVE', 'https://ekusports.com/'], MUR: ['FROGGY 103.7', 'https://player.amperwave.net/2845'], MORE: ['WIVY 96.3', 'https://wivyradio.com/'],
-    NKU: ['ESPN 1530', 'https://espn1530.iheart.com/'], BELL: ['ESPN 680', 'https://v7player.wostreaming.net/8860']
+    NKU: ['ESPN 1530', 'https://espn1530.iheart.com/'], BELL: ['ESPN 680', 'https://www.espnlouisville.com/']
   };
   const stBtn = t => { const x = STATION[t.k]; return x ? `<a href="${x[1]}" target="_blank" rel="noopener" title="${esc(t.n)}: the station's live stream (press play there)">📻 ${x[0]}</a>` : ''; };
   const listenUrl = (t, sp) => t.listen ? t.listen(sp) : t.site + '/sports/' + SP[sp].slug + '/schedule';

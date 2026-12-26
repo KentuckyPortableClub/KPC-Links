@@ -11,7 +11,7 @@
     });
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
-  fetch('kpc-guide-links.json?v=20261013a', { cache: 'no-cache' })
+  fetch('kpc-guide-links.json?v=20261226a', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       var pg = data.pages && data.pages[key];

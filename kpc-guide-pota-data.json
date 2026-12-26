@@ -142,7 +142,7 @@
    "pdfName": "Clarks River National Wildlife Refuge",
    "counties": "McCracken",
    "type": "National / NPS",
-   "nameUrl": "https://www.fws.gov/refuge/clarks-river",
+   "nameUrl": "https://www.fws.gov/locations/clarks-river-national-wildlife-refuge",
    "btns": [
     [
      "OFFICIAL MAP",
@@ -158,7 +158,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fws.gov/refuge/clarks-river"
+     "https://www.fws.gov/locations/clarks-river-national-wildlife-refuge"
     ],
     [
      "ENTRANCE",
@@ -196,11 +196,11 @@
    "pdfName": "Reelfoot National Wildlife Refuge",
    "counties": "Fulton / Obion",
    "type": "National / NPS",
-   "nameUrl": "https://www.fws.gov/refuge/reelfoot/",
+   "nameUrl": "https://www.fws.gov/locations/reelfoot-national-wildlife-refuge",
    "btns": [
     [
      "BROCHURE",
-     "https://legacy.fws.gov/sites/default/files/documents/RF%20Gen%20Brochure.pdf"
+     "https://www.fws.gov/sites/default/files/documents/RF%20Gen%20Brochure.pdf"
     ],
     [
      "GPS",
@@ -212,7 +212,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fws.gov/refuge/reelfoot/"
+     "https://www.fws.gov/locations/reelfoot-national-wildlife-refuge"
     ],
     [
      "ENTRANCE",
@@ -250,11 +250,11 @@
    "pdfName": "Ohio River Islands National Wildlife Refuge",
    "counties": "Lewis",
    "type": "National Wildlife Refuge",
-   "nameUrl": "https://www.fws.gov/refuge/ohio-river-islands",
+   "nameUrl": "https://www.fws.gov/locations/ohio-river-islands-national-wildlife-refuge",
    "btns": [
     [
      "OFFICIAL MAP",
-     "https://www.fws.gov/refuge/ohio-river-islands/visit-us"
+     "https://www.fws.gov/refuge/ohio-river-islands/map"
     ],
     [
      "GPS",
@@ -266,7 +266,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fws.gov/refuge/ohio-river-islands"
+     "https://www.fws.gov/locations/ohio-river-islands-national-wildlife-refuge"
     ],
     [
      "WEATHER",
@@ -2687,7 +2687,7 @@
    "pdfName": "Pine Mountain State Park",
    "counties": "County: see official site",
    "type": "State Park",
-   "nameUrl": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park",
+   "nameUrl": "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799",
    "btns": [
     [
      "GPS",
@@ -2699,7 +2699,7 @@
     ],
     [
      "WEBSITE",
-     "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     ],
     [
      "WEATHER",
@@ -2715,11 +2715,11 @@
     ],
     [
      "RESORT ›",
-     "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     ],
     [
      "CABINS ›",
-     "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park"
+     "https://parks.ky.gov/explore/pine-mountain-state-resort-park-7799"
     ]
    ],
    "gps": [
@@ -2924,7 +2924,7 @@
    "pdfName": "Dr. Thomas Walker State Historic Site",
    "counties": "Knox",
    "type": "Other",
-   "nameUrl": "https://parks.ky.gov/barbourville/parks/historic/dr-thomas-walker-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/dr-thomas-walker-state-historic-site-7801",
    "btns": [
     [
      "GPS",
@@ -2936,7 +2936,7 @@
     ],
     [
      "WEBSITE",
-     "https://parks.ky.gov/barbourville/parks/historic/dr-thomas-walker-state-historic-site"
+     "https://parks.ky.gov/explore/dr-thomas-walker-state-historic-site-7801"
     ],
     [
      "WEATHER",
@@ -3100,7 +3100,7 @@
    "pdfName": "Waveland State Historic Site",
    "counties": "Fayette",
    "type": "Other",
-   "nameUrl": "https://parks.ky.gov/lexington/parks/historic/waveland-state-historic-site",
+   "nameUrl": "https://parks.ky.gov/explore/waveland-state-historic-site-7805",
    "btns": [
     [
      "GPS",
@@ -3112,7 +3112,7 @@
     ],
     [
      "WEBSITE",
-     "https://parks.ky.gov/lexington/parks/historic/waveland-state-historic-site"
+     "https://parks.ky.gov/explore/waveland-state-historic-site-7805"
     ],
     [
      "WEATHER",
@@ -3146,7 +3146,7 @@
    "pdfName": "White Hall State Historic Site",
    "counties": "Madison",
    "type": "Other",
-   "nameUrl": "https://whitehall.eku.edu",
+   "nameUrl": "https://visitrichmondky.com/listing/white-hall-state-historic-house/",
    "btns": [
     [
      "GPS",
@@ -3158,7 +3158,7 @@
     ],
     [
      "WEBSITE",
-     "https://whitehall.eku.edu"
+     "https://visitrichmondky.com/listing/white-hall-state-historic-house/"
     ],
     [
      "WEATHER",
@@ -3883,7 +3883,7 @@
    "pdfName": "Clifty Wilderness Area",
    "counties": "Powell",
    "type": "River / Wilderness",
-   "nameUrl": "https://www.fs.usda.gov/recarea/dbnf/recarea/?recid=39460",
+   "nameUrl": "https://www.fs.usda.gov/r08/danielboone/recreation/clifty-wilderness",
    "btns": [
     [
      "AREA MAP",
@@ -3899,7 +3899,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fs.usda.gov/recarea/dbnf/recarea/?recid=39460"
+     "https://www.fs.usda.gov/r08/danielboone/recreation/clifty-wilderness"
     ],
     [
      "WEATHER",
@@ -6052,7 +6052,7 @@
    "pdfName": "Daniel Boone National Forest",
    "counties": "Multiple counties",
    "type": "National Forest",
-   "nameUrl": "https://www.fs.usda.gov/dbnf/",
+   "nameUrl": "DBNF",
    "btns": [
     [
      "OFFICIAL MAP",
@@ -6068,7 +6068,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fs.usda.gov/dbnf/"
+     "DBNF"
     ],
     [
      "ENTRANCE",
@@ -6084,7 +6084,7 @@
     ],
     [
      "CAMPING ›",
-     "https://www.fs.usda.gov/dbnf/"
+     "DBNF"
     ]
    ],
    "gps": [
@@ -6124,7 +6124,7 @@
    "pdfName": "George Washington & Jefferson National Forest",
    "counties": "Multiple counties",
    "type": "National Forest",
-   "nameUrl": "https://www.fs.usda.gov/gwj",
+   "nameUrl": "https://www.fs.usda.gov/r08/gwj",
    "btns": [
     [
      "GPS",
@@ -6136,7 +6136,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fs.usda.gov/gwj"
+     "https://www.fs.usda.gov/r08/gwj"
     ],
     [
      "WEATHER",
@@ -7758,7 +7758,7 @@
    "pdfName": "Green River National Wildlife Refuge",
    "counties": "Henderson",
    "type": "National / NPS",
-   "nameUrl": "https://www.fws.gov/refuge/green-river/visit-us/locations/green-river-national-wildlife-refuge",
+   "nameUrl": "https://www.fws.gov/locations/green-river-national-wildlife-refuge",
    "btns": [
     [
      "OFFICIAL MAP",
@@ -7774,7 +7774,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fws.gov/refuge/green-river/visit-us/locations/green-river-national-wildlife-refuge"
+     "https://www.fws.gov/locations/green-river-national-wildlife-refuge"
     ],
     [
      "WEATHER",
@@ -7954,7 +7954,7 @@
    "pdfName": "Red River National Wild and Scenic River",
    "counties": "Powell / Wolfe",
    "type": "National / NPS",
-   "nameUrl": "https://www.fs.usda.gov/recarea/dbnf/recreation/recarea/?recid=39548",
+   "nameUrl": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge",
    "btns": [
     [
      "BROCHURE",
@@ -7970,7 +7970,7 @@
     ],
     [
      "WEBSITE",
-     "https://www.fs.usda.gov/recarea/dbnf/recreation/recarea/?recid=39548"
+     "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge"
     ],
     [
      "WILD RIVER MAP",

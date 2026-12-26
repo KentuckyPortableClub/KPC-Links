@@ -256,7 +256,7 @@ html[data-theme="dark"] .pva-bar input{background:#14130f;color:#eee}
       (c.pva?`<p class="who">${esc(c.pva)}, PVA</p>`:'')+(c.addr?`<p>${esc(c.addr)}</p>`:'')+
       `<div class="acts">${c.phone?`<a href="tel:${tel(c.phone)}">📞 ${esc(c.phone)}</a>`:''}${c.web?`<a class="alt" href="${esc(c.web)}" target="_blank" rel="noopener">OFFICE SITE ↗</a>`:''}${c.map?`<a class="alt" href="${esc(c.map)}" target="_blank" rel="noopener">PARCEL MAP ↗</a>`:''}</div></div>`).join('')||'<p>No county matches that.</p>';
   }
-  fetch('data/ky-pva.json?v=20261025a').then(r=>r.json()).then(d=>{
+  fetch('data/ky-pva.json?v=20261226a').then(r=>r.json()).then(d=>{
     ALL=d.counties||[];
     const want=(new URLSearchParams(location.search).get('county')||'').split('/')[0].trim();
     if(want)$('pvaQ').value=want;
