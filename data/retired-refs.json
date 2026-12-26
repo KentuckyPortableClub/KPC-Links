@@ -10880,9 +10880,9 @@
    "d": "2026-12-18",
    "src": "world"
   },
-  "KG-0040": {
-   "n": "E. Gareev (Eastern) Botanical Gardens",
-   "d": "2026-12-25",
+  "KY-0054": {
+   "n": "Northside Bus Stop Park Coastal Park",
+   "d": "2026-12-26",
    "src": "world"
   },
   "LU-0002": {
@@ -12912,5 +12912,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }
