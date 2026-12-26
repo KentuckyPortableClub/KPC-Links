@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:01:25Z",
+ "updated": "2026-12-26T19:44:25Z",
  "recurring": [
   {
    "name": "POTA Support Your Parks Weekend",
@@ -534,6 +534,21 @@
    "time": "Talk-in: 146.94 /114.8"
   },
   {
+   "name": "Richmond Kentucky Hamfest",
+   "tags": [
+    "HAMFEST",
+    "AUTO"
+   ],
+   "start": "2027-09-18",
+   "where": "Madison County Fairgrounds, 3237 Old Irvine Rd., Richmond, KY 40475",
+   "by": "Central KY ARS (from the ARRL hamfest database)",
+   "url": "http://ckars.org",
+   "source": "ARRL",
+   "url2": "https://www.arrl.org/hamfests/richmond-kentucky-hamfest-3",
+   "url2label": "ARRL LISTING ↗",
+   "time": "Talk-in: 146.715- pl 100. 145.370 pl 192.8"
+  },
+  {
    "name": "2027 SOTA Kentucky Campout",
    "tags": [
     "SOTA",
@@ -549,7 +564,7 @@
   }
  ],
  "status": {
-  "ARRL": "ok (1)",
+  "ARRL": "ok (2)",
   "SOTA": "ok (1)",
   "MEMBER": "ok (0)"
  }
