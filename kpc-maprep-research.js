@@ -21,7 +21,14 @@
   const CP_FIELDS = 'OBJECTID,NAME_E,NAME_IND,PA_OECM_DF,IUCN_CAT,STATUS,QUALYEAR,ESTYEAR,BIOME,LOC,O_AREA_HA,PARENT_ID,ZONE_ID,ZONEDESC_E,MECH_E,TYPE_E,OWNER_TYPE,OWNER_E,GOV_TYPE,MGMT_E,JUR_ID';
   const CP_LOC = { AB: 1, BC: 2, MB: 3, NB: 4, NL: 5, NT: 6, NS: 7, NU: 8, ON: 9, PE: 10, QC: 11, SK: 12, YT: 13 };
   const CA_CODES = Object.keys(CP_LOC);
-  const MAX_PLACES = 150, NAME_KM = 30, NEAR_PIN_KM = 60;
+  const NAME_KM = 30, NEAR_PIN_KM = 60;
+  /* Dec 26 2026 (approved upgrades 1-5): no 150-place cap any more; PAD-US and the state layers are read page by page.
+     PAD_CAP / LAYER_CAP are safety ceilings so a giant state or an 80,000-parcel layer cannot hang the browser; reaching one is said on the page. */
+  const PAD_PAGE = 2000, PAD_CAP = 30000, LAYER_PAGE = 1000, LAYER_CAP = 6000, PAGE_ROWS = 50;
+  const FLOOR_CHOICES = [0, 5, 20, 50, 100], FLOOR_DEFAULT = 5;
+  let FLOOR = FLOOR_DEFAULT;   /* acres; the rep can change it on the page (kept in this browser) */
+  const floorHa = () => FLOOR / 2.47105;
+  const floorTxt = () => FLOOR > 0 ? FLOOR + ' acres or more' : 'any size';
   const miTxt = km => { const mi = km / 1.609344; return (mi < 10 ? mi.toFixed(1) : String(Math.round(mi))) + ' mi'; };
 
   /* ---------- pure logic (tested in tests/test_maprep_research_nov8.py with node) ---------- */
@@ -37,11 +44,32 @@
   }
   function kmBetween(a, b, c, d) { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.sqrt(x * x + y * y) * 6371; }
   function ringsOf(g) { if (!g) return []; if (g.type === 'Polygon') return [g.coordinates]; if (g.type === 'MultiPolygon') return g.coordinates; return []; }
+  /* Dec 26 2026 (upgrade 4): line layers (wild and scenic rivers, trail lines) are kept and handled as lines */
+  function linesOf(g) { if (!g) return []; if (g.type === 'LineString') return [g.coordinates]; if (g.type === 'MultiLineString') return g.coordinates; return []; }
+  const isLine = g => !!g && /LineString$/.test(g.type || '');
+  const LINE_MI = 100 / 5280;   /* a line counts as the ground within 100 ft of it (POTA rule 5) */
+  function segKm(la, lo, a, b) {   /* point to segment, flat approximation good for short segments */
+    const k = Math.cos(la * Math.PI / 180), ax = (a[0] - lo) * k, ay = a[1] - la, bx = (b[0] - lo) * k, by = b[1] - la, dx = bx - ax, dy = by - ay;
+    const t = dx || dy ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) : 0, x = ax + t * dx, y = ay + t * dy;
+    return Math.sqrt(x * x + y * y) * 111.195;
+  }
+  function lineKm(g, la, lo) { let best = 1e9; linesOf(g).forEach(l => { for (let i = 1; i < l.length; i++) best = Math.min(best, segKm(la, lo, l[i - 1], l[i])); if (l.length === 1) best = Math.min(best, kmBetween(la, lo, l[0][1], l[0][0])); }); return best; }
+  function lineMiles(g) { let m = 0; linesOf(g).forEach(l => { for (let i = 1; i < l.length; i++) m += kmBetween(l[i - 1][1], l[i - 1][0], l[i][1], l[i][0]); }); return m / 1.609344; }
+  function lineSamples(g) {   /* points about every 100 ft along the line (at most ~400 per part) */
+    const out = [];
+    linesOf(g).forEach(l => { if (l.length === 1) { out.push([l[0][1], l[0][0]]); return; }
+      const total = lineMiles({ type: 'LineString', coordinates: l }), step = Math.max(100 / 5280, total / 400);
+      for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], d = kmBetween(a[1], a[0], b[1], b[0]) / 1.609344, n = Math.max(1, Math.ceil(d / step));
+        for (let k = 0; k < n; k++) out.push([a[1] + (b[1] - a[1]) * k / n, a[0] + (b[0] - a[0]) * k / n]); }
+      out.push([l[l.length - 1][1], l[l.length - 1][0]]); });
+    return out;
+  }
   function inRing(x, y, ring) { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
-  function inside(la, lo, g) { for (const p of ringsOf(g)) { if (p.length && inRing(lo, la, p[0]) && !p.slice(1).some(h => inRing(lo, la, h))) return true; } return false; }
-  function bbox(g) { let a = 180, b = 90, c = -180, d = -90; ringsOf(g).forEach(p => (p[0] || []).forEach(q => { if (q[0] < a) a = q[0]; if (q[0] > c) c = q[0]; if (q[1] < b) b = q[1]; if (q[1] > d) d = q[1]; })); return a <= c ? [a, b, c, d] : null; }
+  function inside(la, lo, g) { if (isLine(g)) return lineKm(g, la, lo) <= LINE_MI * 1.609344; for (const p of ringsOf(g)) { if (p.length && inRing(lo, la, p[0]) && !p.slice(1).some(h => inRing(lo, la, h))) return true; } return false; }
+  function bbox(g) { let a = 180, b = 90, c = -180, d = -90; ringsOf(g).concat(linesOf(g).map(l => [l])).forEach(p => (p[0] || []).forEach(q => { if (q[0] < a) a = q[0]; if (q[0] > c) c = q[0]; if (q[1] < b) b = q[1]; if (q[1] > d) d = q[1]; })); return a <= c ? [a, b, c, d] : null; }
   /* sample points spread over the place (a 9 x 9 grid inside its box, kept when inside the land) */
   function samples(g, n) {
+    if (isLine(g)) return lineSamples(g);
     const bb = bbox(g); if (!bb) return []; n = n || 9; const out = [];
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const lo = bb[0] + (bb[2] - bb[0]) * (i + .5) / n, la = bb[1] + (bb[3] - bb[1]) * (j + .5) / n; if (inside(la, lo, g)) out.push([la, lo]); }
     if (!out.length) { const r = ringsOf(g)[0]; if (r && r[0] && r[0][0]) out.push([r[0][0][1], r[0][0][0]]); }
@@ -49,11 +77,95 @@
   }
   /* share of the place covered by other outlines (0..1) */
   function coverShare(g, others) { const pts = samples(g); if (!pts.length || !others.length) return 0; return pts.filter(p => others.some(o => inside(p[0], p[1], o))).length / pts.length; }
+  /* Dec 26 2026 (upgrade 5): park kinds, so two places of different kinds with the same core name are not taken for the same park
+     (a wild area vs a state park). Same families as kpc-maprep-candidates.js KINDS. */
+  const KINDS = [
+    ['wma', /wildlife management area|\bwma\b|\bswa\b|wildlife area|game lands?|game areas?|game management area|hunting area|fish and wildlife area|public hunting|fishery area|fishing access|habitat area|wildlife and environmental area/],
+    ['wsr', /wild (?:and|&) scenic river|recreational river|wild river/],
+    ['ca', /conservation area|conservation reserve/],
+    ['snp', /nature preserve|natural area|\bsnp\b|\bsna\b|natural heritage|\bpreserve\b|natural reserve|scientific and natural|wild area/],
+    ['hist', /historic(?:al)? (?:site|park|area)|\bshs\b/],
+    ['sp', /state (?:resort )?park|recreation(?:al)? area|state beach|state seashore/],
+    ['nf', /national forest|national grassland/], ['sf', /state forest/],
+    ['nwr', /wildlife refuge|\bnwr\b/], ['nfh', /hatchery|\bnfh\b/],
+    ['nps', /national (?:park|monument|preserve|seashore|lakeshore|battlefield|military park|river|scenic river|parkway)/],
+    ['wild', /wilderness(?! study)/], ['trail', /\btrail\b/]
+  ];
+  function kindsOf(text) { const s = String(text || '').toLowerCase(), out = new Set(); KINDS.forEach(([k, re]) => { if (re.test(s)) out.add(k); }); return out; }
+  function kindsAgree(a, b) { const x = kindsOf(a), y = kindsOf(b); if (!x.size || !y.size) return true; for (const k of x) if (y.has(k)) return true; return false; }
+  /* same name AND not two different kinds of park */
+  function samePark(a, b) { return sameName(a, b) && kindsAgree(a, b); }
+  /* Dec 26 2026 (upgrade 5): share of the WHOLE place covered by other outlines, weighted by each piece's area (a line: by its length),
+     so one small covered piece no longer decides the label for a place split into many pieces */
+  function placeCover(geoms, others) {
+    let tot = 0, cov = 0;
+    (geoms || []).forEach(g => { const w = isLine(g) ? lineMiles(g) : geomAcres(g); if (!(w > 0)) return; tot += w; cov += w * coverShare(g, others); });
+    if (tot > 0) return cov / tot;
+    const gs = (geoms || []).filter(Boolean); return gs.length ? Math.max(...gs.map(g => coverShare(g, others))) : 0;
+  }
   function nearestKm(g, la, lo) {   /* pin to the nearest corner of the land (0 inside); rough, for "nearest park" */
+    if (isLine(g)) return lineKm(g, la, lo);
     if (inside(la, lo, g)) return 0; let best = 1e9;
     ringsOf(g).forEach(p => (p[0] || []).forEach((q, i) => { if (i % 3 === 0) best = Math.min(best, kmBetween(la, lo, q[1], q[0])); })); return best;
   }
-  /* one verdict per place. c: {acc, cat, own, same:[refs], cover:[{ref,share}], pinIn:[refs], named:[{ref,km}], nearest:{ref,km}} */
+  /* Dec 26 2026 (upgrade 2): the ownership and manager rules Check a place already uses (kpc-maprep.js, the POTA rules checklist),
+     as general rules only. -> { no: [reasons it is not likely to qualify], check: [reasons a person must look] } */
+  const OWN_WORD = { FED: 'federal', STAT: 'state', JNT: 'joint', LOC: 'local (city, county or regional)', PVT: 'private', NGO: 'non-profit', TRIB: 'tribal', DIST: 'a special district' };
+  const ownWord = t => OWN_WORD[t] || String(t || '').toLowerCase();
+  function eligibility(p) {
+    const no = [], check = [];
+    const top = t => t === 'FED' || t === 'STAT';
+    if (p.kind === 'pad' && p.a) {
+      const a = p.a, own = a.Own_Type || '', mng = a.Mang_Type || '', mngN = String(a.Mang_Name || ''), locM = String(a.Loc_Mang || '');
+      const ownTxt = [a.Loc_Own, a.Loc_Mang, p.name].join(' ');
+      if (['LOC', 'PVT', 'NGO', 'TRIB', 'DIST'].includes(own)) no.push('The owner is ' + ownWord(own) + (a.Loc_Own ? ' (' + a.Loc_Own + ')' : '') + '. POTA only adds parks owned by the national or state government');
+      else if ((own === 'JNT' || own === 'UNK' || !own) && !top(mng)) check.push('The owner is ' + (own ? ownWord(own) : 'not stated') + ' in PAD-US; check who owns it');
+      const corpsOwn = a.Own_Name === 'USACE' || /corps of engineers|\bUSACE\b/i.test(String(a.Loc_Own || ''));
+      const corpsMng = mngN === 'USACE' || /corps of engineers|\bUSACE\b/i.test(locM);
+      if (corpsMng) no.push('The Army Corps of Engineers runs it. POTA has generally sidestepped Corps sites, with only a few confirmed exceptions');
+      else if (corpsOwn) check.push('The land belongs to the Army Corps of Engineers and another agency runs it; only a few such sites are confirmed exceptions');
+      if (!corpsMng && mng && !top(mng)) {
+        if (mngN === 'TVA' || /universit|college/i.test(locM) || mng === 'JNT' || mng === 'UNK') check.push('The manager is ' + (locM || mngN || ownWord(mng)) + '; check who runs it');
+        else no.push('It is run by ' + (locM || mngN || ownWord(mng)) + ' (' + ownWord(mng) + '), not by the national or state government');
+      }
+      if (/\b(school|trust|institutional) lands?\b|land (board|office|commission|department)|board of regents|state lands\b/i.test(ownTxt)) no.push('It looks like state school or trust land, which POTA generally does not add unless the agency runs it as a public park or wildlife area');
+      else if (/universit|college/i.test(ownTxt)) check.push('University or college land is rarely eligible; check who runs it');
+      const des = String(a.Des_Tp || '');
+      if (['CONE', 'AGRE', 'RECE', 'HCAE', 'OTHE'].includes(des) || a.Category === 'Easement') no.push('It is an easement (usually private land with a conservation agreement), not a park');
+      if (/national (historic|recreation(al)?) trail|heritage area|historic landmark|historic place|national register|scenic byway/i.test(p.name)) no.push('The name looks like a type POTA does not add (national trail, heritage area, historic landmark or place, scenic byway)');
+      if (a.Pub_Access === 'XA') check.push('Closed access in PAD-US: check whether the public can go in');
+    } else if (p.kind === 'ca' && p.a) {
+      const own = String(p.a.OWNER_TYPE || '');
+      if (/^(?!.*(federal|provincial|territorial|crown)).*(municipal|indigenous|private|ngo|non-profit|community)/i.test(own)) no.push('The CPCAD owner type is ' + own + '. In Canada POTA adds federal and provincial/territorial land');
+    } else if (p.kind === 'state') {
+      /* a state-layer record has no PAD-US codes: read its own owner / manager text */
+      const f = Object.assign({}, p.facts || {});
+      (p.also || []).forEach(x => Object.entries(x.facts || {}).forEach(([k, v]) => { if (!f[k]) f[k] = v; }));
+      /* owner / manager columns the layer list does not map yet, read by their usual names */
+      const A = p.a || {}, extra = [];
+      ['FIRST_CONT', 'Loc_Own', 'LOC_OWN', 'Owner', 'OWNER', 'Own_Name', 'OWN_NAME', 'Manager', 'MANAGER', 'Mang_Name', 'MANG_NAME', 'Loc_Mang'].forEach(k => { if (A[k] != null && String(A[k]).trim()) extra.push(String(A[k]).trim()); });
+      const txt = [f.owner && f.owner.v, f.manager && f.manager.v].concat(extra).filter(Boolean).join(' ; ');
+      const codes = [A.Own_Type, A.OWN_TYPE].map(x => String(x || '').trim().toUpperCase()).filter(x => /^(FED|STAT|LOC|PVT|NGO|TRIB|DIST|JNT)$/.test(x));
+      if (codes.some(x => ['LOC', 'PVT', 'NGO', 'TRIB', 'DIST'].includes(x)) && !codes.some(x => x === 'FED' || x === 'STAT')) no.push('The owner is ' + ownWord(codes.find(x => ['LOC', 'PVT', 'NGO', 'TRIB', 'DIST'].includes(x))) + '. POTA only adds parks owned by the national or state government');
+      if (/easement/i.test(String(A.OWN_TYPE || A.Own_Type || '')) || /easement/i.test(String((f.owner && f.owner.v) || ''))) no.push('It is an easement (usually private land with a conservation agreement), not a park');
+      if (/conservancy district|metro ?parks?\b|park district|\bcity of\b|\bcounty\b|nature conservancy|\bclub\b|society|foundation|audubon/i.test(txt) && !/\bstate\b|federal|department of natural|division of/i.test(txt)) no.push('The owner or manager is local, a district, or non-profit (' + txt.slice(0, 120) + '). POTA only adds parks owned and run by the national or state government');
+      if (txt) {
+        const gov = /\bstate\b|federal|united states|\bu\.?s\.?\b|department|dept|division|bureau|commission|commonwealth|fish|wildlife|parks|forest|natural resources|dnr|dnrec|conservation/i.test(txt);
+        if (/\bcorps\b|\bUSACE\b/i.test(txt) && !(f.manager && !/\bcorps\b|\bUSACE\b/i.test(f.manager.v))) no.push('The Army Corps of Engineers runs it. POTA has generally sidestepped Corps sites, with only a few confirmed exceptions');
+        else if (/\bcity of\b|\btown of\b|\bvillage of\b|\bcounty\b|\bmunicipal|\bcity\b|\btown\b|\bmetro\b|\bregional\b|\bpark district\b/i.test(txt) && !gov) no.push('The owner or manager is local (' + txt + '). POTA only adds parks owned and run by the national or state government');
+        else if (/\bprivate\b|land trust|conservancy|\bnature conservancy\b|foundation|association|audubon/i.test(txt) && !gov) no.push('The owner or manager is private or non-profit (' + txt + '). POTA only adds parks owned and run by the national or state government');
+        if (/\b(school|trust|institutional) lands?\b|land (board|office|commission)|board of regents/i.test(txt)) no.push('It looks like state school or trust land, which POTA generally does not add');
+      }
+      /* a layer whose own label says it lists city, county and non-profit land: places found only there are local or non-profit unless the owner text names the state or federal government */
+      const srcs = p.sources || [p.source];
+      if (srcs.length && srcs.every(x => /city,? county|county,? city|local (and|&) (non-?profit|ngo)|non-?profit lands|ngo lands/i.test(String(x || ''))) && !/\bstate of\b|\bstate (parks?|forests?|government|agenc\w*|lands?|wildlife|natural)\b|federal|united states|department of natural|division of|\bdnr\b/i.test(txt)) {
+        if (/universit|college/i.test(txt)) check.push('University or college land is rarely eligible; check who runs it');
+        else no.push('It comes from a layer of city, county and non-profit lands' + (txt ? ' (' + txt.slice(0, 120) + ')' : '') + '. POTA only adds parks owned and run by the national or state government');
+      }
+    }
+    return { no: [...new Set(no)], check: [...new Set(check)] };
+  }
+  /* one verdict per place. c: {acc, cat, own, same:[refs], cover:[{ref,share}], pinIn:[refs], named:[{ref,km}], nearest:{ref,km}, elig:{no,check}, timedOut} */
   function verdict(c) {
     const cv = (c.cover || []).slice().sort((a, b) => b.share - a.share), top = cv[0];
     const pct = x => Math.round(x * 100) + '%';
@@ -63,19 +175,29 @@
     if (top && top.share >= 0.5) return { v: 'probably', label: 'Probably part of ' + top.ref, why: top.ref + '\u2019s official outline covers ' + pct(top.share) + ' of this land. It is probably part of that park; check the agency map.' };
     if ((c.named || []).length) return { v: 'probably', label: 'Probably already a park (' + c.named[0].ref + ')', why: c.named[0].ref + ' has the same name, ' + miTxt(c.named[0].km) + ' away. Check that it is the same land.' };
     if ((c.pinIn || []).length) return { v: 'probably', label: 'Probably already a park (' + c.pinIn[0] + ')', why: c.pinIn[0] + '\u2019s POTA pin is inside this land, under another name.' };
+    const el = c.elig || { no: [], check: [] };
+    if ((el.no || []).length) return { v: 'unlikely', label: 'Not likely to qualify', why: el.no.join('. ') + '.' };
     const notes = [];
+    if (c.timedOut) notes.push('The check against POTA timed out or failed, so this place was not fully checked');
+    if (c.noShape) notes.push('The boundary did not come back, so the outline and pin checks could not run');
     if (top && top.share >= 0.05) notes.push('Overlaps ' + top.ref + ' (' + pct(top.share) + ' of this land): it may be part of that park, or a 2-fer');
-    if (c.acc && c.acc !== 'open') notes.push('Public access is ' + c.acc);
+    if (c.acc === 'restricted') notes.push('Restricted access: check the public access rules on the agency\u2019s page');
+    else if (c.acc && c.acc !== 'open' && c.acc !== 'closed') notes.push('Public access is ' + c.acc);
+    else if (c.acc === 'closed') notes.push('Closed access: check whether the public can go in');
     if (c.cat && /easement/i.test(c.cat)) notes.push('It is an easement, not land the agency owns');
     if (c.own && /private/i.test(c.own)) notes.push('The owner is private');
+    (el.check || []).forEach(x => notes.push(x));
     if (notes.length) return { v: 'person', label: 'Needs a person', why: notes.join('. ') + '.' };
     return { v: 'new', label: 'Possible candidate', why: 'No POTA park on this official record, no park outline over it, no POTA pin inside it, no park with this name nearby.' + (c.nearest ? ' Nearest POTA park: ' + c.nearest.ref + ', ' + miTxt(c.nearest.km) + '.' : '') };
   }
-  const RANK = { new: 0, person: 1, probably: 2, already: 3 };
+  const RANK = { new: 0, person: 1, probably: 2, unlikely: 3, already: 4 };
   /* group the official records into places (the same name + manager = one place, acres added up) */
   function groupRecords(recs) {
     const m = new Map();
-    recs.forEach(r => { const k = norm(r.name) + '|' + (r.manager || ''); const g = m.get(k) || Object.assign({}, r, { ids: [], acres: 0, geoms: [] }); g.ids.push(r.id); g.acres += +r.acres || 0; if (r.geom) g.geoms.push(r.geom); m.set(k, g); });
+    recs.forEach(r => { const k = norm(r.name) + '|' + (r.manager || ''); const g = m.get(k) || Object.assign({}, r, { ids: [], acres: 0, geoms: [], accs: [] }); g.ids.push(r.id); g.acres += +r.acres || 0; if (r.geom) g.geoms.push(r.geom);
+      if (r.acc && g.accs.indexOf(r.acc) < 0) g.accs.push(r.acc); m.set(k, g); });
+    /* a place whose pieces are all restricted is restricted, even if the first record read was open */
+    m.forEach(g => { if (g.accs.length && g.accs.every(x => x !== 'open')) g.acc = g.accs.indexOf('restricted') >= 0 ? 'restricted' : g.accs[0]; else if (g.accs.indexOf('open') >= 0) g.acc = 'open'; });
     return [...m.values()].sort((a, b) => b.acres - a.acres);
   }
   function summaryText(p) {
@@ -125,23 +247,51 @@
       source: 'CPCAD, December 2025 edition', link: CPCAD_LAYER + '/query?where=OBJECTID%3D' + a.OBJECTID + '&outFields=*&f=html' };
   }
   const PARKLIKE_NOT = /^(MIL|AGRE|FOTH|PROC|ACC|UNK|RECE|HCA|REA)$/i;   /* military, ag easements, "other", proclamation lines, access areas, unknown, recreation easements, habitat easements */
+  /* read every page of an ArcGIS query (resultOffset), up to a safety ceiling. -> { features, capped, pages } */
+  async function arcAll(base, params, page, cap, ms) {
+    const out = [], seen = new Set(); let offset = 0, capped = false, pages = 0;
+    for (;;) {
+      const j = await arc(base, Object.assign({}, params, { resultOffset: offset, resultRecordCount: page }), ms);
+      const fs = j.features || []; pages++;
+      let fresh = 0;
+      fs.forEach(f => { const p = f.properties || {}, id = p.OBJECTID != null ? p.OBJECTID : f.id; const k = id == null ? 'x' + out.length : String(id); if (!seen.has(k)) { seen.add(k); out.push(f); fresh++; } });
+      offset += fs.length;
+      const more = fs.length > 0 && fresh > 0 && (j.exceededTransferLimit === true || (j.properties && j.properties.exceededTransferLimit === true) || fs.length >= page);
+      if (!more) break;
+      if (out.length >= cap) { capped = true; break; }
+    }
+    return { features: out, capped, pages };
+  }
+  const READ = {};   /* what the last statewide read did, for the status line */
   async function statewide(code, say) {
     if (CP_LOC[code]) {
       say('Reading Canada\u2019s CPCAD for ' + code + '\u2026');
-      const j = await arc(CPCAD_LAYER, { where: 'LOC = ' + CP_LOC[code] + ' AND O_AREA_HA >= 8', outFields: CP_FIELDS, orderByFields: 'O_AREA_HA DESC', resultRecordCount: 400, returnGeometry: false }, 40000);
-      return (j.features || []).map(caRec);
+      const r = await arcAll(CPCAD_LAYER, { where: 'LOC = ' + CP_LOC[code] + (FLOOR > 0 ? ' AND O_AREA_HA >= ' + floorHa().toFixed(2) : ''), outFields: CP_FIELDS, orderByFields: 'OBJECTID', returnGeometry: false }, 1000, PAD_CAP, 40000);
+      READ.pad = { n: r.features.length, capped: r.capped, pages: r.pages };
+      return r.features.map(caRec);
     }
-    say('Reading USGS PAD-US for ' + code + ' (public land, open to the public, 20 acres or more)\u2026');
-    const j = await arc(PADUS_LAYER, { where: "State_Nm = '" + code + "' AND Pub_Access = 'OA' AND Category = 'Fee' AND GIS_Acres >= 20", outFields: PAD_FIELDS, orderByFields: 'GIS_Acres DESC', resultRecordCount: 2000, returnGeometry: false }, 45000);
-    return (j.features || []).map(padRec).filter(r => !PARKLIKE_NOT.test(String(r.a.Des_Tp || '')));
+    say('Reading USGS PAD-US for ' + code + ' (owned public land, ' + floorTxt() + ', open or restricted access)\u2026');
+    /* Dec 26 2026 (upgrades 1, 3, 5): every page, the acre floor the rep picked, and restricted / unknown access federal, state and joint land
+       (e.g. Corps-lake wildlife areas), which is flagged "Needs a person" instead of being dropped. Closed land stays out. */
+    const where = "State_Nm = '" + code + "' AND Category = 'Fee'" + (FLOOR > 0 ? ' AND GIS_Acres >= ' + FLOOR : '')
+      + " AND (Pub_Access = 'OA' OR (Pub_Access IN ('RA','UK') AND Own_Type IN ('FED','STAT','JNT')))";
+    const r = await arcAll(PADUS_LAYER, { where, outFields: PAD_FIELDS, orderByFields: 'OBJECTID', returnGeometry: false }, PAD_PAGE, PAD_CAP, 45000);
+    READ.pad = { n: r.features.length, capped: r.capped, pages: r.pages };
+    return r.features.map(padRec).filter(x => !PARKLIKE_NOT.test(String(x.a.Des_Tp || '')));
   }
   async function shapes(code, ids) {
     const out = {}, base = CP_LOC[code] ? CPCAD_LAYER : PADUS_LAYER;
-    for (let i = 0; i < ids.length; i += 40) {
-      try { const j = await arc(base, { objectIds: ids.slice(i, i + 40).join(','), outFields: 'OBJECTID', returnGeometry: true, maxAllowableOffset: 0.0008, geometryPrecision: 5 }, 40000);
+    const batches = []; for (let i = 0; i < ids.length; i += 40) batches.push(ids.slice(i, i + 40));
+    await pool(batches, 4, async b => {
+      try { const j = await arc(base, { objectIds: b.join(','), outFields: 'OBJECTID', returnGeometry: true, maxAllowableOffset: 0.0008, geometryPrecision: 5 }, 40000);
         (j.features || []).forEach(f => { const id = (f.properties || {}).OBJECTID != null ? f.properties.OBJECTID : f.id; if (f.geometry) out[id] = f.geometry; }); } catch (e) {}
-    }
+    });
     return out;
+  }
+  /* run fn on each item, at most n at a time */
+  async function pool(items, n, fn) {
+    let k = 0;
+    await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (k < items.length) { const i = k++; await fn(items[i], i); if (i % 20 === 0) await tick(); } }));
   }
   async function near(code, la, lo, km) {
     const d = (km || 8) / 111, dx = d / Math.max(0.2, Math.cos(la * Math.PI / 180));
@@ -199,7 +349,7 @@
         jobs.push(() => q().then(j => ((j && j.features) || []).forEach(f => { const a = f.properties || {}, id = [f.id, a.OBJECTID, a.objectid, a.ObjectID, a.OBJECTID_1, a.FID].find(v => v != null); if (f.geometry && id != null) have[pf + id] = f.geometry; })).catch(() => {})); } });
     other.forEach(r => jobs.push(() => outline(r, code)));
     const total = jobs.length; let k = 0, done = 0;
-    await within(Promise.all(Array.from({ length: Math.min(4, total) }, async () => { while (k < jobs.length) { const j = jobs[k++]; await j(); done++; if (prog) prog(done, total); } })), 60000, null);
+    await within(Promise.all(Array.from({ length: Math.min(4, total) }, async () => { while (k < jobs.length) { const j = jobs[k++]; await j(); done++; if (prog) prog(done, total); } })), Math.max(60000, Math.min(240000, total * 15000)), null);
     plain.forEach(r => { const tw = new Set((ctx.key[r].twin || []).map(String)); outlineP[r] = Promise.resolve(ctx.key[r].m.map(x => String(x[0])).filter(id => !tw.has(id)).map(id => have[id]).filter(g => g && /Polygon/.test(g.type))); });
     return refs.length;
   }
@@ -244,19 +394,22 @@
     try { return SAVED_ONLY_HOSTS.test(new URL(L.url).hostname); } catch (e) { return false; }
   }
   const OWN = {};
+  const SHAPE_OK = /Polygon|LineString$/;   /* Dec 26 2026 (upgrade 4): line layers are kept */
   async function slQuery(L, params, ms) {
     if (isSavedCopy(L) || BANNED.test(L.url) || !/^https:\/\//.test(L.url)) throw new Error('not an allowed source');
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 25000);
     try { const r = await fetch(L.url + '?' + new URLSearchParams(Object.assign({ f: 'geojson', outSR: 4326, outFields: '*', returnGeometry: true, maxAllowableOffset: +L.offset > 0 ? +L.offset : 0.0008, geometryPrecision: 5 }, params)), { signal: c.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j.error) throw new Error(j.error.message || 'query error');
-      let fs = (j.features || []).filter(f => f && f.geometry && /Polygon/.test(f.geometry.type)), LL = L;
+      let fs = (j.features || []).filter(f => f && f.geometry && SHAPE_OK.test(f.geometry.type)), LL = L;
       /* Dec 17 2026: a live layer can carry the club's owner notes file (Kentucky WMAs: data/ky-wma-owners.json), same as the site-file layers did */
       if (L.owners) {
         let own = {}; try { OWN[L.owners] = OWN[L.owners] || (await fetch(L.owners)).json().then(o => (o && o.wmas) || {}); own = await OWN[L.owners]; } catch (e) { delete OWN[L.owners]; }
         LL = Object.assign({}, L, { facts: Object.assign({ owner: '_owner' }, L.facts || {}) });
         fs = fs.map(f => { const a = Object.assign({}, f.properties || {}), w = own[a[L.field]]; if (w && w.says) a._owner = String(w.says).replace(/^owned by\s*/i, '').replace(/\.$/, ''); return Object.assign({}, f, { properties: a }); });
       }
-      return fs.map(f => slRec(LL, f)).filter(x => x.name && x.name !== L.label); }
+      const out = fs.map(f => slRec(LL, f)).filter(x => x.name && x.name !== L.label);
+      out.raw = (j.features || []).length; out.more = j.exceededTransferLimit === true || !!(j.properties && j.properties.exceededTransferLimit === true);
+      return out; }
     finally { clearTimeout(t); }
   }
   /* follow-up to #94: Kentucky's official layers are the club's own map files (the same ones Check all uses), read from this site */
@@ -270,7 +423,7 @@
       return (j.features || []).map((f, i) => {
         const a = Object.assign({}, f.properties || {}), w = own[a[L.field]]; if (w && w.says) a._owner = String(w.says).replace(/^owned by\s*/i, '').replace(/\.$/, '');
         const rec = slRec(LL, { id: i, properties: a, geometry: f.geometry }); rec.link = a.URL || L.url; return rec;
-      }).filter(x => x.geom && /Polygon/.test(x.geom.type) && x.name && x.name !== L.label);
+      }).filter(x => x.geom && SHAPE_OK.test(x.geom.type) && x.name && x.name !== L.label);
     })().catch(e => { delete LOCAL[L.url]; throw e; });
     const all = await LOCAL[L.url];
     if (kind === 'state') return all;
@@ -281,13 +434,32 @@
   /* every ok layer for the place, 4 at a time: [{L, recs, err}] */
   async function slSearch(code, kind, arg) {
     const LS = (await stateLayers(code)).filter(L => L.ok && L.field && !isSavedCopy(L) && !BANNED.test(L.url) && (L.local || /^https:\/\//.test(L.url)));
-    const params = L => kind === 'state' ? { where: '1=1', resultRecordCount: 1000 }
+    const params = L => kind === 'state' ? { where: '1=1' }
       : kind === 'pin' ? (() => { const d = 6 / 111, dx = d / Math.max(0.2, Math.cos(arg[0] * Math.PI / 180)); return { where: '1=1', geometry: [arg[1] - dx, arg[0] - d, arg[1] + dx, arg[0] + d].join(','), geometryType: 'esriGeometryEnvelope', inSR: 4326, spatialRel: 'esriSpatialRelIntersects' }; })()
       : (() => { const w = norm(arg).split(' ').filter(x => x.length > 2).slice(0, 2); return { where: w.length ? 'UPPER(' + L.field + ") LIKE '%" + w.join('%').toUpperCase().replace(/'/g, '%') + "%'" : '1=0' }; })();
     const out = LS.map(L => ({ L, recs: [], err: '' })); let k = 0;
     await Promise.all(Array.from({ length: Math.min(4, LS.length) }, async () => { while (k < out.length) { const o = out[k++];
-      try { o.recs = o.L.local ? await slLocal(o.L, kind, arg) : await slQuery(o.L, params(o.L), 25000); } catch (e) { o.err = e && e.name === 'AbortError' ? 'took too long' : String(e && e.message || e); } } }));
+      try { o.recs = o.L.local ? await slLocal(o.L, kind, arg) : kind === 'state' ? await slAll(o.L, 60000) : await slQuery(o.L, params(o.L), 25000); o.cut = o.recs.cut || ''; } catch (e) { o.err = e && e.name === 'AbortError' ? 'took too long' : String(e && e.message || e); } } }));
     return { all: LS, out, skipped: (await stateLayers(code)).filter(L => !L.ok) };
+  }
+  /* Dec 26 2026 (upgrade 4): a whole-state read of one live layer, page by page (resultOffset), up to LAYER_CAP features and a time budget.
+     recs.cut says why it stopped early (shown on that layer's status line). A server that ignores paging is detected (same ids again) and stops. */
+  async function slAll(L, budgetMs) {
+    const t0 = Date.now(), all = [], seen = new Set(); let offset = 0, cut = '', pages = 0;
+    for (;;) {
+      const recs = await slQuery(L, { where: '1=1', resultOffset: offset, resultRecordCount: LAYER_PAGE }, 25000);
+      pages++;
+      let fresh = 0;
+      recs.forEach(r => { const k = String(r.id); if (!seen.has(k)) { seen.add(k); all.push(r); fresh++; } });
+      const raw = recs.raw == null ? recs.length : recs.raw;
+      offset += raw;
+      if (!(raw > 0 && (recs.more || raw >= LAYER_PAGE))) break;   /* last page */
+      if (fresh === 0) { cut = 'the server did not page, ' + all.length.toLocaleString('en-US') + ' features read'; break; }
+      if (offset >= LAYER_CAP) { cut = 'stopped at ' + all.length.toLocaleString('en-US') + ' features (safety limit)'; break; }
+      if (Date.now() - t0 > budgetMs) { cut = 'stopped after ' + Math.round(budgetMs / 1000) + ' s, ' + all.length.toLocaleString('en-US') + ' features read'; break; }
+    }
+    all.cut = cut; all.pages = pages;
+    return all;
   }
   const boxOf = gs => gs.map(bbox).filter(Boolean).reduce((a, b) => a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b, null);
   const boxHit = (a, b, pad) => a && b && a[0] - pad <= b[2] && b[0] - pad <= a[2] && a[1] - pad <= b[3] && b[1] - pad <= a[3];
@@ -304,7 +476,7 @@
   /* PAD-US / CPCAD places + state-layer records -> one list; a place in both lists both sources */
   async function mergeSources(places, srec) {
     places.forEach(p => { p.sources = p.sources || [p.source]; p.xids = p.xids || []; });
-    const sp = groupRecords(srec.filter(r => r.acres >= 20).map(r => Object.assign({}, r, { manager: r.layer })));   /* grouped per layer + name */
+    const sp = groupRecords(srec.filter(r => isLine(r.geom) || !(FLOOR > 0) || r.acres >= FLOOR).map(r => Object.assign({}, r, { manager: r.layer })));   /* grouped per layer + name */
     sp.forEach(x => { x.manager = x.facts && x.facts.manager ? x.facts.manager.v : x.source; x.sources = [x.source]; x.xids = []; });
     const extra = [];
     let n = 0;
@@ -315,7 +487,25 @@
         if (hit.kind !== 'state' && !hit.owner && x.facts && x.facts.owner) { hit.owner = x.facts.owner.v; hit.ownerFrom = x.source; }   /* PAD-US blank: the state layer's owner is used for the checks */ }
       else extra.push(x);
     }
-    return places.concat(extra.sort((a, b) => b.acres - a.acres).slice(0, MAX_PLACES));
+    return places.concat(extra.sort((a, b) => b.acres - a.acres));   /* Dec 26 2026: no cap on state-only places */
+  }
+  /* Dec 26 2026 (upgrade 5): a check that timed out or failed is "Needs a person", never "Possible candidate" */
+  function timedOut(p) {
+    p.checks = Object.assign({ same: [], cover: [], pinIn: [], named: [], nearest: null }, p.checks || {}, { timedOut: true });
+    try { p.checks.elig = p.checks.elig || eligibility(p); } catch (e) {}
+    p.verdict = verdict(p.checks);
+    if (p.verdict.v === 'new') p.verdict = { v: 'person', label: 'Needs a person', why: 'The check against POTA timed out or failed, so this place was not fully checked.' };
+    return p;
+  }
+  /* check every place, 4 at a time, each with its own time limit */
+  async function checkAll(places, code, ctx, prog) {
+    let done = 0;
+    await pool(places, 4, async p => {
+      p.gaveUp = false;
+      const finished = await within(checkPlace(p, code, ctx), 15000, null);
+      if (!finished || !p.verdict) { p.gaveUp = true; timedOut(p); }   /* a late answer must not turn it back into a candidate */
+      done++; if (prog && (done % 10 === 0 || done === places.length)) prog(done);
+    });
   }
   /* all the checks for one place */
   async function checkPlace(p, code, ctx) {
@@ -328,20 +518,23 @@
       const inIt = p.geoms.some(g => inside(q.la, q.lo, g));
       const km = Math.min(...p.geoms.map(g => nearestKm(g, q.la, q.lo)).concat([1e9]));
       if (inIt && c.pinIn.indexOf(q.ref) < 0) c.pinIn.push(q.ref);
-      if (sameName(q.name, p.name) && km <= NAME_KM) c.named.push({ ref: q.ref, km });
+      if (samePark(q.name, p.name) && km <= NAME_KM) c.named.push({ ref: q.ref, km });
       if (!c.nearest || km < c.nearest.km) c.nearest = { ref: q.ref, km, name: q.name };
     });
     /* the same name anywhere in about 400 km (a long trail or a big forest has its pin far from this piece) */
-    if (pt && ctx.byName) (ctx.byName[nameKey(p.name)] || []).forEach(q => { if (!c.named.some(x => x.ref === q.ref)) { const km = kmBetween(pt[0], pt[1], q.la, q.lo); if (km <= 400 || /\btrail\b/i.test(p.name)) c.named.push({ ref: q.ref, km }); } });
+    if (pt && ctx.byName) (ctx.byName[nameKey(p.name)] || []).filter(q => kindsAgree(q.name, p.name)).forEach(q => { if (!c.named.some(x => x.ref === q.ref)) { const km = kmBetween(pt[0], pt[1], q.la, q.lo); if (km <= 400 || /\btrail\b/i.test(p.name)) c.named.push({ ref: q.ref, km }); } });
     if (!c.same.length && p.geoms.length) {   /* park outlines from our key for the POTA parks close by (not pins alone) */
       const cand = close.filter(q => { const k = ctx.key[q.ref]; return k && k.g && k.g !== 'pin' && ((k.m || []).length || k.saved); })
         .map(q => ({ q, km: Math.min(...p.geoms.map(g => nearestKm(g, q.la, q.lo))) })).filter(x => x.km <= NEAR_PIN_KM).sort((a, b) => a.km - b.km).slice(0, 10);
       for (const x of cand) {
         const gs = await within(outline(x.q.ref, code), 12000, []); if (!gs.length) continue;
-        const share = Math.max(...p.geoms.map(g => coverShare(g, gs)));
-        if (share > 0) c.cover.push({ ref: x.q.ref, share, same: sameName(x.q.name, p.name) });
+        const share = placeCover(p.geoms, gs);
+        if (share > 0) c.cover.push({ ref: x.q.ref, share, same: samePark(x.q.name, p.name) });
       }
     }
+    c.elig = eligibility(p);
+    if (!p.geoms.length) c.noShape = true;
+    if (p.gaveUp) return p;
     p.checks = c; p.verdict = verdict(c); p.pt = pt; p.place = ctx.placeName;
     return p;
   }
@@ -355,21 +548,21 @@
     const ctx = await context(code); ctx.placeName = ctx.placeName || code;
     const recs = await statewide(code, say || (() => {}));
     const SL = slSearch(code, 'state').catch(() => ({ all: [], out: [], skipped: [] }));
-    let places = groupRecords(recs).slice(0, MAX_PLACES);
+    let places = groupRecords(recs);   /* Dec 26 2026: every place, no 150 cap */
     if (say) say('Getting the boundaries of ' + places.length + ' places\u2026');
     const sh = await shapes(code, places.flatMap(p => p.ids)); places.forEach(p => { if (!p.geoms.length) p.geoms = p.ids.map(id => sh[id]).filter(Boolean); });
     if (say) say('Reading the state and province layers\u2026');
     const S = await SL; places = await mergeSources(places, S.out.flatMap(o => o.recs)); const ST2 = srcStats(places);
     await prefetchOutlines(places, code, ctx);
-    let n = 0; for (const p of places) { await within(checkPlace(p, code, ctx), 15000, null); if (!p.verdict) { p.checks = p.checks || { same: [], cover: [], pinIn: [], named: [], nearest: null }; p.verdict = verdict(p.checks); } n++; if (n % 3 === 0) await tick(); if (say && n % 15 === 0) say('Checked ' + n + ' of ' + places.length + '\u2026'); }
+    await checkAll(places, code, ctx, n => { if (say && n % 50 === 0) say('Checked ' + n + ' of ' + places.length + '\u2026'); });
     return { places, kind: CP_LOC[code] ? 'ca' : 'pad', source: CP_LOC[code] ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.1',
-      note: (CP_LOC[code] ? 'The largest protected areas in CPCAD for this province. CPCAD does not say if the public can go in, so access stays unknown until you check.' : 'The largest places of public land open to the public (PAD-US fee land, 20 acres or more).') + ' Also searched: ' + (S.out.length ? S.out.map(o => o.L.label + (o.err ? ' (did not answer, try again later)' : ' (' + (ST2.by[o.L.label] || 0) + ')')).join(', ') : 'no state or province layer is wired for this place') + '. Same land in both: ' + ST2.both + '; only in a state layer: ' + ST2.stateOnly + '.',
+      note: (CP_LOC[code] ? 'Every protected area in CPCAD for this province, ' + floorTxt() + '. CPCAD does not say if the public can go in, so access stays unknown until you check.' : 'Every place of owned public land in PAD-US, ' + floorTxt() + ', including restricted-access federal, state and joint land (marked needs a person).') + ' Also searched: ' + (S.out.length ? S.out.map(o => o.L.label + (o.err ? ' (did not answer, try again later)' : ' (' + (ST2.by[o.L.label] || 0) + ')')).join(', ') : 'no state or province layer is wired for this place') + '. Same land in both: ' + ST2.both + '; only in a state layer: ' + ST2.stateOnly + '.',
       stats: ST2, layers: S.out.map(o => ({ label: o.L.label, recs: o.recs.length, err: o.err })), skipped: S.skipped.map(L => ({ label: L.label })) };
   }
   /* ---------- page ---------- */
   const $ = id => D && D.getElementById(id);
   let rmap = null, rlayer = null, lastPin = null, rows = [], filt = 'new', busy = false;
-  const COL = { new: '#1d7a3a', person: '#b7791f', probably: '#8a6516', already: '#7a7a7a' };
+  const COL = { new: '#1d7a3a', person: '#b7791f', probably: '#8a6516', unlikely: '#a33a3a', already: '#7a7a7a' };
   function placeCode() { const s = $('mrRsPlace'); return s ? s.value : ''; }
   function placeName() { const s = $('mrRsPlace'); return s && s.selectedIndex >= 0 ? String(s.options[s.selectedIndex].text || '').replace(/\s*\([A-Z]{2}\)$/, '') : ''; }
   function fillPlaces() {
@@ -444,8 +637,8 @@
   }
   function sourceLines(src, padErr, S, places) {
     const padSrc = places.find(p => p.kind !== 'state'), st = srcStats(places), padLabel = padSrc ? padSrc.source : (src === 'CPCAD' ? 'CPCAD, December 2025 edition' : 'USGS PAD-US 4.1');
-    stLine(padLabel + ': ' + (padErr ? 'did not answer (' + padErr + ')' : (st.by[padLabel] || 0) + ' places'), !padErr);
-    S.out.forEach(o => stLine(o.L.label + ': ' + (o.err ? 'did not answer (' + o.err + ')' : (st.by[o.L.label] || 0) + ' places' + (o.recs.length >= 1000 ? ' (first 1,000 read)' : '') + (o.L.private ? ' (private lookup)' : '')), !o.err));
+    stLine(padLabel + ': ' + (padErr ? 'did not answer (' + padErr + ')' : (st.by[padLabel] || 0) + ' places' + (READ.pad ? ' (' + READ.pad.n.toLocaleString('en-US') + ' records in ' + READ.pad.pages + ' page' + (READ.pad.pages === 1 ? '' : 's') + (READ.pad.capped ? '; stopped at the ' + PAD_CAP.toLocaleString('en-US') + '-record safety limit, so some smaller places were not read' : '') + ')' : '')), !padErr);
+    S.out.forEach(o => stLine(o.L.label + ': ' + (o.err ? 'did not answer (' + o.err + ')' : (st.by[o.L.label] || 0) + ' places' + (o.cut ? ' (cut short: ' + o.cut + ')' : '') + (o.L.private ? ' (private lookup)' : '')), !o.err));
     /* skipped layers stay silent on the page */
     stLine('Same land in both lists: ' + st.both + ' \u00b7 only in ' + (src === 'CPCAD' ? 'CPCAD' : 'PAD-US') + ': ' + st.padOnly + ' \u00b7 only in a state layer: ' + st.stateOnly, true);
     W.KPCResearch && (W.KPCResearch.lastStats = Object.assign({ layers: S.out.map(o => ({ label: o.L.label, recs: o.recs.length, err: o.err })), skipped: S.skipped.map(L => ({ label: L.label })), padErr }, st));
@@ -458,8 +651,13 @@
   function say(t) { const el = $('mrRsMsg'); if (el) el.textContent = t; }
   function draw(list, fit) {
     if (!rmap || !rlayer) return; rlayer.clearLayers();
-    list.forEach((p, i) => p.geoms.forEach(g => { try { L.geoJSON({ type: 'Feature', geometry: g }, { style: { color: COL[p.verdict.v], weight: 2, fillOpacity: 0.15 } }).on('click', () => focus(i)).bindTooltip(esc(p.name) + ' \u00b7 ' + esc(p.verdict.label)).addTo(rlayer); } catch (e) {} }));
+    list.forEach((p, i) => p.geoms.forEach(g => { try { L.geoJSON({ type: 'Feature', geometry: g }, { style: { color: COL[p.verdict.v], weight: 2, fillOpacity: 0.15 } }).on('click', () => focus(rows.indexOf(p))).bindTooltip(esc(p.name) + ' \u00b7 ' + esc(p.verdict.label)).addTo(rlayer); } catch (e) {} }));
     if (fit && rlayer.getLayers().length) try { rmap.fitBounds(rlayer.getBounds(), { maxZoom: 13, padding: [16, 16] }); } catch (e) {}
+  }
+  /* the map shows the results listed on the current page (keeps a big state quick) */
+  function drawShown(fit) {
+    const show = rows.filter(p => filt === 'all' || p.verdict.v === filt).slice(0, shown);
+    draw(show, !!fit);
   }
   function focus(i) {
     const p = rows[i]; if (!p) return;
@@ -513,14 +711,20 @@
       + '<label class="mr-rs-sumlab">Summary for a park submission (copy and edit)</label><textarea class="mr-rs-sum" readonly rows="9" id="mrRsSum' + i + '">' + esc(summaryText(p)) + '</textarea>'
       + '<button type="button" class="mr-ag" data-rscopy="' + i + '">COPY SUMMARY</button></details>';
   }
+  let shown = PAGE_ROWS;
   function paint() {
     const out = $('mrRsOut'); if (!out) return;
-    const n = { new: 0, person: 0, probably: 0, already: 0 }; rows.forEach(p => n[p.verdict.v]++);
-    const lab = { new: 'Possible candidate', person: 'Needs a person', probably: 'Probably already a park', already: 'Already a park', all: 'All' };
+    const n = { new: 0, person: 0, probably: 0, unlikely: 0, already: 0 }; rows.forEach(p => { if (p.verdict.v in n) n[p.verdict.v]++; });
+    const lab = { new: 'Possible candidate', person: 'Needs a person', probably: 'Probably already a park', unlikely: 'Not likely to qualify', already: 'Already a park', all: 'All' };
     const show = rows.map((p, i) => [p, i]).filter(([p]) => filt === 'all' || p.verdict.v === filt);
-    out.innerHTML = '<div class="mr-filters" id="mrRsFilters">' + ['new', 'person', 'probably', 'already', 'all'].map(k => '<button type="button" class="mr-ag' + (k === filt ? ' on' : '') + '" data-rsf="' + k + '">' + lab[k] + ' \u00b7 ' + (k === 'all' ? rows.length : n[k]) + '</button>').join('') + '</div>'
-      + (show.length ? show.map(([p, i]) => card(p, i)).join('') : '<p class="mr-help">None in this group.</p>');
-    out.querySelectorAll('[data-rsf]').forEach(b => b.onclick = () => { filt = b.dataset.rsf; paint(); });
+    const page = show.slice(0, shown);   /* Dec 26 2026 (upgrade 1): pages of 50, SHOW MORE adds 50 */
+    out.innerHTML = '<div class="mr-filters" id="mrRsFilters">' + ['new', 'person', 'probably', 'unlikely', 'already', 'all'].map(k => '<button type="button" class="mr-ag' + (k === filt ? ' on' : '') + '" data-rsf="' + k + '">' + lab[k] + ' \u00b7 ' + (k === 'all' ? rows.length : n[k]) + '</button>').join('') +
+      '</div>'
+      + (page.length ? page.map(([p, i]) => card(p, i)).join('') : '<p class="mr-help">None in this group.</p>')
+      + (show.length > page.length ? '<p class="mr-help"><button type="button" class="mr-ag" id="mrRsMore">SHOW MORE (' + page.length + ' of ' + show.length + ')</button></p>' : (show.length > PAGE_ROWS ? '<p class="mr-help">All ' + show.length + ' shown.</p>' : ''));
+    const more = $('mrRsMore'); if (more) more.onclick = () => { shown += PAGE_ROWS; paint(); drawShown(); };
+    out.querySelectorAll('[data-rsf]').forEach(b => b.onclick = () => { filt = b.dataset.rsf; shown = PAGE_ROWS; paint(); drawShown(true); });
+
     /* clicking a result (its summary) focuses the one map on it; no separate map button */
     out.querySelectorAll('details[data-rs]').forEach(d => d.addEventListener('toggle', () => { if (d.open) focus(+d.dataset.rs); }));
     out.querySelectorAll('[data-rscopy]').forEach(b => b.onclick = () => { const t = $('mrRsSum' + b.dataset.rscopy); if (!t) return; t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = 'COPIED'; }).catch(() => { try { D.execCommand('copy'); b.textContent = 'COPIED'; } catch (e) {} }); });
@@ -576,7 +780,7 @@
       const j = await arc(CP_LOC[code] ? CPCAD_LAYER : PADUS_LAYER, { objectIds: ids.join(','), outFields: CP_LOC[code] ? CP_FIELDS : PAD_FIELDS, returnGeometry: true, maxAllowableOffset: 0.0005, geometryPrecision: 5 });
       const places = groupRecords((j.features || []).map(CP_LOC[code] ? caRec : padRec));
       for (const p of places) await checkPlace(p, code, ctx);
-      rows = places; filt = 'all'; paint(); draw(rows, true);
+      rows = places; filt = 'all'; shown = PAGE_ROWS; paint(); drawShown(true);
       say(places.length ? places.map(p => p.name + ': ' + p.verdict.label).join(' \u00b7 ') : 'That record did not come back from the official service.');
       if (places.length) stEnd(true, 'Done: ' + places.map(p => p.name + ': ' + p.verdict.label).join(' \u00b7 ')); else stEnd(false, 'That record did not come back from the official service.');
     } catch (e) { say('The official records did not answer (' + (e && e.message || e) + ').'); stEnd(false, 'The official records did not answer (' + (e && e.message || e) + '). Try again in a minute.'); }
@@ -642,7 +846,9 @@
         else if (kind === 'pin') { step = stStep('Loading ' + src + ' around the pin\u2026'); say('Reading official land around the pin\u2026'); recs = await near(code, lastPin[0], lastPin[1], 6); }
         else { step = stStep('Looking for \u201c' + q0 + '\u201d in ' + src + '\u2026'); say('Looking for \u201c' + q0 + '\u201d in the official records\u2026'); recs = await byName(code, q0); if (!recs.length && lastPin) recs = (await near(code, lastPin[0], lastPin[1], 10)).filter(r => sameName(r.name, q0) || norm(r.name).indexOf(norm(q0)) >= 0); }
       } catch (e) { padErr = String(e && e.name === 'AbortError' ? 'took too long' : (e && e.message || e)); }
-      let places = groupRecords(recs).slice(0, kind === 'state' ? MAX_PLACES : 40);
+      if (kind !== 'state' && FLOOR > 0) recs = recs.filter(r => isLine(r.geom) || (+r.acres || 0) >= FLOOR);   /* the acre floor applies here too */
+      let places = groupRecords(recs);
+      if (kind !== 'state') places = places.slice(0, 40);   /* near a spot / by name stay short lists */
       stCount(step, 0, padErr ? 'did not answer' : recs.length.toLocaleString('en-US') + ' records \u00b7 ' + places.length + ' places');
       if (places.some(p => !p.geoms.length)) {
         step = stStep('Getting the boundaries of ' + places.length + ' places\u2026');
@@ -658,12 +864,12 @@
       await prefetchOutlines(places, code, ctx, (n, t) => stCount(step, n, n + ' / ' + t + ' batches'));
       step = stStep('Checking against key outlines, pins and names (on this device)\u2026', places.length);
       let done = 0;
-      for (const p of places) { await within(checkPlace(p, code, ctx), 15000, null); if (!p.verdict) { p.checks = p.checks || { same: [], cover: [], pinIn: [], named: [], nearest: null }; p.verdict = verdict(p.checks); } done++; if (done % 3 === 0) await tick(); stCount(step, done); if (done % 10 === 0) say('Checked ' + done + ' of ' + places.length + '\u2026'); }
+      await checkAll(places, code, ctx, done => { stCount(step, done); if (done % 50 === 0) say('Checked ' + done + ' of ' + places.length + '\u2026'); });
       places.sort((a, b) => (RANK[a.verdict.v] - RANK[b.verdict.v]) || b.acres - a.acres);
       rows = places; filt = rows.some(p => p.verdict.v === 'new') ? 'new' : 'all';
       const n = rows.filter(p => p.verdict.v === 'new').length, c = { person: 0, probably: 0, already: 0 }; rows.forEach(p => { if (p.verdict.v in c) c[p.verdict.v]++; });
-      say(rows.length + ' places checked' + (kind === 'state' ? (CP_LOC[code] ? ' (the largest protected areas in CPCAD plus the province layers; CPCAD does not say if the public can go in, so check access)' : ' (the largest PAD-US places open to the public, plus the state and province layers)') : '') + ': ' + n + (n === 1 ? ' is a possible candidate' : ' are possible candidates') + ' (not on POTA yet, by our checks; not newly opened land). Tap one for the checks, the official record and a summary to copy.');
-      paint(); draw(rows, true);
+      say(rows.length + ' places checked' + (kind === 'state' ? (CP_LOC[code] ? ' (every protected area in CPCAD, ' + floorTxt() + ', plus the province layers; CPCAD does not say if the public can go in, so check access)' : ' (every PAD-US place, ' + floorTxt() + ', plus the state layers)') : '') + ': ' + n + (n === 1 ? ' is a possible candidate' : ' are possible candidates') + ' (not on POTA yet, by our checks; not newly opened land). Tap one for the checks, the official record and a summary to copy.');
+      shown = PAGE_ROWS; paint(); drawShown(true);
       stEnd(true, 'Done: ' + rows.length + ' places checked \u00b7 ' + n + ' possible candidates \u00b7 ' + c.person + ' need a person \u00b7 ' + (c.probably + c.already) + ' already parks');
     } catch (e) { const m = 'The official records did not answer (' + (e && e.message || e) + '). Try again in a minute.'; say(m); stEnd(false, (step ? step.label.replace(/\u2026$/, '') + ' failed. ' : '') + m); }
     busy = false;
@@ -676,10 +882,26 @@
     if (k === 'name' && $('mrRsQ')) $('mrRsQ').focus();
     say(k === 'state' ? 'Pick a state or province, then SEARCH.' : k === 'pin' ? (lastPin ? 'Pin is down. SEARCH checks the land around it.' : 'Tap the map to drop a pin, then SEARCH.') : 'Type a name, then SEARCH.');
   }
+  /* Dec 26 2026 (upgrade 5): the acre floor is a filter the rep picks (was fixed at 20 acres). Default 5 acres. */
+  function setFloor(v) { v = +v; FLOOR = FLOOR_CHOICES.indexOf(v) >= 0 ? v : FLOOR_DEFAULT; try { localStorage.setItem('kpcMapRepFloor', String(FLOOR)); } catch (e) {} return FLOOR; }
+  function floorControl() {
+    try { const v = localStorage.getItem('kpcMapRepFloor'); if (v != null) setFloor(v); } catch (e) {}
+    const form = $('mrRsForm'); if (!form || $('mrRsFloor')) return;
+    const lab = document.createElement('label'); lab.setAttribute('for', 'mrRsFloor'); lab.textContent = 'SMALLEST PLACE TO CHECK';
+    const sel = document.createElement('select'); sel.id = 'mrRsFloor'; sel.setAttribute('aria-label', 'Smallest place to check, in acres');
+    sel.innerHTML = FLOOR_CHOICES.map(v => '<option value="' + v + '">' + (v ? v + ' acres or more' : 'Any size') + '</option>').join('');
+    sel.value = String(FLOOR);
+    sel.onchange = () => { setFloor(sel.value); say('Smallest place to check: ' + floorTxt() + '. Tap SEARCH to run it.'); };
+    const btns = form.querySelector('.mr-check-btns:not(.mr-rs-locbtns)');
+    form.insertBefore(lab, btns); form.insertBefore(sel, btns);
+    const help = form.querySelector('[data-rspane="state"]');
+    if (help) help.textContent = 'Checks every official place in the whole state or province, not just the largest. Big states can take a few minutes; the status below shows each step.';
+  }
   function wire() {
     const root = $('mrResearch'); if (!root || root.dataset.wired) return; root.dataset.wired = '1';
     const tryFill = () => { fillPlaces(); if (!($('mrRsPlace') || {}).dataset || !$('mrRsPlace').dataset.ready) setTimeout(tryFill, 400); };
     tryFill();
+    floorControl();
     const b = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
     b('mrRsFind', () => run('state')); b('mrRsNear', () => run('pin')); b('mrRsTest', () => run('name'));
     root.querySelectorAll('[data-rstab]').forEach(t => t.onclick = () => setTab(t.dataset.rstab));
@@ -691,6 +913,6 @@
       const st = $('mrCheckSt'); testIds((st && st.value) || placeCode(), String(t.dataset.rstest).split(',').filter(Boolean), t.dataset.rsname || ''); });
   }
   if (D) { const go = () => { const app = $('mrApp'); if (app && app.hidden) { setTimeout(go, 300); return; } wire(); }; if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go(); }
-  W.KPCResearch = { placeFacts, factRows, slRec, mergeSources, samePlace, srcStats, slSearch, stateLayers, geomAcres, capName, within, prefetchOutlines, candRefs, verdict, sameName, nameKey, norm, coverShare, samples, inside, bbox, groupRecords, summaryText, nearestKm, padRec, caRec, checkPlace, classify, run, testIds, setTab, PADUS_LAYER, CPCAD_LAYER, CP_LOC };
+  W.KPCResearch = { contextForTest: code => context(code).then(c => { c.placeName = c.placeName || code; return c; }), checkAllForTest: checkAll, statewide, shapes, eligibility, timedOut, kindsOf, kindsAgree, samePark, placeCover, isLine, linesOf, lineMiles, arcAll, slAll, setFloor, getFloor: () => FLOOR, READ, PAGE_ROWS, placeCoverArea: placeCover, placeFacts, factRows, slRec, mergeSources, samePlace, srcStats, slSearch, stateLayers, geomAcres, capName, within, prefetchOutlines, candRefs, verdict, sameName, nameKey, norm, coverShare, samples, inside, bbox, groupRecords, summaryText, nearestKm, padRec, caRec, checkPlace, classify, run, testIds, setTab, PADUS_LAYER, CPCAD_LAYER, CP_LOC };
   if (typeof module !== 'undefined' && module.exports) module.exports = W.KPCResearch;
 })();
