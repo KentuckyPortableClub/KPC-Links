@@ -133,6 +133,12 @@
       const des = String(a.Des_Tp || '');
       if (['CONE', 'AGRE', 'RECE', 'HCAE', 'OTHE'].includes(des) || a.Category === 'Easement') no.push('It is an easement (usually private land with a conservation agreement), not a park');
       if (/national (historic|recreation(al)?) trail|heritage area|historic landmark|historic place|national register|scenic byway/i.test(p.name)) no.push('The name looks like a type POTA does not add (national trail, heritage area, historic landmark or place, scenic byway)');
+      /* Dec 26 2026: a water-quality designation (Outstanding Resource Water and the like) is not a park or protected recreation unit.
+         River parks (wild and scenic rivers, state wild / scenic rivers, national rivers) never carry these words, and a place that is also in a state layer stays eligible. */
+      const wq = [a.Loc_Ds, a.Unit_Nm, a.Loc_Nm, p.name].map(x => String(x || '')).join(' ; ');
+      const riverPark = /wild (and|&) scenic|wild river|scenic river|national river|riverway|scenic waterway/i.test(wq + ' ; ' + (p.also || []).map(x => x.name + ' ' + x.source).join(' ; '));
+      if (/outstanding (national |state )?resource waters?\b|\bwater[- ]quality (designation|standard|classification)/i.test(wq) && !riverPark && !(p.also || []).length)
+        no.push('It is a water-quality designation (' + (String(a.Loc_Ds || '').trim() || 'Outstanding Resource Water') + '), not a park or protected recreation unit');
       if (a.Pub_Access === 'XA') check.push('Closed access in PAD-US: check whether the public can go in');
     } else if (p.kind === 'ca' && p.a) {
       const own = String(p.a.OWNER_TYPE || '');
