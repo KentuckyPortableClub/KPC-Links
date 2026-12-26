@@ -112,6 +112,19 @@
      as general rules only. -> { no: [reasons it is not likely to qualify], check: [reasons a person must look] } */
   const OWN_WORD = { FED: 'federal', STAT: 'state', JNT: 'joint', LOC: 'local (city, county or regional)', PVT: 'private', NGO: 'non-profit', TRIB: 'tribal', DIST: 'a special district' };
   const ownWord = t => OWN_WORD[t] || String(t || '').toLowerCase();
+  /* Dec 26 2026: water-quality designations (Outstanding Resource Water) are not parks. A state-layer match only keeps the place
+     eligible when that state-layer record is itself a river park (wild and scenic, state wild / scenic river, national river). */
+  const WQ = /outstanding (national |state )?resource waters?\b|\bwater[- ]quality (designation|standard|classification)/i;
+  const RIVER_PARK = /wild (and|&) scenic|wild river|scenic river|national river|riverway|scenic waterway/i;
+  function waterQuality(p, no, extra) {
+    const wq = (extra || []).concat([p.name]).map(x => String(x || '')).join(' ; ');
+    if (!WQ.test(wq)) return;
+    const also = p.also || [];
+    const riverPark = RIVER_PARK.test(wq) || also.some(x => RIVER_PARK.test([x.name, x.source, x.facts && x.facts.designation && x.facts.designation.v].map(v => String(v || '')).join(' ')));
+    if (riverPark) return;
+    const ds = (extra || []).map(x => String(x || '').trim()).find(x => WQ.test(x)) || 'Outstanding Resource Water';
+    no.push('It is a water-quality designation (' + ds + '), not a park or protected recreation unit');
+  }
   function eligibility(p) {
     const no = [], check = [];
     const top = t => t === 'FED' || t === 'STAT';
@@ -133,12 +146,7 @@
       const des = String(a.Des_Tp || '');
       if (['CONE', 'AGRE', 'RECE', 'HCAE', 'OTHE'].includes(des) || a.Category === 'Easement') no.push('It is an easement (usually private land with a conservation agreement), not a park');
       if (/national (historic|recreation(al)?) trail|heritage area|historic landmark|historic place|national register|scenic byway/i.test(p.name)) no.push('The name looks like a type POTA does not add (national trail, heritage area, historic landmark or place, scenic byway)');
-      /* Dec 26 2026: a water-quality designation (Outstanding Resource Water and the like) is not a park or protected recreation unit.
-         River parks (wild and scenic rivers, state wild / scenic rivers, national rivers) never carry these words, and a place that is also in a state layer stays eligible. */
-      const wq = [a.Loc_Ds, a.Unit_Nm, a.Loc_Nm, p.name].map(x => String(x || '')).join(' ; ');
-      const riverPark = /wild (and|&) scenic|wild river|scenic river|national river|riverway|scenic waterway/i.test(wq + ' ; ' + (p.also || []).map(x => x.name + ' ' + x.source).join(' ; '));
-      if (/outstanding (national |state )?resource waters?\b|\bwater[- ]quality (designation|standard|classification)/i.test(wq) && !riverPark && !(p.also || []).length)
-        no.push('It is a water-quality designation (' + (String(a.Loc_Ds || '').trim() || 'Outstanding Resource Water') + '), not a park or protected recreation unit');
+      waterQuality(p, no, [a.Loc_Ds, a.Unit_Nm, a.Loc_Nm]);
       if (a.Pub_Access === 'XA') check.push('Closed access in PAD-US: check whether the public can go in');
     } else if (p.kind === 'ca' && p.a) {
       const own = String(p.a.OWNER_TYPE || '');
@@ -154,14 +162,27 @@
       const codes = [A.Own_Type, A.OWN_TYPE].map(x => String(x || '').trim().toUpperCase()).filter(x => /^(FED|STAT|LOC|PVT|NGO|TRIB|DIST|JNT)$/.test(x));
       if (codes.some(x => ['LOC', 'PVT', 'NGO', 'TRIB', 'DIST'].includes(x)) && !codes.some(x => x === 'FED' || x === 'STAT')) no.push('The owner is ' + ownWord(codes.find(x => ['LOC', 'PVT', 'NGO', 'TRIB', 'DIST'].includes(x))) + '. POTA only adds parks owned by the national or state government');
       if (/easement/i.test(String(A.OWN_TYPE || A.Own_Type || '')) || /easement/i.test(String((f.owner && f.owner.v) || ''))) no.push('It is an easement (usually private land with a conservation agreement), not a park');
-      if (/conservancy district|metro ?parks?\b|park district|\bcity of\b|\bcounty\b|nature conservancy|\bclub\b|society|foundation|audubon/i.test(txt) && !/\bstate\b|federal|department of natural|division of/i.test(txt)) no.push('The owner or manager is local, a district, or non-profit (' + txt.slice(0, 120) + '). POTA only adds parks owned and run by the national or state government');
+      /* judge local ownership on the owner text alone when there is one, so a manager name that happens to contain "state" cannot promote a local owner */
+      const ownerRaw = String((f.owner && f.owner.v) || '').trim();
+      const ownerSide = ownerRaw && !/^(dedication|own|lease|agreement|easement|fee|unknown)$/i.test(ownerRaw) ? ownerRaw : txt;
+      if (/conservancy district|metro ?parks?\b|park district|\bcity of\b|\bcounty\b|nature conservancy|\bclub\b|society|foundation|audubon/i.test(ownerSide) && !/federal|department of natural|division of|\bstate (park|forest|government|agency)/i.test(ownerSide)) no.push('The owner or manager is local, a district, or non-profit (' + txt.slice(0, 120) + '). POTA only adds parks owned and run by the national or state government');
       if (txt) {
         const gov = /\bstate\b|federal|united states|\bu\.?s\.?\b|department|dept|division|bureau|commission|commonwealth|fish|wildlife|parks|forest|natural resources|dnr|dnrec|conservation/i.test(txt);
         if (/\bcorps\b|\bUSACE\b/i.test(txt) && !(f.manager && !/\bcorps\b|\bUSACE\b/i.test(f.manager.v))) no.push('The Army Corps of Engineers runs it. POTA has generally sidestepped Corps sites, with only a few confirmed exceptions');
-        else if (/\bcity of\b|\btown of\b|\bvillage of\b|\bcounty\b|\bmunicipal|\bcity\b|\btown\b|\bmetro\b|\bregional\b|\bpark district\b/i.test(txt) && !gov) no.push('The owner or manager is local (' + txt + '). POTA only adds parks owned and run by the national or state government');
+        else if (/\bcity of\b|\btown of\b|\bvillage of\b|\bcounty\b|\bmunicipal|\bcity\b|\btown\b|\bmetro\b|\bregional\b|\bpark district\b/i.test(ownerSide) && !/federal|united states|\bu\.?s\.?\b|department of natural|\bstate (park|forest|government|agency)/i.test(ownerSide)) no.push('The owner or manager is local (' + txt + '). POTA only adds parks owned and run by the national or state government');
         else if (/\bprivate\b|land trust|conservancy|\bnature conservancy\b|foundation|association|audubon/i.test(txt) && !gov) no.push('The owner or manager is private or non-profit (' + txt + '). POTA only adds parks owned and run by the national or state government');
         if (/\b(school|trust|institutional) lands?\b|land (board|office|commission)|board of regents/i.test(txt)) no.push('It looks like state school or trust land, which POTA generally does not add');
       }
+      /* Dec 26 2026: state-layer parity with the PAD-US rules */
+      const ownTxt2 = String((f.owner && f.owner.v) || ''), mgrTxt2 = String((f.manager && f.manager.v) || '');
+      const corpsOwn2 = /\bcorps\b|\bUSACE\b|army corps/i.test(ownTxt2), corpsMgr2 = /\bcorps\b|\bUSACE\b|army corps/i.test(mgrTxt2);
+      if (corpsOwn2 && !corpsMgr2 && mgrTxt2 && !no.some(x => /Corps/.test(x))) check.push('The land belongs to the Army Corps of Engineers and another agency runs it; only a few such sites are confirmed exceptions');
+      if (/universit|college/i.test(txt + ' ' + p.name)) check.push('University or college land is rarely eligible; check who owns and runs it');
+      const hasOwnerField = p.ownerField || (p.also || []).some(x => x.ownerField);
+      const ownerBlank = !ownTxt2.trim() || /^(unknown|unk|not stated|none|n\/?a)$/i.test(ownTxt2.trim());
+      if (hasOwnerField && ownerBlank)
+        check.push('The owner is not stated in this layer; check who owns it');
+      waterQuality(p, no, [f.designation && f.designation.v, p.designation]);
       /* a layer whose own label says it lists city, county and non-profit land: places found only there are local or non-profit unless the owner text names the state or federal government */
       const srcs = p.sources || [p.source];
       if (srcs.length && srcs.every(x => /city,? county|county,? city|local (and|&) (non-?profit|ngo)|non-?profit lands|ngo lands/i.test(String(x || ''))) && !/\bstate of\b|\bstate (parks?|forests?|government|agenc\w*|lands?|wildlife|natural)\b|federal|united states|department of natural|division of|\bdnr\b/i.test(txt)) {
@@ -176,6 +197,8 @@
     const cv = (c.cover || []).slice().sort((a, b) => b.share - a.share), top = cv[0];
     const pct = x => Math.round(x * 100) + '%';
     if ((c.same || []).length) return { v: 'already', label: 'Already a POTA park', why: (c.same.join(', ')) + ' is joined to this same official record in our answer key.' };
+    /* a water-quality designation is not a park, even when it lies inside one */
+    if (((c.elig && c.elig.no) || []).some(x => /water-quality designation/.test(x))) return { v: 'unlikely', label: 'Not likely to qualify', why: c.elig.no.join('. ') + '.' };
     if (top && top.share >= 0.5 && top.same) return { v: 'already', label: 'Already a POTA park', why: top.ref + ' (same name) has an official outline over ' + pct(top.share) + ' of this land.' };
     if (top && top.share >= 0.9) return { v: 'person', label: 'Inside ' + top.ref + ': possible 2-fer', why: 'This land sits inside ' + top.ref + '\u2019s official outline (' + pct(top.share) + '), under its own name and record. A separately designated area inside a park can be a park of its own (a 2-fer). Check that it is designated separately before you submit it.' };
     if (top && top.share >= 0.5) return { v: 'probably', label: 'Probably part of ' + top.ref, why: top.ref + '\u2019s official outline covers ' + pct(top.share) + ' of this land. It is probably part of that park; check the agency map.' };
@@ -264,7 +287,13 @@
       offset += fs.length;
       const more = fs.length > 0 && fresh > 0 && (j.exceededTransferLimit === true || (j.properties && j.properties.exceededTransferLimit === true) || fs.length >= page);
       if (!more) break;
-      if (out.length >= cap) { capped = true; break; }
+      if (out.length >= cap) {
+        capped = true;
+        if (j.exceededTransferLimit !== true && !(j.properties && j.properties.exceededTransferLimit === true)) {
+          try { const probe = await arc(base, Object.assign({}, params, { resultOffset: offset, resultRecordCount: 1 }), ms); if (!(probe.features || []).length) capped = false; } catch (e) {}
+        }
+        break;
+      }
     }
     return { features: out, capped, pages };
   }
@@ -390,7 +419,7 @@
     if (!facts.manager && facts.agency) facts.manager = Object.assign({}, facts.agency);
     const ac = facts.acres ? parseFloat(String(facts.acres.v).replace(/,/g, '')) : NaN;
     return { kind: 'state', a, facts, id: L.pre + id, name: capName(a[L.field]) || L.label, manager: facts.manager ? facts.manager.v : L.label, owner: facts.owner ? facts.owner.v : '', designation: facts.designation ? facts.designation.v : '', acc: '', cat: '', acres: ac > 0 ? ac : geomAcres(f.geometry),
-      access: 'not stated in this layer (check the agency)', protection: '', geom: f.geometry, source: L.label, priv: !!L.private, credit: L.credit || '', layer: L.pre, link: L.url + '?objectIds=' + encodeURIComponent(id) + '&outFields=*&f=html' };
+      access: 'not stated in this layer (check the agency)', protection: '', geom: f.geometry, source: L.label, ownerField: !!((L.facts && L.facts.owner) || L.owners), priv: !!L.private, credit: L.credit || '', layer: L.pre, link: L.url + '?objectIds=' + encodeURIComponent(id) + '&outFields=*&f=html' };
   }
   const SAVED_ONLY_HOSTS = /^(?:www\.)?(?:services\d*\.arcgis\.com|apps\.fs\.usda\.gov)$/i;   /* Nov 11 (job 3): services2..9 too (house rules: services*.arcgis.com) */
   function isSavedCopy(L) {
@@ -440,20 +469,35 @@
   /* every ok layer for the place, 4 at a time: [{L, recs, err}] */
   async function slSearch(code, kind, arg) {
     const LS = (await stateLayers(code)).filter(L => L.ok && L.field && !isSavedCopy(L) && !BANNED.test(L.url) && (L.local || /^https:\/\//.test(L.url)));
-    const params = L => kind === 'state' ? { where: '1=1' }
-      : kind === 'pin' ? (() => { const d = 6 / 111, dx = d / Math.max(0.2, Math.cos(arg[0] * Math.PI / 180)); return { where: '1=1', geometry: [arg[1] - dx, arg[0] - d, arg[1] + dx, arg[0] + d].join(','), geometryType: 'esriGeometryEnvelope', inSR: 4326, spatialRel: 'esriSpatialRelIntersects' }; })()
-      : (() => { const w = norm(arg).split(' ').filter(x => x.length > 2).slice(0, 2); return { where: w.length ? 'UPPER(' + L.field + ") LIKE '%" + w.join('%').toUpperCase().replace(/'/g, '%') + "%'" : '1=0' }; })();
+    const params = L => kind === 'state' ? { where: stateWhere(L, code) }
+      : kind === 'pin' ? (() => { const d = 6 / 111, dx = d / Math.max(0.2, Math.cos(arg[0] * Math.PI / 180)); return { where: stateWhere(L, code), geometry: [arg[1] - dx, arg[0] - d, arg[1] + dx, arg[0] + d].join(','), geometryType: 'esriGeometryEnvelope', inSR: 4326, spatialRel: 'esriSpatialRelIntersects' }; })()
+      : (() => { const w = norm(arg).split(' ').filter(x => x.length > 2).slice(0, 2); return { where: w.length ? withState(L, code, { where: 'UPPER(' + L.field + ") LIKE '%" + w.join('%').toUpperCase().replace(/'/g, '%') + "%'" }).where : '1=0' }; })();
     const out = LS.map(L => ({ L, recs: [], err: '' })); let k = 0;
     await Promise.all(Array.from({ length: Math.min(4, LS.length) }, async () => { while (k < out.length) { const o = out[k++];
-      try { o.recs = o.L.local ? await slLocal(o.L, kind, arg) : kind === 'state' ? await slAll(o.L, 60000) : await slQuery(o.L, params(o.L), 25000); o.cut = o.recs.cut || ''; } catch (e) { o.err = e && e.name === 'AbortError' ? 'took too long' : String(e && e.message || e); } } }));
+      try { o.recs = o.L.local ? await slLocal(o.L, kind, arg) : kind === 'state' ? await slAll(o.L, 60000, code) : await slQuery(o.L, params(o.L), 25000); o.cut = o.recs.cut || ''; } catch (e) { o.err = e && e.name === 'AbortError' ? 'took too long' : String(e && e.message || e); } } }));
     return { all: LS, out, skipped: (await stateLayers(code)).filter(L => !L.ok) };
   }
   /* Dec 26 2026 (upgrade 4): a whole-state read of one live layer, page by page (resultOffset), up to LAYER_CAP features and a time budget.
      recs.cut says why it stopped early (shown on that layer's status line). A server that ignores paging is detected (same ids again) and stops. */
-  async function slAll(L, budgetMs) {
+  /* Dec 26 2026: a national layer listed for one state is read for that state only (BLM NLCS Wild and Scenic Rivers: ADMIN_ST) */
+  const NATIONAL_STATE_FIELD = [[/BLM_Natl_NLCS_WSR\/MapServer/i, 'ADMIN_ST']];
+  function stateWhere(L, code) {
+    const hit = NATIONAL_STATE_FIELD.find(x => x[0].test(String(L.url || '')));
+    return hit && /^[A-Z]{2}$/.test(String(code || '')) ? hit[1] + " = '" + code + "'" : '1=1';
+  }
+  function withState(L, code, params) { const w = stateWhere(L, code); if (w === '1=1') return params; return Object.assign({}, params, { where: '(' + (params.where || '1=1') + ') AND ' + w }); }
+  const NO_ORDER = new Set();   /* layers whose server rejected orderByFields */
+  async function slAll(L, budgetMs, code) {
     const t0 = Date.now(), all = [], seen = new Set(); let offset = 0, cut = '', pages = 0;
+    const where = stateWhere(L, code);
     for (;;) {
-      const recs = await slQuery(L, { where: '1=1', resultOffset: offset, resultRecordCount: LAYER_PAGE }, 25000);
+      const base = { where, resultOffset: offset, resultRecordCount: LAYER_PAGE };
+      let recs;
+      if (NO_ORDER.has(L.pre)) recs = await slQuery(L, base, 25000);
+      else {
+        try { recs = await slQuery(L, Object.assign({ orderByFields: 'OBJECTID' }, base), 25000); }
+        catch (e) { if (e && e.name === 'AbortError') throw e; NO_ORDER.add(L.pre); recs = await slQuery(L, base, 25000); }
+      }
       pages++;
       let fresh = 0;
       recs.forEach(r => { const k = String(r.id); if (!seen.has(k)) { seen.add(k); all.push(r); fresh++; } });
@@ -461,7 +505,13 @@
       offset += raw;
       if (!(raw > 0 && (recs.more || raw >= LAYER_PAGE))) break;   /* last page */
       if (fresh === 0) { cut = 'the server did not page, ' + all.length.toLocaleString('en-US') + ' features read'; break; }
-      if (offset >= LAYER_CAP) { cut = 'stopped at ' + all.length.toLocaleString('en-US') + ' features (safety limit)'; break; }
+      if (offset >= LAYER_CAP) {
+        /* exact-cap count: ask for one more record before saying it was cut short */
+        let more = recs.more;
+        if (!more) { try { const probe = await slQuery(L, { where, resultOffset: offset, resultRecordCount: 1, returnGeometry: false }, 25000); more = (probe.raw || 0) > 0; } catch (e) { more = true; } }
+        if (more) cut = 'stopped at ' + all.length.toLocaleString('en-US') + ' features (safety limit)';
+        break;
+      }
       if (Date.now() - t0 > budgetMs) { cut = 'stopped after ' + Math.round(budgetMs / 1000) + ' s, ' + all.length.toLocaleString('en-US') + ' features read'; break; }
     }
     all.cut = cut; all.pages = pages;
@@ -489,7 +539,7 @@
     for (const x of sp) {
       if (++n % 25 === 0) await tick();
       const hit = places.find(p => samePlace(x, p)) || extra.find(p => samePlace(x, p));
-      if (hit) { if (hit.sources.indexOf(x.source) < 0) hit.sources.push(x.source); hit.xids.push(...x.ids); (hit.also = hit.also || []).push({ source: x.source, name: x.name, ids: x.ids, link: x.link, facts: x.facts || {}, priv: !!x.priv, credit: x.credit || '' });
+      if (hit) { if (hit.sources.indexOf(x.source) < 0) hit.sources.push(x.source); hit.xids.push(...x.ids); (hit.also = hit.also || []).push({ source: x.source, name: x.name, ids: x.ids, link: x.link, facts: x.facts || {}, ownerField: !!x.ownerField, priv: !!x.priv, credit: x.credit || '' });
         if (hit.kind !== 'state' && !hit.owner && x.facts && x.facts.owner) { hit.owner = x.facts.owner.v; hit.ownerFrom = x.source; }   /* PAD-US blank: the state layer's owner is used for the checks */ }
       else extra.push(x);
     }
