@@ -54,6 +54,14 @@ def main():
                                'MANG': a.get('Mang_Name') or '', 'ACRES': round(a.get('GIS_Acres') or 0), 'OWNER': 'U.S. Army Corps of Engineers'}
             feats.append(f)
         time.sleep(1)
+    if os.path.exists('ky-usace.geojson'):
+        try:
+            prev = json.load(open('ky-usace.geojson', encoding='utf-8'))
+            if prev.get('features') == feats:
+                print('::notice title=ky-usace.geojson::%d shapes unchanged; nothing written' % len(feats))
+                return
+        except Exception:  # noqa: BLE001
+            pass
     out = {'type': 'FeatureCollection', 'name': 'Army Corps of Engineers owned land in Kentucky (USGS PAD-US 4, Own_Name USACE, fee)',
            'updated': time.strftime('%Y-%m-%d'), 'features': feats}
     s = json.dumps(out, separators=(',', ':'))
