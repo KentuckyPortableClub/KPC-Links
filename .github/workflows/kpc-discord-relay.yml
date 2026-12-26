@@ -144,7 +144,7 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/kpc-watchdog.yml/dispatches" -f ref=main && echo "::notice title=Watchdog heartbeat::the watchdog had not run for $((age / 60)) min: started it once (from the relay)"
           else echo "watchdog ran $((age / 60)) min ago: nothing to do"; fi
           true   # ok: a missed heartbeat is retried 30 min later by the next relay run (Nov 4: was 15)
-      - name: ON-TIME POSTS & COMMENTS NUDGE (dispatch club posts, social posts, and FB comments if GitHub's cron is >10 min late)
+      - name: ON-TIME POSTS & COMMENTS NUDGE (dispatch club posts, social posts, FB comments, and the Monday events post if GitHub's cron is >10 min late)
         if: always()
         id: kept_green_posts_nudge
         continue-on-error: true
@@ -161,6 +161,8 @@ jobs:
               ('kpc-club-posts.yml', ['41 14 * * *', '41 19 * * 3'], {'only': 'all', 'dry_run': 'false'}, 26),
               ('kpc-social.yml', ['7 13 * * *', '29 14 * * 3', '13 22 * * 4', '17 12 * * 5'], {'dry_run': 'false'}, 26),
               ('kpc-fb-comments.yml', ['32 */2 * * *'], {'dry_run': 'false'}, 3),
+              # Dec 26: the Monday events post (5:17 AM CT) ran at 2:15 PM CT on Dec 21. Look back 3 days so a long delay is still caught.
+              ('kpc-events.yml', ['17 11 * * 1'], {'dry_run': 'false'}, 72),
           ]
 
           def field(spec, lo, hi):
@@ -207,9 +209,10 @@ jobs:
               cutoff = t - dt.timedelta(minutes=15)
               # Dec 26: only real runs count (scheduled, or started by hand with dry_run false). A practice run says "(dry run)"
               # in its run name; by-hand runs from before that run name existed carry no marker, so they are not trusted.
+              since = dt.datetime(2026, 12, 26, 20, 30, tzinfo=dt.timezone.utc) if wf == 'kpc-events.yml' else dt.datetime(2026, 12, 26, 16, 50, tzinfo=dt.timezone.utc)
               def counts_as_run(r, rt):
                   if '(dry run)' in str(r.get('display_title') or ''): return False
-                  if r.get('event') == 'workflow_dispatch' and rt < dt.datetime(2026, 12, 26, 16, 50, tzinfo=dt.timezone.utc): return False
+                  if r.get('event') == 'workflow_dispatch' and rt < since: return False
                   return True
               ran = False
               for r in runs:

@@ -1,4 +1,5 @@
 name: KPC Events Finder
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true' || (!inputs.as_schedule && inputs.post_discord != true && inputs.post_discord != 'true' && inputs.post_facebook != true && inputs.post_facebook != 'true')) && 'KPC Events Finder (dry run)' || 'KPC Events Finder' }}
 # Keeps the events calendar current. Every Monday morning this:
 #  - works out the recurring dates (POTA Support Your Parks, ARRL Field Day, Winter Field Day)
 #  - looks for Kentucky hamfests in the ARRL hamfest database
@@ -22,6 +23,10 @@ on:
         default: false
       post_facebook:
         description: 'Also post the upcoming events to the KPC Facebook Page'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Practice run: print the Discord and Facebook posts instead of sending them (nothing is posted or remembered)'
         type: boolean
         default: false
 permissions:
@@ -49,8 +54,9 @@ jobs:
           KPC_SAVE_MODE=rebase KPC_SAVE_RED="${{ vars.KPC_SAVE_RED || 'no' }}" \
             bash .github/scripts/kpc_save_overwrite.sh 'Update auto-found events' - -- kpc-events-auto.json .claude/inbox/chat-11.md
       - name: Post upcoming events to Discord
-        if: (github.event_name == 'schedule' || inputs.as_schedule) || inputs.post_discord
+        if: (github.event_name == 'schedule' || inputs.as_schedule) || inputs.post_discord || inputs.dry_run
         env:
+          KPC_EVENTS_DRY: ${{ inputs.dry_run || 'false' }}
           DISCORD_WEBHOOK_URL: ${{ secrets.KPC_DISCORD_WEBHOOK }}
           GENERAL_WEBHOOK_URL: ${{ secrets.KPC_GENERAL_WEBHOOK }}
         run: |
@@ -58,8 +64,18 @@ jobs:
           git fetch -q origin main && git reset -q --hard origin/main || { echo '::error title=Posting::could not fetch the newest main, so nothing was posted this time'; exit 0; }
           node .github/scripts/kpc_discord_events.js
       - name: Post upcoming events to the Facebook Page
-        if: (github.event_name == 'schedule' || inputs.as_schedule) || inputs.post_facebook
+        if: (github.event_name == 'schedule' || inputs.as_schedule) || inputs.post_facebook || inputs.dry_run
         env:
+          KPC_EVENTS_DRY: ${{ inputs.dry_run || 'false' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: node .github/scripts/kpc_facebook.js events
+      - name: Remember this week's post
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.as_schedule || inputs.post_discord || inputs.post_facebook) && !(inputs.dry_run == true || inputs.dry_run == 'true') }}
+        run: |
+          # Dec 26: kpc-events-posted.json says which week's post went to Discord / Facebook, so a later run the same week does not post again.
+          git add kpc-events-posted.json 2>/dev/null || true   # ok: the file only exists once a post went out
+          if git diff --cached --quiet -- kpc-events-posted.json; then echo 'no post recorded this run'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          KPC_SAVE_MODE=rebase KPC_SAVE_RED="${{ vars.KPC_SAVE_RED || 'no' }}"             bash .github/scripts/kpc_save_overwrite.sh 'Remember this weeks events post' - -- kpc-events-posted.json

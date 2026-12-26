@@ -113,7 +113,68 @@ function postEventLine(e){
  if(time) line+='\n'+time;
  return line;
 }
-var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey,whenLabel:whenLabel,comingUpHeading:comingUpHeading,placeAt:placeAt,postEventLine:postEventLine};
+// Dec 26 2026 (Brandon: "make sure the event post sound more natural sounding"): the Monday Discord and Facebook post, written
+// like a friendly club member. The opening line changes from week to week (picked by week number), one event and several events
+// each get their own openings, and it closes with "Hope to hear you on the air — 73". Which events are listed is decided by the
+// callers, exactly as before. opts.discord = true writes the links the Discord way ([More info](url)).
+var SITE_URL='https://kentuckyportableclub.github.io/KPC-Links/';
+var OPEN_ONE=[
+ 'Here’s one coming up that you might want to catch:',
+ 'Just one on the calendar for the next couple of weeks:',
+ 'Quick heads-up about one event coming up:',
+ 'One to put on your calendar:'
+];
+var OPEN_MANY=[
+ 'Here’s what’s coming up over the next couple of weeks:',
+ 'A few things coming up that you might want to catch:',
+ 'Here’s a look at the next couple of weeks:',
+ 'Some events coming up soon:'
+];
+function weekNumber(d){
+ d=day0(d);
+ var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ var day=t.getUTCDay()||7;
+ t.setUTCDate(t.getUTCDate()+4-day);
+ var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+ return Math.ceil(((t-y0)/864e5+1)/7);
+}
+function eventLink(e){
+ var u=String(e&&e.url||'').trim();
+ if(e&&e.local) return SITE_URL+u.replace(/^\.?\//,'');
+ if(/^https?:\/\//i.test(u)) return u;
+ return SITE_URL+'events.html';
+}
+function friendlyEventPost(list,today,opts){
+ opts=opts||{};
+ list=list||[];
+ if(!list.length) return '';
+ var wk=weekNumber(today||new Date());
+ var open=list.length===1?OPEN_ONE[wk%OPEN_ONE.length]:OPEN_MANY[wk%OPEN_MANY.length];
+ var blocks=list.map(function(e){
+  var kpc=(e.tags||[]).indexOf('KPC')>=0&&!/\bKPC\b/i.test(e.name||'')?' (one of ours)':'';
+  var lines=[String(e.name||'').trim()+', '+whenLabel(e)+kpc];
+  var at=placeAt(e);
+  if(at) lines.push(at.charAt(0).toUpperCase()+at.slice(1));
+  var time=String(e.time||'').trim();
+  if(time) lines.push(time);
+  var href=eventLink(e);
+  lines.push(opts.discord?'[More info]('+href+')':'More info: '+href);
+  return lines.join('\n');
+ });
+ return open+'\n\n'+blocks.join('\n\n')+'\n\nHope to hear you on the air — 73';
+}
+// Monday (YYYY-MM-DD) of the week a post goes out, by Kentucky time, so a late Monday run and a Tuesday-UTC run share one week.
+function postWeekKey(now){
+ now=now||new Date();
+ var parts={};
+ new Intl.DateTimeFormat('en-US',{timeZone:'America/Kentucky/Louisville',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})
+  .formatToParts(now).forEach(function(p){parts[p.type]=p.value});
+ var d=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day));
+ var back=(d.getUTCDay()+6)%7;
+ d.setUTCDate(d.getUTCDate()-back);
+ return d.toISOString().slice(0,10);
+}
+var api={EVENTS:EVENTS,merge:merge,upcoming:upcoming,pd:pd,sortKey:sortKey,whenLabel:whenLabel,comingUpHeading:comingUpHeading,placeAt:placeAt,postEventLine:postEventLine,friendlyEventPost:friendlyEventPost,weekNumber:weekNumber,postWeekKey:postWeekKey,eventLink:eventLink};
 root.KPCEvents=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -17,7 +17,9 @@ const SITE = 'https://kentuckyportableclub.github.io/KPC-Links/';
 const POSTED = 'kpc-fb-posted.json';
 const notice = m => console.log('::notice title=Facebook ' + mode + '::' + noticeText(m, 20000));
 
-if (!PAGE_ID || !TOKEN) { notice('FB_PAGE_ID / FB_PAGE_TOKEN secrets not set yet; nothing posted.'); process.exit(0); }
+const DRY = /^(true|1|yes)$/i.test(String(process.env.KPC_EVENTS_DRY || '').trim());
+
+if (!DRY && (!PAGE_ID || !TOKEN)) { notice('FB_PAGE_ID / FB_PAGE_TOKEN secrets not set yet; nothing posted.'); process.exit(0); }
 
 async function post(message, link) {
   const body = new URLSearchParams({ message, access_token: TOKEN });
@@ -40,8 +42,15 @@ async function events() {
   const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Number(process.env.DAYS_AHEAD || 14));
   const list = K.upcoming(K.merge(K.EVENTS, auto), today).filter(e => !e.tba && K.pd(e.start) <= until && !(e.tags || []).includes('CONTEST'));   // contests get their own Thursday 'busy bands' post (kpc_club_posts.py)
   if (!list.length) { notice('Nothing coming up; no post.'); return; }
-  const msg = K.comingUpHeading(list, today) + '\n\n' + list.map(e => K.postEventLine(e)).join('\n\n') + '\n\nCheck the organizer\'s site before you go.';
+  // Dec 26 2026: friendly wording (K.friendlyEventPost), once a week (kpc_events_posted.js), practice run prints only.
+  const P = require('./kpc_events_posted.js');
+  const week = K.postWeekKey(process.env.KPC_TODAY ? K.pd(process.env.KPC_TODAY) : new Date());
+  const msg = K.friendlyEventPost(list, today, { discord: false });
+  console.log('----- Facebook post -----\n' + msg + '\n-------------------------');
+  if (P.alreadyPosted('facebook', week)) { notice(`This week's events post (week of ${week}) already went to the Page; not posting it again.`); return; }
+  if (DRY) { notice('Practice run: the Facebook post above was not sent.'); return; }
   const id = await post(msg, SITE + 'events.html');
+  P.markPosted('facebook', week);
   notice(`Posted ${list.length} event(s) to the Page (post ${id}).`);
 }
 

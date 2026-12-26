@@ -41,7 +41,7 @@ WATCHDOG_SKIP = {'kpc-youtube-comments.yml', 'kpc-whats-new.yml',
 # Runs from before that run name existed have no marker, so a by-hand run from before it is not trusted either (the runs API
 # does not show inputs, so a practice run and a real by-hand run look the same). Scheduled runs always count.
 DRY_RUN_MARK = '(dry run)'
-POST_WORKFLOWS = {'kpc-club-posts.yml', 'kpc-social.yml', 'kpc-fb-comments.yml'}
+POST_WORKFLOWS = {'kpc-club-posts.yml', 'kpc-social.yml', 'kpc-fb-comments.yml', 'kpc-events.yml'}
 RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 16, 50, tzinfo=dt.timezone.utc)   # set to just after this change was pushed
 
 
@@ -54,6 +54,22 @@ def counts_as_run(run):
         except ValueError:
             return True
         if rt < RUN_NAME_SINCE: return False
+    return True
+
+
+# Dec 26: kpc-events.yml has no dry_run box of its own in the old runs. A by-hand run posts only when as_schedule is set (the
+# watchdog / relay restart) or a post box is ticked; any other by-hand run posts nothing and is named '(dry run)'.
+EVENTS_RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 20, 30, tzinfo=dt.timezone.utc)   # kpc-events.yml run name added Dec 26 afternoon
+
+
+def counts_as_events_run(run):
+    if DRY_RUN_MARK in str(run.get('display_title') or ''): return False
+    if run.get('event') == 'workflow_dispatch':
+        try:
+            rt = dt.datetime.strptime(str(run.get('created_at', ''))[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            return True
+        if rt < EVENTS_RUN_NAME_SINCE: return False
     return True
 
 
@@ -143,7 +159,8 @@ def main():
             rc, runs = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?created=>={since}&per_page=50', '--jq',
                           '[.workflow_runs[] | {event, created_at, display_title}]')
             if rc != 0: continue
-            try: n_real = sum(1 for r in json.loads(runs) if counts_as_run(r))
+            real = counts_as_events_run if name == 'kpc-events.yml' else counts_as_run
+            try: n_real = sum(1 for r in json.loads(runs) if real(r))
             except ValueError: continue
             if n_real > 0: continue
         else:

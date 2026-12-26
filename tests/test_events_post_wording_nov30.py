@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nov 30 2026: weekly events posts look ahead 14 days, use a heading from the dates
+"""Nov 30 2026 (post wording updated Dec 26 2026 to the friendly openings and closing): weekly events posts look ahead 14 days, use a heading from the dates
 (this week / next week / month name / next two weeks), write a natural event line with both
 weekdays on a range, and mention a specific venue as 'at …' (vague lines like 'Any Kentucky
 park' are left off). Nothing is posted when the window is empty."""
@@ -113,6 +113,13 @@ check("DAYS_AHEAD || 14)" in fb and "DAYS_AHEAD || 14)" in dc, 'both posters def
 check('five weeks' not in fb and 'five weeks' not in wf and 'next two weeks' in wf,
       'comments say two weeks, not five')
 
+OPEN_ONE = [
+    'Here’s one coming up that you might want to catch:',
+    'Just one on the calendar for the next couple of weeks:',
+    'Quick heads-up about one event coming up:',
+    'One to put on your calendar:',
+]
+
 FIXTURE = {
     'name': "POTA New Year's Week",
     'tags': ['POTA'],
@@ -176,33 +183,32 @@ r, posts = run_poster('kpc_facebook.js', ['events'], {
 })
 msg = posts[0]['message'] if posts else ''
 check(r.returncode == 0 and len(posts) == 1, 'facebook events post sends once when an event is in the window')
-check(msg.startswith('Coming up in January\n'), 'facebook heading is Coming up in January for the New Year week when it is in range but not this or next week')
+check(msg.split('\n')[0] in OPEN_ONE, 'facebook opens with one of the friendly one-event lines (Dec 26 wording)')
 check("POTA New Year's Week, Fri Jan 1–Thu Jan 7" in msg and 'Fri Jan 1–7' not in msg,
       'facebook event line is name, then both weekdays')
 check('Any Kentucky park' not in msg and 'Where:' not in msg,
       'facebook leaves off a vague location and has no Where: label')
 check('Runs on UTC days: 7 PM Eastern Dec. 31 to 6:59 PM Eastern Jan. 7' in msg,
       'facebook includes the event time')
-check("Check the organizer's site before you go." in msg, 'facebook keeps the short friendly closer')
+check(msg.endswith('Hope to hear you on the air — 73') and 'More info: https://docs.pota.app/docs/events.html' in msg, 'facebook keeps the link and closes with Hope to hear you on the air — 73')
 check('Coming up in Kentucky ham radio' not in msg and 'Dates come from each organizer' not in msg
       and 'add to calendar' not in msg, 'facebook drops the old robotic heading and disclaimer')
 
 r, posts = run_poster('kpc_discord_events.js', [], {
     'GENERAL_WEBHOOK_URL': HOOK, 'KPC_TODAY': '2026-12-18',
 })
-embed = ((posts[0].get('json') or {}).get('embeds') or [{}])[0] if posts else {}
-desc = embed.get('description') or ''
+desc = ((posts[0].get('json') or {}).get('content') or '') if posts else ''   # Dec 26: plain message, no embed
 check(r.returncode == 0 and len(posts) == 1, 'discord events post sends once when an event is in the window')
-check(embed.get('title') == 'Coming up in January', 'discord title is Coming up in January')
+check(desc.split('\n')[0] in OPEN_ONE, 'discord opens with one of the friendly one-event lines (Dec 26 wording)')
 check("POTA New Year's Week" in desc and 'Fri Jan 1–Thu Jan 7' in desc and 'Fri Jan 1–7' not in desc,
       'discord event line names both weekdays')
 check('Any Kentucky park' not in desc and 'Where:' not in desc,
       'discord leaves off a vague location and has no Where: label')
 check('Runs on UTC days: 7 PM Eastern Dec. 31 to 6:59 PM Eastern Jan. 7' in desc,
       'discord includes the event time')
-check("Check the organizer's site before you go." in desc and 'Calendar' in desc,
-      'discord keeps the short friendly closer and calendar link')
-check('Coming up in Kentucky ham radio' not in (embed.get('title') or '') + desc,
+check(desc.endswith('Hope to hear you on the air — 73') and '[More info](https://docs.pota.app/docs/events.html)' in desc,
+      'discord keeps the link and closes with Hope to hear you on the air — 73')
+check('Coming up in Kentucky ham radio' not in desc,
       'discord drops the old robotic heading')
 
 # Real list on Nov 30 with the 14-day window: nothing to post (New Year's Week is 32 days out; Dec contests are filtered).
