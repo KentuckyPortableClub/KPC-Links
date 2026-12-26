@@ -59,7 +59,7 @@ def counts_as_run(run):
 
 # Dec 26: kpc-events.yml has no dry_run box of its own in the old runs. A by-hand run posts only when as_schedule is set (the
 # watchdog / relay restart) or a post box is ticked; any other by-hand run posts nothing and is named '(dry run)'.
-EVENTS_RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 20, 30, tzinfo=dt.timezone.utc)   # kpc-events.yml run name added Dec 26 afternoon
+EVENTS_RUN_NAME_SINCE = dt.datetime(2026, 12, 26, 19, 45, tzinfo=dt.timezone.utc)   # kpc-events.yml run name added Dec 26 afternoon
 
 
 def counts_as_events_run(run):
