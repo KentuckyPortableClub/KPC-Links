@@ -12,6 +12,10 @@ on:
         description: 'Practice run: print what it would send, change nothing'
         type: boolean
         default: true
+      as_schedule:
+        description: 'Set by the relay/watchdog only: run as the missed scheduled run of this cron (empty = normal by-hand run)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:

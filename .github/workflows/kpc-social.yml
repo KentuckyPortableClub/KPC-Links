@@ -33,6 +33,10 @@ on:
       redo:
         description: 'Post this again even if it was already sent, e.g. KQ4HZK|20261020'
         default: ''
+      as_schedule:
+        description: 'Set by the relay/watchdog only: run as the missed scheduled run of this cron (empty = normal by-hand run)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -58,7 +62,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
-          SCHED: ${{ github.event.schedule }}
+          SCHED: ${{ github.event.schedule || inputs.as_schedule }}
           TASK: ${{ inputs.task }}
           FACEBOOK_ONLY: ${{ inputs.facebook_only && '1' || '' }}
           REDO: ${{ inputs.redo }}

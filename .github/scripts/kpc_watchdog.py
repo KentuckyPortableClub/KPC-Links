@@ -26,11 +26,14 @@ WATCHDOG_INPUTS.update({
     # PR3 (Nov 2): park alerts were skipped by GitHub for 11 h and never restarted (it sat in WATCHDOG_SKIP because its dispatch
     # default is a practice run). With dry_run=false a restart is the real check; the script itself still holds posts 9 PM-6 AM.
     'kpc-park-alerts.yml': {'dry_run': 'false'},
+    'kpc-club-posts.yml': {'only': 'all', 'dry_run': 'false'},
+    'kpc-social.yml': {'dry_run': 'false'},
+    'kpc-fb-comments.yml': {'dry_run': 'false'},
 })
 # Restarting these cannot match the scheduled run without posting by hand (their dispatch is a practice run or a different task),
 # or they run so often that the next slot comes first: listed on the board as skipped, never restarted.
-WATCHDOG_SKIP = {'kpc-youtube-comments.yml', 'kpc-social.yml', 'kpc-club-posts.yml', 'kpc-whats-new.yml',
-                 'kpc-fb-comments.yml', 'kpc-discord-relay.yml', 'kpc-research-helpers.yml'}
+WATCHDOG_SKIP = {'kpc-youtube-comments.yml', 'kpc-whats-new.yml',
+                 'kpc-discord-relay.yml', 'kpc-research-helpers.yml'}
 
 
 def restart_inputs(name, cron, path=None):
@@ -117,6 +120,8 @@ def main():
         since = (t - dt.timedelta(minutes=15)).strftime('%Y-%m-%dT%H:%M:%SZ')
         rc, runs = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?created=>={since}&per_page=5', '--jq', '.total_count')
         if rc != 0 or not runs.strip() or int(runs.strip() or 0) > 0: continue
+        rc_act, active_n = gh(f'repos/{REPO}/actions/workflows/{wid}/runs?per_page=5', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length')
+        if rc_act != 0 or int((active_n or '0').strip() or 0) > 0: continue
         args = [f'repos/{REPO}/actions/workflows/{wid}/dispatches', '-X', 'POST', '-f', 'ref=main']
         if name in WATCHDOG_SKIP:
             done[key] = NOW.isoformat(timespec='minutes') + ' skipped (not restarted)'
