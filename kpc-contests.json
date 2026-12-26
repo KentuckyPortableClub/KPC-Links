@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-26T11:32:04Z",
+ "updated": "2026-12-26T16:39:51Z",
  "week": [
-  {
-   "name": "DARC Christmas Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h5qya",
-   "when": "0830Z-1059Z, Dec 26",
-   "segs": [
-    [
-     "2026-12-26T08:30Z",
-     "2026-12-26T10:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Stew Perry Topband Challenge",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7oe7",
@@ -2199,7 +2185,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (33)",
+  "WA7BNM": "ok (32)",
   "CORRAL": "ok (54)"
  }
 }
