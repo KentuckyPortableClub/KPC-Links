@@ -1,10 +1,5 @@
 {
  "restarted": {
-  "kpc-band-alerts.yml|2026-12-19T17:48:00+00:00": "2026-12-19T18:40+00:00 started",
-  "kpc-boards.yml|2026-12-19T18:14:00+00:00": "2026-12-19T18:40+00:00 started",
-  "kpc-hunters.yml|2026-12-19T18:07:00+00:00": "2026-12-19T18:40+00:00 started",
-  "kpc-park-alerts.yml|2026-12-19T17:03:00+00:00": "2026-12-19T18:40+00:00 started",
-  "pages-deploy.yml|2026-12-19T16:41:00+00:00": "2026-12-19T18:40+00:00 started",
   "kpc-band-alerts.yml|2026-12-19T20:18:00+00:00": "2026-12-19T21:10+00:00 started",
   "kpc-boards.yml|2026-12-19T20:44:00+00:00": "2026-12-19T21:10+00:00 started",
   "kpc-campground-notes.yml|2026-12-19T19:53:00+00:00": "2026-12-19T21:10+00:00 started",
@@ -551,12 +546,6 @@
   "kpc-hunters.yml|2026-12-26T18:07:00+00:00": "2026-12-26T18:37+00:00 started",
   "kpc-park-alerts.yml|2026-12-26T17:03:00+00:00": "2026-12-26T18:37+00:00 started"
  },
- "last": "2026-12-26T18:37+00:00",
- "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 26 17:48 UTC)",
-  "kpc-boards.yml (missed Dec 26 17:44 UTC)",
-  "kpc-discord-watch.yml (missed Dec 26 17:47 UTC)",
-  "kpc-hunters.yml (missed Dec 26 18:07 UTC)",
-  "kpc-park-alerts.yml (missed Dec 26 17:03 UTC)"
- ]
+ "last": "2026-12-26T18:46+00:00",
+ "last_restarted": []
 }
