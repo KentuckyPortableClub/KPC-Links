@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-27T11:18:27Z",
+ "updated": "2026-12-27T17:06:38Z",
  "week": [
-  {
-   "name": "Stew Perry Topband Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7oe7",
-   "when": "1500Z, Dec 26 to 1500Z, Dec 27",
-   "segs": [
-    [
-     "2026-12-26T15:00Z",
-     "2026-12-27T15:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Original QRP Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7191",
-   "when": "1500Z, Dec 26 to 1500Z, Dec 27",
-   "segs": [
-    [
-     "2026-12-26T15:00Z",
-     "2026-12-27T15:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "WA7BNM"
-  },
   {
    "name": "RAC Winter Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003dhxkt",
@@ -39,20 +9,6 @@
     [
      "2026-12-27T00:00Z",
      "2026-12-27T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "RAEM Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h7goh",
-   "when": "0000Z-1159Z, Dec 27",
-   "segs": [
-    [
-     "2026-12-27T00:00Z",
-     "2026-12-27T11:59Z"
     ]
    ],
    "modes": [],
@@ -595,63 +551,6 @@
   }
  ],
  "month": [
-  {
-   "name": "Stew Perry Topband Challenge",
-   "url": "https://www.kkn.net/stew",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-26T15:00Z",
-     "2026-12-27T15:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8",
-   "exch": "4-char grid"
-  },
-  {
-   "name": "Original QRP Contest",
-   "url": "https://www.qrpcc.de",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-26T15:00Z",
-     "2026-12-27T15:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [
-    "QRP"
-   ],
-   "src": "CORRAL",
-   "bands": "3.5-14",
-   "exch": "RST, serial, \"/,\" pwr category"
-  },
-  {
-   "name": "RAEM Contest",
-   "url": "https://raem.srr.ru",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-27T00:00Z",
-     "2026-12-27T12:00Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "See rules"
-  },
   {
    "name": "RAC Winter Contest",
    "url": "https://www.rac.ca",
@@ -2311,7 +2210,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (40)",
-  "CORRAL": "ok (54)"
+  "WA7BNM": "ok (37)",
+  "CORRAL": "ok (51)"
  }
 }
