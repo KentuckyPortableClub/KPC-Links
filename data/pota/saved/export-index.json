@@ -1,6 +1,6 @@
 {
-"checked":1798284717,
-"etag":"\"ce6eccc943a62dd134c23d42a7afb09c\"",
+"checked":1798370304,
+"etag":"\"83f3fa945c08ad0997c2c2403f667363\"",
 "extra_due":[
 "BG-VN",
 "CZ-BK",
@@ -2855,7 +2855,7 @@
 ],
 "FR-ARA":[
 2302,
-"8dbe5a70543dc3ce"
+"cb34c022b54fa369"
 ],
 "FR-BFC":[
 1048,
@@ -2875,11 +2875,11 @@
 ],
 "FR-CVL":[
 290,
-"d7136df4abf7465d"
+"ce985e89e62b1ef5"
 ],
 "FR-GES":[
 1139,
-"fd6abe9c84501f2a"
+"8780a7c0ee94aa41"
 ],
 "FR-HDF":[
 663,
@@ -11110,7 +11110,7 @@
 "0d13e1e7b740d606"
 ]
 },
-"modified":"Sat, 26 Dec 2026 07:15:21 GMT",
+"modified":"Sun, 27 Dec 2026 07:15:18 GMT",
 "parks":99239,
-"saved":1798284717
+"saved":1798370304
 }
