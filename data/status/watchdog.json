@@ -551,14 +551,6 @@
   "kpc-youtube.yml|2026-12-26T23:23:00+00:00": "2026-12-27T01:37+00:00 started",
   "pages-deploy.yml|2026-12-27T00:41:00+00:00": "2026-12-27T01:37+00:00 started"
  },
- "last": "2026-12-27T01:37+00:00",
- "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 27 00:48 UTC)",
-  "kpc-boards.yml (missed Dec 27 00:44 UTC)",
-  "kpc-discord-watch.yml (missed Dec 27 00:47 UTC)",
-  "kpc-hunters.yml (missed Dec 27 01:07 UTC)",
-  "kpc-park-notes.yml (missed Dec 27 00:41 UTC)",
-  "kpc-youtube.yml (missed Dec 26 23:23 UTC)",
-  "pages-deploy.yml (missed Dec 27 00:41 UTC)"
- ]
+ "last": "2026-12-27T01:46+00:00",
+ "last_restarted": []
 }
