@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:39:51Z",
+ "updated": "2026-12-27T11:18:27Z",
  "week": [
   {
    "name": "Stew Perry Topband Challenge",
@@ -466,6 +466,132 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "PODXS 070 Club PSKFest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i0ttn",
+   "when": "0000Z-2400Z, Jan 2",
+   "segs": [
+    [
+     "2027-01-02T00:00Z",
+     "2027-01-03T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Marconi Club ARI Loano QSO Party Day",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hrenq",
+   "when": "0700Z-2100Z, Jan 2",
+   "segs": [
+    [
+     "2027-01-02T07:00Z",
+     "2027-01-02T21:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "WW PMC Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i2bzr",
+   "when": "1200Z, Jan 2 to 1200Z, Jan 3",
+   "segs": [
+    [
+     "2027-01-02T12:00Z",
+     "2027-01-03T12:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "FT4 Field Day",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003inrud",
+   "when": "1200Z, Jan 2 to 1200Z, Jan 3",
+   "segs": [
+    [
+     "2027-01-02T12:00Z",
+     "2027-01-03T12:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "RSGB AFS Contest, CW",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hwz7n",
+   "when": "1300Z-1700Z, Jan 2",
+   "segs": [
+    [
+     "2027-01-02T13:00Z",
+     "2027-01-02T17:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARRL Kids Day",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
+   "when": "1800Z-2359Z, Jan 2",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-02T23:59Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hyomh",
+   "when": "1800Z, Jan 2 to 2400Z, Jan 3",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-04T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "EUCW 160m Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hzjhn",
+   "when": "2000Z-2300Z, Jan 2 and 0400Z-0700Z, Jan 3",
+   "segs": [
+    [
+     "2027-01-02T20:00Z",
+     "2027-01-02T23:00Z"
+    ],
+    [
+     "2027-01-03T04:00Z",
+     "2027-01-03T07:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
@@ -489,7 +615,7 @@
   },
   {
    "name": "Original QRP Contest",
-   "url": "http://www.qrpcc.de",
+   "url": "https://www.qrpcc.de",
    "when": "",
    "segs": [
     [
@@ -2185,7 +2311,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
+  "WA7BNM": "ok (40)",
   "CORRAL": "ok (54)"
  }
 }
