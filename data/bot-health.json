@@ -2,22 +2,29 @@
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-workshop.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
   "kpc-bot-queue.yml",
-  "kpc-discord-watch.yml",
   "kpc-hunters.json",
-  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
-  "kpc-pota-discord.yml",
+  "kpc-park-alerts.yml",
+  "kpc-watcher.yml",
+  "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/AQUATIC_PRESERVES/MapServer/1",
+  "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0",
+  "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/2",
+  "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/6",
+  "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0",
   "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
   "links:https://gis.princeedwardisland.ca/server/rest/services/GeoLinc_Provincial_Parks/MapServer/0",
   "links:https://gisdnr.state.co.us/arcgis/rest/services/ECMC_Public/High_Priority_Habitat_2026/MapServer/9",
   "links:https://gisec2.agfc.com/arcgis/rest/services/Operations/VUEWorks/MapServer/5",
   "links:https://maps.sa.gov.au/arcgis/rest/services/BaseMaps/Topographic_wmas/MapServer/58",
+  "links:https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0",
+  "links:https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_ParkingLots_Geographic/FeatureServer/0",
+  "links:https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails/FeatureServer/0",
+  "links:https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
   "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Arcadia_Trails_Rev2/MapServer/1",
   "links:https://risegis.ri.gov/hosting/rest/services/RIDEM/Conserved_Land_in_RI_v2/FeatureServer/3",
@@ -44,7 +51,6 @@
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
-  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -54,7 +60,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-27T11:35+00:00",
+ "checked": "2026-12-27T16:55+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -157,35 +163,35 @@
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/AQUATIC_PRESERVES/MapServer/1 → HTTP 500",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0 → HTTP 500",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/2",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/2 → HTTP 500",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/6",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/6 → HTTP 500",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/STATE_OWNED_LANDS/MapServer/0 → HTTP 500",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://dor.ms.gov/sites/default/files/Property/2020%20Assessor%20Collector%202020%20updated1.pdf",
@@ -227,28 +233,28 @@
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0 → HTTP 502",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_ParkingLots_Geographic/FeatureServer/0",
      "chat": 2,
      "twice": true,
      "msg": "access-layers.json: https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_ParkingLots_Geographic/FeatureServer/0 → HTTP 502",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails/FeatureServer/0",
      "chat": 2,
      "twice": true,
      "msg": "trails-layers.json: https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails/FeatureServer/0 → HTTP 502",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1",
      "chat": 2,
      "twice": true,
      "msg": "state-gis.json: https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/1 → HTTP 502",
-     "confirmed": false
+     "confirmed": true
     },
     {
      "key": "links:https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_FishingWaters/MapServer/4",
@@ -511,7 +517,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10302435
+   "b": 10302288
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -541,7 +547,7 @@
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5430539
+   "b": 5430542
   },
   "L:kpc-events-auto.json": {
    "b": 20222
@@ -574,7 +580,7 @@
    "b": 5301176
   },
   "D:data/wwff": {
-   "b": 11804758
+   "b": 11804780
   },
   "D:data/review/scoreboard.json": {
    "b": 137418
@@ -589,7 +595,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 157467
+   "b": 158092
   },
   "D:data/intake": {
    "b": 39695215,
