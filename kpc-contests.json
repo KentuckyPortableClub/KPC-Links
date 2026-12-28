@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:18:38Z",
+ "updated": "2026-12-28T21:09:32Z",
  "week": [
   {
    "name": "YOTA Contest",
@@ -9,76 +9,6 @@
     [
      "2026-12-28T10:00Z",
      "2026-12-28T21:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ht4c4",
-   "when": "1300Z-1400Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T13:00Z",
-     "2026-12-28T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hf6uo",
-   "when": "1300Z-1400Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T13:00Z",
-     "2026-12-28T14:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "OK1WC Memorial (MWC)",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hhz4r",
-   "when": "1630Z-1729Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T16:30Z",
-     "2026-12-28T17:29Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003htc1w",
-   "when": "1900Z-2000Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T19:00Z",
-     "2026-12-28T20:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hg1ps",
-   "when": "1900Z-2000Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T19:00Z",
-     "2026-12-28T20:00Z"
     ]
    ],
    "modes": [],
@@ -519,22 +449,6 @@
    ],
    "modes": [],
    "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "FOC Old School Classic 1960s QSO Party",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i3esz",
-   "when": "1200Z, Jan 3 to 1200Z, Jan 4",
-   "segs": [
-    [
-     "2027-01-03T12:00Z",
-     "2027-01-04T12:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [
-    "QSOPARTY"
-   ],
    "src": "WA7BNM"
   }
  ],
@@ -2179,7 +2093,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (36)",
+  "WA7BNM": "ok (30)",
   "CORRAL": "ok (50)"
  }
 }
