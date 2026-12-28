@@ -1,9 +1,9 @@
 {
  "source": "Each WMA page on app.fw.ky.gov (Public Lands Search)",
- "updated": "2026-12-21 14:21 UTC",
+ "updated": "2026-12-28 15:18 UTC",
  "wmas": {
   "Asher Hunting Access Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Asher Land and Mineral, LLLP.",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=8198"
@@ -21,13 +21,13 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=129"
   },
   "Beaver Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Forest Service.",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=39"
   },
   "Beechy Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=228"
@@ -63,7 +63,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9088"
   },
   "Boatwright WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=222"
@@ -75,13 +75,13 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9003"
   },
   "Buck Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9132"
   },
   "Buckhorn Lake WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=27"
@@ -99,31 +99,31 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=38"
   },
   "Carr Creek Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=131"
   },
   "Cedar Creek Lake WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "WMA is owned by the Kentucky Department of Fish and Wildlife.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9004"
   },
   "Clarks River National Wildlife Refuge": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Fish and Wildlife Service. 91 U.S. Hwy. 641 North, Benton, KY 42025",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9075"
   },
   "Clay WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources, portions purchased with funds from the Heritage Lands Conservation Fund.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=155"
   },
   "Clear Creek WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish & Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9006"
@@ -135,7 +135,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9125"
   },
   "Continental Hunting Access Area": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Access to the Letcher county property via Wright’s Fork Road of US 23 is not permitted Owned by Continental Land Company LLC. No ATV’s, camping, horseback riding, rock climbing, or hunting with the aid of or over bait is allowed on the area.",
    "type": "Private",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9222"
@@ -153,7 +153,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9002"
   },
   "Curtis Gates Lloyd WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=153"
@@ -165,7 +165,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=28"
   },
   "Daniel Boone National Forest": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "NOTE: Much land within forest boundaries is still privately owned and permission should be obtained before entering these private holdings.",
    "type": "Private",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9089"
@@ -177,19 +177,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9717"
   },
   "Dennis-Gray WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Dennis-Gray WMA is owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=148"
   },
   "Dewey Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=26"
   },
   "Dix River WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by the Kentucky Department of Fish and Wildlife.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9032"
@@ -225,19 +225,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9124"
   },
   "Elk Horn Coal Hunting Access Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Use caution if active mining practices are underway, and give large trucks the right-of-way Owned by Elk Horn Coal.",
    "type": "Private",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9701"
   },
   "Ferguson Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9715"
   },
   "Fishtrap Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=25"
@@ -255,7 +255,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9076"
   },
   "Fort Knox Military Reservation": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9077"
@@ -285,7 +285,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=29"
   },
   "Green River State Forest": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Division of Forestry.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9079"
@@ -297,7 +297,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9201"
   },
   "Harris-Dickerson WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by KY Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9709"
@@ -309,19 +309,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=136"
   },
   "Hidden Valley Training Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky National Guard.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9115"
   },
   "Higginson-Henry WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=132"
   },
   "Horsemill Branch WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9721"
@@ -363,13 +363,13 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=21"
   },
   "Kentenia State Forest": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Division of Forestry.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9080"
   },
   "Kentucky Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Tennessee Valley Authority.",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=227"
@@ -381,7 +381,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=186"
   },
   "Kentucky Ridge State Forest": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Division of Forestry.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=185"
@@ -399,13 +399,13 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9121"
   },
   "Knobs State Forest and WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Division of Forestry and Kentucky Department of Fish and Wildlife portions purchased with funds from the Heritage Lands Conservation Fund.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9121"
   },
   "L. B. Davison WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=16"
@@ -423,7 +423,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=157"
   },
   "Land Between The Lakes National Recreation Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U. S. Forest Service",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9049"
@@ -441,7 +441,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=7101"
   },
   "Little Sexton Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9725"
@@ -453,31 +453,31 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9117"
   },
   "Marion County WMA and State Forest": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife, Kentucky Division of Forestry and Marion County Fiscal Court.",
    "type": "Local",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9133"
   },
   "Marrowbone State Forest and WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Co-owned by Kentucky Department of Fish and Wildlife Resources and Kentucky Division of Forestry.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9131"
   },
   "Martins Fork Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=41"
   },
   "Martins Fork WMA and State Natural Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9118"
   },
   "Meadow Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9224"
@@ -489,25 +489,25 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=37"
   },
   "Miller Welch-Central Kentucky WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=15"
   },
   "Mud Camp Creek WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=146"
   },
   "Mullins WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=12"
   },
   "Nolin River Lake WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=31"
@@ -519,7 +519,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=176"
   },
   "Ohio River Islands National Wildlife Refuge": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by the U.S. Fish and Wildlife Service.",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9082"
@@ -531,7 +531,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=134"
   },
   "Old Trace Creek WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Old Trace Creek WMA is owned by Ky. Dept. Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9609"
@@ -543,19 +543,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9199"
   },
   "Paintsville Lake WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers.",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=24"
   },
   "Paul Van Booven WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "The University of Kentucky owned property is the site of many ongoing research projects related to forest management and mine reclamation.",
    "type": "University",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9105"
   },
   "Peabody WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Upland Bird and Rabbit Hunters MUST check in/out at Kiosks using HangTag (last page of map document) Owned/leased by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=229"
@@ -585,13 +585,13 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9723"
   },
   "R. F. Tarter WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resource",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=171"
   },
   "RH Group WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by RH Group.",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9702"
@@ -603,25 +603,25 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=35"
   },
   "Reelfoot National Wildlife Refuge": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U. S. Fish and Wildlife Service",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9074"
   },
   "Robinson Forest WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by University of Kentucky.",
    "type": "University",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9120"
   },
   "Rockcastle River WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9217"
   },
   "Rolling Fork WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9219"
@@ -639,7 +639,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=30"
   },
   "Shillalah Creek WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=170"
@@ -657,19 +657,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=230"
   },
   "South Shore WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by the Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9067"
   },
   "Stephens Creek WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by the Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9232"
   },
   "Stone Mountain WMA and State Natural Area": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Purchased with Kentucky Heritage Land Conservation funds and is jointly owned and managed by the Kentucky Department of Fish and Wildlife Resources and the Kentucky State Nature Preserves Commission",
    "type": "Private",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9014"
@@ -687,25 +687,25 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=156"
   },
   "Taylorsville Lake WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Army Corps of Engineers",
    "type": "Corps",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=22"
   },
   "Tradewater WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=128"
   },
   "Twin Eagle WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=13"
   },
   "Twin Knobs Campground": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Forest Service",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9116"
@@ -717,19 +717,19 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9085"
   },
   "University of the Cumberlands WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "",
    "type": "",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9727"
   },
   "Veterans Memorial WMA": {
-   "read": "2026-11-23",
+   "read": "2026-12-28",
    "says": "Veterans Memorial WMA is owned by the Kentucky Department of Fish and Wildlife.",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9202"
   },
   "Wells Hunting Access Area": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Mountain Properties Inc and N&G Holdings Company, Inc. Wells Hunting Access Area is the result of a cooperative agreement between the landowner and the Kentucky Department of Fish and Wildlife Resources.",
    "type": "Private",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9206"
@@ -741,7 +741,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=137"
   },
   "Winford WMA": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by Kentucky Department of Fish and Wildlife Resources",
    "type": "State",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=20"
@@ -759,7 +759,7 @@
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=192"
   },
   "Zilpo Campground": {
-   "read": "2026-11-24",
+   "read": "2026-12-28",
    "says": "Owned by U.S. Forest Service",
    "type": "Federal",
    "url": "https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id=9094"
