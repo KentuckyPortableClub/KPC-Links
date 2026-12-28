@@ -785,6 +785,11 @@
    "d": "2026-11-11",
    "src": "world"
   },
+  "FR-3672": {
+   "n": "BASSIN DE L AIROU  FR2500113 Natura 2000",
+   "d": "2026-12-28",
+   "src": "world"
+  },
   "FR-3744": {
    "n": "SITE A CHAUVES SOURIS DE VIGNOUX SUR BARANGEON  FR2402005 Natura 2000",
    "d": "2026-10-29",
@@ -9985,6 +9990,16 @@
    "d": "2026-12-03",
    "src": "world"
   },
+  "FR-8873": {
+   "n": "Marais De Sangsurière ; Seuil Du Fil Du Gorget Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-8874": {
+   "n": "La Sienne Et Ses Affluents Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
   "FR-8887": {
    "n": "La Ferme De L'Orme Biological Reserve",
    "d": "2026-11-27",
@@ -10590,6 +10605,11 @@
    "d": "2026-12-03",
    "src": "world"
   },
+  "FR-9144": {
+   "n": "Diorite de Coutances a Agon-Coutainville Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
   "FR-9145": {
    "n": "ESTUAIRE DE LA SIENNE Biological Reserve",
    "d": "2026-12-03",
@@ -10843,6 +10863,56 @@
   "FR-9235": {
    "n": "LES PRAIRIES HUMIDES DU PETIT WUY À LA MAILLERAYE-SUR-SEINE Biological Reserve",
    "d": "2026-12-03",
+   "src": "world"
+  },
+  "FR-9262": {
+   "n": "prairie humides de la frigotterie Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9273": {
+   "n": "LANDES D'ETENCLIN Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9450": {
+   "n": "Gres armoricain a Bricquebec Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9456": {
+   "n": "Faluns cretaces et tertiaires a Nehou Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9461": {
+   "n": "Gres ordovicien a Rauville-la-Place Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9464": {
+   "n": "Gres ordovicien au Mont de Doville Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9477": {
+   "n": "https://inpn.mnhn.fr/site/inpg/BNO0235 Conservation Area",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9487": {
+   "n": "VALLEE DE LA SOULLES Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9490": {
+   "n": "BASSIN DE LA SIENNE Biological Reserve",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "FR-9491": {
+   "n": "L'AIROU ET SES AFFLUENTS Biological Reserve",
+   "d": "2026-12-28",
    "src": "world"
   },
   "FR-9843": {
@@ -12460,6 +12530,76 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0954": {
+   "n": "Planinska pot Razdrto-Sv.Heronim-Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0955": {
+   "n": "Planinska pot Razdrto-Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0956": {
+   "n": "Planinska pot Veliko Ubeljsko-Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0957": {
+   "n": "Planinska pot Nanos-Suhi vrh Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0958": {
+   "n": "Planinska pot Zavetišče pri Abramu-Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0959": {
+   "n": "Planinska pot Podnanos-Sv.Heronim Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0960": {
+   "n": "Planiska pot Podgrič-Lovska koča Strmec Recreation Park",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0961": {
+   "n": "Planinska por Podnanos-Poreče-Lovski dom Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0962": {
+   "n": "Planinska pot Vipava-Stari grad-Koča Abram Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0963": {
+   "n": "Planinska pot Gradišče pri Vipavi-Plaz-koča Abram Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0964": {
+   "n": "Planinska pot Furlanova pot Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0965": {
+   "n": "Plnainska por Vipava-Sv-Nikolaj Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0966": {
+   "n": "Planinska por Vipava-v Lazu-koča Abram Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
+  "SI-0967": {
+   "n": "Planinska por Podkraj-koča Abram Nanos Recreation Site",
+   "d": "2026-12-28",
+   "src": "world"
+  },
   "SI-0983": {
    "n": "planinska pot Predjama-Nanos Recreation Site",
    "d": "2026-11-21",
@@ -12912,5 +13052,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-26"
+ "updated": "2026-12-28"
 }
