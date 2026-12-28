@@ -1,34 +1,6 @@
 {
- "updated": "2026-12-27T17:06:38Z",
+ "updated": "2026-12-28T11:18:38Z",
  "week": [
-  {
-   "name": "RAC Winter Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003dhxkt",
-   "when": "0000Z-2359Z, Dec 27",
-   "segs": [
-    [
-     "2026-12-27T00:00Z",
-     "2026-12-27T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hdh3d",
-   "when": "0000Z-0100Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T00:00Z",
-     "2026-12-28T01:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "YOTA Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=0038xrgo",
@@ -548,28 +520,25 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "FOC Old School Classic 1960s QSO Party",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i3esz",
+   "when": "1200Z, Jan 3 to 1200Z, Jan 4",
+   "segs": [
+    [
+     "2027-01-03T12:00Z",
+     "2027-01-04T12:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QSOPARTY"
+   ],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "RAC Winter Contest",
-   "url": "https://www.rac.ca",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-27T00:00Z",
-     "2026-12-28T00:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "1.8-28,50,144",
-   "exch": "RS(T), province/territory or serial"
-  },
   {
    "name": "YOTA Contest",
    "url": "https://yotacontest.mrasz.org",
@@ -2210,7 +2179,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (37)",
-  "CORRAL": "ok (51)"
+  "WA7BNM": "ok (36)",
+  "CORRAL": "ok (50)"
  }
 }

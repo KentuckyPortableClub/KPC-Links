@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-23T11:23:44Z",
+ "updated": "2026-12-28T11:18:21Z",
  "stations": [
-  {
-   "title": "Green Valley Amateur Radio Club Christmas Event",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "times": "1700Z-2100Z",
-   "call": "WE7GV",
-   "calls": [
-    "WE7GV"
-   ],
-   "where": "Sahuarita, AZ",
-   "st": "AZ",
-   "by": "GREEN VALLEY AMATEUR RADIO CLUB",
-   "freqs": "14.242 14.245 14.247",
-   "qsl": "Certificate & QSL",
-   "url": "",
-   "note": ", Sahuarita, AZ. GREEN VALLEY AMATEUR RADIO CLUB. 14.242 14.245 14.247. Certificate & QSL. TOM LANG, 1085 W. EL TORO RD., Sahuarita, AZ 85629."
-  },
   {
    "title": "21st Annual Straight Key Month. K3Y/0 thru 9 plus KH6, KL7, KP4 and DX member stations in six WAC areas operating straight key, bug and cootie keys. QSL card confirms one QSO per area, up to 19 for all-area sweep. See URL for op sched/map, stats, etc.",
    "start": "2027-01-02",
@@ -304,6 +287,40 @@
    "qsl": "QSL",
    "url": "",
    "note": ", Burlington, ON. Burlington Amateur Radio Club. 7040 14040 21040. QSL. Evgeny Boguslavsky, PO Box 76038, RPO Abbey Market, Oakville, ON L6M 3H5, CANADA."
+  },
+  {
+   "title": "Commemorating Florida’s Statehood on March 3, 1845",
+   "start": "2027-03-13",
+   "end": "2027-03-14",
+   "times": "1000Z-0000Z",
+   "call": "W4F",
+   "calls": [
+    "W4F"
+   ],
+   "where": "Winter Springs, FL",
+   "st": "FL",
+   "by": "Lake Monroe Amateur Radio Society",
+   "freqs": "7.235 14.255 21.335 28.360",
+   "qsl": "Certificate",
+   "url": "http://www.lmars.org",
+   "note": ", Winter Springs, FL. Lake Monroe Amateur Radio Society. 7.235 14.255 21.335 28.360. Certificate. Woj Kossowski, 1392 La Paloma Circle, Winter Springs, FL 32708."
+  },
+  {
+   "title": "Solivita Car Show",
+   "start": "2027-03-13",
+   "end": "2027-03-13",
+   "times": "1300Z-1900Z",
+   "call": "N4SRC",
+   "calls": [
+    "N4SRC"
+   ],
+   "where": "Kissimmee, FL",
+   "st": "FL",
+   "by": "Solivita Radio Club",
+   "freqs": "14.074 18.124 21.074 24.980",
+   "qsl": "QSL",
+   "url": "https://solivitaradioclub.weebly.com",
+   "note": ", Kissimmee, FL. Solivita Radio Club. 14.074 18.124 21.074 24.980. QSL. Solivita Radio Club, 117 Auburn Dr., Kissimmee, FL 34759."
   }
  ],
  "yearly": [
@@ -363,6 +380,6 @@
   }
  ],
  "status": {
-  "ARRL": "ok (18)"
+  "ARRL": "ok (19)"
  }
 }
