@@ -2,14 +2,18 @@
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
+  "KPC-Data/kpc-waiting-room.yml",
   "KPC-Data/kpc-workshop.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-band-alerts.yml",
   "kpc-bot-queue.yml",
+  "kpc-discord-watch.yml",
   "kpc-hunters.json",
+  "kpc-hunters.yml",
   "kpc-ky-usace.yml",
-  "kpc-park-alerts.yml",
+  "kpc-pota-discord.yml",
   "kpc-watcher.yml",
   "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/AQUATIC_PRESERVES/MapServer/1",
   "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0",
@@ -60,7 +64,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-27T16:55+00:00",
+ "checked": "2026-12-28T11:18+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -502,7 +506,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2902
+   "b": 2905
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -517,7 +521,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10302288
+   "b": 10300647
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -553,7 +557,7 @@
    "b": 20222
   },
   "L:kpc-special-events.json": {
-   "b": 12229
+   "b": 12776
   },
   "L:kpc-youtube.json": {
    "b": 2947
@@ -595,7 +599,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 158092
+   "b": 158272
   },
   "D:data/intake": {
    "b": 39695215,
