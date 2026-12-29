@@ -561,14 +561,11 @@
   "kpc-boards.yml|2026-12-29T08:44:00+00:00": "2026-12-29T09:17+00:00 started",
   "kpc-community.yml|2026-12-29T08:17:00+00:00": "2026-12-29T09:17+00:00 started",
   "kpc-discord-watch.yml|2026-12-29T08:47:00+00:00": "2026-12-29T09:17+00:00 started",
-  "pages-deploy.yml|2026-12-29T08:41:00+00:00": "2026-12-29T09:17+00:00 started"
+  "pages-deploy.yml|2026-12-29T08:41:00+00:00": "2026-12-29T09:17+00:00 started",
+  "kpc-canada.yml|2026-12-29T08:53:00+00:00": "2026-12-29T09:24+00:00 started"
  },
- "last": "2026-12-29T09:17+00:00",
+ "last": "2026-12-29T09:24+00:00",
  "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 29 08:48 UTC)",
-  "kpc-boards.yml (missed Dec 29 08:44 UTC)",
-  "kpc-community.yml (missed Dec 29 08:17 UTC)",
-  "kpc-discord-watch.yml (missed Dec 29 08:47 UTC)",
-  "pages-deploy.yml (missed Dec 29 08:41 UTC)"
+  "kpc-canada.yml (missed Dec 29 08:53 UTC)"
  ]
 }
