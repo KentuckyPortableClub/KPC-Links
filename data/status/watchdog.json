@@ -1,12 +1,5 @@
 {
  "restarted": {
-  "kpc-band-alerts.yml|2026-12-22T18:18:00+00:00": "2026-12-22T18:55+00:00 started",
-  "kpc-boards.yml|2026-12-22T18:14:00+00:00": "2026-12-22T18:55+00:00 started",
-  "kpc-discord-watch.yml|2026-12-22T17:47:00+00:00": "2026-12-22T18:55+00:00 started",
-  "kpc-fb-comments.yml|2026-12-22T16:32:00+00:00": "2026-12-22T18:55+00:00 skipped (not restarted)",
-  "kpc-hunters.yml|2026-12-22T18:07:00+00:00": "2026-12-22T18:55+00:00 started",
-  "kpc-whats-new.yml|2026-12-22T16:07:00+00:00": "2026-12-22T18:55+00:00 skipped (not restarted)",
-  "pages-deploy.yml|2026-12-22T16:41:00+00:00": "2026-12-22T18:55+00:00 started",
   "kpc-boards.yml|2026-12-22T20:44:00+00:00": "2026-12-22T21:24+00:00 started",
   "kpc-discord-watch.yml|2026-12-22T20:47:00+00:00": "2026-12-22T21:24+00:00 started",
   "kpc-fb-comments.yml|2026-12-22T20:32:00+00:00": "2026-12-22T21:24+00:00 skipped (not restarted)",
@@ -562,12 +555,21 @@
   "pages-deploy.yml|2026-12-29T14:41:00+00:00": "2026-12-29T16:57+00:00 started",
   "kpc-band-alerts.yml|2026-12-29T17:18:00+00:00": "2026-12-29T17:53+00:00 started",
   "kpc-boards.yml|2026-12-29T17:14:00+00:00": "2026-12-29T17:53+00:00 started",
-  "kpc-park-alerts.yml|2026-12-29T17:03:00+00:00": "2026-12-29T17:53+00:00 started"
+  "kpc-park-alerts.yml|2026-12-29T17:03:00+00:00": "2026-12-29T17:53+00:00 started",
+  "kpc-band-alerts.yml|2026-12-29T19:18:00+00:00": "2026-12-29T19:57+00:00 started",
+  "kpc-boards.yml|2026-12-29T19:14:00+00:00": "2026-12-29T19:57+00:00 started",
+  "kpc-discord-watch.yml|2026-12-29T18:47:00+00:00": "2026-12-29T19:57+00:00 started",
+  "kpc-hunters.yml|2026-12-29T19:07:00+00:00": "2026-12-29T19:57+00:00 started",
+  "kpc-park-notes.yml|2026-12-29T18:41:00+00:00": "2026-12-29T19:57+00:00 started",
+  "pages-deploy.yml|2026-12-29T18:41:00+00:00": "2026-12-29T19:57+00:00 started"
  },
- "last": "2026-12-29T17:53+00:00",
+ "last": "2026-12-29T19:57+00:00",
  "last_restarted": [
-  "kpc-band-alerts.yml (missed Dec 29 17:18 UTC)",
-  "kpc-boards.yml (missed Dec 29 17:14 UTC)",
-  "kpc-park-alerts.yml (missed Dec 29 17:03 UTC)"
+  "kpc-band-alerts.yml (missed Dec 29 19:18 UTC)",
+  "kpc-boards.yml (missed Dec 29 19:14 UTC)",
+  "kpc-discord-watch.yml (missed Dec 29 18:47 UTC)",
+  "kpc-hunters.yml (missed Dec 29 19:07 UTC)",
+  "kpc-park-notes.yml (missed Dec 29 18:41 UTC)",
+  "pages-deploy.yml (missed Dec 29 18:41 UTC)"
  ]
 }
