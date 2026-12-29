@@ -21,6 +21,11 @@ jobs:
       - name: Look for new Kentucky lands
         env:
           GH_TOKEN: ${{ github.token }}
+          RELAY_MAIL_URL: ${{ secrets.RELAY_MAIL_URL }}
+          RELAY_MAIL_KEY: ${{ secrets.RELAY_MAIL_KEY }}
+          RELAY_SMTP_USER: ${{ secrets.RELAY_SMTP_USER }}
+          RELAY_SMTP_PASS: ${{ secrets.RELAY_SMTP_PASS }}
+          NEW_LANDS_EMAIL_TO: kentuckyportableclub@gmail.com
         run: python3 .github/scripts/kpc_new_lands.py
       - name: Save this week's lists
         run: |

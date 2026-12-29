@@ -19,7 +19,10 @@ import json
 import os
 import pathlib
 import re
+import smtplib
+import ssl
 import subprocess
+from email.message import EmailMessage
 import sys
 import time
 import urllib.parse
@@ -36,10 +39,16 @@ TOOL = 'https://kentuckyportableclub.github.io/KPC-Links/kpc-maprep.html?state=K
 KYG = 'https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/'
 LAYERS = [
     ('Fish & Wildlife (hunting areas / WMAs)', 'Ky_Public_Hunting_Areas_WGS84WM/MapServer/1', 'AREANAME', 'DETAIL', ''),   # owner comes from each KDFWR page (wma_owners), NOT the MANAGER field
+    ('Kentucky State Forests (GIS)', 'Ky_StateForests_WGS84WM/MapServer/1', 'NAME', '', ''),
     ('Kentucky State Parks', 'Ky_State_Parks_Features_WGS84WM/MapServer/8', 'PUBLIC_NAM|PARK_NAME', 'HYPERLINK', ''),
     ('State Nature Preserves (OKNP)', 'Ky_KNP_State_Nature_Preserves_WGS84WM/MapServer/0', 'MANAME', 'Webpage', 'MA_OWNER'),
     ('State Natural Areas (OKNP)', 'Ky_KNP_Natural_Areas_WGS84WM/MapServer/0', 'MANAME', 'Webpage', 'MA_OWNER'),
+    ('Heritage Land Conservation Fund (OKNP)', 'Ky_KNP_Heritage_Land_Conservation_Fund_WGS84WM/MapServer/0', 'MANAME|TRACT_NAME', 'Webpage', 'MA_OWNER'),
+    ('Wild River Corridors (OKNP)', 'Ky_KNP_Wild_River_Corridors_WGS84WM/MapServer/0', 'MANAME', 'Webpage', 'MA_OWNER'),
 ]
+KDFWR_SEARCH = 'https://app.fw.ky.gov/Public_Lands_Search/default.aspx/GetMapMarkers'
+KDFWR_DETAIL = 'https://app.fw.ky.gov/Public_Lands_Search/detail.aspx?Kdfwr_id='
+EEC_STATE_FORESTS = 'https://eec.ky.gov/Natural-Resources/Forestry/ky-state-forests/Pages/default.aspx'
 PADUS = 'https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query'
 NEWS_Q = [
     'Kentucky "wildlife management area" new',
@@ -95,7 +104,8 @@ def ky_layer(path, field, web, owner=''):
     out, off = {}, 0
     fields = field.split('|')
     while True:
-        q = urllib.parse.urlencode({'where': '1=1', 'outFields': ','.join(fields + [web] + ([owner] if owner else [])), 'returnGeometry': 'false', 'f': 'json',
+        of = fields + ([web] if web else []) + ([owner] if owner else [])
+        q = urllib.parse.urlencode({'where': '1=1', 'outFields': ','.join(of), 'returnGeometry': 'false', 'f': 'json',
                                     'resultOffset': off, 'resultRecordCount': 1000, 'orderByFields': 'OBJECTID'})
         j = json.loads(get(KYG + path + '/query?' + q))
         fs = j.get('features', [])
@@ -106,13 +116,88 @@ def ky_layer(path, field, web, owner=''):
                 h = a.get(web) or ''
                 n += ' State Historic Site' if '/historic/' in h else ' State Resort Park' if '/resort/' in h else ' State Park'
             if n:
-                out[n] = (a.get(web) or '').strip()
+                out[n] = (a.get(web) or '').strip() if web else (KYG + path)
                 if owner and a.get(owner):
                     OWNERS[n] = str(a.get(owner)).strip()
         if not j.get('exceededTransferLimit') or not fs:
             break
         off += len(fs)
     return out
+
+
+
+def kdfwr_live():
+    """Live KDFWR Public Lands Search (catches new WMAs before Ky_Public_Hunting_Areas GIS updates)."""
+    payload = json.dumps({
+        'huntingFilter': False, 'fishingFilter': False, 'hikingTrails': False,
+        'boatLaunch': False, 'wildlifeViewing': False, 'interpretiveSite': False,
+        'horsebackTrails': False, 'accessibleFilter': False, 'picnicFilter': False,
+        'shootingRange': False, 'countyAlpha': '000',
+    }).encode('utf-8')
+    req = urllib.request.Request(
+        KDFWR_SEARCH, data=payload,
+        headers={'User-Agent': UA, 'Content-Type': 'application/json; charset=utf-8'},
+    )
+    with urllib.request.urlopen(req, timeout=45) as r:
+        j = json.loads(r.read().decode('utf-8', 'replace'))
+    markers = (j.get('d') or {}).get('markers') or []
+    out = {}
+    for m in markers:
+        nm = (m.get('name') or '').strip()
+        kid = str(m.get('Kdfwr_id') or '').strip()
+        if not nm:
+            continue
+        url = (KDFWR_DETAIL + kid) if kid else ''
+        out.setdefault(nm, url)
+    return out
+
+
+def eec_state_forests():
+    """Official Kentucky Division of Forestry State Forests page (catches new forests before GIS updates)."""
+    page = get(EEC_STATE_FORESTS, tries=2)
+    out = {}
+    for href, raw in re.findall(r'<a[^>]+href="([^"]*ky-state-forests/Pages/[^"]+\.aspx)"[^>]*>([\s\S]*?)</a>', page, re.I):
+        if re.search(r'default\.aspx$', href, re.I):
+            continue
+        m_title = re.search(r'<span[^>]+list-group-item-title[^>]*>([\s\S]*?)</span>', raw, re.I)
+        txt = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m_title.group(1) if m_title else raw))).strip()
+        if not txt or re.search(r'\bprogram\b', txt, re.I):
+            continue
+        if re.search(r'state forest|educational forest|wildlife management area', txt, re.I):
+            out[txt] = urllib.parse.urljoin(EEC_STATE_FORESTS, href)
+    return out
+
+
+def send_alert_email(subject, body_text):
+    """Send email using existing KPC-Links mailer/SMTP secrets if configured. Never fails the job."""
+    to_addr = (os.environ.get('NEW_LANDS_EMAIL_TO') or 'kentuckyportableclub@gmail.com').strip()
+    mail_url = (os.environ.get('RELAY_MAIL_URL') or '').strip()
+    mail_key = (os.environ.get('RELAY_MAIL_KEY') or '').strip()
+    smtp_user = (os.environ.get('RELAY_SMTP_USER') or '').strip()
+    smtp_pass = (os.environ.get('RELAY_SMTP_PASS') or '').strip()
+    try:
+        if mail_url and mail_key:
+            payload = json.dumps({'key': mail_key, 'to': to_addr, 'bcc': [], 'subject': subject, 'body': body_text, 'images': []}).encode('utf-8')
+            req = urllib.request.Request(mail_url, data=payload, headers={'Content-Type': 'application/json', 'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                resp = r.read().decode('utf-8', 'replace')
+            notice('Email alert sent (KPC mailer)', f'to {to_addr}: {resp[:100]}')
+            return True
+        if smtp_user and smtp_pass:
+            em = EmailMessage()
+            em['From'] = f'Kentucky Portable Club <{smtp_user}>'
+            em['To'] = to_addr
+            em['Subject'] = subject
+            em.set_content(body_text)
+            with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context(), timeout=60) as s:
+                s.login(smtp_user, smtp_pass)
+                s.send_message(em)
+            notice('Email alert sent (SMTP)', f'to {to_addr}')
+            return True
+        notice('Email alert skipped', 'no RELAY_MAIL_URL/RELAY_SMTP_PASS configured')
+    except Exception as e:  # noqa: BLE001
+        notice('Email alert failed', str(e))
+    return False
 
 
 def padus():
@@ -282,7 +367,24 @@ def main():
             notice('Could not read ' + label, e)
             if old and label in old.get('lists', {}):
                 now['lists'][label] = old['lists'][label]   # keep last week's so a hiccup isn't reported as "removed"
-    hunting = now['lists'].get('Fish & Wildlife (hunting areas / WMAs)', {})
+    for label, fn in [('KDFWR Public Lands Search (live website)', kdfwr_live),
+                      ('Kentucky State Forests (Division of Forestry webpage)', eec_state_forests)]:
+        try:
+            got = fn()
+            notice('Read ' + label, '%d places' % len(got))
+            o = len((old or {}).get('lists', {}).get(label, {}))
+            if o >= 5 and len(got) < 0.9 * o:
+                notice(label, 'GATE FAIL %d read vs %d last week: kept last week\'s list' % (len(got), o))
+                now['lists'][label] = old['lists'][label]
+            else:
+                now['lists'][label] = got
+        except Exception as e:  # noqa: BLE001
+            notice('Could not read ' + label, e)
+            if old and label in old.get('lists', {}):
+                now['lists'][label] = old['lists'][label]
+    hunting = dict(now['lists'].get('Fish & Wildlife (hunting areas / WMAs)', {}))
+    for k, u in now['lists'].get('KDFWR Public Lands Search (live website)', {}).items():
+        hunting.setdefault(k, u)
     WO = wma_owners(hunting)
     if WO:
         WMA_OWNERS.parent.mkdir(parents=True, exist_ok=True)
@@ -427,7 +529,9 @@ def main():
             c.append('- %s · %s%s' % (link(n), label, (' · ' + info) if info and not info.startswith('http') else (' · [official page](%s)' % info if info else '')))
         c.append('')
     if c and num:
-        gh('issue', 'comment', num, '--body-file', '-', input_text='\n'.join(['### New this week (%s)' % when, ''] + c + ['Check each one with the Tool Box before emailing the Map Rep: new map entries are leads, not proof.']))
+        msg_body = '\n'.join(['### New this week (%s)' % when, ''] + c + ['Check each one with the Tool Box before emailing the Map Rep: new map entries are leads, not proof.'])
+        gh('issue', 'comment', num, '--body-file', '-', input_text=msg_body)
+        send_alert_email(f'KPC KY New Public Lands Watch ({when}): {len(real_lands)} new land(s), {len(fresh_pota)} new POTA park(s)', msg_body)
     notice('New this week', '%d new POTA parks (%d already told by the daily bot), %d new land names (%d not in POTA), %d news items (in the issue body)' % (len(new_pota), len(new_pota) - len(fresh_pota), len(new_lands), len(real_lands), len(new_news)))
 
 
