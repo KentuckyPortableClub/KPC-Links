@@ -1,62 +1,6 @@
 {
- "updated": "2026-12-28T21:09:32Z",
+ "updated": "2026-12-29T12:11:23Z",
  "week": [
-  {
-   "name": "YOTA Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=0038xrgo",
-   "when": "1000Z-2159Z, Dec 28",
-   "segs": [
-    [
-     "2026-12-28T10:00Z",
-     "2026-12-28T21:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Worldwide Sideband Activity Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hj1pc",
-   "when": "0100Z-0159Z, Dec 29",
-   "segs": [
-    [
-     "2026-12-29T01:00Z",
-     "2026-12-29T01:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "QCX Challenge",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003htjro",
-   "when": "0300Z-0400Z, Dec 29",
-   "segs": [
-    [
-     "2026-12-29T03:00Z",
-     "2026-12-29T04:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "ICWC Medium Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hh4ao",
-   "when": "0300Z-0400Z, Dec 29",
-   "segs": [
-    [
-     "2026-12-29T03:00Z",
-     "2026-12-29T04:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "Tuesday's Telegraphy Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqzac",
@@ -450,28 +394,65 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i84hl",
+   "when": "0000Z-0100Z, Jan 4",
+   "segs": [
+    [
+     "2027-01-04T00:00Z",
+     "2027-01-04T01:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ia1yo",
+   "when": "1300Z-1400Z, Jan 4",
+   "segs": [
+    [
+     "2027-01-04T13:00Z",
+     "2027-01-04T14:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "OK1WC Memorial (MWC)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003icmiz",
+   "when": "1630Z-1729Z, Jan 4",
+   "segs": [
+    [
+     "2027-01-04T16:30Z",
+     "2027-01-04T17:29Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ICWC Medium Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003iawts",
+   "when": "1900Z-2000Z, Jan 4",
+   "segs": [
+    [
+     "2027-01-04T19:00Z",
+     "2027-01-04T20:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "YOTA Contest",
-   "url": "https://yotacontest.mrasz.org",
-   "when": "",
-   "segs": [
-    [
-     "2026-12-28T10:00Z",
-     "2026-12-28T22:00Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-28",
-   "exch": "RS(T), age (avg age for multiops)"
-  },
   {
    "name": "AGB New Year Snowball Contest",
    "url": "https://www.qsl.net/eu1eu/agb_nysb.htm",
@@ -2094,6 +2075,6 @@
  ],
  "status": {
   "WA7BNM": "ok (30)",
-  "CORRAL": "ok (50)"
+  "CORRAL": "ok (49)"
  }
 }
