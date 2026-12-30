@@ -1,11 +1,5 @@
 {
  "restarted": {
-  "kpc-band-alerts.yml|2026-12-23T18:18:00+00:00": "2026-12-23T18:56+00:00 started",
-  "kpc-boards.yml|2026-12-23T18:14:00+00:00": "2026-12-23T18:56+00:00 started",
-  "kpc-discord-watch.yml|2026-12-23T17:47:00+00:00": "2026-12-23T18:56+00:00 started",
-  "kpc-hunters.yml|2026-12-23T18:07:00+00:00": "2026-12-23T18:56+00:00 started",
-  "kpc-park-notes.yml|2026-12-23T18:41:00+00:00": "2026-12-23T19:13+00:00 started",
-  "pages-deploy.yml|2026-12-23T18:41:00+00:00": "2026-12-23T19:13+00:00 started",
   "kpc-approvals.yml|2026-12-23T21:02:00+00:00": "2026-12-23T21:45+00:00 started",
   "kpc-band-alerts.yml|2026-12-23T21:18:00+00:00": "2026-12-23T21:45+00:00 started",
   "kpc-community.yml|2026-12-23T20:17:00+00:00": "2026-12-23T21:45+00:00 started",
@@ -556,13 +550,17 @@
   "kpc-boards.yml|2026-12-30T17:44:00+00:00": "2026-12-30T18:17+00:00 started",
   "kpc-hunters.yml|2026-12-30T17:07:00+00:00": "2026-12-30T18:17+00:00 started",
   "kpc-whats-new.yml|2026-12-30T16:07:00+00:00": "2026-12-30T18:17+00:00 skipped (not restarted)",
-  "pages-deploy.yml|2026-12-30T16:41:00+00:00": "2026-12-30T18:17+00:00 started"
+  "pages-deploy.yml|2026-12-30T16:41:00+00:00": "2026-12-30T18:17+00:00 started",
+  "kpc-band-alerts.yml|2026-12-30T19:18:00+00:00": "2026-12-30T19:49+00:00 started",
+  "kpc-discord-watch.yml|2026-12-30T18:47:00+00:00": "2026-12-30T19:49+00:00 started",
+  "kpc-park-notes.yml|2026-12-30T18:41:00+00:00": "2026-12-30T19:49+00:00 started",
+  "pages-deploy.yml|2026-12-30T18:41:00+00:00": "2026-12-30T19:49+00:00 started"
  },
- "last": "2026-12-30T18:17+00:00",
+ "last": "2026-12-30T19:49+00:00",
  "last_restarted": [
-  "kpc-boards.yml (missed Dec 30 17:44 UTC)",
-  "kpc-hunters.yml (missed Dec 30 17:07 UTC)",
-  "kpc-whats-new.yml (missed Dec 30 16:07 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Dec 30 16:41 UTC)"
+  "kpc-band-alerts.yml (missed Dec 30 19:18 UTC)",
+  "kpc-discord-watch.yml (missed Dec 30 18:47 UTC)",
+  "kpc-park-notes.yml (missed Dec 30 18:41 UTC)",
+  "pages-deploy.yml (missed Dec 30 18:41 UTC)"
  ]
 }
