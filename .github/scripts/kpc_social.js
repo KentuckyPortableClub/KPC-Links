@@ -86,10 +86,19 @@ async function postFacebook({ title, text, link, image, file }) {
 }
 async function post(msg, where = ['discord', 'facebook']) {
   const plain = msg.text.replace(/\*\*/g, '');
-  if (DRY) { notice(`[${where.join('+')}] ${msg.title}\n${plain}${msg.link ? '\n' + msg.link : ''}${msg.image ? '\n(image) ' + msg.image : ''}${msg.file ? '\n(picture made: ' + msg.file + ')' : ''}`); return; }
+  // Facebook is public; keep the original club link for Discord.
+  const facebook = { ...msg, text: plain, link: msg.fbLink || msg.link };
+  if (DRY) {
+    const split = msg.fbLink && where.includes('facebook');
+    const versions = split ? where.map(w => [w, w === 'facebook' ? facebook : msg]) : [[where.join('+'), msg]];
+    for (const [dest, m] of versions) {
+      notice(`[${dest}] ${m.title}\n${plain}${m.link ? '\n' + m.link : ''}${m.image ? '\n(image) ' + m.image : ''}${m.file ? '\n(picture made: ' + m.file + ')' : ''}`);
+    }
+    return;
+  }
   const errs = [];
   if (where.includes('discord')) await postDiscord(msg).catch(e => errs.push(e.message));
-  if (where.includes('facebook')) await postFacebook({ ...msg, text: plain }).catch(e => errs.push(e.message));
+  if (where.includes('facebook')) await postFacebook(facebook).catch(e => errs.push(e.message));
   notice(`Posted "${msg.title}"${errs.length ? ' with problems: ' + errs.join('; ') : ''}`);
   if (errs.length === where.length) throw new Error(errs.join('; '));
 }
@@ -315,7 +324,7 @@ tasks.milestones = async () => {
     }
   }
   if (!lines.length) { save(); return notice('No new milestones.'); }
-  await post({ title: '🎉 KPC Milestones', text: lines.join('\n') + '\n\nCongratulations! Keep getting outside and getting on the air.', link: SITE + 'kpc-club.html' });
+  await post({ title: '🎉 KPC Milestones', text: lines.join('\n') + '\n\nCongratulations! Keep getting outside and getting on the air.', link: SITE + 'kpc-club.html', fbLink: SITE + 'kpc-activations.html' });
   save();
 };
 
@@ -542,7 +551,7 @@ tasks.birthdays = async () => {
   if (!club && !lines.length) return notice('No birthdays or anniversaries today.');
   const title = club ? `🎂 Kentucky Portable Club is ${club} year${club > 1 ? 's' : ''} old today!` : '📜 Ham radio anniversary';
   const text = (club ? `Thank you to every member, hunter and friend who has gotten outside and on the air with us. Here's to many more years in the parks!${lines.length ? '\n\n' : ''}` : '') + lines.join('\n') + (lines.length ? '\n\nCongratulations and 73!' : '');
-  await post({ title, text, link: SITE + (club ? 'about.html' : 'members.html') });
+  await post({ title, text, link: SITE + (club ? 'about.html' : 'members.html'), fbLink: SITE + (club ? 'about.html' : 'kpc-community.html') });
   if (!DRY) { state.birthdays.push(d); state.birthdays = state.birthdays.slice(-30); save(); }
 };
 

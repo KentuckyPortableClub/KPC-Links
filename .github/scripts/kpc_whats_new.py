@@ -20,6 +20,7 @@ import datetime
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -52,6 +53,48 @@ def http(url, data=None, headers=None):
         return 0, str(e)
 
 
+def facebook_renderer():
+    """Keep Facebook links public while leaving the Discord version unchanged."""
+    try:
+        gate = pathlib.Path('kpc-gate.js').read_text(encoding='utf-8')
+        public = set(re.findall(r"'([^']+\.html)'", re.search(r'var PUBLIC\s*=\s*\[([\s\S]*?)\];', gate).group(1)))
+    except (OSError, AttributeError):
+        public = {'index.html'}
+        gate = ''
+    retired_match = re.search(r'var RETIRED\s*=\s*\{([\s\S]*?)\};', gate)
+    retired = dict(re.findall(r"'([^']+\.html)'\s*:\s*'([^']+\.html)'", retired_match.group(1))) if retired_match else {}
+    site = urllib.parse.urlsplit(SITE)
+
+    def public_link(link):
+        raw = str(link or '').strip()
+        if not raw:
+            return raw
+        url = urllib.parse.urlsplit(urllib.parse.urljoin(SITE, raw))
+        if url.netloc.lower() != site.netloc.lower():
+            return raw
+        if not (url.path == site.path.rstrip('/') or url.path.startswith(site.path)):
+            return raw
+        page = urllib.parse.unquote(url.path[len(site.path):]).rsplit('/', 1)[-1].lower()
+        if not re.search(r'\.html?$', page):
+            page = 'index.html'
+        if page in public:
+            return raw
+        target = retired.get(page)
+        if target in public:
+            return SITE + target
+        return SITE
+
+    def public_text(text):
+        pattern = r'https?://[^\s<>]+'
+        def replace(m):
+            url = m.group(0)
+            clean = url.rstrip('.,!?;:)]}')
+            return public_link(clean) + url[len(clean):]
+        return re.sub(pattern, replace, str(text or '')).replace('**', '')
+
+    return public_link, public_text
+
+
 def main():
     try:
         data = json.loads(F.read_text(encoding='utf-8'))
@@ -81,9 +124,23 @@ def main():
     L.append('Everything we build is free and works on a phone at the picnic table. 73, KPC')
     body = '\n'.join(L).strip()
 
+    public_link, public_text = facebook_renderer()
+    fb_lines = []
+    for i in todo:
+        fb_lines.append(public_text(i['title']))
+        if i.get('text'):
+            fb_lines.append(public_text(i['text']))
+        if i.get('link'):
+            fb_lines.append(public_link(i['link']))
+        fb_lines.append('')
+    fb_lines.append(L[-1])
+    fb_body = '\n'.join(fb_lines).strip()
+    fb_link = public_link(todo[0].get('link')) if one and todo[0].get('link') else None
+
     ok = True
     if DRY:
         print('WOULD POST:\n' + title + '\n' + body)
+        print('WOULD POST (Facebook):\n' + title + '\n' + fb_body)
     else:
         if DISCORD.startswith('https://'):
             d = json.dumps({'username': 'KPC-N4KPC-Bot', 'allowed_mentions': {'parse': []},
@@ -96,10 +153,9 @@ def main():
         else:
             notice('No Discord webhook set; skipped Discord.')
         if FB_ID and FB_TOKEN:
-            msg = body.replace('**', '')
-            q = {'access_token': FB_TOKEN, 'message': f'{title}\n\n{msg}'}
-            if one and todo[0].get('link'):
-                q['link'] = todo[0]['link']
+            q = {'access_token': FB_TOKEN, 'message': f'{title}\n\n{fb_body}'}
+            if fb_link:
+                q['link'] = fb_link
             c, r = http(f'https://graph.facebook.com/{FB_ID}/feed', urllib.parse.urlencode(q).encode())
             if c >= 300:
                 notice(f'Facebook HTTP {c}: {clip(r, 200)}')
