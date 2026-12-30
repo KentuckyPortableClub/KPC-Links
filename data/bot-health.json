@@ -2,18 +2,21 @@
  "open": [
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
-  "KPC-Data/kpc-pages-sync.yml",
   "KPC-Data/kpc-waiting-room.yml",
+  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-workshop.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-band-alerts.yml",
+  "kpc-boards.yml",
   "kpc-bot-queue.yml",
+  "kpc-discord-watch.yml",
   "kpc-fb-comments.yml",
   "kpc-hunters.json",
   "kpc-hunters.yml",
   "kpc-ky-usace.yml",
-  "kpc-watchdog.yml",
+  "kpc-pota-discord.yml",
   "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/AQUATIC_PRESERVES/MapServer/1",
   "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/0",
   "links:https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/PARKS_BOUNDARIES/MapServer/2",
@@ -64,7 +67,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-30T11:58+00:00",
+ "checked": "2026-12-30T17:18+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -521,7 +524,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10395499
+   "b": 10398217
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -545,13 +548,13 @@
    "b": 643240
   },
   "L:data/campstate": {
-   "b": 853676
+   "b": 853870
   },
   "L:data/nwr": {
    "b": 334288
   },
   "L:locations.json": {
-   "b": 5430542
+   "b": 5431340
   },
   "L:kpc-events-auto.json": {
    "b": 20222
@@ -569,7 +572,7 @@
    "b": 684
   },
   "D:data/leaders": {
-   "b": 557435
+   "b": 557437
   },
   "D:data/sota-land": {
    "b": 1697496
