@@ -20,7 +20,7 @@ weather only in the few days before a club event. Anything already sent is remem
 late or repeated run never posts twice.
 
 Secrets: KPC_PARKS_WEBHOOK / KPC_GENERAL_WEBHOOK / KPC_CAMPOUT_WEBHOOK / KPC_DISCORD_WEBHOOK, and
-FB_PAGE_ID + FB_PAGE_TOKEN for the Facebook side of Park of the Week. DRY_RUN=1 prints instead of posting.
+FB_PAGE_ID + FB_PAGE_TOKEN for the Facebook side of Park of the Week and the quiet ones. DRY_RUN=1 prints instead of posting.
 ONLY=park|lonely|weather|contests forces one of them, for testing (contests = the busy-bands post for the coming weekend, sent now).
 
 Nov 11 2026 (bots review): the state file is now written even when a later step in the same run stops with an error (it used to be
@@ -456,8 +456,62 @@ def quiet_park_line(ref, name, co, activations, kind=None):
     return plain_post(line)
 
 
+def monday_of(day):
+    return (day - datetime.timedelta(days=day.weekday())).isoformat()
+
+
+def facebook_plain(text):
+    """Plain text for Facebook, without Markdown or Discord mentions; web addresses stay as they are."""
+    text = re.sub(r'\[([^\]\n]+)\]\(<?(https?://[^)\s>]+)>?\)',
+                  lambda m: m.group(2) if m.group(1).strip() == m.group(2)
+                  else f'{m.group(1).strip()}: {m.group(2)}', str(text or ''))
+    text = re.sub(r'<(https?://[^>\s]+)>', r'\1', text)
+    parts = re.split(r'(https?://\S+)', text)
+    for i in range(0, len(parts), 2):
+        t = re.sub(r'(?m)^[ \t]*(?:#{1,6}[ \t]+|>[ \t]*|[-*+][ \t]+)', '', parts[i])
+        t = re.sub(r'<[@#][!&]?\d+>|@everyone|@here|<a?:\w+:\d+>', '', t)
+        t = re.sub(r'\x60{3}\w*|\x60', '', t)
+        t = re.sub(r'\*\*|__|~~|\|\|', '', t)
+        t = re.sub(r'(?<!\w)([*_])(?=\S)(.+?)(?<=\S)\1(?!\w)', r'\2', t)
+        parts[i] = t
+    return ''.join(parts).strip()
+
+
+def post_facebook_weekly(state, key, message):
+    """Send a weekly Facebook post at most once per week, independently of Discord."""
+    message = facebook_plain(message)
+    week = monday_of(datetime.date.fromisoformat(os.environ['HOLIDAY_DATE'])
+                     if os.environ.get('HOLIDAY_DATE') else datetime.date.today())
+    retry_key = key + '_retry'
+    if DRY:
+        print('--- Facebook ---\n' + message + '\n')
+        if state.get(key) == week:
+            notice('This week already went to Facebook; a real run would skip Facebook.')
+        return False
+    if state.get(key) == week:
+        notice('This week already went to Facebook; skipping Facebook.')
+        return False
+
+    # Remember it before sending, so an interrupted run cannot post the same week twice.
+    previous = state.get(key)
+    state[key] = week
+    state.pop(retry_key, None)
+    STATE_F.parent.mkdir(parents=True, exist_ok=True)
+    STATE_F.write_text(json.dumps(state, indent=1) + '\n', encoding='utf-8')
+    sent = to_facebook(message)
+    if not sent:
+        if previous is None:
+            state.pop(key, None)
+        else:
+            state[key] = previous
+        state[retry_key] = week
+    STATE_F.write_text(json.dumps(state, indent=1) + '\n', encoding='utf-8')
+    notice('Facebook: ' + ('sent' if sent else 'not sent'))
+    return sent
+
+
 # ------------------------------------------------------------------ the quiet ones
-def lonely_parks(state):
+def lonely_parks(state, facebook_only=False):
     rows = (load('kpc-top25.json', {}).get('acts') or [])
     if not rows:
         notice('No POTA figures yet; nothing to post.')
@@ -483,11 +537,22 @@ def lonely_parks(state):
     L.append('You can find the boundaries, parking and access notes for these parks here: ' + SITE + 'finder.html')
     body = '\n'.join(L)
     title = 'Looking for a quieter park?'
+    fb_message = title + '\n\n' + body
     if DRY:
-        print('--- ' + title + ' ---\n' + body + '\n')
-        return True
-    return to_discord(('KPC_PARKS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'),
-                      title, body, 0x6D4C41, SITE + 'finder.html')
+        if not facebook_only:
+            print('--- ' + title + ' ---\n' + body + '\n')
+        post_facebook_weekly(state, 'lonely_facebook_week', fb_message)
+        return not facebook_only
+    ok = False
+    if not facebook_only:
+        ok = to_discord(('KPC_PARKS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'),
+                        title, body, 0x6D4C41, SITE + 'finder.html')
+        if ok:
+            today = (datetime.date.fromisoformat(os.environ['HOLIDAY_DATE'])
+                     if os.environ.get('HOLIDAY_DATE') else datetime.date.today())
+            state['lonely_on'] = today.isoformat()
+    fb_ok = post_facebook_weekly(state, 'lonely_facebook_week', fb_message)
+    return fb_ok if facebook_only else ok
 
 
 # ------------------------------------------------------------------ weather for a club event
@@ -649,6 +714,11 @@ def main():
         if want_lonely and lonely_parks(state):
             state['lonely_on'] = today.isoformat()
             did.append('the quiet ones')
+        elif (not ONLY and today.weekday() == LONELY_DAY
+              and state.get('lonely_on') == today.isoformat()
+              and state.get('lonely_facebook_week_retry') == monday_of(today)):
+            if lonely_parks(state, facebook_only=True):
+                did.append('the quiet ones (Facebook)')
         if ONLY in ('contests', 'busy') or (not ONLY and today.weekday() == POST_DAY):
             did += busy_bands(state, today, force=ONLY in ('contests', 'busy'))
         if holiday_post(state, today, force=ONLY == 'holiday'):
