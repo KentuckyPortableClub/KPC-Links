@@ -1,8 +1,13 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13708,Samish River State Wildlife Area,48.5534,-122.465,POTA,new,2026-12-30,52766264091,kpc_new_refs
+US-13707,Big Springs National Natural Landmark National Landscape,44.5,-111.256,POTA,new,2026-12-30,52766264091,kpc_new_refs
+US-13706,The Great Rift National Natural Landmark National Landscape,42.9582,-113.218,POTA,new,2026-12-30,52766264091,kpc_new_refs
+US-13705,Hobo Cedar Grove Botanical Area National Natural Landmark National Landscape,47.0859,-116.113,POTA,new,2026-12-30,52766264091,kpc_new_refs
+US-13704,Sheep Rock National Natural Landmark National Landscape,45.1914,-116.67,POTA,new,2026-12-30,52766264091,kpc_new_refs
+US-13703,Crater Rings National Natural Landmark National Landscape,43.1907,-115.86,POTA,new,2026-12-30,52766264091,kpc_new_refs
 KFF-7395,Tonawanda,43.1055,-78.4547,KFF,renamed,2026-12-27,52126393255,kpc_new_refs
 KFF-6312,Bismarck,37.73,-90.6433,KFF,renamed,2026-12-27,52126393255,kpc_new_refs
 KFF-5929,Cannonsburg,43.0381,-85.4919,KFF,renamed,2026-12-27,52126393255,kpc_new_refs
 KFF-5816,Lochloosa,29.5874,-82.1118,KFF,renamed,2026-12-27,52126393255,kpc_new_refs
 KFF-0632,Monongahela,38.6271,-79.83136,KFF,renamed,2026-12-26,51970301932,kpc_new_refs
 KFF-0198,Kesterson National Wildlife Refuge,37.25823,-120.89265,KFF,renamed,2026-12-26,51970301932,kpc_new_refs
-US-13702,True Parting Of The Ways Historic Site,42.2575,-109.228,POTA,new,2026-12-23,51416929045,kpc_new_refs

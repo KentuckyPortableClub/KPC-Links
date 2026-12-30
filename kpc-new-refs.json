@@ -1,18 +1,73 @@
 {
- "updated": "2026-12-29T14:58:22+00:00",
+ "updated": "2026-12-30T14:06:59+00:00",
  "start": "2026-10-21T22:00:00+00:00",
  "days": 7,
  "items": [
   {
-   "ref": "US-13702",
+   "ref": "US-13708",
    "prog": "pota",
-   "name": "True Parting Of The Ways Historic Site",
+   "name": "Samish River State Wildlife Area",
    "st": [
-    "WY"
+    "WA"
    ],
-   "la": 42.2575,
-   "lo": -109.228,
-   "found": "2026-12-23"
+   "la": 48.5534,
+   "lo": -122.465,
+   "found": "2026-12-30"
+  },
+  {
+   "ref": "US-13707",
+   "prog": "pota",
+   "name": "Big Springs National Natural Landmark National Landscape",
+   "st": [
+    "ID"
+   ],
+   "la": 44.5,
+   "lo": -111.256,
+   "found": "2026-12-30"
+  },
+  {
+   "ref": "US-13706",
+   "prog": "pota",
+   "name": "The Great Rift National Natural Landmark National Landscape",
+   "st": [
+    "ID"
+   ],
+   "la": 42.9582,
+   "lo": -113.218,
+   "found": "2026-12-30"
+  },
+  {
+   "ref": "US-13705",
+   "prog": "pota",
+   "name": "Hobo Cedar Grove Botanical Area National Natural Landmark National Landscape",
+   "st": [
+    "ID"
+   ],
+   "la": 47.0859,
+   "lo": -116.113,
+   "found": "2026-12-30"
+  },
+  {
+   "ref": "US-13704",
+   "prog": "pota",
+   "name": "Sheep Rock National Natural Landmark National Landscape",
+   "st": [
+    "ID"
+   ],
+   "la": 45.1914,
+   "lo": -116.67,
+   "found": "2026-12-30"
+  },
+  {
+   "ref": "US-13703",
+   "prog": "pota",
+   "name": "Crater Rings National Natural Landmark National Landscape",
+   "st": [
+    "ID"
+   ],
+   "la": 43.1907,
+   "lo": -115.86,
+   "found": "2026-12-30"
   }
  ]
 }
