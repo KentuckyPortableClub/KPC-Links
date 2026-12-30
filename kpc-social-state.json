@@ -161,24 +161,24 @@
    "acts": 935
   },
   "N4BDW": {
-   "parks": 133,
+   "parks": 134,
    "counties": 67,
-   "acts": 498
+   "acts": 510
   },
   "KQ4HZK": {
    "parks": 90,
    "counties": 55,
-   "acts": 149
+   "acts": 150
   },
   "K4ZSR": {
-   "parks": 83,
+   "parks": 84,
    "counties": 48,
-   "acts": 316
+   "acts": 319
   },
   "N4KPC": {
-   "parks": 3,
-   "counties": 3,
-   "acts": 3
+   "parks": 5,
+   "counties": 5,
+   "acts": 5
   }
  },
  "photos": [
@@ -1171,7 +1171,9 @@
   "N4BDW|20261228",
   "N4KPC|20261005",
   "N4KPC|20261006",
-  "N4KPC|20261224"
+  "N4KPC|20261224",
+  "K4ZSR|20261229",
+  "KQ4HZK|20261229"
  ],
  "pages": [
   "about.html",
@@ -1464,7 +1466,7 @@
     ]
    },
    "N4BDW": {
-    "oldActs": 498,
+    "oldActs": 510,
     "parks": [
      "US-0019",
      "US-0050",
@@ -1505,6 +1507,7 @@
      "US-12083",
      "US-1251",
      "US-1253",
+     "US-1254",
      "US-1255",
      "US-1256",
      "US-1257",
@@ -1697,7 +1700,7 @@
     ]
    },
    "K4ZSR": {
-    "oldActs": 316,
+    "oldActs": 318,
     "parks": [
      "US-0050",
      "US-0295",
@@ -1727,6 +1730,7 @@
      "US-1268",
      "US-1271",
      "US-1273",
+     "US-12752",
      "US-1279",
      "US-1282",
      "US-1283",
@@ -1785,10 +1789,12 @@
     ]
    },
    "N4KPC": {
-    "oldActs": 3,
+    "oldActs": 5,
     "parks": [
+     "US-10170",
      "US-1260",
      "US-1273",
+     "US-4484",
      "US-8144"
     ]
    }
