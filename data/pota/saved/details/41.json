@@ -1,0 +1,34 @@
+{
+"US-13706":{
+"data":{
+"accessMethods":"Automobile,Foot,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Other,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Scott Burgess",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DN32",
+"grid6":"DN32jw",
+"latitude":42.9582,
+"locationDesc":"US-ID",
+"locationName":"Idaho",
+"longitude":-113.218,
+"name":"The Great Rift National Natural Landmark",
+"parkComments":"4935ft elevation.  Snakes and Predators.  Multiple access points, coordinates given may be a guide.  Use caution if activating near Kings Bowl due to fall hazard.  Best access Mid Jun thru Mid Oct.  High clearance vehicle needed.  Avoid roads when wet",
+"parkId":151006,
+"parkURLs":null,
+"parktypeDesc":"National Landscape",
+"parktypeId":310,
+"reference":"US-13706",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"www.nps.gov"
+},
+"saved":1798631934
+}
+}

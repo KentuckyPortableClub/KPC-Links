@@ -1,0 +1,34 @@
+{
+"US-13704":{
+"data":{
+"accessMethods":"Automobile,Foot,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Other,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Scott Burgess",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DN15",
+"grid6":"DN15pe",
+"latitude":45.1914,
+"locationDesc":"US-ID",
+"locationName":"Idaho",
+"longitude":-116.67,
+"name":"Sheep Rock National Natural Landmark",
+"parkComments":"6735ft elevation.  Remote access via Sheep Rock Road.  Two high clearance vehicles recommended.  Best access mid Jun thru mid Oct.  No wires in trees",
+"parkId":151004,
+"parkURLs":null,
+"parktypeDesc":"National Landscape",
+"parktypeId":310,
+"reference":"US-13704",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"www.nps.gov"
+},
+"saved":1798631930
+}
+}

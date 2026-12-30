@@ -11110,6 +11110,31 @@
    "d": "2026-11-23",
    "src": "world"
   },
+  "SI-0057": {
+   "n": "Outdoor Museum Kolovrat National Historical Park",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0058": {
+   "n": "KOLOVRAT-NA GRADU TRIAL STAGE 5D SI- WALK OF PEACE National Historic Trail",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0059": {
+   "n": "PASSO ZAGRADAN-KOLOVRAT 5E SI- WALK OF PEACE National Historic Trail",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0060": {
+   "n": "KOLOVRAT-SOLARIE(Ita) K-C2 SI/WALK OF PEACE National Historic Trail",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0061": {
+   "n": "KOBARID-KOLOVRAT K-C1SI  WALK OF PEACE National Historic Trail",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0088": {
    "n": "AAT e36 Lipica - Krvavi potok(meja) National Recreation Trail",
    "d": "2026-11-19",
@@ -11240,9 +11265,29 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0184": {
+   "n": "SPOMENIK  »PREMIK – 91« - Vogrsko National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0188": {
+   "n": "SPOMENIK UPORA AGRESORSKI ENOTI JLA 27. junija 1991. - DORNBERK National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0197": {
+   "n": "SPOMENIK vojnam - Lokve National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0198": {
    "n": "SPOMINKA PLOŠČA ZBIRNI CENTER 91 -Lokovec National Historic Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0200": {
+   "n": "Spominsko obeležje 91  - Dobrovo National Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0222": {
@@ -11258,6 +11303,26 @@
   "SI-0230": {
    "n": "Kužno znamenje - Prvačina National Historical Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0233": {
+   "n": "Spomenik padlim med NOB in spomenik članom organizacije TIGR - Renče National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0236": {
+   "n": "Spomenik NOB - Miren National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0238": {
+   "n": "Spomenik NOB pri cerkvi  - Vrtojba National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0239": {
+   "n": "Spomenik NOB -  Spodnja Vrtojba National Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0242": {
@@ -11290,9 +11355,19 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0258": {
+   "n": "Spomenik NOB - Sela na Krasu National Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0259": {
    "n": "Arheološko območje Tabor - Vojščica Archeological Reserve",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0260": {
+   "n": "Grobnica padlih v prvi svetovni vojni - Vojščica National Historical Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0264": {
@@ -11328,6 +11403,16 @@
   "SI-0271": {
    "n": "Arheološko območje Mali Voučnjak - Škrbina Archeological Reserve",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0278": {
+   "n": "Arheološki spomenik Šumka - Pedrovo Archeological Reserve",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0281": {
+   "n": "Naselbina Pod sv. Martinom - Škrbina Archeological Reserve",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0282": {
@@ -11445,6 +11530,11 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0395": {
+   "n": "Sprehajalna Pot -Renče/Bukovica Recreation Park",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0407": {
    "n": "Videmska planinska pot Ptuj Ramsar Site",
    "d": "2026-11-21",
@@ -11458,6 +11548,11 @@
   "SI-0449": {
    "n": "Razgledna točka Konj - Litija Scenic Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0457": {
+   "n": "Napis Tito - Renški vrh Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0458": {
@@ -11498,6 +11593,11 @@
   "SI-0504": {
    "n": "Panonska pot Recreation Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0536": {
+   "n": "Spomenik NOB Idrija Memorial Parkway",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0540": {
@@ -12425,6 +12525,11 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0827": {
+   "n": "Spomenik in grobnica padlim WW! Vojščica National Park",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0828": {
    "n": "ALPE ADRIA TRAIL ST27  Tolmin - Tribil di Sopra Recreation Site",
    "d": "2026-11-21",
@@ -12458,6 +12563,11 @@
   "SI-0844": {
    "n": "WW1 cesta Erzherzog Joseph Strasse/ Lokvica-Kostanejvica Historic Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0846": {
+   "n": "Krompirjeva jaama zaklonišče,bunker WW1  Temnica Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0853": {
@@ -12500,6 +12610,11 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-0918": {
+   "n": "Castellieri route 2  -Od Griže do Griže Recreation Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0925": {
    "n": "Divača-Škocjanske jame Recreation Site",
    "d": "2026-11-21",
@@ -12528,6 +12643,21 @@
   "SI-0940": {
    "n": "Planinska pot Lokve Poldanovec Recreation Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0944": {
+   "n": "Spominska plošča T.I.G.R. - Vrh Nanosa - Pleša Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0945": {
+   "n": "Spomenik Janku Premrlu-Vojku na Nanosu Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0946": {
+   "n": "Obeležje padlim v prvi Nanoški bitki Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0954": {
@@ -12600,9 +12730,24 @@
    "d": "2026-12-28",
    "src": "world"
   },
+  "SI-0974": {
+   "n": "Gasislka koč na Nanosu Recreation Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-0980": {
+   "n": "Spomenik padlim letalcem Čepovan Historic Site",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-0983": {
    "n": "planinska pot Predjama-Nanos Recreation Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0988": {
+   "n": "Sv.Katarina Škrbina - vrh in romarska pot Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-0990": {
@@ -12723,6 +12868,11 @@
   "SI-1092": {
    "n": "Kranjšek in njegovi malni - Pohodna pot Recreation Site",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-1093": {
+   "n": "Spomenik barikadam ob mostu čez reko Hubelj Historic Site",
+   "d": "2026-12-30",
    "src": "world"
   },
   "SI-1095": {
@@ -12895,6 +13045,16 @@
    "d": "2026-11-21",
    "src": "world"
   },
+  "SI-1157": {
+   "n": "Otroško Igrišče Lakeness Park",
+   "d": "2026-12-30",
+   "src": "world"
+  },
+  "SI-1162": {
+   "n": "Športno rekreativni park Miren Park",
+   "d": "2026-12-30",
+   "src": "world"
+  },
   "SI-1170": {
    "n": "PP LIpa-Trstelj Recreation Park",
    "d": "2026-11-21",
@@ -13052,5 +13212,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-28"
+ "updated": "2026-12-30"
 }

@@ -1,0 +1,34 @@
+{
+"US-13703":{
+"data":{
+"accessMethods":"Automobile,Foot,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Scott Burgess",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DN23",
+"grid6":"DN23be",
+"latitude":43.1907,
+"locationDesc":"US-ID",
+"locationName":"Idaho",
+"longitude":-115.86,
+"name":"Crater Rings National Natural Landmark",
+"parkComments":"3214ft elevation. Rattlesnakes and predators.  Year round access if dirt roads are dry.  4wd needed if roads are wet.  Coordinates are for parking location between the craters",
+"parkId":151003,
+"parkURLs":null,
+"parktypeDesc":"National Landscape",
+"parktypeId":310,
+"reference":"US-13703",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"www.nps.gov"
+},
+"saved":1798631928
+}
+}

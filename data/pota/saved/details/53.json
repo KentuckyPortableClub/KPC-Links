@@ -1,0 +1,34 @@
+{
+"US-13708":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Charlie Bottita",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"CN88",
+"grid6":"CN88sn",
+"latitude":48.5534,
+"locationDesc":"US-WA",
+"locationName":"Washington",
+"longitude":-122.465,
+"name":"Samish River",
+"parkComments":"This Park is separate from Samish Wildlife Unit. ",
+"parkId":151008,
+"parkURLs":null,
+"parktypeDesc":"State Wildlife Area",
+"parktypeId":113,
+"reference":"US-13708",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"https://wdfw.wa.gov/places-to-go/wildlife-areas/samish-river-wildlife-area-unit"
+},
+"saved":1798631938
+}
+}

@@ -1,0 +1,34 @@
+{
+"US-13705":{
+"data":{
+"accessMethods":"Automobile,Foot,Other",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Scott Burgess",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"grid4":"DN17",
+"grid6":"DN17wc",
+"latitude":47.0859,
+"locationDesc":"US-ID",
+"locationName":"Idaho",
+"longitude":-116.113,
+"name":"Hobo Cedar Grove Botanical Area National Natural Landmark",
+"parkComments":"4417ft elevation.  Predators.  Best access Mid Jun thru Mid Oct.  No wires in trees",
+"parkId":151005,
+"parkURLs":null,
+"parktypeDesc":"National Landscape",
+"parktypeId":310,
+"reference":"US-13705",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":0,
+"website":"www.nps.com"
+},
+"saved":1798631932
+}
+}
