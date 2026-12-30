@@ -242,13 +242,13 @@ def rare_parks():
             if str(r.get('c', '')).upper() not in held and r.get('c') in live]
     if not rows:
         return None
-    L = ["**Kentucky parks hardly anybody has activated**"]
+    from kpc_club_posts import quiet_park_line
+    parks = {x['c']: x for x in (load('kpc-ky-data.json', {}).get('parks') or [])}
+    L = ["Kentucky parks that don't see many activations:", '']
     for p in rows[:6]:
-        n = p.get('a') or 0
-        L.append(f"• **{p['c']}** {p['n']} ({p.get('co')} Co.) — "
-                 + ('never been activated' if not n else f"{n} activation{'s' if n != 1 else ''}"))
-    L.append(f"\nFigures from POTA, updated {str(d.get('updated'))[:10]}. "
-             f"Pick one and you may well be the first: {SITE}finder.html")
+        L.append(quiet_park_line(p['c'], p['n'], p.get('co'), p.get('a'), parks.get(p['c'], {}).get('t')))
+    L += ['', 'Figures from POTA, updated ' + str(d.get('updated'))[:10] + '.',
+          'You can find the boundaries, parking and access notes for these parks here: ' + SITE + 'finder.html']
     return '\n'.join(L)
 
 
@@ -278,7 +278,7 @@ def busy_parks():
         L.append(f"\n_Left out: {names} — those run through several states and POTA counts every activation "
                  f"anywhere, so the numbers are not Kentucky's._")
     L.append(f"\nFigures from POTA, updated {str(d.get('updated'))[:10]}. "
-             f"Busy is not always better — the quiet ones are at {SITE}finder.html")
+             f"If you'd like a quieter park, have a look here: {SITE}finder.html")
     return '\n'.join(L)
 
 

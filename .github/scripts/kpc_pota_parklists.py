@@ -56,8 +56,14 @@ def list_calls(idx, cfg, wday, stop):
     never had the extra fields. Returns (done, left)."""
     cap = int(cfg.get('max_lists_per_run') or 20)
     queue = [l for l in idx.get('extra_due') or [] if wants_extra(l, cfg)]
+    # Activation counts change even when the park list itself doesn't. Refresh the configured locations daily for the club's posts.
+    daily = []
+    for loc in cfg.get('daily_count_locations') or []:
+        saved = DOOR.saved_list_info(loc)[3]
+        if saved is None or time.time() - saved >= 10 * 3600:
+            daily.append(loc)
     never = sorted(l for l in (idx.get('locations') or {}) if wants_extra(l, cfg) == 'home' and l not in queue and DOOR.saved_list_info(l)[3] is None)
-    todo = [l for l in queue if wants_extra(l, cfg) == 'home'] + ([l for l in queue if wants_extra(l, cfg) == 'world'] if wday else []) + never
+    todo = daily + [l for l in queue if wants_extra(l, cfg) == 'home' and l not in daily] + ([l for l in queue if wants_extra(l, cfg) == 'world'] if wday else []) + never
     done = []
     for loc in todo:
         if len(done) >= cap or time.time() > stop or DOOR.STAT['asked'] >= DOOR.BUDGET: break

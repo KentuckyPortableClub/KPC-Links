@@ -422,6 +422,40 @@ def holiday_post(state, today, force=False):
     return False
 
 
+def county_label(co):
+    parts = [x.strip() for x in str(co or '').split('/') if x.strip()]
+    if not parts:
+        return ''
+    if len(parts) == 1:
+        return 'multiple counties' if parts[0].lower() == 'multiple' else parts[0] + ' County'
+    return ', '.join(parts[:-1]) + ' and ' + parts[-1] + ' counties'
+
+
+def plain_post(text):
+    parts = re.split(r'(https?://\S+)', str(text or ''))
+    for i in range(0, len(parts), 2):
+        t = re.sub(r'\*\*|__', '', parts[i])
+        t = re.sub(r'[ \t]*[·—•][ \t]*', ', ', t)
+        parts[i] = re.sub(r'\bKY\b', 'Kentucky', t)
+    return ''.join(parts)
+
+
+def quiet_park_line(ref, name, co, activations, kind=None):
+    name = re.sub(r'\bWildlife Management Area\b', 'WMA', str(name or ref))
+    county = county_label(co)
+    n = activations or 0
+    count = 'never activated' if not n else str(n) + (' activation' if n == 1 else ' activations')
+    line = str(ref) + ' ' + name + (' (' + county + ')' if county else '') + ', ' + count
+    # Keep the park type when the name doesn't already say what kind of place it is.
+    if kind and kind != 'Other':
+        words = [w.strip().lower() for w in str(kind).split('/')]
+        if kind == 'WMA':
+            words.append('wildlife management area')
+        if not any(w and w in name.lower() for w in words):
+            line += ' (' + str(kind) + ')'
+    return plain_post(line)
+
+
 # ------------------------------------------------------------------ the quiet ones
 def lonely_parks(state):
     rows = (load('kpc-top25.json', {}).get('acts') or [])
@@ -441,21 +475,19 @@ def lonely_parks(state):
         notice('Everything quiet is on hold; no post.')
         return False
     parks = park_by_ref()
-    L = ["Nobody has to go to any of these. They are just sitting there, and somebody has to be first.", '']
+    L = ["Kentucky parks that don't see many activations:", '']
     for r in rows[:6]:
         p = parks.get(r['c']) or {}
-        a = r.get('a') or 0
-        L.append(f"• **{r['c']}** {r.get('n')} ({r.get('co')} Co.) — "
-                 + ('never activated' if not a else f"{a} activation{'s' if a != 1 else ''}")
-                 + (f" · {p.get('t')}" if p.get('t') else ''))
+        L.append(quiet_park_line(r['c'], r.get('n'), r.get('co'), r.get('a'), p.get('t')))
     L.append('')
-    L.append(f"Boundaries, parking and access notes for every one of them: {SITE}finder.html")
+    L.append('You can find the boundaries, parking and access notes for these parks here: ' + SITE + 'finder.html')
     body = '\n'.join(L)
+    title = 'Looking for a quieter park?'
     if DRY:
-        print(f'--- The quiet ones ---\n{body}\n')
+        print('--- ' + title + ' ---\n' + body + '\n')
         return True
     return to_discord(('KPC_PARKS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'),
-                      'The quiet ones', body, 0x6D4C41, f'{SITE}finder.html')
+                      title, body, 0x6D4C41, SITE + 'finder.html')
 
 
 # ------------------------------------------------------------------ weather for a club event

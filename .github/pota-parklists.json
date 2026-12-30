@@ -4,6 +4,7 @@
  "world_before_monthly_check_days": 3,
  "extra_fields_locations": ["US-*", "CA-*"],
  "world_extra_locations": ["*"],
+ "daily_count_locations": ["US-KY"],
  "max_lists_per_run": 20,
  "max_details_per_run": 40,
  "home_list_max_days": 7,

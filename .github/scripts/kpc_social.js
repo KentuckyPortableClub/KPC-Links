@@ -172,6 +172,17 @@ function members() {
   return m ? [...m[1].matchAll(/'([A-Z0-9]+)'/g)].map(x => x[1]) : [];
 }
 
+function countyLabel(co) {
+  const parts = String(co || '').split('/').map(x => x.trim()).filter(Boolean);
+  if (!parts.length) return '';
+  if (parts.length === 1) return parts[0].toLowerCase() === 'multiple' ? 'multiple counties' : parts[0] + ' County';
+  return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] + ' counties';
+}
+function recapPlain(text) {
+  return String(text).split(/(https?:\/\/\S+)/g).map((part, i) => i % 2 ? part :
+    part.replace(/\*\*|__/g, '').replace(/\s*[·—•]\s*/g, ', ').replace(/\bKY\b/g, 'Kentucky')).join('');
+}
+
 // ------------------------------------------------------------------ tasks
 const tasks = {};
 
@@ -214,9 +225,16 @@ tasks.rarepark = async () => {
   if (!pool.length) return notice('No candidates.');
   const week = Math.floor(Date.now() / 6048e5), pick = pool[week % pool.length], p = pick.p;
   const fmt = s => s ? `${MN[+s.slice(4, 6) - 1]} ${+s.slice(6, 8)}, ${s.slice(0, 4)}` : '';
-  const text = `**${p.c} · ${p.n}**\n${p.co ? p.co + (String(p.co).includes('/') ? ' Counties' : ' County') : ''}${p.t ? ' · ' + p.t : ''}\n\n` +
-    (pick.n === 0 ? 'It has **never** been activated. Be the first!' : `Only **${pick.n}** valid activation${pick.n === 1 ? '' : 's'} ever. Last one: ${fmt(pick.last)}.`) +
-    '\n\nActivators: go put it on the air. Hunters: watch the spots for it.' + (p.web ? `\nPark info: ${p.web}` : '');
+  const county = countyLabel(p.co);
+  const kind = p.t && p.t !== 'Other' ? String(p.t) : '';
+  const words = kind.toLowerCase().split('/').map(w => w.trim());
+  if (kind === 'WMA') words.push('wildlife management area');
+  const kindText = kind && !words.some(w => w && String(p.n || '').toLowerCase().includes(w)) ? ' (' + kind + ')' : '';
+  const text = recapPlain(p.c + ' ' + p.n + (county ? ' (' + county + ')' : '') + kindText + '\n\n' +
+    (pick.n === 0 ? "It hasn't been activated yet. You could be the first!" :
+      "It's had " + pick.n + ' valid activation' + (pick.n === 1 ? '' : 's') + ' so far, most recently on ' + fmt(pick.last) + '.') +
+    '\n\nActivators, if you are nearby, stop by and put it on the air. Hunters, keep an eye on the spots.' +
+    (p.web ? "\nThe park's own page: " + p.web : ''));
   const mapLink = `${SITE}finder.html?lat=${p.la}&lon=${p.lo}&radius=25`;
   await post({ title: '🌲 Rare Park of the Week', text, link: mapLink });
   state.rare = (state.rare || []).concat({ ref: p.c, date: localDate() }).slice(-60); save();
@@ -354,7 +372,7 @@ tasks.recaps = async () => {
     let pr; try { pr = await potaGet(`/profile/${c}`); } catch (e) { notice(`Recaps: no POTA profile for ${c} (${e.message})`); continue; }
     for (const a of ((pr.recent_activity || {}).activations || [])) {
       const ref = String(a.reference || '').toUpperCase(), d = String(a.date || '').replace(/\D/g, '').slice(0, 8), q = +a.total || 0;
-      if (!ref || park[ref] || q < 10 || !/^\d{8}$/.test(d)) continue;   // Kentucky parks come from the park history above
+      if (!ref || q < 10 || !/^\d{8}$/.test(d)) continue;   // Use the profile for Kentucky parks too: saved park history can lag behind
       const g = (groups[c + '|' + d] = groups[c + '|' + d] || { call: c, date: d, parks: [], qsos: 0 });
       if (g.parks.some(x => x.ref === ref)) continue;
       const loc = String(a.location || ''), st = /^US-([A-Z]{2})/.exec(loc);
@@ -403,17 +421,17 @@ tasks.recaps = async () => {
     // One line is picked from each group; the pick is steady for the same call + day (a re-run says the same thing).
     let seed = 0; for (const ch of k) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const pick = (A, salt) => A[(seed + salt * 7919) % A.length];
-    const C = `**${g.call}**`, acts = `**${n} activation${n > 1 ? 's' : ''}**`, Q = `**${g.qsos} contacts**`;
+    const C = `${g.call}`, acts = `${n} activation${n > 1 ? 's' : ''}`, Q = `${g.qsos} contacts`;
     const OPEN = [`Good morning! ${C} had a good day ${when} enjoying the parks`, `Rise and shine, KPC! ${C} was out in the parks ${when}`,
       `Morning, hunters! ${C} put ${ps.length > 1 ? 'some parks' : 'another park'} on the air ${when}`, `Coffee's on! Here's what ${C} was up to ${when}`, `Another great day in the parks for ${C} ${when}`];
-    const MID = over ? [`: two parks at once, ${acts} and ${Q} in the log.`] : g.qsos >= 50 ? [`: what a pileup! ${acts} and ${Q} in the log.`, `: ${acts} and ${Q} in the log. Busy day!`]
-      : [`: ${acts} and ${Q} in the log.`, `, and **${g.qsos} of you** made it into the log (${acts}).`];
+    const MID = over ? [`: ${ps.length} parks at once, ${acts} and ${Q} in the log.`] : g.qsos >= 50 ? [`: what a pileup! ${acts} and ${Q} in the log.`, `: ${acts} and ${Q} in the log. Busy day!`]
+      : [`: ${acts} and ${Q} in the log.`, `, and ${g.qsos} of you made it into the log (${acts}).`];
     const CLOSE = [`${g.call} was happy to hear so many of you. Hope to catch you next time.`, 'Thanks to every hunter who called in. See you down the log!',
       'If you got them, thanks for the call. If you didn\'t, there\'s always next time.', 'Great signals and great company. Thanks, everyone!', 'Keep an eye on the spots, there\'s more where that came from.'];
     const text = pick(OPEN, 1) + pick(MID, 2) + '\n\n' +
-      ps.map(p => `🌲 ${p.ref} · ${p.name}${p.co ? ` (${p.co} County)` : p.st ? ` (${p.st})` : ''} · ${p.q} contacts`).join('\n') +
+      ps.map(p => p.ref + ' ' + p.name + (p.co ? ' (' + countyLabel(p.co) + ')' : p.st ? ' (' + p.st + ')' : '') + ', ' + p.q + ' contact' + (p.q === 1 ? '' : 's')).join('\n') +
       '\n\n' + pick(CLOSE, 3) + '\n\n73,\nKPC';
-    await post({ title, text, link: `${SITE}${park[ps[0].ref] ? 'kpc-park-notes.html' : 'kpc-park-notes-us.html'}#${ps[0].ref}`, file: pic || undefined });
+    await post({ title: recapPlain(title), text: recapPlain(text), link: `${SITE}${park[ps[0].ref] ? 'kpc-park-notes.html' : 'kpc-park-notes-us.html'}#${ps[0].ref}`, file: pic || undefined });
     state.recaps.push(k); if (g.also) state.recaps.push(g.also); state.recaps = state.recaps.slice(-2000); save();
     await sleep(2000);
   }
