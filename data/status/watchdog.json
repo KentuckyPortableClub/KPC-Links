@@ -554,14 +554,6 @@
   "kpc-park-alerts.yml|2026-12-30T20:03:00+00:00": "2026-12-30T21:57+00:00 started",
   "pages-deploy.yml|2026-12-30T20:41:00+00:00": "2026-12-30T21:57+00:00 started"
  },
- "last": "2026-12-30T21:57+00:00",
- "last_restarted": [
-  "kpc-approvals.yml (missed Dec 30 21:02 UTC)",
-  "kpc-band-alerts.yml (missed Dec 30 21:18 UTC)",
-  "kpc-boards.yml (missed Dec 30 21:14 UTC)",
-  "kpc-discord-watch.yml (missed Dec 30 20:47 UTC)",
-  "kpc-hunters.yml (missed Dec 30 21:07 UTC)",
-  "kpc-park-alerts.yml (missed Dec 30 20:03 UTC)",
-  "pages-deploy.yml (missed Dec 30 20:41 UTC)"
- ]
+ "last": "2026-12-30T21:59+00:00",
+ "last_restarted": []
 }
