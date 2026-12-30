@@ -240,18 +240,65 @@ tasks.rarepark = async () => {
   state.rare = (state.rare || []).concat({ ref: p.c, date: localDate() }).slice(-60); save();
 };
 
+// Saved in the state file: activations before this day are old backlog.
+// They still count toward totals, but finding them later (late uploads or refreshed counts) must not announce them.
+function activationDay(d) { return String(d || '').replace(/\D/g, '').slice(0, 8); }
+function activationBaselineDay() {
+  if (!state.activationBaseline) return '';
+  const t = new Date(state.activationBaseline.from);
+  if (Number.isNaN(t.getTime())) throw new Error('Invalid activationBaseline in ' + STATE_FILE);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t).replace(/-/g, '');
+}
+
 tasks.milestones = async () => {
   const h = await history(), calls = members();
   const county = Object.fromEntries(KY.parks.map(p => [p.c, String(p.co || '').split('/').map(x => x.trim()).filter(Boolean)]));
   const now = {};
+  const baselineDay = activationBaselineDay();
+  const previousSeen = baselineDay ? (state.activationBaseline.milestones || {}) : {};
+  const seen = {};
+  const oldContribution = {};
   for (const c of calls) {
     const parks = new Set(), counties = new Set(); let acts = 0;
-    for (const [ref, list] of Object.entries(h)) for (const a of list) if (a[0] === c && a[2] >= 10) { acts++; parks.add(ref); (county[ref] || []).forEach(x => counties.add(x)); }
+    const oldParks = new Set(); let oldActs = 0;
+    for (const [ref, list] of Object.entries(h)) for (const a of list) if (a[0] === c && a[2] >= 10) {
+      acts++; parks.add(ref); (county[ref] || []).forEach(x => counties.add(x));
+      if (baselineDay && activationDay(a[1]) < baselineDay) { oldActs++; oldParks.add(ref); }
+    }
     now[c] = { parks: parks.size, counties: counties.size, acts };
+    if (baselineDay) {
+      seen[c] = { oldActs, parks: [...parks].sort() };
+      oldContribution[c] = { oldActs, oldParks };
+    }
   }
   const prev = state.milestones;
   state.milestones = now;
+  if (baselineDay) state.activationBaseline.milestones = seen;
   if (!prev) { save(); return notice('First run: saved everyone\'s current totals. Milestones post from now on. ' + JSON.stringify(now)); }
+  // Add newly discovered old activations to the previous totals without announcing milestones they reached.
+  const announceFrom = {};
+  if (baselineDay) for (const c of calls) {
+    const a = prev[c] || { parks: 0, counties: 0, acts: 0 };
+    const before = previousSeen[c], old = oldContribution[c];
+    if (before) {
+      const parks = new Set([...before.parks, ...old.oldParks]);
+      const counties = new Set();
+      for (const ref of parks) (county[ref] || []).forEach(x => counties.add(x));
+      announceFrom[c] = {
+        parks: Math.max(a.parks, parks.size),
+        counties: Math.max(a.counties, counties.size),
+        acts: a.acts + Math.max(0, old.oldActs - before.oldActs),
+      };
+    } else {
+      const counties = new Set();
+      for (const ref of old.oldParks) (county[ref] || []).forEach(x => counties.add(x));
+      announceFrom[c] = {
+        parks: Math.max(a.parks, old.oldParks.size),
+        counties: Math.max(a.counties, counties.size),
+        acts: Math.max(a.acts, old.oldActs),
+      };
+    }
+  }
   const steps = {
     parks: [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150, 160, 170, 175, 180, KY.parks.length],
     counties: [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120],
@@ -262,7 +309,8 @@ tasks.milestones = async () => {
   for (const c of calls) {
     const a = prev[c] || { parks: 0, counties: 0, acts: 0 }, b = now[c];
     for (const k of Object.keys(steps)) {
-      const hit = steps[k].filter(s => a[k] < s && b[k] >= s).pop();
+      const from = announceFrom[c] ? announceFrom[c][k] : a[k];
+      const hit = steps[k].filter(s => from < s && b[k] >= s).pop();
       if (hit) lines.push(hit === KY.parks.length && k === 'parks' ? `🏆 **${c}** has activated **every park** in the KPC guide! (${hit})` : `🎉 **${c}**: **${hit}** ${words[k]}!`);
     }
   }
@@ -387,7 +435,17 @@ tasks.recaps = async () => {
   const done = new Set(state.recaps);
   if (first) { state.recaps = keys.slice(-2000); save(); return notice(`First run: remembered ${keys.length} past member activations. Recaps post from now on.`); }
   /* Oct 20 (Brandon: 'missed K4ZSR and KQ4HZK'): activators often upload their log days later, so look back 10 days, not 3 */
-  const fresh = keys.filter(k => (k === REDO || !done.has(k)) && dayDiff(localDate(), iso(groups[k].date)) <= 10);
+  const baselineDay = activationBaselineDay();
+  const isRecent = k => dayDiff(localDate(), iso(groups[k].date)) <= 10;
+  if (baselineDay) {
+    const skipped = keys.filter(k => !done.has(k) && groups[k].date < baselineDay && isRecent(k));
+    if (skipped.length) {
+      state.recaps = state.recaps.concat(skipped).slice(-2000);
+      skipped.forEach(k => done.add(k));
+      save();
+    }
+  }
+  const fresh = keys.filter(k => (k === REDO || (!done.has(k) && (!baselineDay || groups[k].date >= baselineDay))) && isRecent(k));
   if (!fresh.length) { notice('No new member activations.'); return; }
   /* an evening activation runs past 0000 UTC, so POTA splits it into two days (Brandon Oct 17, N4BDW): when the same call has
      the next UTC day waiting too, post them together as one recap */
