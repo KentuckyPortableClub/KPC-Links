@@ -26,7 +26,7 @@
   const main = document.querySelector('main');
   if (main && !$('scrRadio')) main.insertAdjacentHTML('beforeend', `<section class="scr" id="scrRadio" aria-label="The radio">
     <div class="rdoff" id="rdOff"><h2>📻 The radio</h2><p>Connect the radio (CAT) to run it from here: frequency, band, mode, filter, noise blanker / reduction, power, mic gain, meters, the tuner, power on / off, and talk through this computer.</p>
-      <div class="row"><button type="button" class="b gold" id="rdConn">📻 CONNECT THE RADIO</button><button type="button" class="b" id="rdSet">⚙ RADIO SETTINGS</button></div><p class="hint" id="rdOffT"></p></div>
+      <div class="row"><button type="button" class="b gold" id="rdConn">📻 CONNECT THE RADIO</button><button type="button" class="b" id="rdPwrOnOff">⏻ RADIO ON</button><button type="button" class="b" id="rdSet">⚙ RADIO SETTINGS</button></div><p class="hint" id="rdOffT"></p></div>
     <div class="rdon" id="rdOn" hidden>
       <div class="rdtop">
         <div class="rdvfo"><button type="button" class="ic big" id="rdDn" aria-label="Down one step">−</button>
@@ -60,14 +60,22 @@
   if (tabs && !tabs.querySelector('[data-go="radio"]')) { const sp = tabs.querySelector('[data-go="spots"]'); sp.insertAdjacentHTML('afterend', '<button type="button" data-go="radio"><i>📻</i><span>RADIO</span></button>'); tabs.querySelector('[data-go="radio"]').onclick = () => AP.go('radio'); }
 
   const onLink = () => !!(G.KPCRemote && !KPCRemote.base && KPCRemote.link && KPCRemote.link().on);
-  function tabVis() { const t = tabs && tabs.querySelector('[data-go="radio"]'); if (t) t.hidden = onLink(); }
-  const mhzTxt = k => { if (!(k > 0)) return ['—', '']; const hz = Math.round(k * 1000), s = String(hz).padStart(7, '0'); const m = Math.floor(hz / 1e6), r = String(hz % 1e6).padStart(6, '0'); return [m + '.' + r.slice(0, 3), '.' + r.slice(3, 5)]; };
+  /* 0.9.20 (Brandon, phone as remote: 'Radio page freq doesn't match the radio on the PC'): on the link, with no radio of its own connected,
+     the RADIO page shows and controls the PC's radio (its state comes with the PC's state messages). */
+  const pcRig = () => { if (!G.KPCRemote || KPCRemote.base || !KPCRemote.link().paired || K.connected()) return null; const st = KPCRemote.state && KPCRemote.state(); if (!st) return null;
+    const khz = (st.rig && st.rig.khz) || st.khz || 0; return { khz, mode: (st.phone || (st.rig && st.rig.mode) || st.mode || ''), catConn: !!st.catConn }; };
+  function tabVis() { const t = tabs && tabs.querySelector('[data-go="radio"]'); if (t) t.hidden = onLink() && !pcRig(); }
+  const mhzTxt = k => { if (!(k > 0)) return ['—', '']; const hz = Math.round(k * 1000); const m = Math.floor(hz / 1e6), r = String(hz % 1e6).padStart(6, '0'); return [m + '.' + r.slice(0, 3), '.' + r.slice(3, 6)]; };   /* 0.9.20: keep all 3 Hz digits (was 2, dropping the 1 Hz digit) */
   const kindOf = m => /CW/.test(m) ? 'cw' : /AM/.test(m) ? 'am' : 'ssb';
   function draw() {
     if (document.body.dataset.screen !== 'radio') return;
     tabVis();
-    const on = K.connected(); $('rdOff').hidden = on; $('rdOn').hidden = !on;
-    if (!on) { const st = (AP.catMsg && AP.catMsg()) || {}; $('rdOffT').textContent = st.t || ''; return; }
+    const pc = pcRig(); if (pc) { RIG = { khz: pc.khz, mode: pc.mode }; }
+    { let n = $('rdPcNote'); if (!n && $('rdOn')) { n = document.createElement('div'); n.id = 'rdPcNote'; n.className = 'st'; $('rdOn').insertAdjacentElement('beforebegin', n); }
+      if (n) { const lo = !!(G.KPCRemote && KPCRemote.logOnly && KPCRemote.logOnly()); n.hidden = !pc; n.className = 'st' + (lo ? ' bad' : '');
+        n.textContent = !pc ? '' : lo ? '📻 Showing the PC radio. 📒 SHARE THE LOG ONLY is on for this device (STATION → Remote), so it cannot change or key the PC radio. Turn it off to control the PC radio from here.' : '📻 Showing the radio on the PC (' + ((KPCRemote.link() || {}).name || 'PC') + '). Tuning here moves that radio.'; } }   /* 0.9.20 */
+    const on = K.connected() || !!(pc && pc.catConn); $('rdOff').hidden = on; $('rdOn').hidden = !on;
+    if (!on) { const st = (AP.catMsg && AP.catMsg()) || {}; $('rdOffT').textContent = st.t || ''; $('rdPwrOnOff').hidden = !!(K.canOn && !K.canOn()); return; }   /* 0.9.20: RADIO ON stays on the not-connected card (wakes a radio that is off) */
     const [a, b] = mhzTxt(RIG.khz); $('rdMhz').textContent = a; $('rdHz').textContent = b; $('rdMode').textContent = RIG.mode === 'DATAL' ? 'DATA-L' : RIG.mode === 'DATA' ? 'DATA-U' : RIG.mode || '';
     const band = (G.KPCLog && KPCLog.band(RIG.khz)) || '';
     $('rdSteps').innerHTML = STEPS.map(s => `<button type="button" class="chip${S.step === s ? ' on' : ''}" data-rstep="${s}">${s >= 1000 ? s / 1000 + ' kHz' : s + ' Hz'}</button>`).join('');
@@ -92,6 +100,8 @@
   }
   /* moving the radio */
   async function tuneTo(khz, mode) {
+    if (pcRig()) { if (G.KPCRemote.logOnly && KPCRemote.logOnly()) { AP.toast('📒 SHARE THE LOG ONLY is on for this device (STATION → Remote), so it cannot change the PC radio. Turn it off to control the PC radio from here.', 6000, 'bad'); return; }
+      if (!(khz > 100)) return; RIG = { khz, mode: mode || RIG.mode }; draw(); KPCRemote._out({ t: 'vfo', khz, mode: mode || RIG.mode || '' }); return; }   /* 0.9.20: the PC's radio */
     if (!(khz > 100) || busy) return; if (AP.txing()) { AP.toast('Transmitting: wait for it to end.', 2500, 'bad'); return; }
     busy = true; RIG.khz = khz; if (mode) RIG.mode = mode; draw();
     try { const ok = await K.tune(khz, mode || RIG.mode || ''); if (!ok) AP.toast('The radio did not take ' + (khz / 1000).toFixed(3) + ' MHz.', 3000, 'bad');
@@ -113,14 +123,17 @@
   $('rdKhz').addEventListener('wheel', e => { e.preventDefault(); nudge(e.deltaY < 0 ? 1 : -1); }, { passive: false });
   if ($('rdVmod')) $('rdVmod').onclick = () => AP.vmodSheet && AP.vmodSheet();   /* Nov 19: the voice choice by the voice keyer */
   AP.on('vmod', () => draw());
-  $('rdKhz').onclick = () => { AP.sheet('📻 Frequency', `<label class="e wide">FREQUENCY (MHz or kHz)<input id="rdK" inputmode="decimal" value="${RIG.khz ? (RIG.khz / 1000).toFixed(4) : ''}"></label><div class="row"><button type="button" class="b gold" id="rdKGo">GO</button></div>`);
+  $('rdKhz').onclick = () => { AP.sheet('📻 Frequency', `<label class="e wide">FREQUENCY (MHz or kHz)<input id="rdK" inputmode="decimal" value="${RIG.khz ? (Math.round(RIG.khz * 1000) / 1e6).toFixed(6) : ''}"></label><div class="row"><button type="button" class="b gold" id="rdKGo">GO</button></div>`);
     const go = () => { let v = parseFloat($('rdK').value); if (!isFinite(v)) return; if (v < 1000) v *= 1000; AP.shut(); tuneTo(Math.round(v * 1000) / 1000, ''); }; $('rdKGo').onclick = go; $('rdK').addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); setTimeout(() => $('rdK').select(), 50); };
   $('rdWidth').onchange = () => { EX.width = +$('rdWidth').value; saveEx(); K.extra('width', EX.width).then(ok => { if (!ok) AP.toast('The radio did not take the filter width.', 3000, 'bad'); }); };
   [['rdPower', 'power', ' %'], ['rdMic', 'mic', '']].forEach(([id, n, u]) => { const r = $(id); r.oninput = () => { $(id + 'T').textContent = r.value + u; }; r.onchange = () => { EX[n] = +r.value; saveEx(); K.extra(n, EX[n]).then(ok => { if (!ok) AP.toast('The radio did not take ' + n + '.', 3000, 'bad'); }); }; });
   $('rdTune').onclick = async () => { if (AP.txing()) return; if (G.KPCRigX) { KPCRigX.tuneAsk(); return; }   /* Nov 6: asks first, then reports the SWR */ const ok = await K.extra('atu', 1); AP.toast(ok ? '🔧 The radio\'s tuner is tuning: watch the SWR.' : 'The radio did not take the tune command.', 3500, ok ? 'log' : 'bad'); };
-  $('rdPwrOn').onclick = async () => { if (K.canOn && !K.canOn()) { AP.toast('This radio cannot be switched on over the cable: press its own power button, then 📻 CONNECT.', 5000); return; }   /* 0.9.9: FTX-1 */ const ok = K.power ? await K.power(true) : false; AP.toast(ok ? '⏻ Radio ON sent: connecting again in a few seconds.' : 'The radio did not take RADIO ON.', 4000, ok ? 'log' : 'bad'); if (ok) setTimeout(() => K.connect(false).then(() => { AP.keyCheck(); draw(); }), 4000); };
+  let PWRON = false;   /* 0.9.20 review: one RADIO ON at a time (it can take about 9 s) */
+  $('rdPwrOn').onclick = async () => { if (PWRON) return; if (K.canOn && !K.canOn()) { AP.toast('This radio cannot be switched on over the cable: press its own power button, then 📻 CONNECT.', 5000); return; }   /* 0.9.9: FTX-1 */ PWRON = true; let ok = false; try { ok = K.power ? await K.power(true) : false; } finally { PWRON = false; } const pm = ok && K.powerMsg ? K.powerMsg() : ''; const fl = ok && K.get && K.get().link === 'flrig';   /* review: flrig never answers a power command, so its 'sent, no answer yet' is not a failure */
+    AP.toast(ok ? (pm === 'radio is on' ? '⏻ The radio is on.' : fl ? '⏻ RADIO ON sent to flrig.' : '⏻ RADIO ON sent, no answer yet: the radio may still be starting.') : 'The radio did not take RADIO ON' + (pm ? ' (' + pm + ')' : '') + '.', 4000, ok && pm === 'radio is on' ? 'log' : ok && fl ? '' : 'bad'); if (ok) setTimeout(() => K.connect(false).then(() => { AP.keyCheck(); draw(); }), 4000); };   /* 0.9.20: says what the radio answered */
   $('rdPwrOff').onclick = () => { AP.sheet('⏻ Turn the radio OFF?', '<p>The radio switches off. RADIO ON can wake it again over the same cable (most Yaesu / Kenwood / Icom radios; some need their USB powered).</p><div class="row"><button type="button" class="b halt" id="rdOffGo">⏻ YES, TURN IT OFF</button></div>');
-    $('rdOffGo').onclick = async () => { AP.shut(); if (AP.txing()) return; const ok = K.power ? await K.power(false) : false; AP.toast(ok ? '⏻ Radio OFF sent.' : 'The radio did not take RADIO OFF.', 3500, ok ? 'log' : 'bad'); }; };
+    $('rdOffGo').onclick = async () => { AP.shut(); if (AP.txing()) return; const ok = K.power ? await K.power(false) : false; const pm = ok && K.powerMsg ? K.powerMsg() : ''; AP.toast(ok ? (pm === 'radio off' ? '⏻ The radio is off.' : '⏻ RADIO OFF sent, no answer yet: the radio still answers.') : 'The radio did not take RADIO OFF.', 3500, ok && pm === 'radio off' ? 'log' : 'bad'); }; };
+  $('rdPwrOnOff').onclick = () => $('rdPwrOn').click();   /* 0.9.20: same as RADIO ON on the connected screen */
   $('rdConn').onclick = () => { const b = $('stConn'); if (b && $('stRig') && $('stRig').value) b.click(); else { AP.go('station'); const c = $('stRig'); if (c) c.scrollIntoView({ block: 'center' }); AP.toast('Pick your radio in MY RADIO, then CONNECT RADIO.', 4000); } setTimeout(draw, 2500); setTimeout(draw, 6000); };
   $('rdSet').onclick = () => { AP.go('station'); const c = $('stRig'); if (c) c.scrollIntoView({ block: 'center' }); };
 
@@ -131,7 +144,7 @@
     if (TALK) return; const cls = AP.S.cls || 'E';
     if (!AP.canKey()) { AP.toast('Nothing can key the radio yet: connect it (CAT) or pick VOX.', 4000, 'bad'); return; }
     if (AP.txing()) { AP.toast('Already transmitting.', 2500, 'bad'); return; }
-    if (RIG.khz && /^(LSB|USB|AM|FM|DATA|DATAL)$/.test(RIG.mode || '') && !AP.bandPlan.allowed(RIG.khz, cls, 'SSB')) { AP.toast('🎙 Voice is not allowed on ' + (RIG.khz / 1000).toFixed(3) + (AP.S.cls ? ' for your license' : '') + ': move to the phone part of the band.', 5000, 'bad'); return; }
+    if (RIG.khz && /^(LSB|USB|AM|FM|DATA|DATAL)$/.test(RIG.mode || '') && !AP.bandPlan.allowed(RIG.khz, cls, 'SSB')) { AP.toast('🎙 Voice is not allowed on ' + (RIG.khz / 1000).toFixed(3) + (AP.S.cls ? ' for your licence' : '') + ': move to the phone part of the band.', 5000, 'bad'); return; }
     if (/CW/.test(RIG.mode || '')) { AP.toast('The radio is in CW: pick LSB / USB first.', 3000, 'bad'); return; }
     if (AP.native) { AP.toast('🎙 On a phone at the radio, talk into the radio\'s own microphone.', 4000); return; }
     if (!AP.running()) { if (!(await AP.start())) return; if (!HELD || TALK) return; }

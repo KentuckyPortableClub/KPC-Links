@@ -5,10 +5,10 @@
    same working controls, a new front panel and a black, lit look.
    - FRONT PANEL: ⏻ POWER (green and lit = the radio is on and talking to the app; dark red = not), the radio's name + how it is linked,
      UTC, and SIMPLE | FULL. SIMPLE = frequency, bands, modes, the waterfall, meters, talk. FULL = every control the radio takes.
-   - VFO A big, with a BAND PLAN STRIP under it (what YOUR license class may use, a marker where you are); VFO B / SPLIT; A ⇄ B, A = B,
+   - VFO A big, with a BAND PLAN STRIP under it (what YOUR licence class may use, a marker where you are); VFO B / SPLIT; A ⇄ B, A = B,
      SPLIT, CLAR (RIT) and XIT with − / + offset and CLEAR, keyer WPM − / +. Only what THIS radio takes over CAT shows (KPCCat.caps()).
    - M1–M6 MEMORIES (kept in the app, any radio): tap an empty one = store here; tap a full one = go there; ✎ STORE then a button = store
-     over it. Band buttons get a colored line: today's rule-of-thumb opening (green open / amber fair / gray closed, KPCProp).
+     over it. Band buttons get a coloured line: today's rule-of-thumb opening (green open / amber fair / grey closed, KPCProp).
    - LIGHTS: the whole page dims and the buttons go dark when the radio is not connected; lit buttons glow when ON.
    Settings: localStorage kpcAppSdr. */
 (function (G) {
@@ -36,7 +36,7 @@
     </div>`);
   const top = scr.querySelector('.rdtop'), vfo = scr.querySelector('.rdvfo');
   if (vfo && !$('sdrVfo2')) vfo.insertAdjacentHTML('afterend', `<div class="sdrvfo2" id="sdrVfo2">
-      <div class="sdrplan" id="sdrPlan" aria-label="Band plan for your license class"></div>
+      <div class="sdrplan" id="sdrPlan" aria-label="Band plan for your licence class"></div>
       <div class="sdrbrow"><span class="sdrlab">VFO B</span><b id="sdrB">—</b><i id="sdrSplit">SPLIT OFF</i></div>
       <div class="sdrkeys" id="sdrKeys">
         <button type="button" class="lit" data-sk="swap" title="Swap VFO A and B">A ⇄ B</button>
@@ -69,7 +69,7 @@
     return S.mem.map((m, i) => `<button type="button" class="lit mem${m ? ' full' : ''}" data-sm="${i}" title="${m ? 'Go to ' + mhz(m.khz) + ' ' + esc(m.mode || '') : 'Empty: tap to store here'}"><b>M${i + 1}</b><small>${m ? mhz(m.khz) + ' ' + esc(m.mode || '') : 'empty'}</small></button>`).join('')
       + `<button type="button" class="lit mem store${STORE ? ' on' : ''}" id="sdrStore" title="Then tap M1–M6 to store the frequency there">✎ STORE</button>`;
   }
-  /* band buttons: today's opening as a colored line (rule of thumb from flux / Kp / day or night, the CONDITIONS tab's table) */
+  /* band buttons: today's opening as a coloured line (rule of thumb from flux / Kp / day or night, the CONDITIONS tab's table) */
   function bandLines() {
     const P = G.KPCProp, sun = LS('kpcAppSun', null); if (!P || !P.bands) return;
     const me = AP.gridLL && AP.gridLL(AP.myGrid()), day = me && P.elev ? P.elev(me.la, me.lo, Date.now()) > -0.833 : (h => h >= 7 && h < 19)(new Date().getHours());
@@ -100,7 +100,7 @@
     const F = wantFit(), narrow = innerWidth < 700, met = on.querySelector('.rdmet'), grid = on.querySelector('.rdgrid'), vf = t && t.querySelector('.rdvfo');
     const bands = $('rdBands'), modes = $('rdModes'), spots = $('rdSpots'), steps = $('rdSteps'), mem = $('sdrMem'), vk = $('rdVk'), vmc = $('rdVmod'), v2 = $('sdrVfo2');
     if (F) {   /* LEFT column, then the MIDDLE: VFO, meters, scope (a short window: the meters go to the top of the RIGHT column so the scope keeps its room) */
-      const want = [panel('sdrCBand', 'Band', bands, 'The colored line under a band = today\'s opening.'), panel('sdrCMode', 'Mode', modes), panel('sdrCStep', 'Tuning step', steps),
+      const want = [panel('sdrCBand', 'Band', bands, 'The coloured line under a band = today\'s opening.'), panel('sdrCMode', 'Mode', modes), panel('sdrCStep', 'Tuning step', steps),
         panel('sdrCMem', 'Memories', mem), (c => { if (vk && vk.parentNode !== c) c.appendChild(vk); return c; })(panel('sdrCVk', 'Voice keyer', vmc)), panel('sdrCSp', 'Spots on this band', spots)].filter(c => c.querySelector('[id^="rd"],[id^="sdr"]'));
       want.forEach((c, i) => { if (A.children[i] !== c) A.insertBefore(c, A.children[i] || null); });
       if (met) { if (innerHeight < 900) { if (R.firstElementChild !== met) R.prepend(met); } else if (t && met.previousElementSibling !== t) t.after(met); }
@@ -218,11 +218,13 @@
     if (e.target.closest('#sdrPwr')) { power(); return; }
   });
   function power() {
-    if (K.connected()) { const b = $('rdPwrOff'); if (b) b.click(); return; }
-    AP.sheet('⏻ The radio', `<p>The app is not talking to the radio.</p>
-      <div class="row"><button type="button" class="b gold" id="spConn">📻 CONNECT (the radio is on)</button><button type="button" class="b" id="spOn">⏻ TURN THE RADIO ON</button></div>
+    /* 0.9.20: always offer ON and OFF. The IC-7300 keeps its USB port open while it is off, so 'port open' does not mean 'radio on'. */
+    const on = K.connected();
+    AP.sheet('⏻ The radio', `<p>${on ? 'Turn the radio on or off over the USB cable.' : 'The app is not talking to the radio.'}</p>
+      <div class="row">${on ? '' : '<button type="button" class="b gold" id="spConn">📻 CONNECT (the radio is on)</button>'}<button type="button" class="b" id="spOn">⏻ TURN THE RADIO ON</button><button type="button" class="b" id="spOff">⏻ TURN THE RADIO OFF</button></div>
       <p class="hint">TURN ON works over the same USB cable on most Yaesu, Kenwood and Icom radios (some need their USB powered, or the radio's CAT power-on setting). Pick your radio in STATION → My radio first.</p>`);
-    $('spConn').onclick = () => { AP.shut(); const b = $('rdConn'); if (b) b.click(); };
+    if ($('spConn')) $('spConn').onclick = () => { AP.shut(); const b = $('rdConn'); if (b) b.click(); };
+    $('spOff').onclick = () => { AP.shut(); const b = $('rdPwrOff'); if (b) b.click(); };
     $('spOn').hidden = !!(K.canOn && !K.canOn());   /* 0.9.9: the FTX-1 cannot be switched on over CAT */
     $('spOn').onclick = () => { AP.shut(); const b = $('rdPwrOn'); if (b) b.click(); };
   }
