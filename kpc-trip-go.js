@@ -124,7 +124,7 @@ function readTrip() {
   return Array.isArray(t) ? t.filter(s => s && typeof s.c === 'string' && isFinite(s.la) && isFinite(s.lo)) : [];
 }
 /* a stop's key: its code plus its pin, so a moved pin or a changed trip starts that stop fresh */
-const keyOf = s => s.c + '@' + (+s.la).toFixed(5) + ',' + (+s.lo).toFixed(5);
+const keyOf = s => s.c;   /* by stop, so moving a stop's pin keeps its DONE mark */
 function readDone(trip) {
   const keys = new Set(trip.map(keyOf));
   const d = lsGet(DONE_KEY, null);
@@ -237,6 +237,16 @@ function css() {
 #kpcGo{margin:0 0 14px;padding:12px;border:2px solid #d5a63a;border-radius:10px;background:#fffdf6;color:#171717}
 #kpcGo h3{margin:0 0 4px;font-size:18px}
 #kpcGo .kg-note{margin:0 0 10px;font-size:13px;color:#4a463d}
+
+.kg-yourpin{display:inline-block;background:#f0c96b;color:#171717;font-weight:900;font-size:11px;border-radius:999px;padding:2px 7px}
+.kg-pinrow .kg-btn{min-height:46px;font-size:13px}
+.kg-droprow{margin:0 0 12px}
+#kgPickBar{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:1300;background:#151515;color:#fff;border:2px solid #d5a63a;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.4);width:max-content;max-width:92%;box-sizing:border-box;font:14px Arial,sans-serif;text-align:center}
+#kgPickBar .kg-bar-t{font-weight:900;font-size:16px}
+#kgPickBar .kg-bar-s{font-size:13px;color:#ddd;margin:3px 0 8px}
+#kgPickBar .kg-btn{min-height:48px;margin:2px 4px}
+#kgPickBar input{display:block;width:100%;box-sizing:border-box;font:17px Arial,sans-serif;padding:10px;margin:8px 0 2px;border-radius:6px;border:1px solid #bbb}
+#usmap.kg-picking,#usmap.kg-picking .leaflet-interactive{cursor:crosshair!important}
 .kg-load{margin:0 0 12px;border:1px solid #e2d6b6;border-radius:8px;background:#fff}
 .kg-load summary{cursor:pointer;padding:12px;font-weight:800;min-height:44px;box-sizing:border-box}
 .kg-load .kg-in{padding:0 12px 12px}
@@ -290,6 +300,7 @@ function build() {
 <div class="kg-row"><button type="button" class="kg-btn" id="kgAdd">ADD TO MY TRIP</button><button type="button" class="kg-btn alt" id="kgReplace">REPLACE MY TRIP</button></div>
 <p id="kgMsg" role="status"></p>
 </div></details>
+<div class="kg-row kg-droprow"><button type="button" class="kg-btn alt" id="kgDrop">DROP A PIN</button><span class="kg-note" style="margin:0">Add your own stop, like a parking lot, food or gas. It goes at the end of your trip.</span></div>
 <div id="kgBody"></div>`;
   tripBox.insertBefore(box, tripBox.firstChild);
 
@@ -301,6 +312,7 @@ function build() {
     msg('GPX file picked: ' + f.name + '. Now tap ADD TO MY TRIP or REPLACE MY TRIP.');
   });
   $('kgAdd').onclick = () => loadPlan(false);
+  $('kgDrop').onclick = () => startPick({ kind: 'drop' });
   $('kgReplace').onclick = () => loadPlan(true);
   box.addEventListener('click', onClick);
   box.addEventListener('change', e => { if (e.target && e.target.id === 'kgApp') { lsSet(APP_KEY, e.target.checked ? 'waze' : 'google'); render(); } });
@@ -312,7 +324,9 @@ function build() {
 function msg(t) { const m = $('kgMsg'); if (m) m.textContent = t; }
 
 function writeTrip(trip) {
-  lsSet(TRIP_KEY, trip.map(s => { const o = { p: s.p, c: s.c, n: s.n, la: s.la, lo: s.lo, url: s.url || '' }; if (s.live) o.live = true; return o; }));
+  lsSet(TRIP_KEY, trip.map(s => { const o = { p: s.p, c: s.c, n: s.n, la: s.la, lo: s.lo, url: s.url || '' }; if (s.live) o.live = true;
+    if (s.upin && isFinite(s.dla) && isFinite(s.dlo)) { o.upin = true; o.dla = s.dla; o.dlo = s.dlo; }
+    return o; }));
 }
 function reloadTripTab() {
   const u = new URL(location.href); u.searchParams.delete('t'); u.hash = 'trip';
@@ -330,7 +344,16 @@ async function loadPlan(replace) {
   const skipped = r.stops.length - add.length;
   if (!replace && cur.length && !add.length) { msg('All of those parks are already in your trip.'); return; }
   if (replace && readTrip().length && !confirm('Replace the stops in your trip with this plan (' + r.stops.length + ' stops)?')) { msg('Your trip was not changed.'); return; }
-  writeTrip(cur.concat(add));
+  /* a park that was already in the trip keeps the pin the user set for it */
+  const old = readTrip(), oldBy = new Map(old.map(s => [s.c, s]));
+  const kept = add.map(s => { const o = oldBy.get(s.c); return o && o.upin && isFinite(o.dla) && isFinite(o.dlo) ? Object.assign({}, s, { la: o.la, lo: o.lo, upin: true, dla: o.dla, dlo: o.dlo }) : s; });
+  if (replace) {
+    /* dropped pins are the user's own stops: keep them, in their old places as far as the new order allows */
+    const pins = old.map((s, i) => ({ s, i })).filter(x => x.s.p === 'PIN');
+    const out = kept.slice();
+    pins.forEach(x => out.splice(Math.min(x.i, out.length), 0, x.s));
+    writeTrip(out);
+  } else writeTrip(cur.concat(kept));
   try { sessionStorage.setItem('kpcTripGoMsg', 'Loaded ' + add.length + ' stop' + (add.length === 1 ? '' : 's') + ' from the rove plan.' + (skipped ? ' ' + skipped + ' already in your trip.' : '') + (r.notes.length ? ' ' + r.notes.join(' ') : '')); } catch (e) {}
   reloadTripTab();
 }
@@ -345,6 +368,11 @@ function goButtons(s, big) {
 }
 const label = s => s.p === 'PIN' ? 'Your pin' : s.p + ' ' + s.c;
 const pinNote = s => 'Pin: ' + (+s.la).toFixed(5) + ', ' + (+s.lo).toFixed(5);
+const yourPin = s => s.upin ? ' &middot; <span class="kg-yourpin">your pin</span>' : '';
+function pinButtons(s, i) {
+  return `<button type="button" class="kg-btn alt kg-pinbtn" data-move="${i}">MOVE PIN</button>` +
+    (s.upin ? `<button type="button" class="kg-btn alt kg-pinbtn" data-reset="${i}">RESET PIN</button>` : '');
+}
 
 function render() {
   const body = $('kgBody'); if (!body) return;
@@ -356,8 +384,9 @@ function render() {
   if (next < 0) h += `<div class="kg-alldone">All ${trip.length} stops are done.</div>`;
   else {
     const s = trip[next];
-    h += `<div class="kg-next"><div class="kg-lbl">NEXT STOP (${next + 1} OF ${trip.length})</div><div class="kg-name">${esc(s.n)}</div><div class="kg-sub">${esc(label(s))} &middot; ${esc(pinNote(s))}</div>
-<div class="kg-acts">${goButtons(s, true)}<button type="button" class="kg-btn kg-done" data-done="${next}">DONE</button></div></div>`;
+    h += `<div class="kg-next"><div class="kg-lbl">NEXT STOP (${next + 1} OF ${trip.length})</div><div class="kg-name">${esc(s.n)}</div><div class="kg-sub">${esc(label(s))} &middot; ${esc(pinNote(s))}${yourPin(s)}</div>
+<div class="kg-acts">${goButtons(s, true)}<button type="button" class="kg-btn kg-done" data-done="${next}">DONE</button></div>
+<div class="kg-acts kg-pinrow">${pinButtons(s, next)}</div></div>`;
   }
   const order = [];
   if (next >= 0) order.push(next);
@@ -365,8 +394,9 @@ function render() {
   trip.forEach((s, i) => { if (dset.has(keyOf(s))) order.push(i); });
   h += '<ol class="kg-list">' + order.map(i => {
     const s = trip[i], isDone = dset.has(keyOf(s)), isNext = i === next;
-    return `<li class="${isDone ? 'kg-isdone' : ''}${isNext ? ' kg-isnext' : ''}"><span class="kg-n">${isDone ? '&#10003;' : i + 1}</span><div><div class="kg-t">${esc(s.n)}</div><div class="kg-sub">${esc(label(s))}${isDone ? ' &middot; done' : isNext ? ' &middot; next' : ''}</div>
-<div class="kg-acts">${isDone ? `<button type="button" class="kg-btn alt" data-undone="${i}">NOT DONE</button>` : `${isNext ? '' : goButtons(s)}<button type="button" class="kg-btn alt" data-done="${i}">DONE</button>${isNext ? '' : `<button type="button" class="kg-btn alt" data-start="${i}">START HERE</button>`}`}</div></div></li>`;
+    return `<li class="${isDone ? 'kg-isdone' : ''}${isNext ? ' kg-isnext' : ''}"><span class="kg-n">${isDone ? '&#10003;' : i + 1}</span><div><div class="kg-t">${esc(s.n)}</div><div class="kg-sub">${esc(label(s))}${isDone ? ' &middot; done' : isNext ? ' &middot; next' : ''}${yourPin(s)}</div>
+<div class="kg-acts">${isDone ? `<button type="button" class="kg-btn alt" data-undone="${i}">NOT DONE</button>` : `${isNext ? '' : goButtons(s)}<button type="button" class="kg-btn alt" data-done="${i}">DONE</button>${isNext ? '' : `<button type="button" class="kg-btn alt" data-start="${i}">START HERE</button>`}`}</div>
+<div class="kg-acts kg-pinrow">${pinButtons(s, i)}</div></div></li>`;
   }).join('') + '</ol>';
   const nDone = trip.filter(s => dset.has(keyOf(s))).length;
   h += `<div class="kg-foot"><button type="button" class="kg-btn alt small" id="kgUndo" ${undoStack.length || nDone ? '' : 'disabled'}>UNDO LAST DONE</button><span>${nDone} of ${trip.length} done</span>
@@ -390,6 +420,12 @@ function onClick(e) {
     const before = new Set(trip.slice(0, i).map(keyOf));
     done = trip.filter(s => before.has(keyOf(s))).map(keyOf);
     saveDone(done); render();
+  } else if (b.dataset.move != null) {
+    const i = +b.dataset.move; if (trip[i]) startPick({ kind: 'move', c: trip[i].c });
+  } else if (b.dataset.reset != null) {
+    const s = trip[+b.dataset.reset]; if (!s || !s.upin) return;
+    s.la = s.dla; s.lo = s.dlo; delete s.upin; delete s.dla; delete s.dlo;
+    writeTrip(trip); reloadTripTab();
   } else if (b.id === 'kgUndo') {
     const last = undoStack.pop();
     if (last && last.restore) done = last.restore;
@@ -399,8 +435,121 @@ function onClick(e) {
   }
 }
 
+
+/* ---------------- move a stop's pin / drop your own pin ---------------- */
+let pick = null, LMAP = null, hookTries = 0;
+const isMap = v => v && typeof v === 'object' && typeof v.mouseEventToLatLng === 'function' && typeof v.getCenter === 'function';
+/* the planner keeps its Leaflet map private; catch it the next time the map uses one of its own methods */
+function hookMap() {
+  if (LMAP || !window.L || !L.Map) return;
+  const P = L.Map.prototype;
+  Object.getOwnPropertyNames(P).forEach(k => {
+    const f = P[k]; if (typeof f !== 'function' || k === 'constructor' || f._kgHook) return;
+    const w = function () { if (!LMAP && this instanceof L.Map && this._container && this._container.id === 'usmap') LMAP = this; return f.apply(this, arguments); };
+    w._kgHook = true; P[k] = w;
+  });
+}
+/* before the map has been touched: work the spot out from the map tiles on screen */
+function latLngFromTiles(ev) {
+  const el = $('usmap'); if (!el) return null;
+  const mr = el.getBoundingClientRect();
+  let best = null;
+  el.querySelectorAll('img.leaflet-tile').forEach(t => {
+    const m = /\/(\d+)\/(\d+)\/(\d+)(?:@\dx)?\.(?:png|jpg|jpeg|webp)/.exec(t.getAttribute('src') || '');
+    if (!m) return;
+    const r = t.getBoundingClientRect(); if (!r.width) return;
+    /* Leaflet's own tile position is exact; the screen rectangle is off by the map border */
+    if (t._leaflet_pos) best = { z: +m[1], x: +m[2], y: +m[3], left: t._leaflet_pos.x, top: t._leaflet_pos.y, scale: 1, inner: true };
+    else best = { z: +m[1], x: +m[2], y: +m[3], left: r.left - mr.left, top: r.top - mr.top, scale: r.width / 256 };
+  });
+  if (!best) return null;
+  const px = (ev.clientX - mr.left - el.clientLeft) - best.left, py = (ev.clientY - mr.top - el.clientTop) - best.top;
+  const wx = best.x * 256 + px / best.scale, wy = best.y * 256 + py / best.scale, W = 256 * Math.pow(2, best.z);
+  const lo = wx / W * 360 - 180, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * wy / W))) * 180 / Math.PI;
+  return okLL(la, lo) ? { la, lo } : null;
+}
+function eventLatLng(ev) {
+  if (LMAP) { try { const ll = LMAP.mouseEventToLatLng(ev); return { la: ll.lat, lo: ll.lng }; } catch (e) {} }
+  return latLngFromTiles(ev);
+}
+function banner(html) {
+  const el = $('usmap'); if (!el) return null;
+  let bn = $('kgPickBar');
+  if (!bn) { bn = document.createElement('div'); bn.id = 'kgPickBar'; el.appendChild(bn); if (window.L) L.DomEvent.disableClickPropagation(bn); }
+  bn.innerHTML = html;
+  bn.hidden = false;
+  return bn;
+}
+function hideBanner() { const bn = $('kgPickBar'); if (bn) bn.hidden = true; }
+function showMap() {
+  const el = $('usmap'); if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 60 || r.bottom > innerHeight) window.scrollTo({ top: window.scrollY + r.top - 70, behavior: 'smooth' });
+}
+function startPick(what) {
+  hookMap();
+  pick = what;
+  const trip = readTrip();
+  const s = what.kind === 'move' ? trip.find(x => x.c === what.c) : null;
+  const who = s ? ' for ' + esc(s.n) : '';
+  banner(`<div class="kg-bar-t">Tap the map where you want to go${who}.</div><div class="kg-bar-s">${what.kind === 'move' ? 'For example the parking lot you will drive to.' : 'For example a parking lot, food or gas.'} You can also press and hold.</div><button type="button" class="kg-btn alt" data-kgcancel>CANCEL</button>`);
+  $('usmap').classList.add('kg-picking');
+  showMap();
+}
+function cancelPick() {
+  pick = null; hideBanner();
+  const el = $('usmap'); if (el) el.classList.remove('kg-picking');
+}
+function onMapTap(ev) {
+  if (!pick) return;
+  if (ev.target && ev.target.closest && ev.target.closest('#kgPickBar')) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const ll = eventLatLng(ev);
+  if (!ll) { banner('<div class="kg-bar-t">The map spot could not be read. Move the map a little and tap again.</div><button type="button" class="kg-btn alt" data-kgcancel>CANCEL</button>'); return; }
+  const what = pick;
+  if (what.kind === 'move') {
+    const trip = readTrip(), s = trip.find(x => x.c === what.c);
+    if (!s) { cancelPick(); return; }
+    if (!s.upin) { s.dla = s.la; s.dlo = s.lo; }
+    s.la = +ll.la.toFixed(6); s.lo = +ll.lo.toFixed(6);
+    if (s.p !== 'PIN') s.upin = true;
+    else { s.upin = true; }
+    writeTrip(trip);
+    try { sessionStorage.setItem('kpcTripGoMsg2', 'Pin moved for ' + s.n + '. GO now goes to your pin.'); } catch (e) {}
+    cancelPick(); reloadTripTab();
+  } else {
+    pick = { kind: 'drop', la: +ll.la.toFixed(6), lo: +ll.lo.toFixed(6) };
+    banner(`<div class="kg-bar-t">Name this pin</div><input id="kgPinName" maxlength="60" value="My pin" aria-label="Name this pin"><div class="kg-bar-s">Pin: ${pick.la.toFixed(5)}, ${pick.lo.toFixed(5)}</div><div class="kg-bar-row"><button type="button" class="kg-btn" data-kgaddpin>ADD PIN</button><button type="button" class="kg-btn alt" data-kgcancel>CANCEL</button></div>`);
+    const inp = $('kgPinName'); if (inp) { inp.focus(); inp.select(); }
+  }
+}
+function addDroppedPin() {
+  if (!pick || pick.kind !== 'drop' || !isFinite(pick.la)) return;
+  const inp = $('kgPinName');
+  const nm = ((inp && inp.value) || '').trim().slice(0, 60) || 'My pin';
+  const trip = readTrip();
+  trip.push({ p: 'PIN', c: 'PIN-' + Date.now().toString(36), n: nm, la: pick.la, lo: pick.lo });
+  writeTrip(trip);
+  try { sessionStorage.setItem('kpcTripGoMsg2', 'Added your pin: ' + nm + '.'); } catch (e) {}
+  cancelPick(); reloadTripTab();
+}
+function wireMap() {
+  const el = $('usmap'); if (!el || el._kgWired) return;
+  el._kgWired = true;
+  hookMap();
+  el.addEventListener('click', onMapTap, true);
+  el.addEventListener('contextmenu', e => { if (pick) onMapTap(e); }, true);
+  el.addEventListener('click', e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-kgcancel]')) { e.preventDefault(); e.stopPropagation(); cancelPick(); }
+    else if (t.closest('[data-kgaddpin]')) { e.preventDefault(); e.stopPropagation(); addDroppedPin(); }
+  }, true);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'kgPinName') { e.preventDefault(); addDroppedPin(); } });
+}
 function start() {
   build();
+  wireMap();
+  try { const m2 = sessionStorage.getItem('kpcTripGoMsg2'); if (m2) { sessionStorage.removeItem('kpcTripGoMsg2'); const b = $('kgBody'); if (b) { const n = document.createElement('p'); n.className = 'pl-msg kg-saved'; n.textContent = m2; b.insertBefore(n, b.firstChild); } } } catch (e) {}
   try { const m = sessionStorage.getItem('kpcTripGoMsg'); if (m) { sessionStorage.removeItem('kpcTripGoMsg'); const d = $('kgLoad'); if (d) d.open = true; msg(m); } } catch (e) {}
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
