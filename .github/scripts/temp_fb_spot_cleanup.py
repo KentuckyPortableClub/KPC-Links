@@ -326,6 +326,11 @@ def main():
     log(f'Non-matching posts without text: {sum(1 for p in others if not p.get("message"))}')
 
     if dry:
+        # Show the full text of unmatched posts that look like automated spots, to find missed variants.
+        for p in others:
+            msg = p.get('message') or ''
+            if re.match(r'\s*(?:🔁|📻\s+[A-Z0-9/]+\s+is on the air now from)', msg):
+                log(f"NEAR {p['id']} {p.get('created_time')} {short(msg, 1200)}")
         log(f'DRY RUN total: {len(selected)} would be deleted; 0 deleted.')
         return 0
 
