@@ -27,7 +27,11 @@ const STATE_FILE = 'kpc-social-state.json';
 // to general, new references parks... everything else general'). Falls back to the usual room when a webhook
 // for that room has not been set up yet, so nothing ever goes missing.
 const ROOM = { countdown: 'CAMPOUT', rarepark: 'PARKS' };   // campout things go to the campout room (Brandon Oct 21)
-const pick = t => (process.env[(ROOM[t] || 'GENERAL') + '_WEBHOOK_URL'] || '').trim()
+// Dec 31 2026 (Brandon): these kinds of posts moved out of #general, each with its own webhook variable.
+// A missing new webhook falls back to the previous room.
+const MOVED = ['bandtimes', 'recaps', 'milestones', 'weekend'];
+const pick = t => (MOVED.includes(t) ? (process.env[t.toUpperCase() + '_WEBHOOK_URL'] || '').trim() : '')
+  || (process.env[(ROOM[t] || 'GENERAL') + '_WEBHOOK_URL'] || '').trim()
   || (process.env.DISCORD_WEBHOOK_URL || '').trim();
 // FACEBOOK_ONLY: for putting right a post that reached Discord but was refused by Facebook (Oct 21: the
 // recap that landed while the Page token was being replaced). Leaves Discord alone so there is no repeat.
