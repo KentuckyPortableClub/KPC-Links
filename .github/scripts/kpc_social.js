@@ -30,7 +30,10 @@ const ROOM = { countdown: 'CAMPOUT', rarepark: 'PARKS' };   // campout things go
 // Dec 31 2026 (Brandon): these kinds of posts moved out of #general, each with its own webhook variable.
 // A missing new webhook falls back to the previous room.
 const MOVED = ['bandtimes', 'recaps', 'milestones', 'weekend'];
+// Recaps and milestones fall back to the previous spots room (#kpc-pota-spots).
+const PUBLIC_SPOTS = ['recaps', 'milestones'];
 const pick = t => (MOVED.includes(t) ? (process.env[t.toUpperCase() + '_WEBHOOK_URL'] || '').trim() : '')
+  || (PUBLIC_SPOTS.includes(t) ? (process.env.DISCORD_WEBHOOK_URL || '').trim() : '')
   || (process.env[(ROOM[t] || 'GENERAL') + '_WEBHOOK_URL'] || '').trim()
   || (process.env.DISCORD_WEBHOOK_URL || '').trim();
 // FACEBOOK_ONLY: for putting right a post that reached Discord but was refused by Facebook (Oct 21: the

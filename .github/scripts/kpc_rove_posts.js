@@ -13,7 +13,8 @@ const { noticeText } = require('./kpc_scrub.js');
 const DRY = !/^(false|0|no)$/i.test(String(process.env.DRY_RUN || 'true').trim());
 const STATE_FILE = 'kpc-social-state.json';
 const ROVE_DISCORD = (process.env.ROVE_WEBHOOK_URL || '').trim();
-const DISCORD = ROVE_DISCORD || (process.env.GENERAL_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL || '').trim();
+const DISCORD = ROVE_DISCORD || (process.env.DISCORD_WEBHOOK_URL || '').trim()
+  || (process.env.GENERAL_WEBHOOK_URL || '').trim();
 const FB_ID = (process.env.FB_PAGE_ID || '').trim();
 const FB_TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const LINK = 'https://kentuckyportableclub.github.io/KPC-Links/kpc-spots.html';
@@ -49,11 +50,9 @@ async function deleteDiscord(id) {
   // A webhook can delete only its own messages. Also try the previous webhooks so roves posted
   // before the move (or partly before it) are still cleaned up.
   const hooks = [m[1]];
-  if (ROVE_DISCORD) {
-    for (const old of [process.env.GENERAL_WEBHOOK_URL, process.env.DISCORD_WEBHOOK_URL]) {
-      const previous = HOOK_RE.exec((old || '').trim());
-      if (previous && !hooks.includes(previous[1])) hooks.push(previous[1]);
-    }
+  for (const old of [process.env.GENERAL_WEBHOOK_URL, process.env.DISCORD_WEBHOOK_URL]) {
+    const previous = HOOK_RE.exec((old || '').trim());
+    if (previous && !hooks.includes(previous[1])) hooks.push(previous[1]);
   }
   for (const hook of hooks) {
     const r = await fetch(hook + '/messages/' + encodeURIComponent(id), { method: 'DELETE' });
