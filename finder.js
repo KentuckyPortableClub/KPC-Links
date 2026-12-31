@@ -91,6 +91,7 @@ if(window.L){
    'Satellite + Roads':L.layerGroup([esriT('World_Imagery'),esriT('Reference/World_Transportation'),kpcPlaceLabels()])};
   let wantBase='Satellite + Roads';try{wantBase=localStorage.getItem('kpcBaseMap2')||'Satellite + Roads'}catch(_){}   // default: Satellite + Roads
   wantBase={'Street':'Road Map'}[wantBase]||wantBase;
+  if(new URLSearchParams(location.search).get('base')==='streets')wantBase='Road Map';
   (baseMaps[wantBase]||baseTiles).addTo(map);
   if(window.KPCX&&KPCX.baseSwitcher)KPCX.baseSwitcher(map,baseMaps,{current:baseMaps[wantBase]?wantBase:'Road Map'});else L.control.layers(baseMaps,null,{position:'topright',collapsed:true}).addTo(map);
   const satCls=n=>map.getContainer().classList.toggle('kpc-sat',/^Satellite/.test(n));satCls(baseMaps[wantBase]?wantBase:'Road Map');
