@@ -14,7 +14,7 @@
    call area. Levels: division · call area · section · country.
 
    WHO HEARS ME = every skimmer that copied MY call, by region, with the signal (dB) — call CQ and look.
-   BAND MAP = one label per station at its frequency (RBN + the SPOTS tab's spots), colored by kpc-contest status (⭐ new mult,
+   BAND MAP = one label per station at its frequency (RBN + the SPOTS tab's spots), coloured by kpc-contest status (⭐ new mult,
    needed, dupe, busted?), with a 10-minute waterfall of every skimmer report under it (bright = loud). Tap = tune + log line.
    A 'busted?' call = 1-2 skimmers only, not a human spot, and either not in MASTER.SCP or a call 1-2 letters away on the same
    frequency that many more skimmers copy. */

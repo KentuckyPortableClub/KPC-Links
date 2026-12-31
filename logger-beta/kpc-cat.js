@@ -232,7 +232,7 @@
     return navigator.serial.requestPort(PICK);
   }
   async function openPort(p, up) {
-    port = p; await port.open({ baudRate: +S.baud || 38400, dataBits: 8, stopBits: S.proto === 'yaesuold' ? 2 : 1, parity: 'none', flowControl: 'none' });
+    port = p; PGEN++; await port.open({ baudRate: +S.baud || 38400, dataBits: 8, stopBits: S.proto === 'yaesuold' ? 2 : 1, parity: 'none', flowControl: 'none' });
     /* Oct 22 (Brandon's FT-710 on Windows: 'connected, but the radio did not answer'): Yaesu's CAT RTS menu is ON from the factory, and then
        the radio ignores every command unless the RTS line is held up. On a PC hold RTS + DTR up (unless one of them IS the PTT line).
        On Android the held line keeps the USB port open and mutes the radio's sound card, so there they stay down as before. */
@@ -274,9 +274,25 @@
   }
   let RTSSKIP = 0;
   async function readLoop() {
-    try { reader = port.readable.getReader(); for (;;) { const { value, done } = await reader.read(); if (done) break; if (value) { const v = S.proto === 'icom' && window.KPCScope ? KPCScope.tap(value) : value; if (v.length) { rbuf.push(...v); clog('<', v); } if (rbuf.length > 4096) rbuf = rbuf.slice(-2048); } } }   /* Nov 6: Icom scope frames (27 00) go to kpc-scope.js, never into rbuf */
-    catch (e) {} finally { try { reader.releaseLock(); } catch (e) {} }
+    const mine = port, gen = PGEN, r = port.readable.getReader(); reader = r; const done_ = RLOOP = (async () => {   /* 0.9.20 review: this loop's own reader (r), so a late end never releases a newer port's reader; RLOOP lets disconnect() wait for the loop to end */
+    try { for (;;) { const { value, done } = await r.read(); if (done || gen !== PGEN || gen === CLOSING) break;   /* a port being closed or replaced: its late bytes never reach the next port's rbuf */ if (value) { const v = S.proto === 'icom' && window.KPCScope ? KPCScope.tap(value) : value; if (v.length) { rbuf.push(...v); clog('<', v); } if (rbuf.length > 4096) rbuf = rbuf.slice(-2048); } } }   /* Nov 6: Icom scope frames (27 00) go to kpc-scope.js, never into rbuf */
+    catch (e) {} finally { try { r.releaseLock(); } catch (e) {} }
+    if (mine === port && gen === PGEN && gen !== CLOSING) portGone(mine); })();   /* 0.9.20: the stream ended by itself = the USB cable was pulled (or the port died) */
+    return done_;
   }
+  /* 0.9.20: the radio's USB port disappeared: mark the radio disconnected so the screens stop showing it as connected */
+  let CLOSING = -1, PGEN = 0, RLOOP = null;   /* CLOSING = the open (PGEN) that disconnect() is closing on purpose */
+  function portGone(p) {
+    if (!p || p !== port || CLOSING === PGEN) return;   /* once per port: the read loop ending and the serial disconnect event can both report it */
+    disconnect(true).then(() => say('The radio\'s USB port went away (cable unplugged?). Plug it back in and press CONNECT.', false));
+  }
+  function watchPorts() {
+    const gone = e => { const t = e && (e.target && e.target !== navigator.serial && e.target !== navigator.usb ? e.target : e.port || e.device); if (!port) return;
+      if (!t || t === port || (port.dev && t === port.dev)) portGone(port); };
+    try { if ('serial' in navigator) navigator.serial.addEventListener('disconnect', gone); } catch (e) {}
+    try { if (navigator.usb) navigator.usb.addEventListener('disconnect', gone); } catch (e) {}
+  }
+  watchPorts();
   /* ---- WHICH PORT (Fable, Oct 23; Brandon's laptop: 'Failed to open serial port' every time after 0.6.6 saved port 9 of 10 — a Bluetooth one;
      'we can't pick a port cause other people's PCs might be different'). Rules now:
        · a port is remembered by WHAT it is (USB maker:product:serial, or the native id), never by its place in a list;
@@ -298,7 +314,7 @@
   /* how: undefined = ask with the lines down, then (where rtsOk allows) with them up; 'down' = lines down only, and say if the try
      with the lines up is still owed; 'up' = straight to the try with the lines up (the lines-down ask was made in the first round) */
   async function probe(p, ps, askd, how) {
-    try { await withTimeout(openPort(p), 4000, 'the port did not open in 4 s'); } catch (e) { try { await p.close(); } catch (e2) {} port = writer = reader = null; return { ok: false, why: String(e.message || e) }; }
+    try { await withTimeout(openPort(p), 4000, 'the port did not open in 4 s'); } catch (e) { CLOSING = PGEN; try { await p.close(); } catch (e2) {} port = writer = reader = null; return { ok: false, why: String(e.message || e) }; }   /* 0.9.20 review: closed on purpose, so a late-opened port's read loop is not taken for an unplug */
     const P = PROTOS[LINK() === 'rigctld' ? 'hamlib' : S.proto] || PROTOS.kenwood;
     let r = null;
     const ask = async n => { for (let t = 0; t < n && !r; t++) { rbuf = []; try { await write(P.ask()); } catch (e) { break; } await sleep(300); const raw = rbuf.slice(); r = P.parse(String.fromCharCode(...raw), raw); } };
@@ -339,7 +355,7 @@
        RTS = PTT for other programs) answers in the first round, so its Standard port is never raised: no blip of transmit. */
     const first = YAE() && LINK() === 'serial' && (S.rtsPorts || {})[rtsKey()] === undefined;
     const found = (r, i) => { say('Radio answers on port ' + (i + 1) + ' (' + (r.r.khz / 1000).toFixed(4) + ' MHz ' + (r.r.mode || '') + ').', true); return true; };
-    const failed = (p, i, r) => { tried.push('port ' + (i + 1) + ': ' + (r.why === 'silent' ? 'opens but the radio does not answer there' : r.why)); if (S.portKey && keyOf(p) === S.portKey) { S.portKey = ''; SV('kpcCat', S); } };   /* the remembered one failed: forget it */
+    const failed = (p, i, r) => { tried.push('port ' + (i + 1) + ': ' + (r.why === 'silent' ? 'opens but the radio does not answer there' : r.why)); if (S.portKey && keyOf(p) === S.portKey && r.why !== 'silent') { S.portKey = ''; SV('kpcCat', S); } };   /* the remembered one failed: forget it. 0.9.20 review: but not when it only stays silent (radio off): RADIO ON still needs to know the radio's port */
     for (const { p, i } of orderPorts(ps)) {
       if (LINK() !== 'rigctld' && tried.length + owed.length >= 6 && !(S.portKey && keyOf(p) === S.portKey)) break;   /* a laptop with ten ports: six probes is plenty */
       if (ask) say('Trying port ' + (i + 1) + ' of ' + ps.length + '…', null);
@@ -353,12 +369,14 @@
       if (r.ok) return found(r, i);
       failed(p, i, r);
     }
-    say('No port answered as a ' + (RADIO[S.radio] ? RADIO[S.radio].label : S.proto) + ' (' + tried.join(' · ') + '). Check: the radio type in MY RADIO, its CAT RATE menu = ' + (S.baud || 38400) + ', a data cable, and that no other program (WSJT-X, flrig) holds the port. PICK A DIFFERENT PORT lets you choose by hand.' + (YAE() && RTSSKIP ? ' A Yaesu with its CAT RTS menu ON only answers with RTS held up. On a cable that is not the radio\'s own USB the app only tries that on a port YOU pick (so it cannot key a radio through a Digirig): press PICK A DIFFERENT PORT and choose it, or switch the radio\'s CAT RTS menu OFF.' : ''), false);
+    say('No port answered as a ' + (RADIO[S.radio] ? RADIO[S.radio].label : S.proto) + ' (' + tried.join(' · ') + '). Check: the radio type in MY RADIO, its CAT RATE menu = ' + (S.baud || 38400) + ', a data cable, and that no other program (WSJT-X, flrig) holds the port. PICK A DIFFERENT PORT lets you choose by hand.' + (YAE() && RTSSKIP ? ((S.rtsPorts || {})[rtsKey()] === ''
+        ? ' Last time this radio answered with RTS down, so the app did not raise RTS this time. If its CAT RTS menu is ON now, press PICK A DIFFERENT PORT and choose the Enhanced port (the app then tries RTS up there and remembers it), or switch the radio\'s CAT RTS menu OFF.'   /* Nov 26 2026 (Brandon's FTDX10 on a new PC: CAT RTS ON, the app remembered 'answers with RTS down') */
+        : ' A Yaesu with its CAT RTS menu ON only answers with RTS held up. On a cable that is not the radio\'s own USB the app only tries that on a port YOU pick (so it cannot key a radio through a Digirig): press PICK A DIFFERENT PORT and choose it, or switch the radio\'s CAT RTS menu OFF.') : ''), false);
     return false;
   }
   const lastDial = () => lastRead;
   const TLOG = []; const tuneLog = () => TLOG.slice();
-  async function disconnect(quiet) { flrigOn = false; FAKE.on = false; await keyPortClose(); try { if (reader) await reader.cancel(); } catch (e) {} try { if (writer) writer.releaseLock(); } catch (e) {} try { if (port) await port.close(); } catch (e) {} port = writer = reader = null; if (!quiet) say('Radio disconnected.', false); }
+  async function disconnect(quiet) { CLOSING = PGEN; const w = writer; writer = null; flrigOn = false; FAKE.on = false; await keyPortClose(); try { if (reader) await reader.cancel(); } catch (e) {} if (RLOOP) { try { await withTimeout(RLOOP, 1500, 'read loop'); } catch (e) {} RLOOP = null; }   /* 0.9.20 review: the read loop has let go of the port before it is closed */ try { if (w) w.releaseLock(); } catch (e) {} try { if (port) await port.close(); } catch (e) {} port = writer = reader = null; if (!quiet) say('Radio disconnected.', false); }
   /* Nov 17 (to-do: 📜 RADIO LOG, the 'verbose CAT log' other loggers have): the last 200 things said to and heard from the
      radio, ASCII as it is (Icom CI-V as hex), for STATION → Radio control → 📜 RADIO LOG and the app report. */
   const CLOG = [];
@@ -691,8 +709,12 @@
       if (L === 'fake') { if (!FAKE.on) return null; const tx = !!(window.KPCApp && KPCApp.txing && KPCApp.txing()); return { s: tx ? null : Math.round(-18 + Math.random() * 30), alc: tx ? 30 + Math.round(Math.random() * 20) : 0, po: tx ? 70 + Math.round(Math.random() * 10) : 0, swr: tx ? 12 : 0, comp: tx ? 20 : 0, idd: tx ? 55 : 8, vdd: 54, pwr: FAKE.pwr || 100 }; }
       if (L === 'flrig') { if (!flrigOn) return null; try { const pw = await FLRIG.call('rig.get_power', []); let sm = null; try { sm = sdb(+(await FLRIG.call('rig.get_smeter', [])) * 2.55, 120, 241); } catch (e) {} return { s: sm, alc: null, po: null, swr: null, pwr: +pw || null }; } catch (e) { return null; } }
       if (!port || !writer || connecting) return null;   /* Nov 6 (Opus, found by the scope tests): a meter read DURING CONNECT's probe emptied rbuf under it → 'the radio does not answer there' */
+      /* 0.9.20 review: connect() / disconnect() do not wait for this job. If the port is closed and opened again while the Icom loop (7 reads) runs,
+         stop before clearing rbuf or writing, or the new CONNECT's answer is wiped ('the radio does not answer there'). */
+      const g0 = PGEN, w0 = writer, gone = () => PGEN !== g0 || writer !== w0 || !port || !writer || !!connecting;
       const pr = L === 'rigctld' ? 'hamlib' : S.proto;
       try {
+        if (gone()) return null;
         if (pr === 'yaesu' || pr === 'yaesu8') { rbuf = []; await write(asc('RM1;RM3;RM4;RM5;RM6;RM7;RM8;PC;')); await sleep(260); const t = String.fromCharCode(...rbuf); const g = k => { const m = new RegExp(k + '(\\d{3})(?:\\d{3})?;').exec(t); return m ? M255(+m[1]) : null; }, pw = yPwr(t);   /* Oct 25: the FT-710 / FTDX10 answer 'RM4120000;' (value + three fixed zeros): the old 3-digit match never fitted, so the bars stayed empty */ const raw = k => { const m = new RegExp(k + '(\\d{3})(?:\\d{3})?;').exec(t); return m ? +m[1] : null; }; return { s: sdb(raw('RM1'), 120, 241), comp: g('RM3'), alc: g('RM4'), po: g('RM5'), swr: g('RM6'), idd: g('RM7'), vdd: g('RM8'), pwr: pw }; }
         if (pr === 'kenwood') {
           /* Nov 18 manual checks. TS-590: SM0; (0-30 dots, S9 = 15), RM; = 1 SWR, 2 COMP, 3 ALC (0-30). TS-890 / 990: SM; (0-70 dots; S9 taken
@@ -711,7 +733,7 @@
         if (pr === 'hamlib') { rbuf = []; await write(asc('\\get_level ALC\n\\get_level SWR\n\\get_level RFPOWER\n\\get_level STRENGTH\n')); await sleep(340); const t = String.fromCharCode(...rbuf).split(/\s+/).map(Number).filter(x => isFinite(x)); return { s: t[3] != null ? Math.round(t[3]) : null, alc: t[0] != null ? Math.round(Math.min(100, t[0] * 100)) : null, po: null, swr: t[1] != null ? Math.round(Math.min(100, (t[1] - 1) * 50)) : null, pwr: t[2] != null ? Math.round(t[2] * 100) : null }; }
         /* Nov 18 full review (OP-B7): only the radio's own ANSWER to this meter counts (FE FE E0 <radio> 15 <sub> hi lo FD): the echo of
            the question (CI-V echo on) and a late answer to the meter before are skipped, so no meter reads another one's value */
-        if (pr === 'icom') { const one = async sub2 => { if (PTTW) return null; const v = await sRaw(sub2); return v == null ? null : M255(v); }; const sRaw = async sub2 => { sub2 = sub2 == null ? 0x02 : sub2; rbuf = []; await write(icom([0x15, sub2])); await sleep(180); return icomMeter(rbuf.slice(), sub2); };
+        if (pr === 'icom') { const one = async sub2 => { if (PTTW) return null; const v = await sRaw(sub2); return v == null ? null : M255(v); }; const sRaw = async sub2 => { sub2 = sub2 == null ? 0x02 : sub2; if (gone()) return null; rbuf = []; await write(icom([0x15, sub2])); await sleep(180); return icomMeter(rbuf.slice(), sub2); };
           /* Nov 18 manual check (IC-7300 manual p.19-3, IC-705 CI-V guide): PO 0213 = 100 %, ALC 0120 = maximum, SWR 0048 = 1.5, 0080 = 2.0,
              0120 = 3.0. Turned into the meter scale the screen and the SWR guard use (the Yaesu-style bar: 30 = 2.0, 60 = 3.0). */
           const raw = async sub2 => { if (PTTW) return null; return sRaw(sub2); };
@@ -743,22 +765,59 @@
     return busy;
   }
   /* radio on / off over CAT. Off always works; ON works only when the radio listens while off (Yaesu/Kenwood: the CAT port stays awake on most USB radios; Icom needs the 0xFE wake-up string). */
+  /* 0.9.20: RADIO ON with the port closed (or dropped): open the saved port WITHOUT asking the radio first, because a radio that is off never answers
+     (connect() keeps a port only when the radio answers). Only the saved port, never the CW key port, and never another port: with no port saved
+     nothing is sent (review: the first port that opens could be a GPS, a keyer or another radio). */
+  async function openForPower() {
+    if (port && writer && !((port.isNative || port.isTcp) && port.alive === false)) return true;
+    if (port) await disconnect(true);
+    if (!linkOk()) return false;
+    if (!S.portKey) { PWRMSG = 'no radio port is saved yet: press CONNECT and pick the radio\'s port first'; return false; }
+    let ps = []; try { ps = await allPorts(); } catch (e) { ps = []; }
+    const saved = ps.filter(p => keyOf(p) === S.portKey && !(S.keyPort && S.keyPort !== 'cat' && keyOf(p) === S.keyPort));
+    if (!saved.length) { PWRMSG = 'the saved radio port is not there (unplugged?): plug the radio in, or press CONNECT and pick its port'; return false; }
+    for (const p of saved) {
+      /* review: a Yaesu whose saved port answered only with RTS up (CAT RTS ON: FT-710, FTDX10, FT-991A) is opened with RTS up, as CONNECT does */
+      const known = (S.rtsPorts || {})[rtsKey()], up = YAE() && !!known && known === portId(p, ps);
+      try { await withTimeout(openPort(p, up), 4000, 'the port did not open in 4 s'); return true; }
+      catch (e) { CLOSING = PGEN; try { await p.close(); } catch (e2) {} port = writer = reader = null; }
+    }
+    PWRMSG = 'the radio\'s USB port could not be opened';
+    return false;
+  }
+  /* 0.9.20: does the radio answer a frequency question right now? (asked inside power()'s own turn, so not through read()) */
+  async function answers() {
+    const P = PROTOS[LINK() === 'rigctld' ? 'hamlib' : S.proto] || PROTOS.kenwood;
+    const g0 = PGEN, w0 = writer, gone = () => PGEN !== g0 || writer !== w0 || !port || !writer || !!connecting;   /* review: CONNECT clicked meanwhile: do not clear its answer or write into its probe */
+    for (let t = 0; t < 2; t++) { if (gone()) return false; rbuf = []; try { await write(P.ask()); } catch (e) { return false; } await sleep(350); if (gone()) return false; const raw = rbuf.slice(); const r = P.parse(String.fromCharCode(...raw), raw); if (r && r.khz) return true; }
+    return false;
+  }
+  let PWRMSG = '';
   function power(on) {
     if (!S.on) return Promise.resolve(false);
     busy = busy.then(STEP(async () => {
+      PWRMSG = '';
       const L = LINK();
-      if (L === 'fake') { FAKE.on = !!on; await sleep(60); return true; }
-      if (L === 'flrig') { try { await FLRIG.call('rig.set_power_on', [on ? 1 : 0]); return true; } catch (e) { return false; } }
-      if (!port || !writer) { if (!await connect(false)) return false; }
+      if (L === 'fake') { FAKE.on = !!on; await sleep(60); PWRMSG = on ? 'radio is on' : 'radio off'; return true; }
+      if (L === 'flrig') { try { await FLRIG.call('rig.set_power_on', [on ? 1 : 0]); PWRMSG = 'sent, no answer yet'; return true; } catch (e) { return false; } }
       const pr = L === 'rigctld' ? 'hamlib' : S.proto;
+      /* review: a radio that cannot be switched on over CAT (FTX-1, older Yaesu) is refused BEFORE the port is opened */
+      if (on && (!canOn() || !(pr === 'yaesu' || pr === 'yaesu8' || pr === 'kenwood' || pr === 'hamlib' || pr === 'icom'))) { PWRMSG = 'this radio cannot be switched on over the cable'; return false; }
+      if (on) { if (!await openForPower()) { if (!PWRMSG) PWRMSG = 'the radio\'s USB port could not be opened'; return false; } }
+      else if (!port || !writer) { if (!await connect(false)) return false; }
       try {
-        if (on && !canOn()) return false;
-        if (pr === 'yaesu' || pr === 'yaesu8' || pr === 'kenwood') { if (on) { await write(asc('PS1;')); await sleep(1200); } await write(asc(on ? 'PS1;' : 'PS0;')); return true; }
-        if (pr === 'hamlib') { await write(asc('\\set_powerstat ' + (on ? 1 : 0) + '\n')); return true; }
-        if (pr === 'icom') { if (on) { const wake = new Uint8Array(150).fill(0xFE); await writer.write(wake); await sleep(50); } await write(icom([0x18, on ? 1 : 0])); return true; }
+        if (pr === 'yaesu' || pr === 'yaesu8' || pr === 'kenwood') { if (on) { await write(asc('PS1;')); await sleep(1200); } await write(asc(on ? 'PS1;' : 'PS0;')); }
+        else if (pr === 'hamlib') { await write(asc('\\set_powerstat ' + (on ? 1 : 0) + '\n')); }
+        /* review: the 0xFE wake-up and FE FE <addr> E0 18 01 FD go out in ONE write, through write() (2.5 s limit, and it shows in the radio log) */
+        else if (pr === 'icom') { if (on) { const cmd = icom([0x18, 1]), b = new Uint8Array(150 + cmd.length); b.fill(0xFE, 0, 150); b.set(cmd, 150); await write(b); } else await write(icom([0x18, 0])); }
+        else return false;
       } catch (e) { return false; }
-      return false;
-    })).catch(() => false);
+      /* 0.9.20: check what the radio did instead of a bare 'sent'. ON: the IC-7300 takes a few seconds to boot, so ask for up to 8 s.
+         OFF: give it 1.5 s, then it should not answer any more. */
+      if (on) { const end = Date.now() + 8000; await sleep(1500); let a = await answers(); while (!a && Date.now() < end) { await sleep(700); a = await answers(); } PWRMSG = a ? 'radio is on' : 'sent, no answer yet'; }
+      else { await sleep(1500); PWRMSG = (await answers()) ? 'sent, no answer yet' : 'radio off'; }
+      return true;
+    }, 40000)).catch(() => false);
     return busy;
   }
   const canOn = () => !(FTX() && LINK() === 'serial');   /* 0.9.9: FTX-1 CAT manual: PS takes only 0 (off); it cannot be switched on over CAT */
@@ -949,7 +1008,7 @@
     links: () => [{ id: 'serial', label: 'USB cable (CAT)', ok: 'serial' in navigator || !!navigator.usb || !!NAT() }, { id: 'rigctld', label: 'Hamlib rigctld (TCP)', ok: !!KN() }, { id: 'flrig', label: 'flrig (XML-RPC)', ok: true }].concat(fakeOk() ? [{ id: 'fake', label: '🧪 Pretend radio (no cable)', ok: true }] : []), link: LINK,
     profiles, saveProfile, useProfile, dropProfile, protos: PROTOS,
     raw(bytes) { busy = busy.then(async () => { if (LINK() !== 'serial' || !port || !writer) return false; try { await write(bytes); return true; } catch (e) { return false; } }).catch(() => false); return busy; },   /* Nov 6: kpc-scope.js turns the Icom scope on / off */
-    onStatus(fn) { subs.push(fn); }, lastSet: () => LASTSET, kind, PROTOS: Object.keys(PROTOS), RADIOS, RADIO, fillSelect, pickRadio, cw, cwCan, cwStop, keyLine, sdb, cwPitch, keyPortOpen, keyPortClose, pickKeyPort, keyPortInfo, extra, extras, caps, cmdText, canOn, _yPwr: t => yPwr(String(t)), splitTx, splitOff, splitCmds, _icomMeter: icomMeter, _icSwr: icSwr, _tuneText: (khz, k) => (PROTOS[S.proto] || PROTOS.kenwood).tune(khz, k).map(b => b instanceof Uint8Array && S.proto !== 'icom' ? new TextDecoder().decode(b) : Array.from(b).map(x => x.toString(16).padStart(2, '0')).join(' ')).join(' | '), _kwWidth: (hz, m) => (kwWidth(hz, m) || []).map(b => new TextDecoder().decode(b)).join(' | '), _txState: () => txState(), _pttText: on => (PTTC[S.proto] || PTTC.kenwood)(!!on).map(b => new TextDecoder().decode(b)).join(''), TESTED, MOREKEYS: ALLK, lastDial, tuneLog, meters, power, mode, tuneFast, modeLog: () => MLOG.slice(), catLog, catLogClear: () => { CLOG.length = 0; }, catLogWatch: f => { clogSub = f; }, _clog: clog
+    onStatus(fn) { subs.push(fn); }, lastSet: () => LASTSET, kind, PROTOS: Object.keys(PROTOS), RADIOS, RADIO, fillSelect, pickRadio, cw, cwCan, cwStop, keyLine, sdb, cwPitch, keyPortOpen, keyPortClose, pickKeyPort, keyPortInfo, extra, extras, caps, cmdText, canOn, powerMsg: () => PWRMSG, _yPwr: t => yPwr(String(t)), splitTx, splitOff, splitCmds, _icomMeter: icomMeter, _icSwr: icSwr, _tuneText: (khz, k) => (PROTOS[S.proto] || PROTOS.kenwood).tune(khz, k).map(b => b instanceof Uint8Array && S.proto !== 'icom' ? new TextDecoder().decode(b) : Array.from(b).map(x => x.toString(16).padStart(2, '0')).join(' ')).join(' | '), _kwWidth: (hz, m) => (kwWidth(hz, m) || []).map(b => new TextDecoder().decode(b)).join(' | '), _txState: () => txState(), _pttText: on => (PTTC[S.proto] || PTTC.kenwood)(!!on).map(b => new TextDecoder().decode(b)).join(''), TESTED, MOREKEYS: ALLK, lastDial, tuneLog, meters, power, mode, tuneFast, modeLog: () => MLOG.slice(), catLog, catLogClear: () => { CLOG.length = 0; }, catLogWatch: f => { clogSub = f; }, _clog: clog
   };
 
   /* ---- QRZ logbook (ACTION=INSERT with the logbook's own API key; needs a QRZ XML/logbook subscription) ---- */
