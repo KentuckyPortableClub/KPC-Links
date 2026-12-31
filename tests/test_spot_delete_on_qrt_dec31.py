@@ -57,11 +57,21 @@ DRIVER = textwrap.dedent('''
             return R(json.dumps(FEED).encode())
         if method == 'DELETE':
             where = 'discord' if 'discord' in url else 'facebook'
-            log.append({'m': 'DELETE', 'where': where, 'url': url.split('?')[0].replace(os.environ['DISCORD_WEBHOOK_URL'], 'HOOK')})
+            _body = req.data or b''
+            log.append({'m': 'DELETE', 'where': where, 'url': url.split('?')[0].replace(os.environ['DISCORD_WEBHOOK_URL'], 'HOOK'),
+                        'id': url.split('?')[0].rstrip('/').rsplit('/', 1)[-1],
+                        'q_token': 'access_token=' in url.split('?', 1)[-1] if '?' in url else False,
+                        'b_token': b'access_token=' in _body})
             json.dump(log, open('net.json', 'w'))
             code = plan.get('delete_' + where, 204 if where == 'discord' else 200)
+            errs = plan.get('errors_' + where) or {}
+            pid = url.split('?')[0].rstrip('/').rsplit('/', 1)[-1]
+            if pid in errs:
+                code = errs[pid][0]
             if code >= 400:
-                raise urllib.error.HTTPError(url, code, 'x', {}, io.BytesIO(b'{"error":{"message":"nope"}}'))
+                ebody = errs[pid][1] if pid in errs else plan.get('body_' + where, '{"error":{"message":"nope"}}')
+                hdrs = {'Retry-After': str(plan['retry_after_header'])} if 'retry_after_header' in plan else {}
+                raise urllib.error.HTTPError(url, code, 'x', hdrs, io.BytesIO(ebody.encode()))
             return R(b'{"success":true}')
         if method == 'GET':
             log.append({'m': 'GET', 'url': url[:60]}); json.dump(log, open('net.json', 'w'))
@@ -204,8 +214,9 @@ reset()
 run([spot('US-0007', 20)])
 clear_net()
 r1 = run([spot('US-0007', 20), spot('US-0007', 5, comments='QRT')], {'delete_discord': 500, 'delete_facebook': 500})
-kept = saved()
-check(len(deletes()) == 2 and kept and len(next(iter(kept.values()))['ids']) == 2, 'failure: ids that could not be deleted stay saved')
+kept = state().get('posts|pending', [])
+check(len(deletes()) == 2 and len(kept) == 2 and not saved(),
+      'failure: ids that could not be deleted stay saved, on the pending-delete list and apart from live activations')
 check((r1.stdout + r1.stderr).count('could not be deleted') == 1, 'failure: the failure is logged once, not once per post')
 clear_net()
 r2 = run([spot('US-0007', 20), spot('US-0007', 5, comments='QRT')], {'delete_discord': 500, 'delete_facebook': 500})
@@ -228,6 +239,182 @@ run([spot('US-0009', 20), spot('US-0010', 20, call=other)])
 clear_net()
 run([spot('US-0009', 20), spot('US-0010', 20, call=other), spot('US-0009', 5, comments='QRT')])
 check(len(deletes()) == 2 and len(saved()) == 1 and other in next(iter(saved())), 'QRT: another call\'s posts are left alone')
+
+def _dt_next(i):
+    return dt.datetime.fromisoformat(i['next']) if i.get('next') else NOW
+
+
+def pending():
+    return state().get('posts|pending', [])
+
+
+def ids_of(entries, kind):
+    return sorted(str(i[kind]) for i in entries if kind in i)
+
+
+def deleted_ids():
+    return sorted(e['id'] for e in deletes())
+
+
+def live_ids(kind):
+    return sorted(str(i[kind]) for rec in saved().values() for i in rec.get('ids', []) if kind in i)
+
+
+def set_state(st):
+    STATE.write_text(json.dumps(st))
+
+
+# 10. return to the same park after a failed delete: the new activation's posts survive the retry
+reset()
+run([spot('US-0011', 40)])
+old_d, old_f = live_ids('d'), live_ids('f')
+clear_net()
+run([spot('US-0011', 40), spot('US-0011', 30, comments='QRT')], {'delete_discord': 500, 'delete_facebook': 500})
+check(len(pending()) == 2 and not saved(), 'return after failed delete: the ended posts wait on the pending-delete list')
+clear_net()
+run([spot('US-0011', 40), spot('US-0011', 30, comments='QRT'), spot('US-0011', 10, freq='7074', mode='CW')],
+    {'delete_discord': 500, 'delete_facebook': 500})
+new_d, new_f = live_ids('d'), live_ids('f')
+check(new_d and not set(new_d) & set(old_d), 'return after failed delete: the new activation at the same park gets its own record')
+check(not (set(deleted_ids()) & set(new_d + new_f)), 'return after failed delete: the retry does not delete the new activation\'s posts')
+clear_net()
+run([spot('US-0011', 40), spot('US-0011', 30, comments='QRT'), spot('US-0011', 10, freq='7074', mode='CW')])
+check(deleted_ids() == sorted(old_d + old_f) and not pending(), 'return after failed delete: the retry deletes only the old ended posts')
+check(live_ids('d') == new_d and live_ids('f') == new_f, 'return after failed delete: the new activation\'s posts are still saved and up')
+
+# 11. Facebook 400 code 100 subcode 33 (does not exist) counts as gone
+reset()
+run([spot('US-0012', 20)])
+clear_net()
+run([spot('US-0012', 20), spot('US-0012', 5, comments='QRT')],
+    {'delete_facebook': 400, 'body_facebook': '{"error":{"message":"Unsupported delete request. Object does not exist","code":100,"error_subcode":33}}'})
+check(len(deletes()) == 2 and not pending() and not saved(), 'facebook 400/100/33: a post that does not exist counts as gone and is not kept')
+reset()
+run([spot('US-0012', 20)])
+clear_net()
+run([spot('US-0012', 20), spot('US-0012', 5, comments='QRT')],
+    {'delete_facebook': 400, 'body_facebook': '{"error":{"message":"other","code":100}}'})
+check(len(pending()) == 1, 'facebook 400 without subcode 33: still kept for a retry')
+
+# 12. Facebook permission errors 200 and 10 stop retries
+for pcode in (200, 10):
+    reset()
+    run([spot('US-0013', 20)])
+    clear_net()
+    r1 = run([spot('US-0013', 20), spot('US-0013', 5, comments='QRT')],
+             {'delete_facebook': 403, 'body_facebook': '{"error":{"message":"Permissions error","code":%d}}' % pcode})
+    out = r1.stdout + r1.stderr
+    check(not pending() and 'Facebook page token lacks permission to delete posts (needs pages_manage_posts)' in out,
+          f'permission {pcode}: the Facebook delete stops and the log says the page token lacks permission')
+    clear_net()
+    run([spot('US-0013', 20), spot('US-0013', 5, comments='QRT')], {'delete_facebook': 403})
+    check(not deletes(), f'permission {pcode}: later checks do not try that Facebook delete again')
+
+# 13. 429: retry_after is honored
+reset()
+run([spot('US-0014', 20)])
+clear_net()
+run([spot('US-0014', 20), spot('US-0014', 5, comments='QRT')], {'delete_discord': 429, 'delete_facebook': 429,
+    'body_discord': '{"message":"You are being rate limited.","retry_after":3600}'})
+check(len(deletes()) == 2 and len(pending()) == 2 and all(i.get('next') for i in pending()), '429: the ids are kept with a next-try time')
+clear_net()
+run([spot('US-0014', 20), spot('US-0014', 5, comments='QRT')])
+check(not deletes() and len(pending()) == 2, '429: the next check waits until retry_after has passed')
+st = state()
+for i in st['posts|pending']:
+    i['next'] = (NOW - dt.timedelta(minutes=1)).isoformat()
+set_state(st)
+clear_net()
+run([spot('US-0014', 20), spot('US-0014', 5, comments='QRT')])
+check(len(deletes()) == 2 and not pending(), '429: once retry_after has passed the delete is tried again')
+reset()
+run([spot('US-0014', 20)])
+run([spot('US-0014', 20), spot('US-0014', 5, comments='QRT')], {'delete_discord': 429, 'delete_facebook': 429})
+waits = [(_dt_next(i) - NOW).total_seconds() / 60 for i in pending()]
+check(len(waits) == 2 and all(3 <= w <= 6 for w in waits), '429: without retry_after the next try waits for a backoff (about 5 minutes)')
+
+
+# 14. retry cap and age-out
+reset()
+run([spot('US-0015', 20)])
+feed = [spot('US-0015', 20), spot('US-0015', 5, comments='QRT')]
+for _ in range(8):
+    run(feed, {'delete_discord': 500, 'delete_facebook': 500})
+check(not pending(), 'retry cap: after 6 tries a failing delete is given up and dropped')
+clear_net()
+run(feed)
+check(not deletes(), 'retry cap: nothing is tried after giving up')
+reset()
+run([spot('US-0016', 20)])
+run([spot('US-0016', 20), spot('US-0016', 5, comments='QRT')], {'delete_discord': 500, 'delete_facebook': 500})
+st = state()
+for i in st['posts|pending']:
+    i['since'] = (NOW - dt.timedelta(days=2, minutes=5)).isoformat()
+set_state(st)
+clear_net()
+run([spot('US-0016', 20)])
+check(not pending() and not deletes(), 'age-out: an ended post older than 2 days is dropped without another try')
+reset()
+run([spot('US-0017', 20)])
+st = state()
+for rec in st['posts|saved'].values():
+    rec['last'] = (NOW - dt.timedelta(days=8)).isoformat()
+set_state(st)
+run([])
+check(not saved(), 'age-out: saved ids of an activation that never ended are forgotten after 7 days')
+
+# 15. a move whose new-park spot says QRT still deletes the old park's posts
+reset()
+run([spot('US-0018', 30)])
+clear_net()
+run([spot('US-0018', 30), spot('US-0019', 10, comments='QRT')])
+check(len(deletes()) == 4 and not saved() and not pending(),
+      'move with QRT: arriving at a new park and going QRT there deletes the old park\'s posts too')
+
+# 16. moving back to an earlier park the same day
+reset()
+run([spot('US-0020', 50)])
+run([spot('US-0020', 50), spot('US-0021', 30)])
+clear_net()
+run([spot('US-0020', 50), spot('US-0021', 30), spot('US-0020', 10)])
+b_left = [k for k in saved() if 'US-0021' in k]
+check(len(deletes()) == 2 and not b_left, 'back to earlier park: returning to the first park deletes the second park\'s posts')
+clear_net()
+run([spot('US-0020', 50), spot('US-0021', 30), spot('US-0020', 10)])
+check(not deletes(), 'back to earlier park: the next check does not treat the old spots as new moves')
+
+# 17. Facebook delete token in the query string, not the body
+reset()
+run([spot('US-0022', 20)])
+clear_net()
+run([spot('US-0022', 20), spot('US-0022', 5, comments='QRT')])
+fb = [e for e in deletes() if e['where'] == 'facebook']
+check(fb and all(e['q_token'] and not e['b_token'] for e in fb), 'token: the Facebook delete sends access_token in the query string')
+check(FBTOK not in STATE.read_text(), 'token: the Facebook token is not written to the state file')
+
+# 18. a QRT older than 60 minutes, same UTC day (spotter was down), is still handled
+reset()
+mins_today = (NOW - NOW.replace(hour=0, minute=0, second=0, microsecond=0)).total_seconds() / 60
+if mins_today > 150:
+    run([spot('US-0023', 20)])   # posted while the spotter was running
+    st = state()   # then the spotter is down for a while: the activation and its spot are now over 2 hours old
+    for k in list(st):
+        if k.startswith('posts|'):
+            for rec in st[k].values():
+                for f in ('last', 'when'):
+                    if f in rec:
+                        rec[f] = (NOW - dt.timedelta(minutes=140)).isoformat()
+    set_state(st)
+    clear_net()
+    run([spot('US-0023', 140), spot('US-0023', 100, comments='QRT')])
+    check(len(deletes()) == 2 and not saved(), 'old QRT: a QRT 100 minutes ago, same UTC day, still deletes the posts')
+else:
+    print('SKIP old QRT: too early in the UTC day for a same-day spot 100 minutes ago')
+
+# 19. a post that returns no id is logged once
+reset()
+r = run([spot('US-0024', 20), spot('US-0024', 10, freq='7074', mode='CW')], {'discord_no_id': True})
+check((r.stdout + r.stderr).count('did not return a post id') == 1, 'no id: logged once when Discord returns no post id')
 
 print('ALL PASS' if ok else 'SOME FAILED')
 sys.exit(0 if ok else 1)
