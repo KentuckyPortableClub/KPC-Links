@@ -3,7 +3,6 @@
   "KPC-Data/kpc-camp-weekly.yml",
   "KPC-Data/kpc-eu-alerts.yml",
   "KPC-Data/kpc-waiting-room.yml",
-  "KPC-Data/kpc-watchdog.yml",
   "KPC-Data/kpc-workshop.yml",
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
@@ -11,8 +10,8 @@
   "kpc-band-alerts.yml",
   "kpc-boards.yml",
   "kpc-bot-queue.yml",
+  "kpc-discord-relay.yml",
   "kpc-discord-watch.yml",
-  "kpc-fb-comments.yml",
   "kpc-hunters.json",
   "kpc-hunters.yml",
   "kpc-ky-usace.yml",
@@ -57,7 +56,6 @@
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/2",
   "links:https://www.wildlifedepartment.com/server/rest/services/PublicWILMA/WILMAFeatures/MapServer/5",
   "out:missing:D:data/truth",
-  "pages-deploy.yml",
   "refs:gone:CA-SI:CA-0120",
   "refs:gone:CA-SP:CA-0122",
   "refs:gone:US-FL:US-6682",
@@ -67,7 +65,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2026-12-30T17:18+00:00",
+ "checked": "2026-12-31T11:58+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -509,7 +507,7 @@
  ],
  "sizes": {
   "L:kpc-hunters.json": {
-   "b": 2904
+   "b": 2903
   },
   "L:data/ky-answer-key.json": {
    "b": 31658
@@ -524,7 +522,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10398217
+   "b": 10462431
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -602,7 +600,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 157091
+   "b": 157142
   },
   "D:data/intake": {
    "b": 39695215,
