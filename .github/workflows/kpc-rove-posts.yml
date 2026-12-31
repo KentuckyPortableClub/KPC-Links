@@ -1,0 +1,47 @@
+name: KPC rove posts
+run-name: ${{ github.event.inputs.dry_run != 'false' && 'KPC rove posts (dry run)' || 'KPC rove posts' }}
+# Started by the Friends Signal bot on Brandon's PC when a Friends roster call starts a planned rove,
+# and again (Discord only) when that call goes QRT. Practice runs are the default and post nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'Base64 JSON from the Friends bot: {key, kind, text}'
+        required: true
+        default: ''
+      dry_run:
+        description: 'Practice run: print the post, do not send'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: kpc-social
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+      - name: Post the rove announcement
+        env:
+          GENERAL_WEBHOOK_URL: ${{ secrets.KPC_GENERAL_WEBHOOK }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.KPC_DISCORD_WEBHOOK }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          PAYLOAD: ${{ inputs.payload }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node .github/scripts/kpc_rove_posts.js
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -f kpc-social-state.json ] && ! git diff --quiet -- kpc-social-state.json; then
+            git add kpc-social-state.json
+            KPC_SAVE_MODE=rebase KPC_SAVE_RED="${{ vars.KPC_SAVE_RED || 'no' }}" \
+              bash .github/scripts/kpc_save_overwrite.sh 'Remember rove posts' - -- kpc-social-state.json
+          fi
