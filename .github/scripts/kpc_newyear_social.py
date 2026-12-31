@@ -24,7 +24,7 @@ TEXT = ("Happy New Year from Kentucky Portable Club! Thanks for a great first ye
         "Here's to lots of activations and good contacts in 2027.")
 START = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
 END = START + dt.timedelta(days=1)
-EARLY = START - dt.timedelta(hours=1)
+EARLY = START - dt.timedelta(hours=3)
 REPO = 'KentuckyPortableClub/KPC-Links'
 STATE_PATH = 'data/newyear-social-2027-state.json'
 STATE_BRANCH = 'kpc-bookkeeping'
