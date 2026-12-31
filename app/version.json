@@ -1,6 +1,6 @@
 {
- "ver": "0.9.19",
- "when": "2026-12-11",
- "where": "https://github.com/KentuckyPortableClub/KPC-Links/releases/tag/app-beta-0.9.19",
- "notes": "0.9.19: On the phone, web radio (KiwiSDR) can connect again. Android was blocking the plain connections those receivers use."
+ "ver": "0.9.20",
+ "when": "2026-12-31",
+ "where": "https://github.com/KentuckyPortableClub/KPC-Links/releases/tag/app-beta-0.9.20",
+ "notes": "0.9.20: Radio power and remote fixes. The ⏻ at the top of the RADIO screen offers RADIO ON and RADIO OFF, and RADIO ON opens the saved USB port and wakes a radio that is off even when the port was closed. The not-connected card keeps RADIO ON. The remote gets a full-size TUNE button beside RADIO ON / OFF, and keeps RADIO ON when the PC has lost the radio. Power on / off now says whether the radio is on, off, or sent with no answer yet. The remote power-off warning is…"
 }
