@@ -237,7 +237,6 @@ function css() {
 #kpcGo{margin:0 0 14px;padding:12px;border:2px solid #d5a63a;border-radius:10px;background:#fffdf6;color:#171717}
 #kpcGo h3{margin:0 0 4px;font-size:18px}
 #kpcGo .kg-note{margin:0 0 10px;font-size:13px;color:#4a463d}
-#kpcGo .kg-beta{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.5px;background:#171717;color:#f0c96b;border-radius:999px;padding:3px 9px;margin-bottom:6px}
 .kg-load{margin:0 0 12px;border:1px solid #e2d6b6;border-radius:8px;background:#fff}
 .kg-load summary{cursor:pointer;padding:12px;font-weight:800;min-height:44px;box-sizing:border-box}
 .kg-load .kg-in{padding:0 12px 12px}
@@ -281,8 +280,7 @@ function build() {
   if (!tripBox || $('kpcGo')) return;
   css();
   const box = document.createElement('div'); box.id = 'kpcGo';
-  box.innerHTML = `<span class="kg-beta">TEST COPY</span>
-<h3>Drive one park at a time</h3>
+  box.innerHTML = `<h3>Drive one park at a time</h3>
 <p class="kg-note">Tap GO on the next park. It opens Google Maps or Waze with directions to just that one park, starting from where you are. When you finish a park, tap DONE. The next park moves to the top.</p>
 <details class="kg-load" id="kgLoad"><summary>Load a rove plan</summary><div class="kg-in">
 <p class="kg-note">Pick a GPX file from the POTA rove planner, or paste a Google Maps directions link from it, or paste park numbers like US-3957 US-2961. The parks are added in the same order.</p>
