@@ -1,0 +1,42 @@
+name: Temporary webhook destination check
+on:
+  push:
+    branches: [move-kpc-posts-from-general]
+    paths: [.github/workflows/temp-webhook-destination-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read webhook destinations
+        env:
+          KPC_DISCORD_WEBHOOK: ${{ secrets.KPC_DISCORD_WEBHOOK }}
+          KPC_GENERAL_WEBHOOK: ${{ secrets.KPC_GENERAL_WEBHOOK }}
+          KPC_ANNOUNCE_WEBHOOK: ${{ secrets.KPC_ANNOUNCE_WEBHOOK }}
+          KPC_PARKS_WEBHOOK: ${{ secrets.KPC_PARKS_WEBHOOK }}
+          KPC_CAMPOUT_WEBHOOK: ${{ secrets.KPC_CAMPOUT_WEBHOOK }}
+          KPC_ADMIN_WEBHOOK: ${{ secrets.KPC_ADMIN_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import os, json, re, urllib.request
+          names = ['KPC_DISCORD_WEBHOOK','KPC_GENERAL_WEBHOOK','KPC_ANNOUNCE_WEBHOOK','KPC_PARKS_WEBHOOK','KPC_CAMPOUT_WEBHOOK','KPC_ADMIN_WEBHOOK']
+          for n in names:
+              vals = (os.environ.get(n) or '').split()
+              if not vals:
+                  print(n, 'missing'); continue
+              for v in vals:
+                  try:
+                      if not re.fullmatch(r'https://(?:discord|discordapp)\.com/api(?:/v[0-9]+)?/webhooks/[0-9]+/[\w-]+/?', v):
+                          print(n, 'unexpected format'); continue
+                      req = urllib.request.Request(v, method='GET', headers={'User-Agent':'KPC webhook check (kpc, 1)'})
+                      with urllib.request.urlopen(req, timeout=20) as r:
+                          d = json.load(r)
+                      out = {'id':d.get('id'),'channel_id':d.get('channel_id'),'name':d.get('name'),'guild_id':d.get('guild_id')}
+                      print(n, json.dumps(out))
+                      print('::notice title='+n+'::'+json.dumps(out))
+                  except Exception as e:
+                      print(n, 'error', getattr(e, 'code', None) or type(e).__name__)
+          PY
