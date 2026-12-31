@@ -257,6 +257,7 @@ function css() {
 .kg-go.wz{background:#33ccff;border-color:#1aa8d8;color:#06283a}
 .kg-done{flex:1 1 120px;min-height:60px;font-size:18px}
 .kg-second{min-height:48px;font-size:14px}
+#kpcGo .kg-list li::before{content:none;display:none}
 .kg-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .kg-list li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;border:1px solid #e2d6b6;border-radius:8px;padding:8px;background:#fff}
 .kg-list li.kg-isdone{opacity:.7;background:#f4f2ec}
