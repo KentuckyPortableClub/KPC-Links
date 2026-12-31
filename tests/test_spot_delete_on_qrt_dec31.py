@@ -81,6 +81,8 @@ DRIVER = textwrap.dedent('''
             log.append({'m': 'POST', 'where': 'facebook'})
             json.dump(log, open('net.json', 'w')); json.dump(ids, open('ids.json', 'w'))
             return R(b'{}' if plan.get('fb_no_id') else json.dumps({'id': '123_%d' % ids['n']}).encode())
+        if plan.get('snapshot_on_post'):
+            json.dump(json.load(open('.github/kpc-pota-spot-state.json')), open('at-post.json', 'w'))
         log.append({'m': 'POST', 'where': 'discord', 'wait': 'wait=true' in url})
         json.dump(log, open('net.json', 'w')); json.dump(ids, open('ids.json', 'w'))
         return R(b'' if plan.get('discord_no_id') else json.dumps({'id': str(ids['n'])}).encode())
@@ -404,6 +406,9 @@ if mins_today > 150:
                 for f in ('last', 'when'):
                     if f in rec:
                         rec[f] = (NOW - dt.timedelta(minutes=140)).isoformat()
+                for item in rec.get('ids', []):
+                    if isinstance(item, dict) and 't' in item:
+                        item['t'] = (NOW - dt.timedelta(minutes=140)).isoformat()
     set_state(st)
     clear_net()
     run([spot('US-0023', 140), spot('US-0023', 100, comments='QRT')])
@@ -415,6 +420,113 @@ else:
 reset()
 r = run([spot('US-0024', 20), spot('US-0024', 10, freq='7074', mode='CW')], {'discord_no_id': True})
 check((r.stdout + r.stderr).count('did not return a post id') == 1, 'no id: logged once when Discord returns no post id')
+
+# 20. QRT and a return to the same park are seen in the same check
+for fail in (False, True):
+    reset()
+    run([spot('US-0025', 50)])
+    old = sorted(live_ids('d') + live_ids('f'))
+    clear_net()
+    feed = [spot('US-0025', 50), spot('US-0025', 35, freq='7074', mode='CW'),
+            spot('US-0025', 30, comments='QRT'), spot('US-0025', 10, freq='3500', mode='CW')]
+    run(feed, {'delete_discord': 500, 'delete_facebook': 500} if fail else None)
+    all_deleted_or_pending = sorted(set(deleted_ids()) | set(ids_of(pending(), 'd')) | set(ids_of(pending(), 'f')))
+    now_live = sorted(live_ids('d') + live_ids('f'))
+    check(now_live == ['1004'] and all_deleted_or_pending == ['1001', '1003', '123_1002'],
+          'QRT and return in one check' + (' (failed delete)' if fail else '') + ': posts before the QRT are ended and the return post stays live')
+    surviving = now_live
+    ended = all_deleted_or_pending
+    clear_net()
+    run(feed)
+    check(sorted(live_ids('d') + live_ids('f')) == surviving and not pending()
+          and (deleted_ids() == ended if fail else not deletes()),
+          'QRT and return in one check' + (' (failed delete)' if fail else '') + ': the next check leaves the return post up')
+
+reset()
+feed = [spot('US-0026', 50), spot('US-0026', 40, comments='QRT'), spot('US-0026', 20, freq='7074', mode='CW')]
+run(feed)
+check(deleted_ids() == ['1001', '123_1002'] and live_ids('d') == ['1003'],
+      'QRT and return in one first check: only the first activation is deleted')
+clear_net()
+run(feed + [spot('US-0026', 5, comments='QRT')])
+check(not saved() and '1003' in deleted_ids(), 'QRT and return in one first check: a later QRT deletes the returned activation')
+
+# 20b. records saved before posts had their own time
+reset()
+run([spot('US-0027', 50)])
+st = state()
+for rec in st['posts|saved'].values():
+    for item in rec['ids']:
+        item.pop('t', None)
+set_state(st)
+clear_net()
+run([spot('US-0027', 50), spot('US-0027', 30, comments='QRT'), spot('US-0027', 10, freq='7074', mode='CW')])
+check(deleted_ids() == ['1001', '123_1002'] and live_ids('d') == ['1003'],
+      'older saved ids without their own time: the posts before the QRT are still deleted')
+
+# 21. invalid spots and spots with no reference are not moves
+for label, bad in [
+    ('invalid', dict(spot('US-0031', 10), invalid=True)),
+    ('invalid QRT', dict(spot('US-0031', 10, comments='QRT'), invalid=True)),
+    ('empty reference', spot('', 10)),
+    ('missing reference', {k: v for k, v in spot('US-0031', 10).items() if k != 'reference'}),
+]:
+    reset()
+    run([spot('US-0030', 30)])
+    before_at = state().get('posts|at')
+    before_live = sorted(live_ids('d') + live_ids('f'))
+    clear_net()
+    run([spot('US-0030', 30), bad])
+    check(not deletes() and set(before_live).issubset(set(live_ids('d') + live_ids('f')))
+          and state().get('posts|at') == before_at,
+          f'{label}: not counted as a move, the live park keeps its posts and the last park is unchanged')
+
+# 22. old-format done records move to pending before any new post
+reset()
+run([spot('US-0032', 50)])
+st = state()
+old = sorted(live_ids('d') + live_ids('f'))
+for rec in st['posts|saved'].values():
+    rec['done'] = (NOW - dt.timedelta(minutes=40)).isoformat()
+    for item in rec['ids']:
+        item.pop('t', None)
+set_state(st)
+(tmp / 'at-post.json').unlink(missing_ok=True)
+clear_net()
+run([spot('US-0032', 10, freq='7074', mode='CW')],
+    {'snapshot_on_post': True, 'delete_discord': 500, 'delete_facebook': 500})
+at_post = json.loads((tmp / 'at-post.json').read_text()) if (tmp / 'at-post.json').exists() else {}
+check(not at_post.get('posts|saved') and sorted(ids_of(at_post.get('posts|pending', []), 'd')
+      + ids_of(at_post.get('posts|pending', []), 'f')) == old,
+      'migration: old-format ended ids are on the pending-delete list before the new post goes out')
+check(sorted(ids_of(pending(), 'd') + ids_of(pending(), 'f')) == old and live_ids('d') == ['1003'],
+      'migration: a new post at the same park keeps both the old ids and its own id, apart')
+
+# 23. Discord refuses a delete with 401 or 403
+for code in (401, 403):
+    reset()
+    run([spot('US-0033', 20)])
+    clear_net()
+    r = run([spot('US-0033', 20), spot('US-0033', 5, comments='QRT')], {'delete_discord': code})
+    out = r.stdout + r.stderr
+    check('Removed the saved spot posts' not in out and 'left up' in out and f'HTTP {code}' in out,
+          f'Discord {code}: the log says the post was left up, not that it was removed')
+    clear_net()
+    run([spot('US-0033', 5, comments='QRT')])
+    check(not deletes() and not pending(), f'Discord {code}: not tried again')
+
+# 24. a respot at the same park leaves the state file byte for byte as it was
+reset()
+run([spot('US-0034', 30)])
+before = STATE.read_bytes()
+clear_net()
+run([spot('US-0034', 30), spot('US-0034', 20)])
+check(STATE.read_bytes() == before and not net(), 'quiet check: a respot at the same park leaves the state file byte for byte as it was')
+run([spot('US-0034', 30), spot('US-0034', 20)])
+check(STATE.read_bytes() == before, 'quiet check: checking the same feed again leaves the state file byte for byte as it was')
+run([spot('US-0034', 30), spot('US-0034', 20), spot('US-0035', 10)])
+check(state().get('posts|at', {}).get(CALL, {}).get('park') == 'US-0035',
+      'quiet check: a move to another park still records the new park')
 
 print('ALL PASS' if ok else 'SOME FAILED')
 sys.exit(0 if ok else 1)

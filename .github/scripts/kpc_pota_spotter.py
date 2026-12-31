@@ -145,6 +145,7 @@ QRT_RE = re.compile(r'\bQRT\b', re.IGNORECASE | re.ASCII)   # same rule as the c
 PARK_RE = re.compile(r'\b([A-Z0-9]{1,4}-\d{4,5})\b')
 FB_PERMISSION_TEXT = 'Facebook page token lacks permission to delete posts (needs pages_manage_posts)'
 _no_id_logged = set()
+_not_removed = []        # deletes that stopped or were given up: those posts were left up
 _tried_now = []          # pending items already tried in this check
 _fail_logged = set()     # activation keys whose failed delete was logged in this check
 
@@ -193,11 +194,15 @@ def remember_post(call, park, day, when, discord_id=None, facebook_id=None, extr
         rec = {'parks': [], 'ids': [], 'last': when.isoformat()}   # a new activation always starts a fresh record
         saved[key] = rec
     rec['parks'] = sorted(set(rec.get('parks') or []) | park_refs(park) | set(extra_parks))
+    # every post keeps its own spot time, so a QRT or a move ends only the posts made before it
+    for old in rec['ids']:
+        if isinstance(old, dict) and 't' not in old:
+            old['t'] = str(rec.get('last') or '')
     rec['last'] = max(str(rec.get('last') or ''), when.isoformat())
     if discord_id:
-        rec['ids'].append({'d': str(discord_id)})
+        rec['ids'].append({'d': str(discord_id), 't': when.isoformat()})
     if facebook_id:
-        rec['ids'].append({'f': str(facebook_id)})
+        rec['ids'].append({'f': str(facebook_id), 't': when.isoformat()})
 
 def _error_info(error):
     try:
@@ -277,12 +282,14 @@ def _try_delete(item):
         return True
     if result[0] == 'stop':
         why = result[1] if result[1] == FB_PERMISSION_TEXT else f'{where}: {result[1]}'
-        print(f'::warning title=Spot post delete::{why}; the {where} spot post for {key} is left and not tried again')
+        print(f'::warning title=Spot post delete::{why}; the {where} spot post for {key} was left up and not tried again')
+        _not_removed.append(item)
         return True
     since = _parse_iso(item.get('since')) or now
     if item['tries'] >= DELETE_MAX_TRIES or now - since >= dt.timedelta(days=DELETE_MAX_DAYS):
         print(f'::warning title=Spot post delete::{where} spot post for {key} could not be deleted ({scrub(result[1], 80)}) '
               f'after {item["tries"]} tries; giving up')
+        _not_removed.append(item)
         return True
     wait = result[2]
     if wait is None and '429' in result[1]:
@@ -301,25 +308,48 @@ def _parse_iso(text):
         return None
     return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
 
-def end_activation(key, why):
-    """Move every saved post of one live activation to the pending-delete list, then try each once.
-    The live record is removed first, so a later post at the same park starts a fresh record."""
+def post_time(item, rec):
+    """The spot time of one saved post. Older records without a time per post use the record's last time."""
+    return str(item['t']) if 't' in item else str(rec.get('last') or '')
+
+def ended_posts(rec, until):
+    return [item for item in rec.get('ids') or [] if isinstance(item, dict) and (item.get('d') or item.get('f'))
+            and post_time(item, rec) <= until.isoformat()]
+
+def end_activation(key, why, until=None):
+    """Move the ended posts of one live activation to the pending-delete list, then try each once.
+    With until, only posts made at or before that time end; posts made after it stay live."""
     saved = saved_posts()
-    rec = saved.pop(key, None)
+    rec = saved.get(key)
     if not isinstance(rec, dict):
         return
+    items = [item for item in rec.get('ids') or [] if isinstance(item, dict) and (item.get('d') or item.get('f'))]
+    if until is None:
+        ended, newer = items, []
+    else:
+        ended = [item for item in items if post_time(item, rec) <= until.isoformat()]
+        newer = [item for item in items if post_time(item, rec) > until.isoformat()]
+        if not ended:
+            return
+    if newer:
+        rec['ids'] = newer
+        rec['last'] = max(post_time(item, rec) for item in newer)
+    else:
+        del saved[key]
     pend = pending_deletes()
     mine = []
-    for item in rec.get('ids') or []:
-        if isinstance(item, dict) and (item.get('d') or item.get('f')):
-            entry = {k: str(item[k]) for k in ('d', 'f') if item.get(k)}
-            entry.update({'key': key, 'since': now.isoformat(), 'tries': 0, 'why': why})
-            pend.append(entry)
-            mine.append(entry)
+    for item in ended:
+        entry = {k: str(item[k]) for k in ('d', 'f') if item.get(k)}
+        entry.update({'key': key, 'since': now.isoformat(), 'tries': 0, 'why': why})
+        pend.append(entry)
+        mine.append(entry)
     save_state()
     left = [it for it in mine if not _try_delete(it)]
     pend[:] = [it for it in pend if not any(it is m for m in mine) or any(it is m for m in left)]
-    if mine and not left:
+    abandoned = [it for it in mine if any(it is m for m in _not_removed)]
+    if abandoned:
+        print(f'::warning title=Spot post delete::{len(abandoned)} saved spot post(s) for {key} were left up ({why})')
+    elif mine and not left:
         print(f'::notice title=Spot post delete::Removed the saved spot posts for {key} ({why})')
     save_state()
 
@@ -341,8 +371,8 @@ def end_other_parks(call, parks, park, when):
             continue
         if _same_place(park, parks, key.split('|')[1], rec.get('parks')):
             continue
-        if str(rec.get('last') or '') <= when.isoformat():
-            end_activation(key, 'moved to another park')
+        if ended_posts(rec, when):
+            end_activation(key, 'moved to another park', until=when)
 
 def migrate_done_records():
     """Records marked done by the first version of this change: their ids move to the pending-delete list."""
@@ -359,7 +389,6 @@ def migrate_done_records():
 def clean_after_spots():
     """Walk this UTC day's club spots in time order: a move to another park (even back to an earlier park, and even when
     that spot says QRT) ends the park they left; a whole word QRT ends that park. Then retry pending deletes and forget old ids."""
-    migrate_done_records()
     saved = saved_posts()
     at = last_seen()
     day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -375,18 +404,21 @@ def clean_after_spots():
         park = str(spot.get('reference') or 'Unknown')[:35]
         qrt = not spot.get('invalid') and bool(QRT_RE.search(str(spot.get('comments') or '')))
         prev = at.get(call) if isinstance(at.get(call), dict) else None
-        if prev is None or when.isoformat() > str(prev.get('when') or ''):
-            if not _same_place(park, parks, str(prev.get('park')) if prev else None, prev.get('parks') if prev else []):
+        # invalid spots and spots without a park say nothing about where the activator is
+        valid_place = not spot.get('invalid') and bool(str(spot.get('reference') or '').strip())
+        if valid_place and (prev is None or when.isoformat() > str(prev.get('when') or '')):
+            if prev is None or not _same_place(park, parks, str(prev.get('park')), prev.get('parks')):
                 end_other_parks(call, parks, park, when)
-            at[call] = {'park': park, 'parks': sorted(parks), 'when': when.isoformat()}
+                # a respot at the same park leaves the state as it is
+                at[call] = {'park': park, 'parks': sorted(parks), 'when': when.isoformat()}
         if qrt:
             for key, rec in list(saved.items()):
                 if not isinstance(rec, dict) or key.split('|', 1)[0] != call:
                     continue
                 same = bool(parks & set(rec.get('parks') or [])) or key.split('|')[1] == park
-                # a spot posted after this QRT is a new activation: leave it
-                if same and str(rec.get('last') or '') <= when.isoformat():
-                    end_activation(key, 'QRT')
+                # each post is judged by its own time: a post made after this QRT is a new activation and stays
+                if same and ended_posts(rec, when):
+                    end_activation(key, 'QRT', until=when)
     # retries: each pending id on its own, never a live activation's posts
     pend = pending_deletes()
     keep = []
@@ -422,6 +454,11 @@ def save_state():
             del state[k]   # nothing saved: keep the file as it was
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2, sort_keys=True) + '\n')
+
+# old-format ended records move to the pending-delete list before any new post can use the same park
+if any(isinstance(rec, dict) and rec.get('done') for rec in (state.get(POSTS_KEY) or {}).values()):
+    migrate_done_records()
+    save_state()
 
 posted = 0
 for spot in sorted((s for s in spots if isinstance(s, dict)), key=lambda s: str(s.get('spotTime', ''))):
