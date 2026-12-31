@@ -60,6 +60,10 @@ jobs:
           GENERAL_WEBHOOK_URL: ${{ secrets.KPC_GENERAL_WEBHOOK }}
           ANNOUNCE_WEBHOOK_URL: ${{ secrets.KPC_ANNOUNCE_WEBHOOK }}
           PARKS_WEBHOOK_URL: ${{ secrets.KPC_PARKS_WEBHOOK }}
+          BANDTIMES_WEBHOOK_URL: ${{ secrets.KPC_BANDS_WEBHOOK }}
+          RECAPS_WEBHOOK_URL: ${{ secrets.KPC_DISCORD_WEBHOOK }}
+          MILESTONES_WEBHOOK_URL: ${{ secrets.KPC_DISCORD_WEBHOOK }}
+          WEEKEND_WEBHOOK_URL: ${{ secrets.KPC_ANNOUNCE_WEBHOOK }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}

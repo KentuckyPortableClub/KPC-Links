@@ -676,7 +676,7 @@ def busy_bands(state, today, force=False):
         if DRY:
             notice(f'(dry run) {title}\n{body}')
         else:
-            d = to_discord(('KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'), title, body, 0xD5A63A, link)
+            d = to_discord(('KPC_BUSY_BANDS_WEBHOOK', 'KPC_GENERAL_WEBHOOK', 'KPC_DISCORD_WEBHOOK'), title, body, 0xD5A63A, link)
             f = to_facebook(f'{title}\n\n{body}', link)
             notice(f'busy bands: Discord {"sent" if d else "not sent"}, Facebook {"sent" if f else "not sent"}')
         state[key] = today.isoformat(); out.append('busy bands')
