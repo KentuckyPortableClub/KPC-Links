@@ -19,9 +19,9 @@ GRAPH = 'https://graph.facebook.com/'
 SPOTTER = 'https://kentuckyportableclub.github.io/KPC-Links/kpc-spots.html'
 
 CALL = r'(?=[A-Z0-9/]*[0-9])(?=[A-Z0-9/]*[A-Z])[A-Z0-9/]{3,20}'
-REF = r'(?:Unknown|(?=[0-9]*[A-Z])[A-Z0-9]{1,4}-[0-9]{4,5})'
+REF = r'(?:Unknown|K-TEST|(?=[0-9]*[A-Z])[A-Z0-9]{1,4}-[0-9]{4,5})'
 BAND = r'(?:160m|80m|60m|40m|30m|20m|17m|15m|12m|10m|6m|2m|70cm|\?|-?[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)? MHz)'
-TUNING = r'[^\n]{1,80}? \(' + BAND + r'\) [^\n]{1,24}?'
+TUNING = r'(?:[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)? MHz|Unknown|[0-9A-Za-z.+-]{1,24}) \(' + BAND + r'\) [^\n]{1,24}?'
 
 NEW = r'📻 ' + CALL + r' is on the air now from (?P<ref>' + REF + r')(?: [^\n]{1,135})?!\n' + TUNING + r'\. Give them a call and help them get their 10!\n\n'
 CHANGE = r'🔁 ' + CALL + r' at (?P<ref>' + REF + r')(?: [^\n]{1,90})? is now on ' + TUNING + r'\. Come find them!\n\n'
@@ -31,6 +31,8 @@ PATTERNS = [
     ('new-oct13', re.compile(NEW + re.escape('Live spots: https://pota.app/#/spots'))),
     ('change', re.compile(CHANGE + re.escape('Every band change, live: ' + SPOTTER))),
     ('change-oct13', re.compile(CHANGE + re.escape('Live spots: https://pota.app/#/spots'))),
+    # Facebook removes the final link from the message when it becomes the post's link attachment.
+    ('change', re.compile(CHANGE + re.escape('Every band change, live:') + r'\s*')),
 ]
 
 RATE_CODES = {4, 17, 32, 341, 613, 80001, 80002, 80003, 80004, 80005, 80006, 80008, 80009, 80014}
