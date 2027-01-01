@@ -1,36 +1,6 @@
 {
- "updated": "2027-01-01T11:38:14Z",
+ "updated": "2027-01-01T18:31:36Z",
  "week": [
-  {
-   "name": "SARTG New Year RTTY Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i1gxf",
-   "when": "0800Z-1100Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T08:00Z",
-     "2027-01-01T11:00Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "AGCW Happy New Year Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxtr8",
-   "when": "0900Z-1200Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T09:00Z",
-     "2027-01-01T12:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "IRTS 80m Counties Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i3mic",
@@ -523,63 +493,6 @@
   }
  ],
  "month": [
-  {
-   "name": "AGCW Happy New Year Contest",
-   "url": "https://www.agcw.de",
-   "when": "",
-   "segs": [
-    [
-     "2027-01-01T09:00Z",
-     "2027-01-01T12:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5-14",
-   "exch": "RST, serial, mbr (if any)"
-  },
-  {
-   "name": "AGCW VHF/UHF Contest",
-   "url": "https://www.agcw.de",
-   "when": "",
-   "segs": [
-    [
-     "2027-01-01T14:00Z",
-     "2027-01-01T18:01Z"
-    ]
-   ],
-   "modes": [
-    "CW"
-   ],
-   "kinds": [
-    "VHF"
-   ],
-   "src": "CORRAL",
-   "bands": "144,432",
-   "exch": "RST, serial, pwr class, 6-char grid"
-  },
-  {
-   "name": "IRTS 80m Counties Contest",
-   "url": "https://www.irts.ie",
-   "when": "",
-   "segs": [
-    [
-     "2027-01-01T17:00Z",
-     "2027-01-01T18:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5",
-   "exch": "RS(T), serial, EI/GI county"
-  },
   {
    "name": "PODXS 070 Club PSKFest",
    "url": "https://www.podxs070.com",
@@ -2232,7 +2145,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (34)",
-  "CORRAL": "ok (47)"
+  "WA7BNM": "ok (32)",
+  "CORRAL": "ok (44)"
  }
 }
