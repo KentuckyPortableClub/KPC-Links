@@ -2,112 +2,163 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>On The Air Now | KPC</title>
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-2">
+<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KPC Spots">
+<link rel="manifest" href="kpc-spots.webmanifest">
+<title>Live Spots | KPC</title>
 <!-- KPC icons & share preview -->
 <link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
 <link rel="apple-touch-icon" href="kpc-icon-180.png">
 <meta property="og:site_name" content="Kentucky Portable Club">
 <meta property="og:type" content="website">
-<meta property="og:title" content="On The Air Now | KPC">
-<meta property="og:description" content="Live POTA spots for Kentucky parks and Kentucky Portable Club members.">
+<meta property="og:title" content="Live Spots | KPC">
+<meta property="og:description" content="Live POTA, SOTA, WWFF, DX cluster and special event spots with friends, roves, filters, and quick logging by Kentucky Portable Club.">
 <meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-spots.html">
 <meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /KPC icons -->
-<meta name="description" content="Live POTA spots for Kentucky parks and Kentucky Portable Club members.">
-<style>
-:root{--black:#070707;--black-2:#111;--gold:#d5a63a;--gold-light:#f0c96b;--cream:#f5f0e4;--cream-2:#ebe3d1;--ink:#171717;--muted:#68635a;--green:#1d5a3a;--live:#3ecf6e;--max:1200px;--nav-height:78px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.55}a{text-decoration:none;color:inherit}
-.site-nav{position:sticky;top:0;z-index:1000;background:#070707;border-bottom:1px solid rgba(213,166,58,.55);box-shadow:0 4px 20px rgba(0,0,0,.18)}
-.nav-inner{width:min(var(--max),100%);min-height:var(--nav-height);margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}.brand-text{color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;line-height:1.1}.brand-text small{display:block;margin-top:4px;color:var(--gold-light);font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px}
-.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:5px}.nav-links a{color:#fff;padding:11px 10px;font-size:13px;font-weight:800;letter-spacing:.7px;border-bottom:2px solid transparent;transition:.2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--gold-light);border-bottom-color:var(--gold)}
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:var(--black-2);color:#fff;cursor:pointer;font-size:22px}
-
-/* live header */
-.live-head{background:var(--black);color:#fff;border-bottom:1px solid rgba(213,166,58,.45);padding:54px 24px 40px;position:relative;overflow:hidden}
-.live-head:before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border:1px solid rgba(213,166,58,.3);border-radius:50%;box-shadow:0 0 0 55px rgba(213,166,58,.03)}
-.wrap{width:min(var(--max),100%);margin:auto;position:relative}
-.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--gold-light);font-size:13px;font-weight:900;letter-spacing:4px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(62,207,110,.7);animation:pulse 1.8s infinite}
-.dot.off{background:#8a8a8a;animation:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,110,.6)}70%{box-shadow:0 0 0 10px rgba(62,207,110,0)}100%{box-shadow:0 0 0 0 rgba(62,207,110,0)}}
-.live-head h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.5vw,64px);line-height:1.02;letter-spacing:-1.2px}.live-head h1 span{color:var(--gold-light)}
-.live-head p.sub{max-width:720px;margin:14px 0 0;color:#d9d4c8;font-size:17px}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.stat{min-width:150px;padding:14px 18px;background:#151515;border:1px solid #363636;border-left:4px solid var(--gold)}
-.stat b{display:block;font:700 30px/1 Georgia,serif;color:#fff}.stat span{font-size:11px;font-weight:900;letter-spacing:2px;color:#bcb8ae}
-.status{margin-top:16px;font-size:13px;color:#bcb8ae}.status button{margin-left:8px;padding:6px 12px;border:1px solid var(--gold);background:transparent;color:var(--gold-light);border-radius:6px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer}
-.demo{display:none;margin-top:14px;padding:8px 12px;background:var(--gold);color:#0b0b0b;font-weight:900;font-size:12px;letter-spacing:1px;border-radius:5px;width:max-content;max-width:100%}
-
-/* sections */
-.section{padding:44px 24px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--gold)}
-.kicker{color:var(--green);font-size:12px;font-weight:900;letter-spacing:4px}
-.sec-head h2{margin:4px 0 0;font:700 clamp(26px,3.4vw,36px)/1.1 Georgia,serif;color:var(--black)}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{padding:8px 14px;border:1px solid #cbbf9f;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--black);border-color:var(--black);color:var(--gold-light)}
-
-/* member roster */
-.roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.member{padding:14px 16px;background:#fff;border:1px solid #d8cfbf;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.member .call{font:700 20px Georgia,serif;letter-spacing:.5px}
-.member .st{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}
-.member.on{background:var(--black);border-color:var(--gold);color:#fff}.member.on .st{color:var(--live)}
-
-/* spot cards */
-.spots{display:grid;gap:12px}
-.spot{display:grid;grid-template-columns:150px 120px 1fr 130px;gap:18px;align-items:center;padding:16px 20px;background:#fff;border:1px solid #d8cfbf;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.04)}
-.spot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
-.spot.club{background:#fffaf0;border-color:var(--gold)}.spot.club:before{background:var(--gold)}
-.spot .who a{font:700 22px Georgia,serif;color:var(--black)}.spot .who a:hover{color:var(--green)}
-.badge{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:4px;background:var(--black);color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:1.5px}
-.freq b{display:block;font:700 22px/1 Georgia,serif;color:var(--green)}.freq span{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid #cbbf9f;border-radius:4px;font-size:11px;font-weight:900;letter-spacing:1px}
-.park a.ref{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--green)}.park a.ref:hover{text-decoration:underline}
-.park .pn{display:block;font:700 17px/1.25 Georgia,serif;margin-top:2px}
-.park .cm{display:block;margin-top:4px;color:var(--muted);font-size:13px}
-.when{text-align:right;font-size:12px;color:var(--muted)}.when b{display:block;font-size:15px;color:var(--ink)}
-.empty{padding:28px;text-align:center;background:#fff;border:1px dashed #cbbf9f;color:var(--muted)}
-.note{margin-top:30px;padding:18px 22px;background:#fff;border-left:5px solid var(--gold);color:var(--muted);font-size:14px}
-footer{padding:28px 24px;text-align:center;background:#050505;color:#9b978e;border-top:1px solid #292929;font-size:13px}footer strong{color:var(--gold-light)}
-
-@media(max-width:1000px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}.spot{grid-template-columns:130px 110px 1fr}.when{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}.when b{display:inline}}
-@media(max-width:760px){:root{--nav-height:70px}.nav-inner{min-height:70px;padding:8px 18px}.brand img{width:52px;height:52px}.menu-toggle{display:block}.nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;padding:10px 18px 16px;background:#070707;border-bottom:1px solid rgba(213,166,58,.45)}.nav-links.open{display:flex}.nav-links a{padding:13px 5px;border-bottom:1px solid #292929}.nav-links a:last-child{border-bottom:0}
-.live-head{padding:40px 20px 32px}.section{padding:34px 16px}.stat{min-width:0;flex:1 1 40%}
-.spot{grid-template-columns:1fr auto;gap:10px 14px;padding:14px 16px 14px 20px}.park{grid-column:1/-1}.freq{text-align:right}.when{grid-column:1/-1}.member{flex-direction:column;align-items:flex-start;gap:4px}}
-@media(max-width:420px){.member .call{font-size:17px}.brand-text small{display:none}}
-
-footer.kpc-about-footer{padding:38px 24px!important;background:#070707!important;color:#fff!important;display:flex!important;justify-content:space-between!important;gap:24px!important;align-items:center!important;text-align:left!important;font-family:inherit!important}
-footer.kpc-about-footer .kpc-footer-brand{font-size:12px;letter-spacing:2px;font-weight:400;color:#fff}
-footer.kpc-about-footer .kpc-footer-tag{color:#e5c87b;margin-top:5px;font-family:Georgia,serif;font-size:14px;letter-spacing:normal}
-footer.kpc-about-footer .footer-actions{display:flex;flex-wrap:wrap;gap:10px}
-footer.kpc-about-footer .footer-actions a{display:inline-block;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-decoration:none;color:#fff;background:transparent}
-footer.kpc-about-footer .footer-actions a:hover,footer.kpc-about-footer .footer-actions a:focus-visible{border-color:#e5c87b;color:#e5c87b}
-@media(max-width:600px){footer.kpc-about-footer{flex-direction:column!important;align-items:flex-start!important}}
-</style>
+<meta name="description" content="Live POTA, SOTA, WWFF, DX cluster and special event spots with friends, roves, filters, and quick logging by Kentucky Portable Club.">
 <link rel="stylesheet" href="kpc-nav.css?v=20261030a">
 <script src="kpc-tools.js?v=20261027a"></script>
 <style>
-/* more dressed-up headers (Oct 14 2026) */
-.tool-head.th-aurora,.live-head.th-aurora{background:linear-gradient(90deg,rgba(7,7,7,.93) 0%,rgba(7,7,7,.72) 40%,rgba(7,7,7,.2) 75%,rgba(7,7,7,.05) 100%),#070707 url("hero-aurora.jpg") center 40%/cover no-repeat}
-.tool-head.th-solar,.live-head.th-solar{background:linear-gradient(90deg,rgba(7,7,7,.93) 0%,rgba(7,7,7,.72) 40%,rgba(7,7,7,.2) 75%,rgba(7,7,7,.05) 100%),#070707 url("hero-solar.jpg") center 55%/cover no-repeat}
-.tool-head.th-map,.live-head.th-map{background:linear-gradient(90deg,rgba(7,7,7,.93) 0%,rgba(7,7,7,.72) 40%,rgba(7,7,7,.2) 75%,rgba(7,7,7,.05) 100%),#070707 url("hero-map.jpg") center 55%/cover no-repeat}
-.tool-head.th-mast,.live-head.th-mast{background:linear-gradient(90deg,rgba(7,7,7,.93) 0%,rgba(7,7,7,.72) 40%,rgba(7,7,7,.2) 75%,rgba(7,7,7,.05) 100%),#070707 url("hero-mast.jpg") center 45%/cover no-repeat}
-.tool-head.th-aurora,.live-head.th-aurora{padding:74px 24px 60px;border-bottom:2px solid #d5a63a}.tool-head.th-aurora:before,.live-head.th-aurora:before{display:none}.tool-head.th-aurora .th-badge{display:none}
-.th-aurora h1{text-shadow:0 3px 18px rgba(0,0,0,.8)}.th-aurora p{text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.tool-head.th-solar,.live-head.th-solar{padding:74px 24px 60px;border-bottom:2px solid #d5a63a}.tool-head.th-solar:before,.live-head.th-solar:before{display:none}.tool-head.th-solar .th-badge{display:none}
-.th-solar h1{text-shadow:0 3px 18px rgba(0,0,0,.8)}.th-solar p{text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.tool-head.th-map,.live-head.th-map{padding:74px 24px 60px;border-bottom:2px solid #d5a63a}.tool-head.th-map:before,.live-head.th-map:before{display:none}.tool-head.th-map .th-badge{display:none}
-.th-map h1{text-shadow:0 3px 18px rgba(0,0,0,.8)}.th-map p{text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.tool-head.th-mast,.live-head.th-mast{padding:74px 24px 60px;border-bottom:2px solid #d5a63a}.tool-head.th-mast:before,.live-head.th-mast:before{display:none}.tool-head.th-mast .th-badge{display:none}
-.th-mast h1{text-shadow:0 3px 18px rgba(0,0,0,.8)}.th-mast p{text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.tool-head.th-op,.live-head.th-op{padding:74px 24px 60px;border-bottom:2px solid #d5a63a}.tool-head.th-op:before,.live-head.th-op:before{display:none}.tool-head.th-op .th-badge{display:none}
-.th-op h1{text-shadow:0 3px 18px rgba(0,0,0,.8)}.th-op p{text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.tool-head.th-op,.live-head.th-op{background:#070707;position:relative;overflow:hidden}.tool-head.th-op:after,.live-head.th-op:after{content:"";position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);background:url("hero-operator-mobile.jpg") center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}.th-op .wrap{position:relative;z-index:1}
-@media(max-width:760px){.tool-head.th-aurora,.live-head.th-aurora{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.75) 45%,rgba(7,7,7,.92) 100%),#070707 url("hero-aurora-mobile.jpg") center 30%/cover no-repeat;padding:46px 18px 40px}.tool-head.th-solar,.live-head.th-solar{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.75) 45%,rgba(7,7,7,.92) 100%),#070707 url("hero-solar-mobile.jpg") center 40%/cover no-repeat;padding:46px 18px 40px}.tool-head.th-map,.live-head.th-map{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.75) 45%,rgba(7,7,7,.92) 100%),#070707 url("hero-map-mobile.jpg") center 55%/cover no-repeat;padding:46px 18px 40px}.tool-head.th-mast,.live-head.th-mast{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.75) 45%,rgba(7,7,7,.92) 100%),#070707 url("hero-mast-mobile.jpg") center 30%/cover no-repeat;padding:46px 18px 40px}.tool-head.th-op,.live-head.th-op{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.75) 45%,rgba(7,7,7,.92) 100%),#070707 url("hero-operator-mobile.jpg") center 25%/cover no-repeat;padding:46px 18px 40px}.tool-head.th-op:after,.live-head.th-op:after{display:none}}
+:root{
+  --bg:#f6f4ef;--surface:#ffffff;--surface-friend:#fffdf7;
+  --ink:#171717;--ink-2:#444038;--muted:#736d63;
+  --line:#e7e2d8;--line-strong:#d4ccbe;
+  --gold:#b8861e;--gold-soft:#faf2df;--gold-border:#e6cf98;
+  --green:#1b5e3b;--green-soft:#e8f4ed;--live:#22c55e;
+  --blue:#1d4ed8;--blue-soft:#eff6ff;--amber:#92400e;--amber-soft:#fef3c7;
+  --purple:#6d28d9;--purple-soft:#f3e8ff;
+  --radius:14px;--max:760px;
+  --black:#070707;--black-2:#111;--gold-light:#f0c96b;--cream:#f5f0e4;--nav-height:78px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.site-nav{position:sticky;top:0;z-index:1000;background:#070707;border-bottom:1px solid rgba(213,166,58,.55);box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.nav-inner{width:min(1200px,100%);min-height:var(--nav-height);margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}
+.brand-text{color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;line-height:1.1}
+.brand-text small{display:block;margin-top:4px;color:var(--gold-light);font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+.nav-links a{color:#fff;padding:11px 10px;font-size:13px;font-weight:800;letter-spacing:.7px;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--gold-light);border-bottom-color:#d5a63a}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(213,166,58,.55);border-radius:8px;background:var(--black-2);color:#fff;cursor:pointer;font-size:22px}
+@media (display-mode: standalone){.site-nav,.kpc-disclaim,.kpc-about-footer,.kpc-disc{display:none!important}}
+.shell{width:min(var(--max),100%);margin:0 auto;padding:22px 16px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.title-wrap{display:flex;flex-direction:column;gap:2px;min-width:0}
+.title-row{display:flex;align-items:center;gap:9px}
+.title-row h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--live);flex:0 0 auto;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.dot.off{background:#9ca3af;box-shadow:none}
+.subline{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;transition:background .15s,border-color .15s}
+.icon-btn:hover{background:#faf8f4;border-color:var(--line-strong)}
+.icon-btn.icon-only{width:38px;padding:0}
+.icon-btn.active{border-color:var(--gold);background:var(--gold-soft);color:#7c5608}
+.badge-ct[hidden]{display:none}
+.badge-ct{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:700}
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.search-box{flex:1;height:40px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px}
+.search-box:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.prog-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.prog-row::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.pchip:hover{border-color:var(--line-strong)}
+.pchip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pchip.fr[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line-strong);font-size:12px;font-weight:600;color:var(--ink-2)}
+.chip button{border:0;background:none;padding:0;color:var(--muted);font-size:14px;line-height:1}
+.chip button:hover{color:var(--ink)}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 2px 10px}
+.section-label:first-child{margin-top:0}
+.feed{display:flex;flex-direction:column;gap:12px}
+.spot-card{background:var(--surface)!important;background-image:none!important;border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;transition:border-color .15s,box-shadow .15s;position:relative}
+.spot-card:hover{border-color:var(--line-strong)}
+.spot-card.friend{background:var(--surface-friend)!important;border-color:var(--gold-border);box-shadow:inset 3px 0 0 var(--gold)}
+.c-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.c-who{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.c-call{font-size:17px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.c-call:hover{text-decoration:underline;text-underline-offset:3px}
+.c-radio{display:flex;align-items:baseline;gap:7px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.c-freq{font-size:16px;font-weight:800;color:var(--ink)}
+.c-mode{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:#efece5;color:var(--ink-2)}
+.c-park{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-2);font-weight:500;line-height:1.4;word-break:break-word}
+.c-park:hover{color:var(--green)}
+.c-park .p-ref{font-weight:700;color:var(--ink)}
+.c-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;line-height:1.3}
+.tag.rove{background:var(--amber-soft);color:var(--amber)}
+.tag.newp{background:var(--green-soft);color:var(--green)}
+.tag.twofer{background:var(--blue-soft);color:var(--blue)}
+.tag.rank{background:#f3efe6;color:#5c4720}
+.pill{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;line-height:1.2}
+.pill.self{background:var(--green-soft);color:var(--green)}
+.pill.kpc{background:var(--gold-soft);color:#7c5608}
+.pill.qsy{background:var(--blue-soft);color:var(--blue)}
+.pill.prog{background:#efece5;color:var(--ink-2)}
+.pill.ses{background:var(--purple-soft);color:var(--purple)}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #f2eee6}
+.c-meta{font-size:12.5px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-meta .cm{margin-left:8px;color:var(--ink-2)}
+.c-acts{display:flex;align-items:center;gap:4px;flex:0 0 auto;position:relative}
+.act-btn{border:0;background:transparent;color:var(--muted);height:30px;padding:0 9px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:background .12s,color .12s}
+.act-btn:hover{background:#f2eee6;color:var(--ink)}
+.act-btn.star{width:30px;padding:0;font-size:16px}
+.act-btn.star.on{color:var(--gold)}
+.act-btn.more{width:30px;padding:0;font-size:16px;letter-spacing:1px}
+.pop{position:absolute;right:0;bottom:36px;z-index:50;min-width:168px;background:var(--surface);border:1px solid var(--line-strong);border-radius:11px;box-shadow:0 10px 28px rgba(0,0,0,.14);padding:5px}
+.pop button,.pop a{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:500}
+.pop button:hover,.pop a:hover{background:#f4f0e8}
+.pop button.danger{color:#991b1b}
+.empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:36px 20px;text-align:center;color:var(--muted);font-size:14.5px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.backdrop{position:fixed;inset:0;z-index:1200;background:rgba(15,17,21,.45);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.backdrop.open{display:flex}
+@media (min-width:600px){.backdrop{align-items:center}}
+.sheet{width:min(480px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sheet-head h2{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
+.x-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+.x-btn:hover{background:#f4f0e8}
+.grp{margin-bottom:16px}.grp:last-child{margin-bottom:0}
+.grp-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600}
+.pills button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:700;color:var(--muted)}
+.field input,.field select{height:38px;padding:0 10px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;color:var(--ink);font-size:14px}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#f5f2eb}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.primary:hover{background:#2a2a2a}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}.btn.gold:hover{background:#9f7216}
+.btn.sm{height:32px;padding:0 10px;font-size:12.5px}
+.msg{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:13px;line-height:1.45;display:none}
+.msg.show{display:block}.msg.ok{background:var(--green-soft);color:var(--green)}.msg.warn{background:var(--amber-soft);color:var(--amber)}.msg.err{background:#fee2e2;color:#991b1b}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece3;font-size:14px}
+.list-row:last-child{border-bottom:0}
+.tip-box{background:#f8f6f1;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:13px;color:var(--ink-2);line-height:1.55}
+.tip-box ul{margin:6px 0 0;padding-left:18px}.tip-box li{margin-bottom:3px}
+.ver-foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:28px}.ver-foot a{color:var(--green);font-weight:600}
+@media (max-width:520px){.shell{padding:16px 12px 48px}.title-row h1{font-size:21px}.spot-card{padding:14px}.c-call{font-size:16px}.c-freq{font-size:15px}}
 </style>
 </head>
 <body>
@@ -162,37 +213,80 @@ footer.kpc-about-footer .footer-actions a:hover,footer.kpc-about-footer .footer-
     </nav>
   </div>
 </header>
-
-<main>
-<section class="live-head th-op"><div class="wrap">
-<p class="eyebrow"><span class="dot" id="dot"></span>LIVE POTA SPOTS</p>
-<h1>ON THE AIR <span>NOW</span></h1>
-<p class="sub">Kentucky parks being activated right now, plus any KPC member on the air anywhere. Updates every minute from POTA.</p>
-<div class="stats">
-<div class="stat"><b id="nKy">–</b><span>KY ACTIVATIONS</span></div>
-<div class="stat"><b id="nParks">–</b><span>KY PARKS ON AIR</span></div>
-<div class="stat"><b id="nClub">–</b><span>KPC MEMBERS ON AIR</span></div>
-</div>
-<div class="status" id="status">Loading spots…</div>
-<div class="demo" id="demo">DEMO DATA — SAMPLE SPOTS FOR PREVIEW ONLY</div>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">KENTUCKY PORTABLE CLUB</div><h2>KPC Members</h2></div></div>
-<div class="roster" id="roster"></div>
-<div class="spots" id="clubSpots"></div>
-</div></section>
-
-<section class="section" style="padding-top:10px"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">US-KY</div><h2>Kentucky Parks On The Air</h2></div>
-<div class="filters" id="filters" role="group" aria-label="Filter by mode"><button aria-pressed="true" data-m="ALL">ALL</button><button aria-pressed="false" data-m="CW">CW</button><button aria-pressed="false" data-m="SSB">SSB</button><button aria-pressed="false" data-m="DATA">DATA</button></div></div>
-<div class="spots" id="kySpots"></div>
-<div class="note">Spots come from the POTA spotting network (<a href="https://pota.app/#/" target="_blank" rel="noopener" style="color:var(--green);font-weight:800">pota.app</a>) and expire after about 30 minutes without a new spot. Times are in your local time. Tap a callsign for QRZ or a park reference for its POTA page.</div>
-</div></section>
+<main class="shell">
+  <div class="topbar">
+    <div class="title-wrap">
+      <div class="title-row"><span class="dot" id="dot"></span><h1>Live Spots</h1></div>
+      <div class="subline" id="status">Loading spots…</div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn icon-only" id="btnRefresh" title="Refresh spots" aria-label="Refresh spots">↻</button>
+      <button type="button" class="icon-btn" id="btnFilters" aria-haspopup="dialog">Filters<span class="badge-ct" id="filterCt" hidden>0</span></button>
+      <button type="button" class="icon-btn icon-only" id="btnMenu" title="Friends, muted, log &amp; install" aria-label="Menu" aria-haspopup="dialog">⋯</button>
+    </div>
+  </div>
+  <div class="search-row">
+    <input class="search-box" id="searchInput" type="search" placeholder="Search callsign, park or summit (e.g. KZ4CP, US-1271, W4K/…)" aria-label="Search callsign, park or summit" autocomplete="off">
+  </div>
+  <div class="bar">
+    <div class="prog-row" id="progRow" role="group" aria-label="Program filter">
+      <button type="button" class="pchip" data-prog="ALL" aria-pressed="true">All</button>
+      <button type="button" class="pchip fr" data-prog="FRIENDS" aria-pressed="false">★ Friends <span id="friendsCt"></span></button>
+      <button type="button" class="pchip" data-prog="POTA" aria-pressed="false">POTA</button>
+      <button type="button" class="pchip" data-prog="SOTA" aria-pressed="false">SOTA</button>
+      <button type="button" class="pchip" data-prog="WWFF" aria-pressed="false">WWFF</button>
+      <button type="button" class="pchip" data-prog="DX" aria-pressed="false">DX</button>
+      <button type="button" class="pchip" data-prog="SES" aria-pressed="false">SES</button>
+      <button type="button" class="pchip" data-prog="OTHER" aria-pressed="false">Other</button>
+    </div>
+    <div class="chips" id="activeChips"></div>
+  </div>
+  <div id="feedRoot" aria-live="polite"></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-2</span></div>
 </main>
-<aside class="kpc-disclaim kpc-info" role="note" style="max-width:1160px;margin:18px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:12px 16px;color:#1c1c1c;font:14px/1.55 Arial,Helvetica,sans-serif">ℹ️ Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html" style="color:#1d5a3a;font-weight:700">About our information</a></div></aside>
-<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="parks.html">EXPLORE KENTUCKY →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="find.html">FIND IT →</a><a href="kpc-about-info.html">ABOUT OUR INFORMATION</a><a href="kpc-privacy.html">PRIVACY</a></div></footer><div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. We make mistakes. Do your own research and check official maps. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
-
+<div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="filtersTitle">Filters</h2><button type="button" class="x-btn" data-close="filtersModal" aria-label="Close">✕</button></div>
+    <div class="grp"><span class="grp-label">Mode</span><div class="pills" id="modePills"><button type="button" data-mode="ALL" aria-pressed="true">All</button><button type="button" data-mode="CW" aria-pressed="false">CW</button><button type="button" data-mode="SSB" aria-pressed="false">SSB</button><button type="button" data-mode="AM" aria-pressed="false">AM</button><button type="button" data-mode="FM" aria-pressed="false">FM</button><button type="button" data-mode="DATA" aria-pressed="false">Data / FT8</button></div></div>
+    <div class="grp"><span class="grp-label">Band</span><div class="pills" id="bandPills"><button type="button" data-band="ALL" aria-pressed="true">All</button><button type="button" data-band="160m" aria-pressed="false">160m</button><button type="button" data-band="80m" aria-pressed="false">80m</button><button type="button" data-band="60m" aria-pressed="false">60m</button><button type="button" data-band="40m" aria-pressed="false">40m</button><button type="button" data-band="30m" aria-pressed="false">30m</button><button type="button" data-band="20m" aria-pressed="false">20m</button><button type="button" data-band="17m" aria-pressed="false">17m</button><button type="button" data-band="15m" aria-pressed="false">15m</button><button type="button" data-band="12m" aria-pressed="false">12m</button><button type="button" data-band="10m" aria-pressed="false">10m</button><button type="button" data-band="6m" aria-pressed="false">6m</button><button type="button" data-band="2m" aria-pressed="false">2m</button><button type="button" data-band="70cm" aria-pressed="false">70cm</button><button type="button" data-band="SAT" aria-pressed="false">SAT</button></div></div>
+    <div class="btn-row"><button type="button" class="btn primary" data-close="filtersModal">Done</button><button type="button" class="btn" id="btnResetFilters">Reset</button></div>
+  </div>
+</div>
+<div class="backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="menuTitle">Spots Menu</h2><button type="button" class="x-btn" data-close="menuModal" aria-label="Close">✕</button></div>
+    <div class="grp"><span class="grp-label">Friends</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addFriendInput" type="text" placeholder="Add callsign (e.g. KZ4CP)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddFriend">Add</button></div><div id="friendsList"></div></div>
+    <div class="grp"><span class="grp-label">Muted calls</span><div id="mutedList"></div></div>
+    <div class="grp"><span class="grp-label">My Saved Log (<span id="savedLogCt">0</span> QSOs)</span><div class="btn-row" style="margin-top:0"><button type="button" class="btn sm" id="btnDownloadAllAdif">Download All ADIF</button><button type="button" class="btn sm" id="btnClearLog">Clear Log</button></div></div>
+    <div class="grp"><span class="grp-label">Install as an App</span><div class="tip-box"><button type="button" class="btn gold sm" id="btnInstallPwa" hidden style="margin-bottom:8px">Install KPC Spots</button><div>Add this page to your home screen so it opens full screen like an app:</div><ul><li><strong>Android Chrome:</strong> menu then Install app</li><li><strong>iPhone Safari:</strong> Share then Add to Home Screen</li><li><strong>Windows / Mac Edge or Chrome:</strong> the install icon in the address bar</li></ul></div></div>
+  </div>
+</div>
+<div class="backdrop" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="logTitle">Log QSO</h2><button type="button" class="x-btn" data-close="logModal" aria-label="Close">✕</button></div>
+    <form id="logForm" autocomplete="off">
+      <div class="field-grid">
+        <div class="field"><label for="lgCall">Station Call</label><input id="lgCall" required></div>
+        <div class="field"><label for="lgPark">Park / Summit Ref</label><input id="lgPark" placeholder="optional"></div>
+        <div class="field"><label for="lgFreq">Freq (MHz)</label><input id="lgFreq" required></div>
+        <div class="field"><label for="lgMode">Mode</label><input id="lgMode" required></div>
+        <div class="field"><label for="lgBand">Band</label><input id="lgBand" required></div>
+        <div class="field"><label for="lgDate">UTC Date (YYYYMMDD)</label><input id="lgDate" required></div>
+        <div class="field"><label for="lgTime">UTC Time (HHMMSS)</label><input id="lgTime" required></div>
+        <div class="field"><label for="lgRstS">RST Sent</label><input id="lgRstS" value="59"></div>
+        <div class="field"><label for="lgRstR">RST Rcvd</label><input id="lgRstR" value="59"></div>
+        <div class="field"><label for="lgMyCall">Your Call</label><input id="lgMyCall" placeholder="e.g. KZ4CP"></div>
+        <div class="field full"><label for="lgMyPark">Your Park (optional, for Park-to-Park)</label><input id="lgMyPark" placeholder="e.g. US-1271"></div>
+        <div class="field full"><label for="lgQrzKey">QRZ Logbook API Key (optional, saved on this device)</label><input id="lgQrzKey" type="password" placeholder="QRZ.com → Logbook → Settings → API key"></div>
+      </div>
+      <div class="btn-row"><button type="submit" class="btn primary" id="btnSaveQso">Save QSO</button><button type="button" class="btn gold" id="btnSendQrz">Send to QRZ</button><button type="button" class="btn" id="btnDownloadAdif">Download ADIF</button></div>
+      <div class="msg" id="logMsg" role="status"></div>
+    </form>
+  </div>
+</div>
+<aside class="kpc-disclaim kpc-info" role="note" style="max-width:760px;margin:12px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:10px 14px;color:#1c1c1c;font:13px/1.5 Arial,Helvetica,sans-serif">Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html" style="color:#1d5a3a;font-weight:700">About our information</a></div></aside>
+<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="kentucky-parks.html">KENTUCKY PARKS →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="about.html">ABOUT KPC →</a><a href="kpc-privacy.html">PRIVACY</a></div></footer>
+<div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
 <script>
 /* KPC POTA door for the browser (KPC owner, 2026-11-16, handoff item 7, spot relay): spots come from the club spot relay, whose address is in kpc-spots.json at the top of the site (the ONE setting; read once per page); the relay asks POTA at most every 2 minutes and its x-kpc-spot-age header gives the age shown (kpcSpotAge). A page reads POTA's spot list directly only when the relay does not answer or its copy is more than 30 minutes old, at most once per 5 minutes per browser and never while the tab is hidden; a state's park list is kept in the browser for 24 hours; polls pause while the tab is hidden. The same copy is in every page script that needs it (tests/test_pota_door_nov16.py). */
 window.KPCPota=window.KPCPota||(function(){const STALE=18e5,GAP=3e5,DAY=864e5,DK='kpcPotaDirect';let sp=null,spAt=0,spSaved=0,tick=0,cfg=null;
@@ -218,51 +312,637 @@ async function parkList(loc,ms){const k='kpcPotaList:'+loc;let c=null;try{c=JSON
  catch(e){if(c&&Array.isArray(c.rows))return c.rows;throw e}finally{if(tm)clearTimeout(tm)}}
 function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.hidden)return;last=Date.now();fn()},ms);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>ms){last=Date.now();fn()}});return id}
 return{spots,spotsResponse,parkList,poll,age,setting}})();
-
-const MEMBERS=(typeof KPC!=='undefined'&&KPC.MEMBERS)||[]; /* roster lives in kpc-tools.js */
-const DEMO=new URLSearchParams(location.search).has('demo');
-let spots=[],mode='ALL';
-const $=id=>document.getElementById(id);
-const base=c=>{const p=String(c||'').toUpperCase().split('/');return p.reduce((a,b)=>b.length>a.length?b:a,'')};
-const isClub=s=>MEMBERS.includes(base(s.activator));
-const isKY=s=>String(s.locationDesc||'').split(',').some(x=>x.trim()==='US-KY');
-const modeGroup=m=>{m=String(m||'').toUpperCase();if(m==='CW')return'CW';if(['SSB','USB','LSB','AM','FM','PHONE'].includes(m))return'SSB';return'DATA'};
-const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const mhz=f=>{const n=parseFloat(f);return isNaN(n)?esc(f):(n/1000).toFixed(3)};
-const t=s=>new Date(String(s.spotTime).endsWith('Z')?s.spotTime:s.spotTime+'Z');
-function ago(d){const m=Math.max(0,Math.round((Date.now()-d)/60000));return m<1?'just now':m<60?m+' min ago':Math.floor(m/60)+' hr '+(m%60)+' min ago'}
-function card(s){
- const d=t(s),club=isClub(s);
- return `<article class="spot${club?' club':''}">
- <div class="who"><a href="https://www.qrz.com/db/${encodeURIComponent(base(s.activator))}" target="_blank" rel="noopener">${esc(s.activator)}</a>${club?'<br><span class="badge">KPC MEMBER</span>':''}</div>
- <div class="freq"><b>${mhz(s.frequency)}</b><span>${esc(s.mode||'—')}</span></div>
- <div class="park"><a class="ref" href="https://pota.app/#/park/${encodeURIComponent(s.reference)}" target="_blank" rel="noopener">${esc(s.reference)} • ${esc(s.locationDesc)}</a><span class="pn">${esc(s.name||s.parkName||'')}</span>${s.comments?`<span class="cm">“${esc(s.comments)}” — ${esc(s.spotter)}</span>`:''}</div>
- <div class="when"><b>${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</b>${ago(d)}</div></article>`}
-function render(){
- const ky=spots.filter(isKY).sort((a,b)=>t(b)-t(a));
- const club=spots.filter(isClub).sort((a,b)=>t(b)-t(a));
- const onAir=new Set(club.map(s=>base(s.activator)));
- $('nKy').textContent=ky.length;$('nParks').textContent=new Set(ky.map(s=>s.reference)).size;$('nClub').textContent=onAir.size;
- $('roster').innerHTML=MEMBERS.map(m=>`<div class="member${onAir.has(m)?' on':''}"><span class="call">${m}</span><span class="st">${onAir.has(m)?'<span class="dot"></span>ON AIR':'NOT SPOTTED'}</span></div>`).join('');
- $('clubSpots').innerHTML=club.map(card).join('');
- const kf=ky.filter(s=>mode==='ALL'||modeGroup(s.mode)===mode);
- $('kySpots').innerHTML=kf.length?kf.map(card).join(''):`<div class="empty">No Kentucky parks ${mode==='ALL'?'':mode+' '}spotted right now. Check back soon — or go activate one!</div>`;
-}
-async function load(){
- if(DEMO){spots=demoData();$('demo').style.display='block';$('status').textContent='Preview mode';render();return}
- try{const r=await KPCPota.spotsResponse();if(!r.ok)throw 0;spots=await r.json();
-  $('dot').classList.remove('off');$('status').innerHTML=`Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} • refreshes every 60 s <button onclick="load()">REFRESH NOW</button>`;render()}
- catch(e){$('dot').classList.add('off');$('status').innerHTML=`Couldn’t reach POTA right now — retrying. <button onclick="load()">TRY AGAIN</button>`;if(!spots.length)render()}
-}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-function demoData(){const n=Date.now(),iso=m=>new Date(n-m*60000).toISOString().slice(0,19);
- return[{activator:'KZ4CP',frequency:'14062',mode:'CW',reference:'US-1271',locationDesc:'US-KY',name:'Taylorsville Lake State Park',spotTime:iso(3),spotter:'W4ABC',comments:'5NN KY'},
- {activator:'K4ZSR/P',frequency:'7185',mode:'SSB',reference:'US-4484',locationDesc:'US-KY',name:'Daniel Boone National Forest',spotTime:iso(9),spotter:'N8XYZ',comments:'59 in OH'},
- {activator:'N0DEM',frequency:'14074',mode:'FT8',reference:'US-1277',locationDesc:'US-KY',name:'Cumberland Falls State Park',spotTime:iso(14),spotter:'RBN',comments:''},
- {activator:'W9DEMO',frequency:'10110',mode:'CW',reference:'US-0686',locationDesc:'US-KY,US-TN',name:'Big South Fork National River & Recreation Area',spotTime:iso(22),spotter:'K9AAA',comments:'QRP 5w'}]}
-load();KPCPota.poll(load,60000);setInterval(()=>spots.length&&render(),30000);
+(function () {
+  'use strict';
+  const VERSION = 'v2027.01.01-spots-pwa-2';
+  const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  const QRT_IGNORE_MS = 7 * 60 * 1000;
+  const ROVE_THRESHOLD = 5;
+  const ROVER_LEVELS = [[5,"🐗","Warthog"],[10,"🦏","Rhino"],[15,"🐈","Cheetah"],[20,"🐦","Ostrich"],[25,"🐆","Leopard"],[30,"🦁","Lion"]];
+  const BANDS = [[1800,2000,"160m"],[3500,4000,"80m"],[5330,5410,"60m"],[7000,7300,"40m"],[10100,10150,"30m"],[14000,14350,"20m"],[18068,18168,"17m"],[21000,21450,"15m"],[24890,24990,"12m"],[28000,29700,"10m"],[50000,54000,"6m"],[144000,148000,"2m"],[222000,225000,"1.25m"],[420000,450000,"70cm"],[902000,928000,"33cm"],[1240000,1300000,"23cm"],[2300000,2450000,"SAT"],[10000000,10500000,"SAT"]];
+  const LS_KEYS = { prefs:"kpcSpotsPrefsV3", friends:"kpcSpotsFriendsV2", muted:"kpcSpotsMutedV2", rove:"kpcSpotsRoveV2", qrt:"kpcSpotsQrtV2", track:"kpcSpotsTrackV2", newPark:"kpcSpotsNewParkV2", parkStats:"kpcSpotsParkStatsV2", log:"kpcSpotsLogV2", station:"kpcSpotsStationV2" };
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (_) { return def; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const utcDay = ms => new Date(ms == null ? Date.now() : ms).toISOString().slice(0, 10);
+  function baseCall(call) {
+    const parts = String(call || "").toUpperCase().replace(/[^A-Z0-9/]/g, "").split("/").filter(Boolean);
+    if (!parts.length) return "";
+    const callLike = parts.filter(p => /[A-Z]/.test(p) && /\d/.test(p));
+    const pool = callLike.length ? callLike : parts;
+    return pool.reduce((a, b) => b.length > a.length ? b : a, "");
+  }
+  function freqKhz(raw) {
+    const n = parseFloat(String(raw || "").slice(0, 24));
+    if (!isFinite(n) || n <= 0) return null;
+    return n < 1000 ? Math.round(n * 1e6) / 1e3 : n;
+  }
+  function freqMhzStr(raw) {
+    const khz = freqKhz(raw);
+    if (khz == null) return esc(raw || "—");
+    const t = Math.round(khz * 10) / 10;
+    return (t / 1000).toFixed(t % 1 ? 4 : 3);
+  }
+  function bandOf(raw) {
+    const khz = freqKhz(raw);
+    if (khz == null) return "";
+    for (const [lo, hi, name] of BANDS) if (khz >= lo && khz <= hi) return name;
+    return khz >= 2000000 ? "SAT" : "";
+  }
+  function modeGroup(m) {
+    const u = String(m || "").toUpperCase().trim();
+    if (u === "CW") return "CW";
+    if (u === "AM") return "AM";
+    if (u === "FM") return "FM";
+    if (["SSB","USB","LSB","PHONE"].includes(u)) return "SSB";
+    return "DATA";
+  }
+  function normMode(m) { const u = String(m || "").toUpperCase().trim(); return (u === "USB" || u === "LSB") ? "SSB" : u; }
+  function spotTimeMs(spot) {
+    const raw = String(spot && spot.spotTime || "").trim();
+    if (!raw) return 0;
+    if (/^\d+$/.test(raw)) { const n = Number(raw); return n < 1e12 ? n * 1000 : n; }
+    const iso = /(?:Z|[+-]\d\d:?\d\d)$/i.test(raw) ? raw : raw + "Z";
+    const ms = Date.parse(iso);
+    return isNaN(ms) ? 0 : ms;
+  }
+  function isQrtSpot(spot) { return /\bQRT\b/i.test(String(spot && spot.comments || "")); }
+  function isSelfSpot(spot) { const act = baseCall(spot && spot.activator); return !!act && baseCall(spot && spot.spotter) === act; }
+  function isHuntingSelfSpot(spot) { return isSelfSpot(spot) && /\bhunting\b/i.test(String(spot && spot.comments || "")); }
+  function isRbnSpot(spot) { return /-#$/.test(String(spot && spot.spotter || "").trim()) || /\bRBN\b/i.test(String(spot && spot.source || "")); }
+  function hasQsyComment(spot) { return /\bQSY\b/i.test(String(spot && spot.comments || "")); }
+  function isNewParkMonitor(spot) { return /new park alert/i.test(String(spot && spot.source || "")); }
+  function spotParkLabel(ref, name, locationDesc) {
+    const locs = [];
+    for (const rawPart of String(locationDesc || "").split(",")) {
+      const part = rawPart.trim().toUpperCase();
+      if (!part) continue;
+      const idx = part.indexOf("-");
+      const val = idx >= 0 ? part.slice(idx + 1).trim() : part;
+      if (val && !locs.includes(val)) locs.push(val);
+    }
+    const cleanName = String(name || "").trim();
+    if (locs.length) return ref + ": " + locs.join("/") + (cleanName ? " • " + cleanName : "");
+    return ref + (cleanName ? " " + cleanName : "");
+  }
+  const LINK_RE = /(?:\b(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|app|io|me|us|info|co|edu|gov)\b(?:\/\S*)?)/gi;
+  const PHONE_RE = /(?<!\w)\+?\(?\d[\d\s().-]{5,}\d(?!\w)/g;
+  function cleanComment(raw) {
+    let txt = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!txt) return "";
+    txt = txt.replace(LINK_RE, " ").replace(PHONE_RE, m => (m.replace(/\D/g, "").length >= 7 ? " " : m));
+    txt = txt.replace(/\s+/g, " ").replace(/^[\s\-|,;:]+|[\s\-|,;:]+$/g, "");
+    return txt.length > 100 ? txt.slice(0, 100).trim() + "…" : txt;
+  }
+  function cleanSelfComment(spot) { if (!spot || isQrtSpot(spot) || !isSelfSpot(spot)) return ""; return cleanComment(spot.comments); }
+  const ROVE_REF_RE = /([A-Z0-9]{1,4}-[0-9]{4,5})/g;
+  function extractParks(spot) {
+    const refs = [];
+    function add(val, isComment) {
+      if (!val) return;
+      if (Array.isArray(val)) { val.forEach(x => add(x, isComment)); return; }
+      if (typeof val === "object") { add(val.reference, isComment); return; }
+      let txt = String(val).replace(/[\u2010-\u2015\u2212]/g, "-");
+      if (isComment) txt = txt.replace(LINK_RE, " ");
+      txt = txt.toUpperCase();
+      let m; ROVE_REF_RE.lastIndex = 0;
+      while ((m = ROVE_REF_RE.exec(txt)) !== null) {
+        const ref = m[1];
+        if (!/[A-Z]/.test(ref.split("-")[0])) continue;
+        const start = m.index, end = start + ref.length;
+        if (start > 0 && /[A-Z0-9_-]/.test(txt[start - 1])) continue;
+        if (end < txt.length && /[A-Z0-9_-]/.test(txt[end])) continue;
+        if (start > 0 && txt[start - 1] === "/" && !/[A-Z]{2}-[0-9]{4,5}\/$/.test(txt.slice(0, start))) continue;
+        if (!refs.includes(ref)) refs.push(ref);
+      }
+    }
+    add(spot && spot.reference, false);
+    add(spot && spot.otherReferences, false);
+    if (isSelfSpot(spot)) add(spot && spot.comments, true);
+    if (!refs.length && spot && spot.reference) {
+      const first = String(spot.reference).split(",")[0].trim().toUpperCase();
+      if (first) refs.push(first);
+    }
+    return refs;
+  }
+  function timeAgo(ms, nowMs) {
+    const diff = Math.max(0, Math.round(((nowMs || Date.now()) - ms) / 60000));
+    if (diff < 1) return "just now";
+    if (diff < 60) return diff + "m ago";
+    const h = Math.floor(diff / 60), m = diff % 60;
+    return m ? (h + "h " + m + "m ago") : (h + "h ago");
+  }
+  let SES_CALLS = new Set();
+  fetch("kpc-special-events.json").then(r => r.ok ? r.json() : null).then(j => {
+    ((j && j.stations) || []).forEach(x => [x.call].concat(x.calls || []).forEach(c => { const b = baseCall(c); if (b) SES_CALLS.add(b); }));
+  }).catch(() => {});
+  function isSesSpot(call, com) {
+    const b = baseCall(call);
+    return SES_CALLS.has(b) || /^[KNW]\d[A-Z]$/.test(b) || /^W1AW\/\d$/i.test(String(call || "")) || /SPECIAL EVENT|\bSES\b/i.test(String(com || ""));
+  }
+  let prefs = Object.assign({ prog: "ALL", mode: "ALL", band: "ALL", q: "" }, lsGet(LS_KEYS.prefs, {}));
+  let friends = new Set((lsGet(LS_KEYS.friends, []) || []).map(baseCall).filter(Boolean));
+  let muted = new Set((lsGet(LS_KEYS.muted, []) || []).map(baseCall).filter(Boolean));
+  let savedLog = Array.isArray(lsGet(LS_KEYS.log, [])) ? lsGet(LS_KEYS.log, []) : [];
+  let station = Object.assign({ myCall: "", myPark: "", qrzKey: "" }, lsGet(LS_KEYS.station, {}));
+  function loadRove(nowMs) {
+    const day = utcDay(nowMs);
+    const saved = lsGet(LS_KEYS.rove, null);
+    if (saved && saved.day === day && saved.parks && typeof saved.parks === "object") return saved;
+    return { day, parks: {} };
+  }
+  function updateRoveFromFeed(potaFeed, nowMs) {
+    const day = utcDay(nowMs), rove = loadRove(nowMs);
+    for (const s of potaFeed) {
+      if (!s || s.invalid || isHuntingSelfSpot(s)) continue;
+      const ms = spotTimeMs(s);
+      if (ms && utcDay(ms) !== day) continue;
+      const call = baseCall(s.activator);
+      if (!call) continue;
+      const refs = extractParks(s);
+      if (!refs.length) continue;
+      const arr = rove.parks[call] || (rove.parks[call] = []);
+      for (const r of refs) if (!arr.includes(r)) arr.push(r);
+    }
+    lsSet(LS_KEYS.rove, rove);
+    return rove;
+  }
+  function roverLevelFor(count) { let hit = null; for (const row of ROVER_LEVELS) if (count >= row[0]) hit = row; return hit; }
+  function matchesQrtRadio(q, s) {
+    const fq = freqKhz(q.frequency), fs = freqKhz(s.frequency);
+    if (fq == null || fs == null || Math.abs(fq - fs) > 2) return false;
+    return normMode(q.mode) === normMode(s.mode);
+  }
+  function filterLateAfterQrt(potaFeed, nowMs) {
+    const now = nowMs || Date.now(), savedQrt = lsGet(LS_KEYS.qrt, {}), events = [];
+    for (const k of Object.keys(savedQrt)) {
+      const q = savedQrt[k];
+      if (!q || !q.spotTimeMs || now - q.spotTimeMs > 15 * 60 * 1000) { delete savedQrt[k]; continue; }
+      events.push({ ms: q.spotTimeMs, sid: q.spotId || 0, spot: q });
+    }
+    for (const s of potaFeed) {
+      if (!s || s.invalid || isHuntingSelfSpot(s)) continue;
+      const ms = spotTimeMs(s); if (!ms) continue;
+      events.push({ ms, sid: Number(s.spotId || 0), spot: s });
+    }
+    events.sort((a, b) => (a.ms - b.ms) || (a.sid - b.sid));
+    const closed = new Map(), ignored = new Set();
+    for (const ev of events) {
+      const s = ev.spot, call = baseCall(s.activator), ref = String(s.reference || "").split(",")[0].trim().toUpperCase();
+      if (!call || !ref) continue;
+      const k = call + "|" + ref;
+      if (isQrtSpot(s)) {
+        if (isSelfSpot(s)) {
+          const rec = { activator: s.activator, spotter: s.spotter, reference: ref, frequency: s.frequency, mode: s.mode, comments: "QRT", spotTime: s.spotTime, spotTimeMs: ev.ms, spotId: ev.sid };
+          closed.set(k, rec); savedQrt[k] = rec;
+        }
+        continue;
+      }
+      const q = closed.get(k); if (!q) continue;
+      const elapsed = ev.ms - q.spotTimeMs; if (elapsed < 0) continue;
+      if (elapsed >= QRT_IGNORE_MS) { closed.delete(k); delete savedQrt[k]; }
+      else if (isSelfSpot(s) || !matchesQrtRadio(q, s)) { closed.delete(k); delete savedQrt[k]; }
+      else { ignored.add(s); }
+    }
+    lsSet(LS_KEYS.qrt, savedQrt);
+    return potaFeed.filter(s => {
+      if (!s || s.invalid || ignored.has(s) || isQrtSpot(s) || isHuntingSelfSpot(s)) return false;
+      const call = baseCall(s.activator), ref = String(s.reference || "").split(",")[0].trim().toUpperCase();
+      const q = closed.get(call + "|" + ref);
+      if (q && spotTimeMs(s) <= q.spotTimeMs) return false;
+      return true;
+    });
+  }
+  function applyPotaQsyAndDedupe(activeSpots, nowMs) {
+    const now = nowMs || Date.now(), track = lsGet(LS_KEYS.track, {});
+    for (const k of Object.keys(track)) if (!track[k] || now - (track[k].seenMs || 0) > 6 * 3600 * 1000) delete track[k];
+    const byKey = new Map();
+    for (const s of activeSpots) {
+      const call = baseCall(s.activator), ref = String(s.reference || "").split(",")[0].trim().toUpperCase();
+      if (!call || !ref) continue;
+      const k = call + "|" + ref;
+      if (!byKey.has(k)) byKey.set(k, []);
+      byKey.get(k).push(s);
+    }
+    const out = [];
+    for (const [k, list] of byKey.entries()) {
+      list.sort((a, b) => (spotTimeMs(a) - spotTimeMs(b)) || (Number(a.spotId || 0) - Number(b.spotId || 0)));
+      let prev = track[k] || null, latest = null, isQsy = false, qsyAt = prev && prev.qsyAt ? prev.qsyAt : 0, rbnCount = 0;
+      for (const s of list) {
+        if (isRbnSpot(s)) rbnCount++;
+        const ms = spotTimeMs(s), f = freqKhz(s.frequency), m = normMode(s.mode);
+        if (prev && ms > (prev.spotTimeMs || 0)) {
+          const freqChanged = prev.freq != null && f != null && Math.abs(prev.freq - f) > 1;
+          const modeChanged = prev.mode && m && prev.mode !== m;
+          if (freqChanged || modeChanged) { isQsy = true; qsyAt = Math.max(now, ms); }
+        }
+        if (hasQsyComment(s)) { isQsy = true; qsyAt = Math.max(qsyAt, ms); }
+        prev = { freq: f, mode: m, spotTimeMs: ms, seenMs: now, qsyAt };
+        latest = s;
+      }
+      if (qsyAt && now - qsyAt <= 10 * 60 * 1000) isQsy = true;
+      track[k] = prev;
+      const ms = spotTimeMs(latest), parks = extractParks(latest);
+      out.push({ prog: "POTA", spot: latest, call: baseCall(latest.activator), displayCall: String(latest.activator || "").toUpperCase(), ref: String(latest.reference || "").split(",")[0].trim().toUpperCase(), parks, spotMs: ms, sortMs: isQsy ? Math.max(ms, qsyAt) : ms, isQsy, rbnCount, ses: isSesSpot(latest.activator, latest.comments), newParkMonitor: isNewParkMonitor(latest) });
+    }
+    lsSet(LS_KEYS.track, track);
+    return out;
+  }
+  function normalizeSota(rows) {
+    const out = [], seen = new Set();
+    for (const x of (Array.isArray(rows) ? rows : [])) {
+      const fm = Number(x.frequency), khz = isFinite(fm) && fm > 0 ? Math.round(fm * 1e6) / 1000 : null;
+      if (!khz) continue;
+      const callRaw = String(x.activatorCallsign || "").toUpperCase().trim(), call = baseCall(callRaw);
+      if (!call) continue;
+      const ref = (String(x.associationCode || "") + "/" + String(x.summitCode || "")).toUpperCase().replace(/^\/|\/$/g, "");
+      const ms = spotTimeMs({ spotTime: x.timeStamp });
+      if (!ms || Date.now() - ms > 90 * 60 * 1000) continue;
+      if (isQrtSpot({ comments: x.comments })) continue;
+      const key = "SOTA|" + call + "|" + ref;
+      if (seen.has(key)) continue; seen.add(key);
+      out.push({ prog: "SOTA", spot: { activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name: x.summitDetails || "", locationDesc: x.associationCode || "", spotTime: x.timeStamp, spotter: x.callsign || "", comments: x.comments || "" }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: isSesSpot(callRaw, x.comments) });
+    }
+    return out;
+  }
+  function normalizeSpothole(j) {
+    const rows = Array.isArray(j) ? j : ((j && j.spots) || []), out = [], seen = new Set();
+    for (const x of rows) {
+      const sig = String(x.sig || "").trim(), src0 = String(x.source || "");
+      if (/^(POTA|SOTA)$/i.test(sig) || /RBN|SKIM/i.test(src0) || x.qrt) continue;
+      const khz = freqKhz(x.freq != null ? x.freq : x.frequency); if (!khz) continue;
+      const callRaw = String(x.dx_call || x.activator || "").toUpperCase().trim(), call = baseCall(callRaw);
+      if (!call || call.length < 3) continue;
+      const ms = spotTimeMs({ spotTime: x.time });
+      if (!ms || Date.now() - ms > 60 * 60 * 1000) continue;
+      const com = String(x.comment || ""), country = String(x.dx_country || "");
+      if (isQrtSpot({ comments: com })) continue;
+      let prog = "DX", ref = "", name = [x.dx_name, country].filter(Boolean).join(" • ");
+      const rr = x.sig_refs || [], refs = (Array.isArray(rr) ? rr : [rr]).map(v => typeof v === "string" ? { id: v, name: "" } : { id: v && (v.id || v.ref) || "", name: v && v.name || "" }).filter(v => v.id);
+      if (/WWFF/i.test(sig)) { prog = "WWFF"; ref = refs[0] ? refs[0].id.toUpperCase() : ""; name = (refs[0] && refs[0].name) || name; if (!ref) continue; }
+      else if (isSesSpot(callRaw, com)) { prog = "SES"; ref = sig || "SES"; }
+      else if (sig && !/^dxped/i.test(sig)) { prog = "OTHER"; ref = refs[0] ? refs[0].id.toUpperCase() : sig.toUpperCase(); name = [sig, refs[0] && refs[0].name, name].filter(Boolean).join(" • "); }
+      else { prog = "DX"; ref = x.dx_state ? (x.dx_state + (country ? " • " + country : "")) : country; }
+      const key = prog + "|" + call + "|" + Math.round(khz / 2);
+      if (seen.has(key)) continue; seen.add(key);
+      out.push({ prog, spot: { activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name, locationDesc: "", spotTime: String(x.time), spotter: x.de_call || "", comments: com }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: prog === "SES" || isSesSpot(callRaw, com) });
+    }
+    return out;
+  }
+  const parkHistoryMem = new Map(), parkHistoryInflight = new Set();
+  let parkStatsCache = lsGet(LS_KEYS.parkStats, {});
+  function getCachedParkHistory(ref) {
+    if (parkHistoryMem.has(ref)) return parkHistoryMem.get(ref);
+    const entry = parkStatsCache[ref];
+    if (entry && entry.t && Date.now() - entry.t < 24 * 3600 * 1000 && entry.h) { parkHistoryMem.set(ref, entry.h); return entry.h; }
+    return null;
+  }
+  function summarizeActivations(rows) {
+    const h = {};
+    if (!Array.isArray(rows)) return h;
+    for (const r of rows) {
+      const c = baseCall(r && (r.activeCallsign || r.callsign));
+      if (!c) continue;
+      const qsos = Number(r.totalQSOs || 0) || 0;
+      if (!h[c]) h[c] = [0, 0];
+      h[c][0] += 1; h[c][1] += qsos;
+    }
+    return h;
+  }
+  function computeParkStats(history, call) {
+    if (!history) return null;
+    const c = baseCall(call), mine = history[c] || [0, 0], activations = mine[0] || 0, qsos = mine[1] || 0;
+    const activators = Object.values(history).filter(v => v[0] > 0);
+    function ranking(idx, val, eligible) {
+      if (!eligible) return { rank: null, tied: false, aboveRank: null, behind: null };
+      const values = activators.map(v => v[idx]), higher = values.filter(v => v > val);
+      const res = { rank: 1 + higher.length, tied: values.filter(v => v === val).length > 1, aboveRank: null, behind: null };
+      if (higher.length) { const above = Math.min(...higher); res.aboveRank = 1 + values.filter(v => v > above).length; res.behind = above - val; }
+      return res;
+    }
+    const ar = ranking(0, activations, activations > 0), qr = ranking(1, qsos, activations > 0 && qsos > 0);
+    return { activations, qsos, activationRank: ar.rank, qsoRank: qr.rank, activationDetail: ar, qsoDetail: qr, isNew: !(c in history) };
+  }
+  function showNewParkOnce(call, ref, spotId, nowMs) {
+    const day = utcDay(nowMs);
+    let np = lsGet(LS_KEYS.newPark, null);
+    if (!np || np.day !== day || typeof np.shown !== "object") np = { day, shown: {} };
+    const key = baseCall(call) + "|" + ref, firstId = np.shown[key], sid = String(spotId || "first");
+    if (!firstId || firstId === sid) {
+      if (!firstId) { np.shown[key] = sid; lsSet(LS_KEYS.newPark, np); }
+      return true;
+    }
+    return false;
+  }
+  function formatParkStatsTags(stats, call, ref, spotId, nowMs, newParkMonitor) {
+    const tags = [], plural = (n, w) => n.toLocaleString() + " " + w + (n === 1 ? "" : "s");
+    if (stats) {
+      const checks = [["activationRank","activationDetail","activations",10,3,"activator","activation"],["qsoRank","qsoDetail","qsos",100,200,"for QSOs","QSO"]];
+      for (const [rk, dk, vk, minVal, lim, label, word] of checks) {
+        const rank = stats[rk];
+        if (rank == null || rank > 5 || stats[vk] < minVal) continue;
+        const d = stats[dk], place = d.tied ? ("tied for #" + rank) : ("#" + rank);
+        let note = place + " " + label + " here (" + plural(stats[vk], word) + ")";
+        if (rank > 1 && d.behind != null && d.behind > 0 && d.behind <= lim) note += ", " + d.behind.toLocaleString() + " behind #" + d.aboveRank;
+        tags.push({ kind: "rank", text: note });
+      }
+      const rem = 1000 - stats.qsos;
+      if (rem > 0 && rem < 100) tags.push({ kind: "rank", text: plural(rem, "QSO") + " from a kilo here" });
+    }
+    if ((stats && stats.isNew) || newParkMonitor) {
+      if (showNewParkOnce(call, ref, spotId, nowMs)) tags.push({ kind: "newp", text: "New park for them!" });
+    }
+    return tags;
+  }
+  let sessionParkFetches = 0;
+  async function warmParkStats(items) {
+    if (DEMO) return;
+    const queue = [], seen = new Set();
+    for (const it of items) {
+      if (it.prog !== "POTA") continue;
+      const ref = it.ref;
+      if (!/^[A-Z0-9]+-[A-Z0-9]+$/.test(ref) || seen.has(ref)) continue;
+      if (getCachedParkHistory(ref) || parkHistoryInflight.has(ref)) continue;
+      seen.add(ref);
+      const prio = friends.has(it.call) ? 0 : MEMBERS.includes(it.call) ? 1 : 2;
+      queue.push({ ref, prio });
+    }
+    queue.sort((a, b) => a.prio - b.prio);
+    const batch = queue.slice(0, Math.max(0, 10 - sessionParkFetches));
+    if (!batch.length) return;
+    let changed = false;
+    async function fetchOne(ref) {
+      parkHistoryInflight.add(ref); sessionParkFetches++;
+      try {
+        const r = await fetch("https://api.pota.app/park/activations/" + encodeURIComponent(ref) + "?count=all");
+        if (!r.ok) return;
+        const rows = await r.json(), h = summarizeActivations(rows);
+        parkHistoryMem.set(ref, h);
+        parkStatsCache[ref] = { t: Date.now(), h };
+        const keys = Object.keys(parkStatsCache);
+        if (keys.length > 80) { keys.sort((a, b) => (parkStatsCache[a].t || 0) - (parkStatsCache[b].t || 0)); for (const old of keys.slice(0, keys.length - 80)) delete parkStatsCache[old]; }
+        lsSet(LS_KEYS.parkStats, parkStatsCache);
+        changed = true;
+      } catch (_) {} finally { parkHistoryInflight.delete(ref); }
+    }
+    for (let i = 0; i < batch.length; i += 2) await Promise.all(batch.slice(i, i + 2).map(x => fetchOne(x.ref)));
+    if (changed) render();
+  }
+  let potaProcessed = [], sotaItems = [], holeItems = [], allItems = [], roveData = loadRove(), openPopId = null;
+  let holeLast = 0, holeBusy = false;
+  function savePrefs() { lsSet(LS_KEYS.prefs, prefs); }
+  function saveFriends() { lsSet(LS_KEYS.friends, [...friends]); }
+  function saveMuted() { lsSet(LS_KEYS.muted, [...muted]); }
+  function rebuildAll() { allItems = potaProcessed.concat(sotaItems, holeItems); }
+  function processFeed(potaFeed, nowMs) {
+    const arr = Array.isArray(potaFeed) ? potaFeed : [];
+    roveData = updateRoveFromFeed(arr, nowMs);
+    potaProcessed = applyPotaQsyAndDedupe(filterLateAfterQrt(arr, nowMs), nowMs);
+    rebuildAll();
+  }
+  function filteredItems() {
+    const q = (prefs.q || "").trim().toUpperCase();
+    return allItems.filter(it => {
+      if (muted.has(it.call)) return false;
+      if (prefs.prog === "FRIENDS" && !friends.has(it.call)) return false;
+      else if (prefs.prog === "SES" && !(it.prog === "SES" || it.ses)) return false;
+      else if (prefs.prog !== "ALL" && prefs.prog !== "FRIENDS" && prefs.prog !== "SES" && it.prog !== prefs.prog) return false;
+      if (prefs.mode !== "ALL" && modeGroup(it.spot.mode) !== prefs.mode) return false;
+      if (prefs.band !== "ALL" && bandOf(it.spot.frequency) !== prefs.band) return false;
+      if (q) {
+        const hay = (it.displayCall + " " + it.call + " " + it.ref + " " + it.parks.join(" ") + " " + (it.spot.name || it.spot.parkName || "") + " " + (it.spot.locationDesc || "") + " " + it.prog).toUpperCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const af = friends.has(a.call) ? 1 : 0, bf = friends.has(b.call) ? 1 : 0;
+      if (af !== bf) return bf - af;
+      return b.sortMs - a.sortMs;
+    });
+  }
+  function parkLinkFor(it) {
+    if (it.prog === "POTA" && it.ref) return "https://pota.app/#/park/" + encodeURIComponent(it.ref);
+    if (it.prog === "SOTA" && it.ref) return "https://sotl.as/summits/" + encodeURIComponent(it.ref);
+    if (it.prog === "WWFF" && it.ref) return "https://wwff.co/directory/?showRef=" + encodeURIComponent(it.ref);
+    return "https://www.qrz.com/db/" + encodeURIComponent(it.call);
+  }
+  function renderCard(it, nowMs) {
+    const s = it.spot, isFr = friends.has(it.call), isKpc = MEMBERS.includes(it.call), self = isSelfSpot(s);
+    const cardKey = it.prog + "|" + it.call + "|" + it.ref + "|" + Math.round(freqKhz(s.frequency) || 0);
+    const cardId = esc(cardKey);
+    let refPart = it.ref, restPart = "";
+    if (it.prog === "POTA") {
+      const label = spotParkLabel(it.ref, s.name || s.parkName || "", s.locationDesc);
+      restPart = label.startsWith(refPart) ? label.slice(refPart.length) : (" " + label);
+    } else {
+      restPart = s.name ? (refPart ? (" • " + s.name) : s.name) : "";
+    }
+    const cm = it.prog === "POTA" ? cleanSelfComment(s) : cleanComment(s.comments);
+    const tags = [];
+    if (it.prog === "POTA") {
+      const roveList = (roveData.parks && roveData.parks[it.call]) || [];
+      if (roveList.length >= ROVE_THRESHOLD) {
+        const lvl = roverLevelFor(roveList.length);
+        tags.push({ kind: "rove", text: "🚗 Rove • Park #" + roveList.length + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
+      }
+      if (it.parks.length >= 2) tags.push({ kind: "twofer", text: it.parks.length + "-fer • " + it.parks.slice(1).join(", ") });
+      const hist = getCachedParkHistory(it.ref);
+      for (const t of formatParkStatsTags(hist ? computeParkStats(hist, it.call) : null, it.call, it.ref, s.spotId, nowMs, it.newParkMonitor)) tags.push(t);
+    }
+    const tagsHtml = tags.length ? '<div class="c-tags">' + tags.map(t => '<span class="tag ' + t.kind + '">' + esc(t.text) + '</span>').join("") + '</div>' : "";
+    const popOpen = openPopId === cardKey;
+    const popHtml = popOpen ? ('<div class="pop" role="menu"><button type="button" class="danger" data-mute="' + esc(it.call) + '">Mute ' + esc(it.call) + '</button><a href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">Open QRZ ↗</a><a href="' + parkLinkFor(it) + '" target="_blank" rel="noopener">Open ' + esc(it.prog) + ' ↗</a></div>') : "";
+    const progPill = it.prog !== "POTA" ? ('<span class="pill ' + (it.prog === "SES" ? "ses" : "prog") + '">' + esc(it.prog) + '</span>') : (it.ses ? '<span class="pill ses">SES</span>' : "");
+    return '<article class="spot-card' + (isFr ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(it.call) + '" data-ref="' + esc(it.ref) + '">' +
+      '<div class="c-top"><div class="c-who"><a class="c-call" href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">' + esc(it.displayCall) + '</a>' +
+      progPill + (self ? '<span class="pill self">Self</span>' : "") + (isKpc ? '<span class="pill kpc">KPC</span>' : "") + (it.isQsy ? '<span class="pill qsy">QSY</span>' : "") +
+      '</div><div class="c-radio"><span class="c-freq">' + freqMhzStr(s.frequency) + '</span><span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
+      (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
+      tagsHtml +
+      '<div class="c-foot"><div class="c-meta"><span>' + esc(timeAgo(it.spotMs, nowMs)) + '</span>' + (it.rbnCount > 1 ? '<span class="cm">RBN ×' + it.rbnCount + '</span>' : "") + (cm ? '<span class="cm">“' + esc(cm) + '”</span>' : "") + '</div>' +
+      '<div class="c-acts"><button type="button" class="act-btn star' + (isFr ? " on" : "") + '" data-star="' + esc(it.call) + '" aria-label="' + (isFr ? "Remove friend" : "Add friend") + '" title="' + (isFr ? "Remove from Friends" : "Add to Friends") + '">' + (isFr ? "★" : "☆") + '</button>' +
+      '<button type="button" class="act-btn" data-log="' + cardId + '">Log</button>' +
+      '<button type="button" class="act-btn more" data-more="' + cardId + '" aria-label="More options" aria-expanded="' + popOpen + '">⋯</button>' + popHtml + '</div></div></article>';
+  }
+  function updateControlsUI() {
+    for (const b of $("progRow").querySelectorAll("button[data-prog]")) b.setAttribute("aria-pressed", b.dataset.prog === prefs.prog);
+    const frOnAir = allItems.filter(it => !muted.has(it.call) && friends.has(it.call)).length;
+    $("friendsCt").textContent = frOnAir ? "(" + frOnAir + ")" : "";
+    let activeCount = 0; const chips = [];
+    if (prefs.mode !== "ALL") { activeCount++; chips.push({ label: prefs.mode, key: "mode" }); }
+    if (prefs.band !== "ALL") { activeCount++; chips.push({ label: prefs.band, key: "band" }); }
+    const ctEl = $("filterCt"); ctEl.textContent = String(activeCount); ctEl.hidden = activeCount === 0;
+    $("btnFilters").classList.toggle("active", activeCount > 0);
+    $("activeChips").innerHTML = chips.map(c => '<span class="chip">' + esc(c.label) + ' <button type="button" data-clear-chip="' + c.key + '" aria-label="Clear ' + esc(c.label) + '">×</button></span>').join("");
+    for (const b of $("modePills").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.mode === prefs.mode);
+    for (const b of $("bandPills").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.band === prefs.band);
+    if ($("searchInput").value !== prefs.q) $("searchInput").value = prefs.q;
+  }
+  function render(nowMs) {
+    updateControlsUI();
+    const list = filteredItems(), root = $("feedRoot");
+    if (!list.length) {
+      let msg = "No spots match your current filters.";
+      if (prefs.prog === "FRIENDS" && !friends.size) msg = "Tap ☆ on any spot (or add a call in Menu) to pin friends here.";
+      else if (prefs.prog === "FRIENDS") msg = "None of your starred friends are spotted right now.";
+      root.innerHTML = '<div class="empty"><b>Nothing on air here</b>' + esc(msg) + '</div>';
+      return;
+    }
+    const frItems = list.filter(it => friends.has(it.call)), otherItems = list.filter(it => !friends.has(it.call));
+    let html = "";
+    if (frItems.length && prefs.prog !== "FRIENDS") {
+      html += '<div class="section-label">Friends On Air (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
+      if (otherItems.length) html += '<div class="section-label">Spots (' + otherItems.length + ')</div><div class="feed">' + otherItems.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
+    } else {
+      html += '<div class="feed">' + list.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
+    }
+    root.innerHTML = html;
+  }
+  function renderMenuLists() {
+    const frArr = [...friends].sort();
+    $("friendsList").innerHTML = frArr.length ? frArr.map(c => '<div class="list-row"><strong>' + esc(c) + '</strong><button type="button" class="btn sm" data-unfriend="' + esc(c) + '">Remove</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No friends yet. Tap ☆ on any spot to add one.</div>';
+    const muArr = [...muted].sort();
+    $("mutedList").innerHTML = muArr.length ? muArr.map(c => '<div class="list-row"><strong>' + esc(c) + '</strong><button type="button" class="btn sm" data-unmute="' + esc(c) + '">Unmute</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No muted calls.</div>';
+    $("savedLogCt").textContent = String(savedLog.length);
+  }
+  function adifField(name, val) { const s = String(val == null ? "" : val).trim(); return s ? ("<" + name + ":" + s.length + ">" + s + " ") : ""; }
+  function qsoToAdifRecord(q) {
+    let rec = adifField("CALL", q.call) + adifField("QSO_DATE", q.date) + adifField("TIME_ON", q.time) + adifField("FREQ", q.freq) + adifField("BAND", q.band) + adifField("MODE", q.mode) + adifField("RST_SENT", q.rstSent) + adifField("RST_RCVD", q.rstRcvd);
+    if (q.myCall) rec += adifField("STATION_CALLSIGN", q.myCall);
+    if (q.park) {
+      if (q.prog === "SOTA") rec += adifField("SOTA_REF", q.park);
+      else if (q.prog === "WWFF") rec += adifField("SIG", "WWFF") + adifField("SIG_INFO", q.park);
+      else if (!q.prog || q.prog === "POTA") rec += adifField("SIG", "POTA") + adifField("SIG_INFO", q.park);
+    }
+    if (q.myPark) rec += adifField("MY_SIG", "POTA") + adifField("MY_SIG_INFO", q.myPark);
+    return rec.trim() + " <EOR>";
+  }
+  function buildAdifFile(qsos) { return ["Generated by Kentucky Portable Club Spots (" + VERSION + ")", "<ADIF_VER:5>3.1.4", "<PROGRAMID:9>KPC-Spots", "<EOH>", ""].join("\n") + qsos.map(qsoToAdifRecord).join("\n") + "\n"; }
+  function triggerAdifDownload(qsos, filename) {
+    const text = buildAdifFile(qsos), blob = new Blob([text], { type: "text/plain;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename || ("kpc-spots-" + utcDay() + ".adi"); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return text;
+  }
+  function defaultRst(mode) { const g = modeGroup(mode); return g === "CW" ? "599" : (g === "SSB" || g === "AM" || g === "FM") ? "59" : "-10"; }
+  let currentLogProg = "POTA";
+  function openLogModal(it) {
+    currentLogProg = it.prog || "POTA";
+    const s = it.spot, now = new Date(), pad = n => String(n).padStart(2, "0"), rst = defaultRst(s.mode);
+    $("lgCall").value = it.displayCall || String(s.activator || "").toUpperCase();
+    $("lgPark").value = it.prog === "DX" ? "" : it.parks.join(",");
+    $("lgFreq").value = freqMhzStr(s.frequency);
+    $("lgMode").value = normMode(s.mode) || "SSB";
+    $("lgBand").value = bandOf(s.frequency) || "20m";
+    $("lgDate").value = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate());
+    $("lgTime").value = pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds());
+    $("lgRstS").value = rst; $("lgRstR").value = rst;
+    $("lgMyCall").value = station.myCall || ""; $("lgMyPark").value = station.myPark || ""; $("lgQrzKey").value = station.qrzKey || "";
+    setLogMsg("", ""); openModal("logModal");
+  }
+  function readLogForm() {
+    const myCall = $("lgMyCall").value.trim().toUpperCase(), myPark = $("lgMyPark").value.trim().toUpperCase(), qrzKey = $("lgQrzKey").value.trim();
+    station = { myCall, myPark, qrzKey }; lsSet(LS_KEYS.station, station);
+    return { prog: currentLogProg, call: $("lgCall").value.trim().toUpperCase(), park: $("lgPark").value.trim().toUpperCase(), freq: $("lgFreq").value.trim(), band: $("lgBand").value.trim().toLowerCase(), mode: $("lgMode").value.trim().toUpperCase(), date: $("lgDate").value.replace(/\D/g, "").slice(0, 8), time: $("lgTime").value.replace(/\D/g, "").slice(0, 6).padEnd(6, "0"), rstSent: $("lgRstS").value.trim(), rstRcvd: $("lgRstR").value.trim(), myCall, myPark, savedAt: new Date().toISOString() };
+  }
+  function setLogMsg(kind, text) { const el = $("logMsg"); el.className = "msg" + (kind ? (" show " + kind) : ""); el.textContent = text; }
+  async function sendToQrz(q) {
+    if (!station.qrzKey) { setLogMsg("warn", "Enter your QRZ Logbook API key first (QRZ.com → Logbook → Settings → API key; needs a QRZ subscription with logbook API)."); $("lgQrzKey").focus(); return; }
+    setLogMsg("ok", "Sending to QRZ…");
+    const body = new URLSearchParams({ KEY: station.qrzKey, ACTION: "INSERT", OPTION: "REPLACE", ADIF: qsoToAdifRecord(q) });
+    try {
+      let text = "";
+      if (window.kpcNet && typeof window.kpcNet.fetch === "function") {
+        const r = await window.kpcNet.fetch("https://logbook.qrz.com/api", { method: "POST", body: body.toString(), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+        text = r && r.text || "";
+      } else {
+        const r = await fetch("https://logbook.qrz.com/api", { method: "POST", body });
+        text = await r.text();
+      }
+      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { setLogMsg("ok", "Sent to your QRZ logbook."); return; }
+      const m = /REASON=([^&]*)/.exec(text), why = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : "";
+      setLogMsg("err", /AUTH/.test(text) ? ("QRZ refused the API key" + (why ? ": " + why : "") + ".") : (why || "QRZ did not confirm the upload."));
+    } catch (_) {
+      setLogMsg("warn", "QRZ blocks direct uploads from a web browser tab. Tap Download ADIF to upload on QRZ.com (or use the KPC Logger app).");
+    }
+  }
+  function openModal(id) { openPopId = null; $(id).classList.add("open"); }
+  function closeModal(id) { $(id).classList.remove("open"); }
+  async function fetchSpothole() {
+    if (holeBusy || Date.now() - holeLast < 180000) return;
+    holeBusy = true; holeLast = Date.now();
+    try {
+      const r = await fetch("https://spothole.app/api/v1/spots?max_age=2700", { cache: "no-store" });
+      if (r.ok) { holeItems = normalizeSpothole(await r.json()); rebuildAll(); updateStatus(); render(); }
+    } catch (_) {} finally { holeBusy = false; }
+  }
+  function updateStatus() {
+    const ageS = KPCPota.age();
+    const ageTxt = ageS == null ? "just now" : (ageS < 60 ? "under 1m old" : Math.round(ageS / 60) + "m old");
+    $("status").textContent = allItems.length + " on air • updated " + ageTxt;
+  }
+  async function load() {
+    try {
+      const potaP = KPCPota.spotsResponse().then(r => r.ok ? r.json() : []).then(d => { processFeed(d); }).catch(() => {});
+      const sotaP = fetch("https://api2.sota.org.uk/api/spots/50/all", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(d => { sotaItems = normalizeSota(d); rebuildAll(); }).catch(() => {});
+      await Promise.all([potaP, sotaP]);
+      $("dot").classList.remove("off");
+      updateStatus();
+      render();
+      warmParkStats(filteredItems().filter(x => x.prog === "POTA").slice(0, 10));
+      fetchSpothole();
+    } catch (_) {
+      $("dot").classList.add("off");
+      $("status").textContent = "Could not reach spots — retrying";
+      if (!allItems.length) render();
+    }
+  }
+  $("btnRefresh").addEventListener("click", () => load());
+  $("btnFilters").addEventListener("click", () => openModal("filtersModal"));
+  $("btnMenu").addEventListener("click", () => { renderMenuLists(); openModal("menuModal"); });
+  $("progRow").addEventListener("click", e => { const b = e.target.closest("button[data-prog]"); if (!b) return; prefs.prog = b.dataset.prog; savePrefs(); if (["WWFF","DX","SES","OTHER","ALL"].includes(prefs.prog)) fetchSpothole(); render(); });
+  $("activeChips").addEventListener("click", e => { const btn = e.target.closest("[data-clear-chip]"); if (!btn) return; prefs[btn.dataset.clearChip] = "ALL"; savePrefs(); render(); });
+  $("modePills").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (!b) return; prefs.mode = b.dataset.mode; savePrefs(); render(); });
+  $("bandPills").addEventListener("click", e => { const b = e.target.closest("button[data-band]"); if (!b) return; prefs.band = b.dataset.band; savePrefs(); render(); });
+  $("searchInput").addEventListener("input", e => { prefs.q = e.target.value.trim(); savePrefs(); render(); });
+  $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; savePrefs(); render(); });
+  $("btnAddFriend").addEventListener("click", () => { const c = baseCall($("addFriendInput").value); if (!c) return; friends.add(c); muted.delete(c); saveFriends(); saveMuted(); $("addFriendInput").value = ""; renderMenuLists(); render(); });
+  $("menuModal").addEventListener("click", e => { const uf = e.target.closest("[data-unfriend]"); if (uf) { friends.delete(uf.dataset.unfriend); saveFriends(); renderMenuLists(); render(); return; } const um = e.target.closest("[data-unmute]"); if (um) { muted.delete(um.dataset.unmute); saveMuted(); renderMenuLists(); render(); return; } });
+  $("btnDownloadAllAdif").addEventListener("click", () => { if (!savedLog.length) return; triggerAdifDownload(savedLog, "kpc-spots-log-" + utcDay() + ".adi"); });
+  $("btnClearLog").addEventListener("click", () => { savedLog = []; lsSet(LS_KEYS.log, savedLog); renderMenuLists(); });
+  $("feedRoot").addEventListener("click", e => {
+    const star = e.target.closest("[data-star]");
+    if (star) { const c = star.dataset.star; if (friends.has(c)) friends.delete(c); else { friends.add(c); muted.delete(c); } saveFriends(); saveMuted(); render(); return; }
+    const logBtn = e.target.closest("[data-log]");
+    if (logBtn) { const key = logBtn.dataset.log; const it = allItems.find(x => (x.prog + "|" + x.call + "|" + x.ref + "|" + Math.round(freqKhz(x.spot.frequency) || 0)) === key); if (it) openLogModal(it); return; }
+    const moreBtn = e.target.closest("[data-more]");
+    if (moreBtn) { e.stopPropagation(); const id = moreBtn.dataset.more; openPopId = (openPopId === id) ? null : id; render(); return; }
+    const muteBtn = e.target.closest("[data-mute]");
+    if (muteBtn) { muted.add(muteBtn.dataset.mute); openPopId = null; saveMuted(); render(); }
+  });
+  document.addEventListener("click", e => {
+    if (openPopId && !e.target.closest(".c-acts")) { openPopId = null; render(); }
+    const closeBtn = e.target.closest("[data-close]"); if (closeBtn) closeModal(closeBtn.dataset.close);
+    if (e.target.classList && e.target.classList.contains("backdrop")) e.target.classList.remove("open");
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".backdrop.open").forEach(m => m.classList.remove("open")); if (openPopId) { openPopId = null; render(); } } });
+  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); savedLog.push(q); lsSet(LS_KEYS.log, savedLog); setLogMsg("ok", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)."); });
+  $("btnDownloadAdif").addEventListener("click", () => { const q = readLogForm(); triggerAdifDownload([q], "kpc-" + (q.call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + q.date + ".adi"); setLogMsg("ok", "ADIF downloaded."); });
+  $("btnSendQrz").addEventListener("click", () => { sendToQrz(readLogForm()); });
+  let deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("btnInstallPwa").hidden = false; });
+  $("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (_) {} deferredInstall = null; $("btnInstallPwa").hidden = true; });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("./kpc-spots-sw.js").catch(() => null); }
+  window.KPCSpots = { version: VERSION, baseCall, bandOf, modeGroup, spotParkLabel, extractParks, processFeed, setSota(rows){ sotaItems = normalizeSota(rows); rebuildAll(); }, setSpothole(j){ holeItems = normalizeSpothole(j); rebuildAll(); }, render, buildAdifFile, setParkHistory(ref, rows) { parkHistoryMem.set(ref, summarizeActivations(rows)); }, getProcessed: () => allItems, getFiltered: () => filteredItems(), getSavedLog: () => savedLog };
+  load();
+  KPCPota.poll(load, 60000);
+  setInterval(() => allItems.length && render(), 30000);
+})();
 </script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script><script>
+<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script>
+<script>
 (function(){
   var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
@@ -270,4 +950,5 @@ load();KPCPota.poll(load,60000);setInterval(()=>spots.length&&render(),30000);
   if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
 })();
 </script>
-</body></html>
+</body>
+</html>
