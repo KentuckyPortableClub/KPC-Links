@@ -1,0 +1,5 @@
+{
+  "about": "Public Web Push config for kpc-spots.html. Contains ONLY the public VAPID key and subscription Worker URL (never any private key or secret).",
+  "worker": "https://kpc-push.kentuckyportableclub.workers.dev",
+  "vapidPublicKey": "BB3QBYWT43yCAOJoZAM-RJs26M9_OmexIDCpvSIHYzxgA4lt8nOgt5iUMWbizsP2VOLJoqzE90yf-CN0llIgsB4"
+}

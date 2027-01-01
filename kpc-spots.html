@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-3">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-4">
 <script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
@@ -225,6 +225,7 @@ button{cursor:pointer}
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn icon-only" id="btnRefresh" title="Refresh spots" aria-label="Refresh spots">↻</button>
+      <button type="button" class="icon-btn icon-only" id="btnAlerts" title="Push alerts" aria-label="Push alerts" aria-haspopup="dialog">🔔</button>
       <button type="button" class="icon-btn" id="btnFilters" aria-haspopup="dialog">Filters<span class="badge-ct" id="filterCt" hidden>0</span></button>
       <button type="button" class="icon-btn icon-only" id="btnMenu" title="Friends, muted, log &amp; install" aria-label="Menu" aria-haspopup="dialog">⋯</button>
     </div>
@@ -246,7 +247,7 @@ button{cursor:pointer}
     <div class="chips" id="activeChips"></div>
   </div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-3</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-4</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -256,6 +257,40 @@ button{cursor:pointer}
     <div class="btn-row"><button type="button" class="btn primary" data-close="filtersModal">Done</button><button type="button" class="btn" id="btnResetFilters">Reset</button></div>
   </div>
 </div>
+
+<div class="backdrop" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="alertsTitle">Push Alerts</h2><button type="button" class="x-btn" data-close="alertsModal" aria-label="Close">✕</button></div>
+    <div class="grp">
+      <div class="list-row">
+        <div><strong>Friend spots</strong><div style="font-size:12px;color:#94a3b8">Alert when your starred calls come on air</div></div>
+        <input type="checkbox" id="alFriends" checked style="width:20px;height:20px;accent-color:#e0b247">
+      </div>
+      <div class="list-row">
+        <div><strong>New-park spots</strong><div style="font-size:12px;color:#94a3b8">Optional alert for new POTA parks</div></div>
+        <input type="checkbox" id="alNewParks" style="width:20px;height:20px;accent-color:#e0b247">
+      </div>
+    </div>
+    <div class="grp">
+      <span class="grp-label">Alert style (this device)</span>
+      <div class="pills" id="alertStylePills">
+        <button type="button" data-astyle="both" aria-pressed="true">Sound + Vibrate</button>
+        <button type="button" data-astyle="sound" aria-pressed="false">Sound</button>
+        <button type="button" data-astyle="vibrate" aria-pressed="false">Vibrate</button>
+        <button type="button" data-astyle="silent" aria-pressed="false">Silent</button>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-bottom:12px">
+      Vibrate and silent settings work on Android. iPhone follows your phone's own notification settings, and needs iOS 16.4+ with this page added to your Home Screen first.
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn gold" id="btnEnablePush">Turn On Alerts</button>
+      <button type="button" class="btn" id="btnDisablePush" hidden>Turn Off</button>
+    </div>
+    <div class="msg" id="alertMsg" role="status"></div>
+  </div>
+</div>
+
 <div class="backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="sheet">
     <div class="sheet-head"><h2 id="menuTitle">Spots Menu</h2><button type="button" class="x-btn" data-close="menuModal" aria-label="Close">✕</button></div>
@@ -318,7 +353,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-3';
+  const VERSION = 'v2027.01.01-spots-pwa-4';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -697,7 +732,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   let potaProcessed = [], sotaItems = [], holeItems = [], allItems = [], roveData = loadRove(), openPopId = null;
   let holeLast = 0, holeBusy = false;
   function savePrefs() { lsSet(LS_KEYS.prefs, prefs); }
-  function saveFriends() { lsSet(LS_KEYS.friends, [...friends]); }
+  function saveFriends() { lsSet(LS_KEYS.friends, [...friends]); if (typeof syncPushToWorker === "function") syncPushToWorker(true); }
   function saveMuted() { lsSet(LS_KEYS.muted, [...muted]); }
   function rebuildAll() { allItems = potaProcessed.concat(sotaItems, holeItems); }
   function processFeed(potaFeed, nowMs) {
@@ -940,6 +975,97 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   $("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (_) {} deferredInstall = null; $("btnInstallPwa").hidden = true; });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("./kpc-spots-sw.js").catch(() => null); }
   window.KPCSpots = { version: VERSION, baseCall, bandOf, modeGroup, spotParkLabel, extractParks, processFeed, setSota(rows){ sotaItems = normalizeSota(rows); rebuildAll(); }, setSpothole(j){ holeItems = normalizeSpothole(j); rebuildAll(); }, render, buildAdifFile, setParkHistory(ref, rows) { parkHistoryMem.set(ref, summarizeActivations(rows)); }, getProcessed: () => allItems, getFiltered: () => filteredItems(), getSavedLog: () => savedLog };
+
+  // Web Push Alerts (opt-in per device; syncs friends/newParks/alertStyle to Cloudflare KV Worker)
+  const LS_PUSH = "kpcSpotsPushV1";
+  let pushPrefs = Object.assign({ enabled: false, friends: true, newParks: false, style: "both" }, lsGet(LS_PUSH, {}));
+  let pushCfg = null;
+  function savePushPrefs() { lsSet(LS_PUSH, pushPrefs); }
+  function setAlertMsg(kind, text) { const el = $("alertMsg"); el.className = "msg" + (kind ? (" show " + kind) : ""); el.textContent = text; }
+  function urlB64ToUint8(b64) {
+    const pad = "=".repeat((4 - b64.length % 4) % 4);
+    const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  async function loadPushCfg() {
+    if (pushCfg) return pushCfg;
+    try { const r = await fetch("kpc-push.json", { cache: "no-store" }); if (r.ok) pushCfg = await r.json(); } catch (_) {}
+    return pushCfg;
+  }
+  function syncAlertsUI() {
+    $("alFriends").checked = !!pushPrefs.friends;
+    $("alNewParks").checked = !!pushPrefs.newParks;
+    for (const b of $("alertStylePills").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.astyle === pushPrefs.style);
+    $("btnAlerts").classList.toggle("active", !!pushPrefs.enabled);
+    $("btnEnablePush").textContent = pushPrefs.enabled ? "Save Alert Settings" : "Turn On Alerts";
+    $("btnDisablePush").hidden = !pushPrefs.enabled;
+  }
+  async function syncPushToWorker(silent) {
+    if (!pushPrefs.enabled || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    const cfg = await loadPushCfg();
+    if (!cfg || !cfg.worker || !cfg.vapidPublicKey) {
+      if (!silent) setAlertMsg("warn", "Push alerts are almost ready — the club push Worker needs to be deployed first.");
+      return;
+    }
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8(cfg.vapidPublicKey) });
+      }
+      const r = await fetch(cfg.worker.replace(/\/+$/, "") + "/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subscription: sub.toJSON(),
+          friends: pushPrefs.friends ? [...friends] : [],
+          newParks: !!pushPrefs.newParks,
+          alertStyle: pushPrefs.style || "both"
+        })
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!silent) setAlertMsg("ok", "Alerts are on for this device.");
+    } catch (err) {
+      if (!silent) setAlertMsg("warn", "Could not reach the push server yet (" + (err && err.message || "offline") + "). Your settings are saved on this device.");
+    }
+  }
+  $("btnAlerts").addEventListener("click", () => { syncAlertsUI(); setAlertMsg("", ""); openModal("alertsModal"); });
+  $("alFriends").addEventListener("change", () => { pushPrefs.friends = $("alFriends").checked; savePushPrefs(); if (pushPrefs.enabled) syncPushToWorker(true); });
+  $("alNewParks").addEventListener("change", () => { pushPrefs.newParks = $("alNewParks").checked; savePushPrefs(); if (pushPrefs.enabled) syncPushToWorker(true); });
+  $("alertStylePills").addEventListener("click", e => { const b = e.target.closest("button[data-astyle]"); if (!b) return; pushPrefs.style = b.dataset.astyle; savePushPrefs(); syncAlertsUI(); if (pushPrefs.enabled) syncPushToWorker(true); });
+  $("btnEnablePush").addEventListener("click", async () => {
+    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+      setAlertMsg("warn", "This browser does not support web push here. On iPhone, add this page to your Home Screen first (iOS 16.4+).");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { setAlertMsg("err", "Notifications were blocked. Allow them in your browser settings to turn on alerts."); return; }
+    pushPrefs.enabled = true;
+    savePushPrefs();
+    syncAlertsUI();
+    await syncPushToWorker(false);
+  });
+  $("btnDisablePush").addEventListener("click", async () => {
+    pushPrefs.enabled = false;
+    savePushPrefs();
+    syncAlertsUI();
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      const cfg = await loadPushCfg();
+      if (sub) {
+        if (cfg && cfg.worker) {
+          await fetch(cfg.worker.replace(/\/+$/, "") + "/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => null);
+        }
+        await sub.unsubscribe();
+      }
+    } catch (_) {}
+    setAlertMsg("ok", "Alerts turned off for this device.");
+  });
+  syncAlertsUI();
+
   load();
   KPCPota.poll(load, 60000);
   setInterval(() => allItems.length && render(), 30000);
