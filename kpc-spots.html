@@ -486,7 +486,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-7';
+  const VERSION = 'v2027.01.01-spots-pwa-8';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -641,6 +641,33 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     }
     lsSet(LS_KEYS.rove, rove);
     return rove;
+  }
+  // Rove counts from the club PC (Signal and Discord use the same counter). Used when under 15 minutes old and for this UTC day.
+  const PC_ROVE_URL = "https://kpc-push.kentuckyportableclub.workers.dev/rove";
+  const PC_ROVE_FRESH_MS = 15 * 60 * 1000;
+  let pcRove = null, pcRoveFetchedAt = 0;
+  function pcRoveFresh(nowMs) {
+    if (!pcRove || pcRove.day !== utcDay(nowMs)) return false;
+    const at = Date.parse(pcRove.updated || "");
+    return isFinite(at) && (nowMs - at) < PC_ROVE_FRESH_MS && at - nowMs < 5 * 60 * 1000;
+  }
+  function loadPcRove(nowMs) {
+    const now = nowMs || Date.now();
+    if (now - pcRoveFetchedAt < 60000) return Promise.resolve();
+    pcRoveFetchedAt = now;
+    return fetch(PC_ROVE_URL, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+      if (j && typeof j.day === "string" && j.calls && typeof j.calls === "object") { pcRove = j; render(); }
+    }).catch(() => null);
+  }
+  function roveListFor(call, nowMs) {
+    const day = utcDay(nowMs);
+    const phone = roveData.day === day && roveData.parks ? (roveData.parks[call] || []) : [];
+    if (!pcRoveFresh(nowMs)) return { parks: phone, planTotal: 0, source: "phone" };
+    const pc = pcRove.calls[call];
+    const pcParks = pc && Array.isArray(pc.parks) ? pc.parks.map(canonicalRef).filter(Boolean) : [];
+    const merged = [];
+    for (const r of pcParks.concat(phone.map(canonicalRef))) if (r && !merged.includes(r)) merged.push(r);
+    return { parks: merged, planTotal: pc && Number(pc.plan_total) > 0 ? Number(pc.plan_total) : 0, source: "pc" };
   }
   function roverLevelFor(count) { let hit = null; for (const row of ROVER_LEVELS) if (count >= row[0]) hit = row; return hit; }
   function matchesQrtRadio(q, s) {
@@ -1137,10 +1164,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (isNewToMe(it)) tags.push({ kind: "newp", text: "New to you" });
     if (it.prog === "POTA") {
       const cardDay = utcDay(typeof nowMs === "number" ? nowMs : Date.now());
-      const roveList = roveData.day === cardDay && roveData.parks ? (roveData.parks[it.call] || []) : [];
+      const roveInfo = cardDay === utcDay() ? roveListFor(it.call, Date.now()) : { parks: [], planTotal: 0 };
+      const roveList = roveInfo.parks;
       if (roveList.length >= ROVE_THRESHOLD) {
         const lvl = roverLevelFor(roveList.length);
-        tags.push({ kind: "rove", text: "🚗 Rove • Park #" + roveList.length + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
+        const ofPlan = roveInfo.planTotal >= ROVE_THRESHOLD ? (" of " + roveInfo.planTotal) : "";
+        tags.push({ kind: "rove", text: "🚗 Rove • Park #" + roveList.length + ofPlan + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
       }
       if (it.parks.length >= 2) tags.push({ kind: "twofer", text: it.parks.length + "-fer • " + it.parks.slice(1).join(", ") });
       const hist = getCachedParkHistory(it.ref);
@@ -1653,6 +1682,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   load();
   KPCPota.poll(load, 60000);
   setInterval(() => { if (allItems.length || roveData.day !== utcDay()) render(); }, 30000);
+  loadPcRove(); setInterval(() => loadPcRove(), 120000);
   let utcTimer = null;
   function scheduleUtcMidnight() {
     clearTimeout(utcTimer);
