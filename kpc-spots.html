@@ -292,6 +292,10 @@ html[data-spots-theme=light] #kpcSpotAge{background:rgba(255,255,255,.95)!import
 html[data-spots-theme=light] .dot.off{background:#64748b}
 html[data-spots-theme=light] .bg-layer img{filter:brightness(1.35) saturate(.85)}
 html[data-spots-theme=light] .backdrop{background:rgba(71,85,105,.35)}
+.quick-hides{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 14px}
+.quick-hides .pchip{padding:4px 10px;font-size:12px}
+.hide-note{font-size:12px;color:var(--muted,#94a3b8);margin-top:6px}
+html[data-spots-theme=light] .hide-note{color:#475569}
 </style>
 </head>
 <body>
@@ -341,6 +345,7 @@ html[data-spots-theme=light] .backdrop{background:rgba(71,85,105,.35)}
     </div>
     <div class="chips" id="activeChips"></div>
   </div>
+  <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
   <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-7</span></div>
 </main>
@@ -348,6 +353,7 @@ html[data-spots-theme=light] .backdrop{background:rgba(71,85,105,.35)}
   <div class="sheet">
     <div class="sheet-head"><h2 id="filtersTitle">Filters</h2><button type="button" class="x-btn" data-close="filtersModal" aria-label="Close">✕</button></div>
     <div class="grp"><span class="grp-label">Show spots</span><div class="pills" id="progPills"><button type="button" data-prog="ALL" aria-pressed="true">All</button><button type="button" data-prog="POTA" aria-pressed="false">POTA</button><button type="button" data-prog="SOTA" aria-pressed="false">SOTA</button><button type="button" data-prog="WWFF" aria-pressed="false">WWFF</button><button type="button" data-prog="DX" aria-pressed="false">DX Cluster</button><button type="button" data-prog="SES" aria-pressed="false">SES</button><button type="button" data-prog="OTHER" aria-pressed="false">Other</button><button type="button" data-prog="FRIENDS" aria-pressed="false">⭐ Favorites</button><button type="button" id="btnNewToMe" aria-pressed="false">New to me</button></div></div>
+    <div class="grp"><span class="grp-label">Hide spots</span><div class="pills"><button type="button" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div><div class="hide-note">Hide worked today: same activator, park, band, and mode group during the current UTC day (starts again at 00:00 UTC).</div></div>
     <div class="grp"><span class="grp-label">My hunted parks</span>
       <div class="tip-box">
         <div id="huntedInfo">No log loaded on this device yet.</div>
@@ -487,7 +493,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   const ROVE_THRESHOLD = 5;
   const ROVER_LEVELS = [[5,"🐗","Warthog"],[10,"🦏","Rhino"],[15,"🐈","Cheetah"],[20,"🐦","Ostrich"],[25,"🐆","Leopard"],[30,"🦁","Lion"]];
   const BANDS = [[1800,2000,"160m"],[3500,4000,"80m"],[5330,5410,"60m"],[7000,7300,"40m"],[10100,10150,"30m"],[14000,14350,"20m"],[18068,18168,"17m"],[21000,21450,"15m"],[24890,24990,"12m"],[28000,29700,"10m"],[50000,54000,"6m"],[144000,148000,"2m"],[222000,225000,"1.25m"],[420000,450000,"70cm"],[902000,928000,"33cm"],[1240000,1300000,"23cm"],[2300000,2450000,"SAT"],[10000000,10500000,"SAT"]];
-  const LS_KEYS = { prefs:"kpcSpotsPrefsV3", friends:"kpcSpotsFriendsV2", watchedParks:"kpcSpotsWatchedParksV1", muted:"kpcSpotsMutedV2", rove:"kpcSpotsRoveV2", qrt:"kpcSpotsQrtV2", track:"kpcSpotsTrackV2", newPark:"kpcSpotsNewParkV2", parkStats:"kpcSpotsParkStatsV2", log:"kpcSpotsLogV2", station:"kpcSpotsStationV2" };
+  const LS_KEYS = { prefs:"kpcSpotsPrefsV3", friends:"kpcSpotsFriendsV2", watchedParks:"kpcSpotsWatchedParksV1", muted:"kpcSpotsMutedV2", rove:"kpcSpotsRoveV2", qrt:"kpcSpotsQrtV2", track:"kpcSpotsTrackV2", newPark:"kpcSpotsNewParkV2", parkStats:"kpcSpotsParkStatsV2", log:"kpcSpotsLogV2", otherContacts:"kpcSpotsOtherContactsV1", filterQrt:"kpcSpotsFilterQrtV1", station:"kpcSpotsStationV2" };
   const $ = id => document.getElementById(id);
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
   const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (_) { return def; } };
@@ -625,13 +631,13 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     for (const s of potaFeed) {
       if (!s || s.invalid || isHuntingSelfSpot(s)) continue;
       const ms = spotTimeMs(s);
-      if (ms && utcDay(ms) !== day) continue;
+      if (!ms || utcDay(ms) !== day) continue;
       const call = baseCall(s.activator);
       if (!call) continue;
       const refs = extractParks(s);
       if (!refs.length) continue;
       const arr = rove.parks[call] || (rove.parks[call] = []);
-      for (const r of refs) if (!arr.includes(r)) arr.push(r);
+      for (const rawRef of refs) { const r = canonicalRef(rawRef); if (!arr.some(x => canonicalRef(x) === r)) arr.push(r); }
     }
     lsSet(LS_KEYS.rove, rove);
     return rove;
@@ -728,8 +734,38 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     lsSet(LS_KEYS.track, track);
     return out;
   }
+  let filterQrt = lsGet(LS_KEYS.filterQrt, {});
+  if (!filterQrt || typeof filterQrt !== "object" || Array.isArray(filterQrt)) filterQrt = {};
+  function canonicalRef(r) {
+    const v = String(r || "").toUpperCase().trim();
+    return window.KPCHuntedParser ? window.KPCHuntedParser.nref(v) : v.replace(/^K-(\d{4,5})$/, "US-$1").replace(/^VE-(\d{4,5})$/, "CA-$1");
+  }
+  function qrtKey(prog, call, ref) {
+    const group = ["POTA","SOTA","WWFF"].includes(prog) ? prog : "OTHER";
+    return group + "|" + baseCall(call) + "|" + (prog === "DX" ? "" : canonicalRef(ref));
+  }
+  function trackActivatorSpots(events) {
+    const now = Date.now(), before = JSON.stringify(filterQrt);
+    for (const k of Object.keys(filterQrt)) if (!filterQrt[k] || now - filterQrt[k].ms > 24 * 3600 * 1000) delete filterQrt[k];
+    events.sort((a, b) => (a.ms - b.ms) || (a.sid - b.sid));
+    for (const e of events) {
+      if (!e.ms || now - e.ms > 24 * 3600 * 1000 || !baseCall(e.call)) continue;
+      for (const ref of e.refs) {
+        const k = qrtKey(e.prog, e.call, ref), old = filterQrt[k];
+        if (!old || e.ms > old.ms || (e.ms === old.ms && e.sid >= (old.sid || 0))) {
+          filterQrt[k] = { ms: e.ms, sid: e.sid || 0, qrt: !!e.qrt };
+        }
+      }
+    }
+    if (JSON.stringify(filterQrt) !== before) lsSet(LS_KEYS.filterQrt, filterQrt);
+  }
+  function latestActivatorQrt(it) {
+    const state = filterQrt[qrtKey(it.prog, it.call, it.ref)];
+    return isQrtSpot(it.spot) || !!(state && state.qrt && Date.now() - state.ms <= 24 * 3600 * 1000);
+  }
+
   function normalizeSota(rows) {
-    const out = [], seen = new Set();
+    const out = [], seen = new Set(), sotaActivator = [];
     for (const x of (Array.isArray(rows) ? rows : [])) {
       const fm = Number(x.frequency), khz = isFinite(fm) && fm > 0 ? Math.round(fm * 1e6) / 1000 : null;
       if (!khz) continue;
@@ -738,35 +774,44 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       const ref = (String(x.associationCode || "") + "/" + String(x.summitCode || "")).toUpperCase().replace(/^\/|\/$/g, "");
       const ms = spotTimeMs({ spotTime: x.timeStamp });
       if (!ms || Date.now() - ms > 90 * 60 * 1000) continue;
+      if (baseCall(x.callsign) === call) sotaActivator.push({ prog: "SOTA", call, refs: [ref], ms, sid: Number(x.id || 0), qrt: isQrtSpot({ comments: x.comments }) });
       if (isQrtSpot({ comments: x.comments })) continue;
       const key = "SOTA|" + call + "|" + ref;
       if (seen.has(key)) continue; seen.add(key);
       out.push({ prog: "SOTA", spot: { activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name: x.summitDetails || "", locationDesc: x.associationCode || "", spotTime: x.timeStamp, spotter: x.callsign || "", comments: x.comments || "" }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: isSesSpot(callRaw, x.comments) });
     }
+    trackActivatorSpots(sotaActivator);
     return out;
   }
   function normalizeSpothole(j) {
-    const rows = Array.isArray(j) ? j : ((j && j.spots) || []), out = [], seen = new Set();
+    const rows = Array.isArray(j) ? j : ((j && j.spots) || []), out = [], seen = new Set(), holeActivator = [];
     for (const x of rows) {
       const sig = String(x.sig || "").trim(), src0 = String(x.source || "");
-      if (/^(POTA|SOTA)$/i.test(sig) || /RBN|SKIM/i.test(src0) || x.qrt) continue;
+      if (/^(POTA|SOTA)$/i.test(sig) || /RBN|SKIM/i.test(src0)) continue;
       const rawF = Number(x.freq != null ? x.freq : x.frequency); const khz = isFinite(rawF) && rawF > 0 ? (rawF < 1000 ? rawF * 1000 : rawF >= 1e6 ? rawF / 1000 : rawF) : null; if (!khz) continue;
       const callRaw = String(x.dx_call || x.activator || "").toUpperCase().trim(), call = baseCall(callRaw);
       if (!call || call.length < 3) continue;
       const ms = spotTimeMs({ spotTime: x.time });
       if (!ms || Date.now() - ms > 60 * 60 * 1000) continue;
       const com = String(x.comment || ""), country = String(x.dx_country || "");
-      if (isQrtSpot({ comments: com })) continue;
       let prog = "DX", ref = "", name = [x.dx_name, country].filter(Boolean).join(" • ");
       const rr = x.sig_refs || [], refs = (Array.isArray(rr) ? rr : [rr]).map(v => typeof v === "string" ? { id: v, name: "" } : { id: v && (v.id || v.ref) || "", name: v && v.name || "" }).filter(v => v.id);
       if (/WWFF/i.test(sig)) { prog = "WWFF"; ref = refs[0] ? refs[0].id.toUpperCase() : ""; name = (refs[0] && refs[0].name) || name; if (!ref) continue; }
       else if (isSesSpot(callRaw, com)) { prog = "SES"; ref = sig || "SES"; }
       else if (sig && !/^dxped/i.test(sig)) { prog = "OTHER"; ref = refs[0] ? refs[0].id.toUpperCase() : sig.toUpperCase(); name = [sig, refs[0] && refs[0].name, name].filter(Boolean).join(" • "); }
       else { prog = "DX"; ref = x.dx_state ? (x.dx_state + (country ? " • " + country : "")) : country; }
+      const holeQrt = !!x.qrt || isQrtSpot({ comments: com });
+      if (baseCall(x.de_call) === call || (x.qrt && !x.de_call)) {
+        const rr2 = [ref];
+        if (prog === "WWFF") for (const r of refs) rr2.push(String(r.id || "").toUpperCase());
+        holeActivator.push({ prog, call, refs: [...new Set(rr2)], ms, sid: Number(x.id || 0), qrt: holeQrt });
+      }
+      if (holeQrt) continue;
       const key = prog + "|" + call + "|" + Math.round(khz / 2);
       if (seen.has(key)) continue; seen.add(key);
       out.push({ prog, spot: { sig_refs: prog === "WWFF" ? rr : [], activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name, locationDesc: "", spotTime: String(x.time), spotter: x.de_call || "", comments: com }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: prog === "SES" || isSesSpot(callRaw, com) });
     }
+    trackActivatorSpots(holeActivator);
     return out;
   }
   const parkHistoryMem = new Map(), parkHistoryInflight = new Set();
@@ -914,7 +959,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function renderHuntedInfo() {
     refreshHunted();
     const el = $("huntedInfo");
-    const when = huntedLog.t ? new Date(huntedLog.t).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) : "";
+    const when = huntedLog.t ? new Date(huntedLog.t).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) + " UTC" : "";
     const old = huntedLog.t && Date.now() - huntedLog.t > 14 * 864e5;
     if (!hunted.size) el.textContent = "No log loaded on this device yet.";
     else el.textContent = "✓ " + hunted.size + " worked on this device" + (huntedLog.file ? " from " + huntedLog.file : "") + (when ? ", loaded " + when : "") + "." + (old ? " That was over 2 weeks ago: upload a fresh copy so new contacts count." : "");
@@ -956,12 +1001,97 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function isAlertEligible(it) { return isWatchedItem(it) && !isRbnSpot(it.spot); }
   function saveMuted() { lsSet(LS_KEYS.muted, [...muted]); }
   function rebuildAll() { allItems = potaProcessed.concat(sotaItems, holeItems); }
+  let lastPotaFeed = [];
   function processFeed(potaFeed, nowMs) {
     const arr = Array.isArray(potaFeed) ? potaFeed : [];
+    lastPotaFeed = arr;
+    const activatorEvents = [];
+    for (const sp of arr) {
+      if (!sp || sp.invalid || !isSelfSpot(sp)) continue;
+      if (isHuntingSelfSpot(sp) && !isQrtSpot(sp)) continue;
+      const first = String(sp.reference || "").split(",")[0].trim().toUpperCase();
+      const refs = [...new Set([first, ...extractParks(sp)].filter(Boolean))];
+      activatorEvents.push({ prog: "POTA", call: sp.activator, refs, ms: spotTimeMs(sp), sid: Number(sp.spotId || 0), qrt: isQrtSpot(sp) });
+    }
+    trackActivatorSpots(activatorEvents);
     roveData = updateRoveFromFeed(arr, nowMs);
     potaProcessed = applyPotaQsyAndDedupe(filterLateAfterQrt(arr, nowMs), nowMs);
     rebuildAll();
   }
+
+  // Keep only detailed contacts; a POTA hunted-parks CSV does not say which activator was worked.
+  function contactDay(value) {
+    const v = String(value == null ? "" : value).trim();
+    let m = v.match(/^(\d{4})-?(\d{2})-?(\d{2})(.*)$/);
+    if (m) {
+      if (/^[T\s]+\d/.test(m[4]) && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(m[4])) {
+        const ms = Date.parse(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4].replace(/^[T\s]+/, ""));
+        return isNaN(ms) ? "" : utcDay(ms).replace(/-/g, "");
+      }
+      return m[1] + m[2] + m[3];
+    }
+    m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:$|[T\s])/);
+    if (m) return m[3] + m[1].padStart(2, "0") + m[2].padStart(2, "0");
+    return "";
+  }
+  function contactMode(mode) {
+    const u = String(mode || "").toUpperCase().trim();
+    if (!u) return "";
+    if (u === "CW") return "CW";
+    if (["SSB","USB","LSB","PHONE","AM","FM","NFM","FM-N","WFM","VOICE"].includes(u)) return "PHONE";
+    return "DIGITAL";
+  }
+  function contactBand(q) {
+    let b = String(q.band || "").toLowerCase().trim();
+    if (/^\d+(\.\d+)?$/.test(b)) b += "m";
+    if (b) return b === "sat" ? "SAT" : b;
+    return bandOf(q.freq);
+  }
+  function contactRefs(value) {
+    const text = String(value || "").toUpperCase();
+    const refs = HP ? new Set(HP.scan(text)) : new Set();
+    const parts = text.split(/[ ,;]+/).filter(Boolean);
+    if (HP && parts.length && HP.scan(parts[0]).size) {
+      const first = [...HP.scan(parts[0])][0], prefix = first.split("-")[0];
+      for (const part of parts.slice(1)) if (/^[0-9]{4,5}$/.test(part)) for (const r of HP.scan(prefix + "-" + part)) refs.add(r);
+    }
+    if (!refs.size && text.trim()) refs.add(canonicalRef(text));
+    return [...refs];
+  }
+  let contactCache = [], contactIndex = null, contactIndexDay = "";
+  function workedTodayIndex() {
+    const day = utcDay().replace(/-/g, "");
+    const keys = [LS_KEYS.log, LS_KEYS.otherContacts, "kpcHuntQSO", HP ? HP.key : "kpcHuntLog"];
+    const raw = keys.map(k => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } });
+    if (contactIndex && contactIndexDay === day && raw.every((v, i) => v === contactCache[i])) return contactIndex;
+    contactCache = raw; contactIndexDay = day; contactIndex = new Set();
+    const parsed = raw.map(v => { try { return JSON.parse(v || "null"); } catch (_) { return null; } });
+    const groups = [
+      parsed[0], parsed[1],
+      parsed[2] && Array.isArray(parsed[2].q) ? parsed[2].q.filter(Boolean).map(q => ({ call:q.call, park:q.ref, band:q.band, freq:q.f, mode:q.mode, date:q.d })) : [],
+      parsed[3] && Array.isArray(parsed[3].c) ? parsed[3].c : []
+    ];
+    // Use in-memory contacts as well if browser storage is unavailable.
+    for (const list of groups.concat([savedLog])) {
+      for (const q of (Array.isArray(list) ? list : [])) {
+        if (!q || contactDay(q.date) !== day) continue;
+        const call = baseCall(q.call), band = contactBand(q), mode = contactMode(q.mode || q.submode);
+        if (!call || !band || !mode) continue;
+        const refs = q.prog === "DX" && !q.park ? [""] : contactRefs(q.park);
+        if (!refs.length) refs.push("");
+        for (const r of refs) contactIndex.add([call, canonicalRef(r), band, mode].join("|"));
+      }
+    }
+    return contactIndex;
+  }
+  function workedToday(it) {
+    // A 2-fer matches only through the park shown as the spot's own reference.
+    const ref = it.prog === "DX" ? "" : canonicalRef(it.ref);
+    const band = bandOf(it.spot.frequency), mode = contactMode(it.spot.mode);
+    if (!band || !mode) return false;
+    return workedTodayIndex().has([baseCall(it.call), ref, band, mode].join("|"));
+  }
+
   function filteredItems() {
     const q = (prefs.q || "").trim().toUpperCase();
     return allItems.filter(it => {
@@ -969,6 +1099,8 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       if (prefs.prog === "FRIENDS" && !isWatchedItem(it)) return false;
       else if (prefs.prog === "SES" && !(it.prog === "SES" || it.ses)) return false;
       else if (prefs.prog !== "ALL" && prefs.prog !== "FRIENDS" && prefs.prog !== "SES" && it.prog !== prefs.prog) return false;
+      if (prefs.hideQrt && latestActivatorQrt(it)) return false;
+      if (prefs.hideWorked && workedToday(it)) return false;
       if (prefs.newToMe && !isNewToMe(it)) return false;
       if (prefs.mode !== "ALL" && modeGroup(it.spot.mode) !== prefs.mode) return false;
       if (prefs.band !== "ALL" && bandOf(it.spot.frequency) !== prefs.band) return false;
@@ -1004,14 +1136,18 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const tags = [];
     if (isNewToMe(it)) tags.push({ kind: "newp", text: "New to you" });
     if (it.prog === "POTA") {
-      const roveList = (roveData.parks && roveData.parks[it.call]) || [];
+      const cardDay = utcDay(typeof nowMs === "number" ? nowMs : Date.now());
+      const roveList = roveData.day === cardDay && roveData.parks ? (roveData.parks[it.call] || []) : [];
       if (roveList.length >= ROVE_THRESHOLD) {
         const lvl = roverLevelFor(roveList.length);
         tags.push({ kind: "rove", text: "🚗 Rove • Park #" + roveList.length + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
       }
       if (it.parks.length >= 2) tags.push({ kind: "twofer", text: it.parks.length + "-fer • " + it.parks.slice(1).join(", ") });
       const hist = getCachedParkHistory(it.ref);
-      for (const t of formatParkStatsTags(hist ? computeParkStats(hist, it.call) : null, it.call, it.ref, s.spotId, nowMs, it.newParkMonitor)) tags.push(t);
+      const cardStats = hist ? computeParkStats(hist, it.call) : null;
+      const currentDaySpot = !it.spotMs || utcDay(it.spotMs) === cardDay;
+      const tagStats = !currentDaySpot && cardStats ? Object.assign({}, cardStats, { isNew: false }) : cardStats;
+      for (const t of formatParkStatsTags(tagStats, it.call, it.ref, s.spotId, nowMs, currentDaySpot && it.newParkMonitor)) tags.push(t);
     }
     const tagsHtml = tags.length ? '<div class="c-tags">' + tags.map(t => '<span class="tag ' + t.kind + '">' + esc(t.text) + '</span>').join("") + '</div>' : "";
     const popOpen = openPopId === cardKey;
@@ -1031,13 +1167,16 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function updateControlsUI() {
     for (const b of document.querySelectorAll("#progRow button[data-prog], #progPills button[data-prog]")) b.setAttribute("aria-pressed", b.dataset.prog === prefs.prog);
     $("btnNewToMe").setAttribute("aria-pressed", !!prefs.newToMe);
+    for (const b of document.querySelectorAll("[data-hide]")) b.setAttribute("aria-pressed", String(!!prefs[b.dataset.hide]));
     renderHuntedInfo();
-    const frOnAir = allItems.filter(it => !muted.has(it.call) && isWatchedItem(it)).length;
+    const frOnAir = allItems.filter(it => !muted.has(it.call) && isWatchedItem(it) && !(prefs.hideQrt && latestActivatorQrt(it)) && !(prefs.hideWorked && workedToday(it))).length;
     $("friendsCt").textContent = frOnAir ? "(" + frOnAir + ")" : "";
     let activeCount = 0; const chips = [];
     if (prefs.mode !== "ALL") { activeCount++; chips.push({ label: prefs.mode, key: "mode" }); }
     if (prefs.band !== "ALL") { activeCount++; chips.push({ label: prefs.band, key: "band" }); }
     if (prefs.newToMe) { activeCount++; chips.push({ label: "New to me", key: "newToMe" }); }
+    if (prefs.hideQrt) activeCount++;
+    if (prefs.hideWorked) activeCount++;
     const ctEl = $("filterCt"); ctEl.textContent = String(activeCount); ctEl.hidden = activeCount === 0;
     $("btnFilters").classList.toggle("active", activeCount > 0);
     $("activeChips").innerHTML = chips.map(c => '<span class="chip">' + esc(c.label) + ' <button type="button" data-clear-chip="' + c.key + '" aria-label="Clear ' + esc(c.label) + '">×</button></span>').join("");
@@ -1045,7 +1184,16 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     for (const b of $("bandPills").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.band === prefs.band);
     if ($("searchInput").value !== prefs.q) $("searchInput").value = prefs.q;
   }
+  function syncUtcDay(nowMs) {
+    const now = typeof nowMs === "number" ? nowMs : Date.now();
+    if (roveData.day !== utcDay(now)) {
+      roveData = updateRoveFromFeed(lastPotaFeed, now);
+      const np = lsGet(LS_KEYS.newPark, null);
+      if (!np || np.day !== utcDay(now)) lsSet(LS_KEYS.newPark, { day: utcDay(now), shown: {} });
+    }
+  }
   function render(nowMs) {
+    syncUtcDay(nowMs);
     updateControlsUI();
     const list = filteredItems(), root = $("feedRoot");
     if (!list.length) {
@@ -1102,7 +1250,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     currentLogProg = it.prog || "POTA";
     const s = it.spot, now = new Date(), pad = n => String(n).padStart(2, "0"), rst = defaultRst(s.mode);
     $("lgCall").value = it.displayCall || String(s.activator || "").toUpperCase();
-    $("lgPark").value = it.prog === "DX" ? "" : it.parks.join(",");
+    $("lgPark").value = it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
     $("lgFreq").value = freqMhzStr(s.frequency);
     $("lgMode").value = normMode(s.mode) || "SSB";
     $("lgBand").value = bandOf(s.frequency) || "20m";
@@ -1131,7 +1279,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
         const r = await fetch("https://logbook.qrz.com/api", { method: "POST", body });
         text = await r.text();
       }
-      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { addLoggedHunted(q); setLogMsg("ok", "Sent to your QRZ logbook."); return; }
+      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { rememberOtherContact(q); addLoggedHunted(q); setLogMsg("ok", "Sent to your QRZ logbook."); return; }
       const m = /REASON=([^&]*)/.exec(text), why = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : "";
       setLogMsg("err", /AUTH/.test(text) ? ("QRZ refused the API key" + (why ? ": " + why : "") + ".") : (why || "QRZ did not confirm the upload."));
     } catch (_) {
@@ -1193,19 +1341,101 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (prefs.newToMe && !hunted.size) $("huntedMsg").textContent = "Load your hunted parks CSV or ADIF log below to use New to me.";
     else if ($("huntedMsg").textContent.startsWith("Load your hunted")) $("huntedMsg").textContent = "";
   });
+
+  function parseContactFile(text) {
+    text = String(text || "").replace(/^\uFEFF/, "");
+    const out = [], today = utcDay().replace(/-/g, "");
+    function add(q) {
+      const date = contactDay(q.date);
+      if (!q.call || date !== today || !q.mode || !(q.band || q.freq)) return;
+      for (const call of String(q.call).toUpperCase().split(/[\s,;]+/).filter(Boolean)) {
+        out.push({ call, date, park: String(q.park || "").toUpperCase(), band: String(q.band || "").toLowerCase(), freq: String(q.freq || ""), mode: String(q.mode).toUpperCase() });
+      }
+    }
+    if (/<(?:call|qso_date|eoh|eor)(?:[: >])/i.test(text)) {
+      const header = text.search(/<eoh>/i);
+      if (header >= 0) text = text.slice(header + 5);
+      const re = /<([A-Za-z0-9_]+)(?::(\d+)(?::[^>]*)?)?>/g;
+      let m, rec = {};
+      function finish() {
+        const refs = [rec.POTA_REF, rec.WWFF_REF, rec.SOTA_REF, rec.SIG_INFO, rec.SIG2_INFO].filter(Boolean);
+        add({ call: rec.CALL, date: rec.QSO_DATE, park: [...new Set(refs.join(",").split(/[ ,;]+/).filter(Boolean))].join(","),
+              band: rec.BAND, freq: rec.FREQ, mode: rec.SUBMODE || rec.MODE });
+        rec = {};
+      }
+      while ((m = re.exec(text))) {
+        const name = m[1].toUpperCase();
+        if (name === "EOR") { finish(); continue; }
+        if (m[2] == null) continue;
+        const n = Number(m[2]), begin = re.lastIndex;
+        let end = Math.min(text.length, begin + n);
+        let value = text.slice(begin, end);
+        if (/[^\x00-\x7f]/.test(value)) {
+          let bytes = 0, chars = 0;
+          for (const c of text.slice(begin)) {
+            if (bytes >= n) break;
+            const cp = c.codePointAt(0);
+            bytes += cp < 128 ? 1 : cp < 2048 ? 2 : cp < 65536 ? 3 : 4;
+            chars += c.length;
+          }
+          const boundary = i => /^\s*(?:<|$)/.test(text.slice(i, i + 80));
+          if (boundary(begin + chars) || !boundary(end)) { end = begin + chars; value = text.slice(begin, end); }
+        }
+        rec[name] = value.trim();
+        re.lastIndex = end;
+      }
+      if (Object.keys(rec).length) finish();
+      return out;
+    }
+    const rows = []; let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '"') {
+        if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+        else quoted = !quoted;
+      } else if (!quoted && (c === "," || c === "\n" || c === "\r")) {
+        row.push(field); field = "";
+        if (c !== ",") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          if (row.some(v => v.trim())) rows.push(row);
+          row = [];
+        }
+      } else field += c;
+    }
+    row.push(field);
+    if (row.some(v => v.trim())) rows.push(row);
+    if (!rows.length) return out;
+    const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    const index = names => names.map(n => headers.indexOf(n)).filter(i => i >= 0);
+    const ci = index(["call","callsign","activator","activatorcall","activatorcallsign","activecallsign","dxcall","contactcall"]);
+    const di = index(["qsodate","dateutc","utcdate","date","qsodateutc","datetimeutc","utcdatetime","datetime","timestamp","qsotimeutc","dateutciso"]);
+    const pi = index(["ref","refs","reference","references","park","parks","parkref","parkreference","potaref","pota","wwffref","wwff","sotaref","sota","siginfo","sig2info","activatorpark"]);
+    const bi = index(["band"]), fi = index(["freq","frequency","freqmhz","frequencymhz"]), ki = index(["freqkhz","frequencykhz"]);
+    const mi = index(["submode","mode"]);
+    if (!ci.length || !di.length || !pi.length || !mi.length || !(bi.length || fi.length || ki.length)) return out;
+    for (const r of rows.slice(1)) {
+      const get = ids => { for (const i of ids) if (r[i] && r[i].trim()) return r[i].trim(); return ""; };
+      const khz = get(ki);
+      add({ call:get(ci), date:get(di), park:[...new Set(pi.map(i => (r[i] || "").trim()).filter(Boolean))].join(","),
+            band:get(bi), freq:get(fi) || (khz ? String(Number(khz) / 1000) : ""), mode:get(mi) });
+    }
+    return out;
+  }
+
   $("huntedFile").addEventListener("change", async e => {
     const files = [...e.target.files];
     e.target.value = "";
     if (!files.length) return;
     const msg = $("huntedMsg");
     if (!HP) { msg.textContent = "Could not open the file reader. Reload the page and try again."; return; }
-    const all = new Set(), names = [];
+    const all = new Set(), names = [], contacts = [];
     let act = "";
     for (const f of files) {
       try {
         const t = await f.text();
         if (/"Attempts"\s*,\s*"Activations"/i.test(t.slice(0, 300))) { act = f.name; continue; }
         HP.scan(t).forEach(r => all.add(r)); names.push(f.name);
+        contacts.push(...parseContactFile(t));
       } catch (_) {}
     }
     if (act && !all.size) { msg.textContent = act + " is your ACTIVATOR file (parks you activated). Here you need the HUNTER one: hunter_parks.csv from My Stats → hunted parks → EXPORT CSV."; return; }
@@ -1215,13 +1445,33 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const worked = new Set($("huntedAdd").checked ? (log.r || []) : (log.m || []));
     all.forEach(r => worked.add(r));
     log.r = [...worked]; log.m = [...(log.m || [])];
+    const todayContacts = ($("huntedAdd").checked && Array.isArray(log.c) ? log.c : []).concat(contacts);
+    const today = utcDay().replace(/-/g, "");
+    log.c = [...new Map(todayContacts.filter(q => q && contactDay(q.date) === today).map(q => [JSON.stringify(q), q])).values()];
+    if (!log.c.length) delete log.c;
     log.t = Date.now(); log.file = names.join(", ");
     if (!writeHunted(log)) { msg.textContent = "Could not save your list on this device. Check that this browser allows storage and try again."; return; }
     msg.textContent = "Found " + all.size + " in the file.";
     render();
   });
   window.addEventListener("storage", e => {
-    if (HP && (e.key === HP.key || e.key === null)) render();
+    const saved = lsGet(LS_KEYS.log, []);
+    if ((e.key === LS_KEYS.log || e.key === null) && Array.isArray(saved)) savedLog = saved;
+    if (e.key === LS_KEYS.prefs) {
+      const next = lsGet(LS_KEYS.prefs, {});
+      if (next && typeof next === "object") { prefs.hideQrt = !!next.hideQrt; prefs.hideWorked = !!next.hideWorked; render(); }
+    }
+    if (e.key === LS_KEYS.filterQrt) {
+      const next = lsGet(LS_KEYS.filterQrt, {});
+      if (next && typeof next === "object" && !Array.isArray(next)) filterQrt = next;
+    }
+    if ((HP && e.key === HP.key) || e.key === null || [LS_KEYS.log, LS_KEYS.otherContacts, LS_KEYS.filterQrt, "kpcHuntQSO"].includes(e.key)) render();
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-hide]"); if (!b) return;
+    const key = b.dataset.hide;
+    prefs[key] = !prefs[key];
+    savePrefs(); render();
   });
   window.addEventListener("pageshow", () => renderHuntedInfo());
   $("activeChips").addEventListener("click", e => {
@@ -1233,12 +1483,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   $("modePills").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (!b) return; prefs.mode = b.dataset.mode; savePrefs(); render(); });
   $("bandPills").addEventListener("click", e => { const b = e.target.closest("button[data-band]"); if (!b) return; prefs.band = b.dataset.band; savePrefs(); render(); });
   $("searchInput").addEventListener("input", e => { prefs.q = e.target.value.trim(); savePrefs(); render(); });
-  $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; prefs.prog = "ALL"; prefs.newToMe = false; savePrefs(); render(); });
+  $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; prefs.prog = "ALL"; prefs.newToMe = false; prefs.hideQrt = false; prefs.hideWorked = false; savePrefs(); render(); });
   $("btnAddPark").addEventListener("click", () => { const p = $("addParkInput").value.trim().toUpperCase(); if (!/^[A-Z0-9]{1,4}-\d{4,5}$/.test(p)) return; watchedParks.add(p); saveWatchedParks(); $("addParkInput").value = ""; renderMenuLists(); render(); });
   $("btnAddFriend").addEventListener("click", () => { const c = baseCall($("addFriendInput").value); if (!c) return; friends.add(c); muted.delete(c); saveFriends(); saveMuted(); $("addFriendInput").value = ""; renderMenuLists(); render(); });
   $("menuModal").addEventListener("click", e => { const uf = e.target.closest("[data-unfriend]"); if (uf) { friends.delete(uf.dataset.unfriend); saveFriends(); renderMenuLists(); render(); return; } const up = e.target.closest("[data-unpark]"); if (up) { watchedParks.delete(up.dataset.unpark); saveWatchedParks(); renderMenuLists(); render(); return; } const um = e.target.closest("[data-unmute]"); if (um) { muted.delete(um.dataset.unmute); saveMuted(); renderMenuLists(); render(); return; } });
   $("btnDownloadAllAdif").addEventListener("click", () => { if (!savedLog.length) return; triggerAdifDownload(savedLog, "kpc-spots-log-" + utcDay() + ".adi"); });
-  $("btnClearLog").addEventListener("click", () => { savedLog = []; lsSet(LS_KEYS.log, savedLog); renderMenuLists(); });
+  $("btnClearLog").addEventListener("click", () => { savedLog = []; lsSet(LS_KEYS.log, savedLog); lsSet(LS_KEYS.otherContacts, []); contactIndex = null; renderMenuLists(); render(); });
   $("feedRoot").addEventListener("click", e => {
     const star = e.target.closest("[data-star]");
     if (star) { const c = star.dataset.star; if (friends.has(c)) friends.delete(c); else { friends.add(c); muted.delete(c); } saveFriends(); saveMuted(); render(); return; }
@@ -1255,8 +1505,16 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (e.target.classList && e.target.classList.contains("backdrop")) e.target.classList.remove("open");
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".backdrop.open").forEach(m => m.classList.remove("open")); if (openPopId) { openPopId = null; render(); } } });
-  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); savedLog.push(q); lsSet(LS_KEYS.log, savedLog); const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
-  $("btnDownloadAdif").addEventListener("click", () => { const q = readLogForm(); triggerAdifDownload([q], "kpc-" + (q.call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + q.date + ".adi"); setLogMsg("ok", "ADIF downloaded."); });
+  function rememberOtherContact(q) {
+    const list = lsGet(LS_KEYS.otherContacts, []);
+    const today = utcDay().replace(/-/g, "");
+    const kept = (Array.isArray(list) ? list : []).filter(x => x && contactDay(x.date) === today);
+    kept.push(q);
+    lsSet(LS_KEYS.otherContacts, kept);
+    contactIndex = null;
+  }
+  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); const latest = lsGet(LS_KEYS.log, null); if (Array.isArray(latest)) savedLog = latest; savedLog.push(q); lsSet(LS_KEYS.log, savedLog); contactIndex = null; const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
+  $("btnDownloadAdif").addEventListener("click", () => { const q = readLogForm(); triggerAdifDownload([q], "kpc-" + (q.call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + q.date + ".adi"); rememberOtherContact(q); const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "ADIF downloaded." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
   $("btnSendQrz").addEventListener("click", () => { sendToQrz(readLogForm()); });
   let deferredInstall = null;
   const installedApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -1394,7 +1652,22 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   updateControlsUI();
   load();
   KPCPota.poll(load, 60000);
-  setInterval(() => allItems.length && render(), 30000);
+  setInterval(() => { if (allItems.length || roveData.day !== utcDay()) render(); }, 30000);
+  let utcTimer = null;
+  function scheduleUtcMidnight() {
+    clearTimeout(utcTimer);
+    const now = Date.now(), d = new Date(now);
+    const next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+    utcTimer = setTimeout(() => { render(); scheduleUtcMidnight(); }, Math.max(50, next - now + 50));
+  }
+  function refreshAfterResume() {
+    if (document.hidden) return;
+    render(); scheduleUtcMidnight();
+  }
+  document.addEventListener("visibilitychange", refreshAfterResume);
+  window.addEventListener("pageshow", refreshAfterResume);
+  window.addEventListener("focus", refreshAfterResume);
+  scheduleUtcMidnight();
 })();
 
 };
