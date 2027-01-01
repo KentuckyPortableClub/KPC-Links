@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-10">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-11">
 <script>
 (function () {
   var root=document.documentElement, key='kpcTheme';
@@ -296,6 +296,57 @@ html[data-spots-theme=light] .backdrop{background:rgba(71,85,105,.35)}
 .quick-hides .pchip{padding:4px 10px;font-size:12px}
 .hide-note{font-size:12px;color:var(--muted,#94a3b8);margin-top:6px}
 html[data-spots-theme=light] .hide-note{color:#475569}
+
+/* v11: Log tab, CAT control, Scan, grouped cards */
+.pchip.logtab{border-color:var(--gold);color:var(--gold-light)}
+.cat-dial[hidden],.scan-bar[hidden],.scan-bar [hidden]{display:none!important}
+.cat-dial{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:var(--gold-light);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-dial.off{color:#fca5a5}
+.scan-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px;padding:8px 10px;border:1px solid var(--gold-border,rgba(213,166,58,.5));border-radius:12px;background:rgba(10,16,28,.72)}
+.scan-bar .btn{height:34px;padding:0 10px;font-size:12.5px}
+.scan-bar .scan-now{flex:1 1 140px;font-size:13px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scan-bar label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#cbd5e1}
+.scan-bar input{width:52px;height:32px;padding:0 6px;border-radius:8px;border:1px solid var(--line-strong);background:#1e293b;color:#f8fafc;font-size:13px}
+.spot-card.scan-cur{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),0 6px 20px rgba(0,0,0,.3)!important}
+.c-freq.tune{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.act-btn.tune{border-color:var(--gold)}
+.c-call-sep{color:#94a3b8;margin:0 1px}
+.c-star-in{border:0;background:transparent;color:inherit;font-size:15px;padding:0 2px;cursor:pointer;line-height:1}
+.c-star-in.on{color:var(--gold)}
+.tag .who{font-weight:800;opacity:.85;margin-right:3px}
+.log-recent{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.log-recent h3{margin:0 0 8px;font-size:14px}
+.log-row{display:grid;grid-template-columns:44px 1fr auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.log-row .t{color:#94a3b8;font-variant-numeric:tabular-nums}
+.log-row .d b{font-weight:800}
+.log-row .d small{display:block;color:#94a3b8;font-size:12px}
+.log-row .a{display:flex;gap:4px}
+.log-row .btn{height:30px;padding:0 8px;font-size:12px}
+.cat-note{font-size:12.5px;color:#94a3b8;margin:6px 0 0}
+.cat-status{margin-top:8px;font-size:13px;font-weight:700}
+details.cat-more{margin-top:10px}
+details.cat-more summary{cursor:pointer;font-size:13px;font-weight:700}
+html[data-spots-theme=light] .pchip.logtab{color:#704800;border-color:#a77c12;background:#fff8df}
+html[data-spots-theme=light] .cat-dial{color:#704800}
+html[data-spots-theme=light] .cat-dial.off{color:#b91c1c}
+html[data-spots-theme=light] .scan-bar{background:rgba(255,255,255,.95);border-color:#c99b2e;color:#172033}
+html[data-spots-theme=light] .scan-bar label{color:#334155}
+html[data-spots-theme=light] .scan-bar input{background:#fff;color:#172033;border-color:#9aa6b6}
+html[data-spots-theme=light] .spot-card.scan-cur{border-color:#b58108!important;box-shadow:0 0 0 2px #d5a63a,0 4px 14px rgba(30,41,59,.12)!important}
+html[data-spots-theme=light] .c-star-in.on{color:#8a5a00}
+html[data-spots-theme=light] .log-row .t,html[data-spots-theme=light] .log-row .d small,html[data-spots-theme=light] .cat-note{color:#475569}
+html[data-spots-theme=light] .log-row,html[data-spots-theme=light] .log-recent{border-color:#d8dee6}
+.station-link{align-self:flex-start;border:0;background:none;padding:0;color:var(--gold-light);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+html[data-spots-theme=light] .station-link{color:#174ea6}
+.bar{display:flex;align-items:flex-start;gap:6px}
+.bar .prog-row{flex:1 1 auto;min-width:0}
+.bar > .logtab{margin-top:0}
+.spot-card.grouped .c-foot{flex-wrap:wrap}
+.spot-card.grouped .c-acts{flex-wrap:wrap;justify-content:flex-end}
+.btn[hidden],.pchip[hidden]{display:none!important}
+.field{min-width:0}
+.field input,.field select{min-width:0;max-width:100%;box-sizing:border-box}
+#logModal .sheet,#menuModal .sheet,#catModal .sheet{overflow-x:hidden}
 </style>
 </head>
 <body>
@@ -347,7 +398,7 @@ html[data-spots-theme=light] .hide-note{color:#475569}
   </div>
   <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-10</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-11</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -412,6 +463,7 @@ html[data-spots-theme=light] .hide-note{color:#475569}
     <div class="grp"><span class="grp-label">⭐ Favorites: friend calls</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addFriendInput" type="text" placeholder="Add callsign (e.g. KZ4CP)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddFriend">Add</button></div><div id="friendsList"></div></div>
     <div class="grp"><span class="grp-label">⭐ Favorites: watched parks</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addParkInput" type="text" placeholder="Add park ref (e.g. US-3782)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddPark">Add</button></div><div id="watchedParksList"></div></div>
     <div class="grp"><span class="grp-label">Muted calls</span><div id="mutedList"></div></div>
+    <div class="grp" id="myStationGrp"><span class="grp-label">My station</span><div class="field-grid"><div class="field"><label for="stMyCall">My callsign</label><input id="stMyCall" autocapitalize="characters" placeholder="e.g. KZ4CP" autocomplete="off"></div><div class="field"><label for="stMyPark">My park</label><input id="stMyPark" autocapitalize="characters" placeholder="e.g. US-1271" autocomplete="off"></div><div class="field full"><label for="stQrzKey">QRZ Logbook API key</label><input id="stQrzKey" type="password" placeholder="QRZ.com → Logbook → Settings → API key" autocomplete="off"></div></div><p class="cat-note">Saved on this device only.</p><div class="btn-row"><button type="button" class="btn sm primary" id="btnSaveStation">Save</button><span class="cat-note" id="stStationMsg" role="status"></span></div></div>
     <div class="grp"><span class="grp-label">My Saved Log (<span id="savedLogCt">0</span> QSOs)</span><div class="btn-row" style="margin-top:0"><button type="button" class="btn sm" id="btnDownloadAllAdif">Download All ADIF</button><button type="button" class="btn sm" id="btnClearLog">Clear Log</button></div></div>
     <div class="grp" id="installMenuGroup" hidden><button type="button" class="btn sm" id="btnInstallPwa" hidden>Install app</button></div>
     <div class="grp"><span class="grp-label" id="spotsThemeLabel">Colors</span><div class="pills" id="spotsTheme" role="group" aria-labelledby="spotsThemeLabel"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto (match device)</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
@@ -446,7 +498,7 @@ html[data-spots-theme=light] .hide-note{color:#475569}
         <div class="field"><label for="lgRstR">RST Rcvd</label><input id="lgRstR" value="59"></div>
         <div class="field"><label for="lgMyCall">Your Call</label><input id="lgMyCall" placeholder="e.g. KZ4CP"></div>
         <div class="field full"><label for="lgMyPark">Your Park (optional, for Park-to-Park)</label><input id="lgMyPark" placeholder="e.g. US-1271"></div>
-        <div class="field full"><label for="lgQrzKey">QRZ Logbook API Key (optional, saved on this device)</label><input id="lgQrzKey" type="password" placeholder="QRZ.com → Logbook → Settings → API key"></div>
+        <div class="field full"><input id="lgQrzKey" type="hidden"><button type="button" class="station-link" id="btnChangeStation">Change in My station</button></div>
       </div>
       <div class="btn-row"><button type="submit" class="btn primary" id="btnSaveQso">Save QSO</button><button type="button" class="btn gold" id="btnSendQrz">Send to QRZ</button><button type="button" class="btn" id="btnDownloadAdif">Download ADIF</button></div>
       <div class="msg" id="logMsg" role="status"></div>
@@ -486,7 +538,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-10';
+  const VERSION = 'v2027.01.01-spots-pwa-11';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -1211,12 +1263,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     return '<article class="spot-card' + (isHi ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(it.call) + '" data-ref="' + esc(it.ref) + '">' +
       '<div class="c-top"><div class="c-who"><a class="c-call" href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">' + esc(it.displayCall) + '</a>' +
       progPill + (self ? '<span class="pill self">Self</span>' : "") + (isWp ? '<span class="pill kpc">★ Park</span>' : "") + (isKpc ? '<span class="pill kpc">KPC</span>' : "") + (it.isQsy ? '<span class="pill qsy">QSY</span>' : "") +
-      '</div><div class="c-radio"><span class="c-freq">' + freqMhzStr(s.frequency) + '</span><span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
+      '<div class="c-radio">' + freqHtml(s.frequency, cardId) + '<span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
       (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
       tagsHtml +
       '<div class="c-foot"><div class="c-meta"><span>' + esc(timeAgo(it.spotMs, nowMs)) + '</span>' + (it.rbnCount > 1 ? '<span class="cm">RBN ×' + it.rbnCount + '</span>' : "") + (cm ? '<span class="cm">“' + esc(cm) + '”</span>' : "") + '</div>' +
       '<div class="c-acts"><button type="button" class="act-btn star' + (isFr ? " on" : "") + '" data-star="' + esc(it.call) + '" aria-label="' + (isFr ? "Remove friend" : "Add friend") + '" title="' + (isFr ? "Remove from Favorites" : "Add to Favorites") + '">' + (isFr ? "★" : "☆") + '</button>' +
-      '<button type="button" class="act-btn" data-log="' + cardId + '">Log</button>' +
+      tuneBtnHtml(cardId) + '<button type="button" class="act-btn" data-log="' + cardId + '">Log</button>' +
       '<button type="button" class="act-btn more" data-more="' + cardId + '" aria-label="More options" aria-expanded="' + popOpen + '">⋯</button>' + popHtml + '</div></div></article>';
   }
   function updateControlsUI() {
@@ -1259,15 +1311,18 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       root.innerHTML = '<div class="empty"><b>Nothing on air here</b>' + esc(msg) + '</div>';
       return;
     }
-    const frItems = list.filter(it => isWatchedItem(it)), otherItems = list.filter(it => !isWatchedItem(it));
+    const allG = groupCards(list);
+    const frItems = allG.filter(g => g.some(it => isWatchedItem(it))), otherItems = allG.filter(g => !g.some(it => isWatchedItem(it)));
     let html = "";
     if (frItems.length && prefs.prog !== "FRIENDS") {
-      html += '<div class="section-label">⭐ Favorites (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
-      if (otherItems.length) html += '<div class="section-label">Spots (' + otherItems.length + ')</div><div class="feed">' + otherItems.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
+      const frG = frItems, otG = otherItems.slice(0, 180);
+      html += '<div class="section-label">⭐ Favorites (' + frG.length + ')</div><div class="feed">' + frG.map(g => renderGroup(g, nowMs)).join("") + '</div>';
+      if (otherItems.length) html += '<div class="section-label">Spots (' + otG.length + ')</div><div class="feed">' + otG.map(g => renderGroup(g, nowMs)).join("") + '</div>';
     } else {
-      html += '<div class="feed">' + list.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
+      html += '<div class="feed">' + groupCards(list.slice(0, 180)).map(g => renderGroup(g, nowMs)).join("") + '</div>';
     }
     root.innerHTML = html;
+    if (typeof scanBar === "function") { scanBar(); if (SCAN.on) scanShow(); }
   }
   function renderMenuLists() {
     const frArr = [...friends].sort();
@@ -1290,6 +1345,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       else if (!q.prog || q.prog === "POTA") rec += adifField("SIG", "POTA") + adifField("SIG_INFO", q.park);
     }
     if (q.myPark) rec += adifField("MY_SIG", "POTA") + adifField("MY_SIG_INFO", q.myPark);
+    if (q.note) rec += adifField("COMMENT", q.note);
     return rec.trim() + " <EOR>";
   }
   function buildAdifFile(qsos) { return ["Generated by Kentucky Portable Club Spots (" + VERSION + ")", "<ADIF_VER:5>3.1.4", "<PROGRAMID:9>KPC-Spots", "<EOH>", ""].join("\n") + qsos.map(qsoToAdifRecord).join("\n") + "\n"; }
@@ -1302,7 +1358,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function defaultRst(mode) { const g = modeGroup(mode); return g === "CW" ? "599" : (g === "SSB" || g === "AM" || g === "FM") ? "59" : "-10"; }
   let currentLogProg = "POTA";
   function openLogModal(it) {
+    logEditIndex = -1; $("logTitle").textContent = "Log QSO"; $("btnSaveQso").textContent = "Save QSO";
     currentLogProg = it.prog || "POTA";
+    if ($("lgProg")) $("lgProg").value = ["POTA","SOTA","WWFF","DX","SES","OTHER"].includes(currentLogProg) ? currentLogProg : "OTHER";
+    if ($("lgNote")) $("lgNote").value = "";
     const s = it.spot, now = new Date(), pad = n => String(n).padStart(2, "0"), rst = defaultRst(s.mode);
     $("lgCall").value = it.displayCall || String(s.activator || "").toUpperCase();
     $("lgPark").value = it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
@@ -1313,16 +1372,16 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     $("lgTime").value = pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds());
     $("lgRstS").value = rst; $("lgRstR").value = rst;
     $("lgMyCall").value = station.myCall || ""; $("lgMyPark").value = station.myPark || ""; $("lgQrzKey").value = station.qrzKey || "";
-    setLogMsg("", ""); openModal("logModal");
+    setLogMsg("", ""); renderRecentLog(); openModal("logModal");
   }
   function readLogForm() {
-    const myCall = $("lgMyCall").value.trim().toUpperCase(), myPark = $("lgMyPark").value.trim().toUpperCase(), qrzKey = $("lgQrzKey").value.trim();
+    const myCall = $("lgMyCall").value.trim().toUpperCase(), myPark = $("lgMyPark").value.trim().toUpperCase(), qrzKey = station.qrzKey || "";
     station = { myCall, myPark, qrzKey }; lsSet(LS_KEYS.station, station);
     return { prog: currentLogProg, call: $("lgCall").value.trim().toUpperCase(), park: $("lgPark").value.trim().toUpperCase(), freq: $("lgFreq").value.trim(), band: $("lgBand").value.trim().toLowerCase(), mode: $("lgMode").value.trim().toUpperCase(), date: $("lgDate").value.replace(/\D/g, "").slice(0, 8), time: adifTime($("lgTime").value.replace(/\D/g, "").slice(0, 6)), rstSent: $("lgRstS").value.trim(), rstRcvd: $("lgRstR").value.trim(), myCall, myPark, savedAt: new Date().toISOString() };
   }
   function setLogMsg(kind, text) { const el = $("logMsg"); el.className = "msg" + (kind ? (" show " + kind) : ""); el.textContent = text; }
   async function sendToQrz(q) {
-    if (!station.qrzKey) { setLogMsg("warn", "Enter your QRZ Logbook API key first (QRZ.com → Logbook → Settings → API key; needs a QRZ subscription with logbook API)."); $("lgQrzKey").focus(); return; }
+    if (!station.qrzKey) { setLogMsg("warn", "Add your QRZ Logbook API key in the ⋯ menu under My station first (QRZ.com → Logbook → Settings → API key)."); return; }
     setLogMsg("ok", "Sending to QRZ…");
     const body = new URLSearchParams({ KEY: station.qrzKey, ACTION: "INSERT", OPTION: "REPLACE", ADIF: qsoToAdifRecord(q) });
     try {
@@ -1331,14 +1390,17 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
         const r = await window.kpcNet.fetch("https://logbook.qrz.com/api", { method: "POST", body: body.toString(), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
         text = r && r.text || "";
       } else {
-        const r = await fetch("https://logbook.qrz.com/api", { method: "POST", body });
-        text = await r.text();
+        // A simple urlencoded POST reaches QRZ, but QRZ sends no CORS headers, so the reply cannot be read.
+        await fetch("https://logbook.qrz.com/api", { method: "POST", mode: "no-cors", body });
+        rememberOtherContact(q); addLoggedHunted(q);
+        setLogMsg("ok", "Sent to QRZ. QRZ doesn't let web pages confirm, so check your QRZ logbook if you're unsure.");
+        return;
       }
       if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { rememberOtherContact(q); addLoggedHunted(q); setLogMsg("ok", "Sent to your QRZ logbook."); return; }
       const m = /REASON=([^&]*)/.exec(text), why = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : "";
       setLogMsg("err", /AUTH/.test(text) ? ("QRZ refused the API key" + (why ? ": " + why : "") + ".") : (why || "QRZ did not confirm the upload."));
     } catch (_) {
-      setLogMsg("warn", "QRZ blocks direct uploads from a web browser tab. Tap Download ADIF to upload on QRZ.com (or use the KPC Logger app).");
+      setLogMsg("warn", "Could not reach QRZ. Check your internet, or tap Download ADIF to upload on QRZ.com.");
     }
   }
   function openModal(id) { openPopId = null; $(id).classList.add("open"); }
@@ -1548,7 +1610,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const star = e.target.closest("[data-star]");
     if (star) { const c = star.dataset.star; if (friends.has(c)) friends.delete(c); else { friends.add(c); muted.delete(c); } saveFriends(); saveMuted(); render(); return; }
     const logBtn = e.target.closest("[data-log]");
-    if (logBtn) { const key = logBtn.dataset.log; const it = allItems.find(x => (x.prog + "|" + x.call + "|" + x.ref + "|" + Math.round(freqKhz(x.spot.frequency) || 0)) === key); if (it) openLogModal(it); return; }
+    if (logBtn) { const key = logBtn.dataset.log; const members = membersForLogKey(key); if (members.length > 1) openManualLog(members); else if (members.length === 1) openLogModal(members[0]); return; }
     const moreBtn = e.target.closest("[data-more]");
     if (moreBtn) { e.stopPropagation(); const id = moreBtn.dataset.more; openPopId = (openPopId === id) ? null : id; render(); return; }
     const muteBtn = e.target.closest("[data-mute]");
@@ -1568,9 +1630,24 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     lsSet(LS_KEYS.otherContacts, kept);
     contactIndex = null;
   }
-  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); const latest = lsGet(LS_KEYS.log, null); if (Array.isArray(latest)) savedLog = latest; savedLog.push(q); lsSet(LS_KEYS.log, savedLog); contactIndex = null; const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
-  $("btnDownloadAdif").addEventListener("click", () => { const q = readLogForm(); triggerAdifDownload([q], "kpc-" + (q.call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + q.date + ".adi"); rememberOtherContact(q); const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "ADIF downloaded." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
-  $("btnSendQrz").addEventListener("click", () => { sendToQrz(readLogForm()); });
+  $("logForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const wasEdit = logEditIndex >= 0;
+    const { qs, ok } = saveLogEntries();
+    const what = wasEdit ? "Changes saved." : (qs.length > 1 ? "Saved " + qs.length + " contacts (" + qs.map(q => q.call).join(", ") + ")." : "Saved to this device");
+    setLogMsg(ok ? "ok" : "warn", what + (wasEdit || qs.length > 1 ? "" : " (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log).") + (ok ? "" : " Could not update your hunted parks."));
+  });
+  $("btnDownloadAdif").addEventListener("click", () => {
+    const qs = buildQsos();
+    triggerAdifDownload(qs, "kpc-" + (qs[0].call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + qs[0].date + ".adi");
+    for (const q of qs) rememberOtherContact(q);
+    let ok = true; for (const q of qs) ok = addLoggedHunted(q) && ok;
+    setLogMsg(ok ? "ok" : "warn", "ADIF downloaded" + (qs.length > 1 ? " (" + qs.length + " contacts)" : "") + "." + (ok ? "" : " Could not update your hunted parks."));
+  });
+  $("btnSendQrz").addEventListener("click", async () => {
+    const qs = buildQsos();
+    for (const q of qs) { await sendToQrz(q); if (/blocks|refused|Enter your/.test($("logMsg").textContent)) break; }
+  });
   let deferredInstall = null;
   const installedApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   function showInstallHelp() {
@@ -1724,6 +1801,603 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   window.addEventListener("pageshow", refreshAfterResume);
   window.addEventListener("focus", refreshAfterResume);
   scheduleUtcMidnight();
+
+  // ===================== v11: grouped cards, Log tab + manual log, CAT control, Scan =====================
+  const itemKey = it => it.prog + "|" + it.call + "|" + it.ref + "|" + Math.round(freqKhz(it.spot.frequency) || 0);
+  function findItem(key) { return allItems.find(x => itemKey(x) === key); }
+
+  // ---- same park, same mode, within 1 kHz: one card, calls separated by commas ----
+  function groupModeKey(m) { const u = String(m || "").toUpperCase().trim(); return ["SSB", "USB", "LSB", "PHONE"].includes(u) ? "SSB" : u; }
+  function groupRefsKey(it) { const refs = (it.parks && it.parks.length ? it.parks : [it.ref]).map(canonicalRef).filter(Boolean); return [...new Set(refs)].sort().join("+"); }
+  function groupCards(list) {
+    const groups = [], open = [];
+    for (const it of list) {
+      const khz = freqKhz(it.spot.frequency), refs = groupRefsKey(it);
+      let g = null;
+      if (khz && refs && it.prog !== "DX" && !latestActivatorQrt(it)) {
+        const mk = it.prog + "|" + refs + "|" + groupModeKey(it.spot.mode);
+        g = open.find(x => x.mk === mk && x.members.every(m => Math.abs(freqKhz(m.spot.frequency) - khz) <= 1) && !x.members.some(m => m.call === it.call));
+        if (!g) { g = { mk, members: [] }; open.push(g); groups.push(g); }
+      } else { g = { mk: "", members: [] }; groups.push(g); }
+      g.members.push(it);
+    }
+    return groups.map(g => g.members);
+  }
+  const groupCalls = members => members.map(m => m.displayCall || m.call).join(", ");
+
+  function cardTags(it, nowMs) {
+    const s = it.spot, tags = [];
+    if (isNewToMe(it)) tags.push({ kind: "newp", text: "New to you" });
+    if (it.prog === "POTA") {
+      const cardDay = utcDay(typeof nowMs === "number" ? nowMs : Date.now());
+      const roveInfo = cardDay === utcDay() ? roveListFor(it.call, Date.now()) : { parks: [], planTotal: 0 };
+      const roveList = roveInfo.parks;
+      const roveLabel = roveList.length >= ROVE_THRESHOLD ? roveLabelFor(it, roveInfo) : "";
+      if (roveLabel) { const lvl = roverLevelFor(roveList.length); tags.push({ kind: "rove", text: "🚗 Rove • " + roveLabel + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") }); }
+      if (it.parks.length >= 2) tags.push({ kind: "twofer", text: it.parks.length + "-fer • " + it.parks.slice(1).join(", ") });
+      const hist = getCachedParkHistory(it.ref);
+      const cardStats = hist ? computeParkStats(hist, it.call) : null;
+      const currentDaySpot = !it.spotMs || utcDay(it.spotMs) === cardDay;
+      const tagStats = !currentDaySpot && cardStats ? Object.assign({}, cardStats, { isNew: false }) : cardStats;
+      for (const t of formatParkStatsTags(tagStats, it.call, it.ref, s.spotId, nowMs, currentDaySpot && it.newParkMonitor)) tags.push(t);
+    }
+    return tags;
+  }
+  function renderGroup(members, nowMs) {
+    if (members.length === 1) return renderCard(members[0], nowMs);
+    const it = members[0], s = it.spot;
+    const cardKey = "G|" + members.map(itemKey).join("~");
+    const cardId = esc(cardKey);
+    let refPart = it.ref, restPart = "";
+    if (it.prog === "POTA") { const label = spotParkLabel(it.ref, s.name || s.parkName || "", s.locationDesc); restPart = label.startsWith(refPart) ? label.slice(refPart.length) : (" " + label); }
+    else restPart = s.name ? (refPart ? (" • " + s.name) : s.name) : "";
+    const isHi = members.some(m => isWatchedItem(m));
+    const isWp = members.some(m => m.prog === "POTA" && m.parks.some(r => watchedParks.has(r)));
+    const who = members.map(m => '<a class="c-call" href="https://www.qrz.com/db/' + encodeURIComponent(m.call) + '" target="_blank" rel="noopener">' + esc(m.displayCall || m.call) + '</a>' +
+      (friends.has(m.call) ? '<button type="button" class="c-star-in on" data-star="' + esc(m.call) + '" aria-label="Remove ' + esc(m.call) + ' from Favorites" title="Remove from Favorites">★</button>' : "")).join('<span class="c-call-sep">, </span>');
+    const pills = members.filter(m => MEMBERS.includes(m.call)).map(m => '<span class="pill kpc">' + esc(m.call) + ' KPC</span>').join("") + (members.some(m => m.isQsy) ? '<span class="pill qsy">QSY</span>' : "");
+    const progPill = it.prog !== "POTA" ? ('<span class="pill ' + (it.prog === "SES" ? "ses" : "prog") + '">' + esc(it.prog) + '</span>') : (members.some(m => m.ses) ? '<span class="pill ses">SES</span>' : "");
+    const tags = [], seenShared = new Set();
+    for (const m of members) for (const t of cardTags(m, nowMs)) {
+      const shared = t.text === "New to you" || t.kind === "twofer";
+      if (shared) { if (seenShared.has(t.text)) continue; seenShared.add(t.text); tags.push('<span class="tag ' + t.kind + '">' + esc(t.text) + '</span>'); }
+      else tags.push('<span class="tag ' + t.kind + '"><span class="who">' + esc(m.displayCall || m.call) + ':</span>' + esc(t.text) + '</span>');
+    }
+    const tagsHtml = tags.length ? '<div class="c-tags">' + tags.join("") + '</div>' : "";
+    const popOpen = openPopId === cardKey;
+    const popHtml = popOpen ? ('<div class="pop" role="menu">' + members.map(m => '<button type="button" class="danger" data-mute="' + esc(m.call) + '">Mute ' + esc(m.call) + '</button><a href="https://www.qrz.com/db/' + encodeURIComponent(m.call) + '" target="_blank" rel="noopener">QRZ ' + esc(m.call) + ' ↗</a>').join("") + '<a href="' + parkLinkFor(it) + '" target="_blank" rel="noopener">Open ' + esc(it.prog) + ' ↗</a></div>') : "";
+    const stars = members.map(m => { const on = friends.has(m.call); return '<button type="button" class="act-btn star' + (on ? " on" : "") + '" data-star="' + esc(m.call) + '" aria-label="' + (on ? "Remove " : "Add ") + esc(m.call) + (on ? " from Favorites" : " to Favorites") + '" title="' + esc(m.call) + '">' + (on ? "★" : "☆") + '</button>'; }).join("");
+    const newest = Math.max(...members.map(m => m.spotMs || 0));
+    return '<article class="spot-card grouped' + (isHi ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(members.map(m => m.call).join(",")) + '" data-ref="' + esc(it.ref) + '" data-group="' + cardId + '">' +
+      '<div class="c-top"><div class="c-who">' + who + progPill + (isWp ? '<span class="pill kpc">★ Park</span>' : "") + pills +
+      '</div><div class="c-radio">' + freqHtml(s.frequency, cardId) + '<span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
+      (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
+      tagsHtml +
+      '<div class="c-foot"><div class="c-meta"><span>' + esc(timeAgo(newest, nowMs)) + '</span><span class="cm">' + members.length + ' stations here</span></div>' +
+      '<div class="c-acts">' + stars + tuneBtnHtml(cardId) +
+      '<button type="button" class="act-btn" data-log="' + cardId + '" title="Logs each call separately">Log</button>' +
+      '<button type="button" class="act-btn more" data-more="' + cardId + '" aria-label="More options" aria-expanded="' + popOpen + '">⋯</button>' + popHtml + '</div></div></article>';
+  }
+  function membersForLogKey(key) {
+    if (key.startsWith("G|")) return key.slice(2).split("~").map(findItem).filter(Boolean);
+    const it = findItem(key); return it ? [it] : [];
+  }
+
+  // ---- CAT control (Web Serial, desktop Chrome / Edge) ----
+  // Command formats follow the KPC App (kpc-cat.js) and the radios' CAT manuals. Only frequency, mode and read commands are ever sent.
+  const CAT_RADIOS = [
+    ['Icom', [['ic705', 'IC-705', 'icom', 115200, 'A4'], ['ic7300', 'IC-7300', 'icom', 115200, '94'], ['ic7610', 'IC-7610', 'icom', 115200, '98'], ['ic9700', 'IC-9700', 'icom', 115200, 'A2'], ['ic905', 'IC-905', 'icom', 115200, 'AC'],
+      ['ic7100', 'IC-7100', 'icom', 19200, '88'], ['ic7851', 'IC-7851', 'icom', 19200, '8E'], ['ic7800', 'IC-7800', 'icom', 19200, '6A'], ['ic7700', 'IC-7700', 'icom', 19200, '74'], ['ic7600', 'IC-7600', 'icom', 19200, '7A'],
+      ['ic7410', 'IC-7410', 'icom', 19200, '80'], ['ic7200', 'IC-7200', 'icom', 19200, '76'], ['ic9100', 'IC-9100', 'icom', 19200, '7C'], ['ic7000', 'IC-7000', 'icom', 19200, '70'], ['ic746', 'IC-746 / 746PRO', 'icom', 19200, '66'],
+      ['ic756', 'IC-756PRO III', 'icom', 19200, '6E'], ['ic718', 'IC-718', 'icom', 9600, '5E'], ['ic703', 'IC-703', 'icom', 9600, '68']]],
+    ['Yaesu', [['ftx1', 'FTX-1', 'yaesu', 38400], ['ft710', 'FT-710', 'yaesu', 38400], ['ft891', 'FT-891', 'yaesu', 38400], ['ft991', 'FT-991 / 991A', 'yaesu', 38400], ['ftdx10', 'FTDX10', 'yaesu', 38400], ['ftdx101', 'FTDX101D / MP', 'yaesu', 38400],
+      ['ftdx3000', 'FTDX3000', 'yaesu8', 38400], ['ftdx1200', 'FTDX1200', 'yaesu8', 38400], ['ftdx5000', 'FTDX5000', 'yaesu8', 38400], ['ft950', 'FT-950', 'yaesu8', 38400], ['ft2000', 'FT-2000', 'yaesu8', 38400], ['ft450', 'FT-450 / 450D', 'yaesu8', 38400],
+      ['ft818', 'FT-818', 'yaesuold', 9600], ['ft817', 'FT-817', 'yaesuold', 9600], ['ft857', 'FT-857', 'yaesuold', 9600], ['ft897', 'FT-897', 'yaesuold', 9600]]],
+    ['Kenwood', [['ts990', 'TS-990', 'kenwood', 115200], ['ts890', 'TS-890', 'kenwood', 115200], ['ts590', 'TS-590S / SG', 'kenwood', 115200], ['ts480', 'TS-480', 'kenwood', 57600], ['ts2000', 'TS-2000', 'kenwood', 57600], ['ts570', 'TS-570', 'kenwood', 57600]]],
+    ['Elecraft', [['kx2', 'KX2', 'kenwood', 38400, '', 'elecraft'], ['kx3', 'KX3', 'kenwood', 38400, '', 'elecraft'], ['k4', 'K4', 'kenwood', 38400, '', 'elecraft'], ['k3', 'K3 / K3S', 'kenwood', 38400, '', 'elecraft'], ['k2', 'K2', 'kenwood', 4800, '', 'elecraft'], ['kh1', 'KH1', 'kenwood', 38400, '', 'elecraft']]],
+    ['Xiegu (CI-V)', [['g90', 'G90', 'icom', 19200, '70', 'xiegu'], ['x6100', 'X6100', 'icom', 19200, '70', 'xiegu'], ['x6200', 'X6200', 'icom', 19200, '70', 'xiegu'], ['g106', 'G106', 'icom', 19200, '70', 'xiegu'], ['x5105', 'X5105', 'icom', 19200, '70', 'xiegu']]],
+    ['QRP Labs & kits', [['qmx', 'QMX / QMX+', 'kenwood', 115200], ['qdx', 'QDX', 'kenwood', 115200], ['qcx', 'QCX / QCX mini (CAT)', 'kenwood', 38400], ['trusdx', '(tr)uSDX', 'kenwood', 115200]]],
+    ['Others', [['tx500', 'Lab599 TX-500', 'kenwood', 9600], ['discovery', 'Lab599 Discovery TX-500MP', 'kenwood', 9600], ['flex', 'FlexRadio (SmartSDR CAT port)', 'kenwood', 9600]]]
+  ];
+  const CAT_RADIO = {}; CAT_RADIOS.forEach(([g, L]) => L.forEach(r => { CAT_RADIO[r[0]] = { id: r[0], group: g, label: r[1], proto: r[2], baud: r[3], civ: r[4] || "", model: r[5] || "" }; }));
+  const LS_CAT = "kpcSpotsCatV1";
+  let catCfg = Object.assign({ radio: "", baud: 0, civ: "" }, lsGet(LS_CAT, {}));
+  const CAT = { port: null, reader: null, writer: null, on: false, buf: [], text: "", dial: null, timer: null, queue: Promise.resolve(), reading: false };
+  const catSleep = ms => new Promise(r => setTimeout(r, ms));
+  function catSupported() {
+    const ua = navigator.userAgent || "";
+    const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return "serial" in navigator && !phone;
+  }
+  function catRadio() { return CAT_RADIO[catCfg.radio] || null; }
+  const catPad = (n, w) => String(Math.round(n)).padStart(w, "0");
+  const catAsc = t => new TextEncoder().encode(t);
+  function catCivAddr() { const r = catRadio(); const v = parseInt(catCfg.civ || (r && r.civ) || "94", 16); return isFinite(v) ? v & 255 : 0x94; }
+  const catIcom = body => new Uint8Array([0xFE, 0xFE, catCivAddr(), 0xE0, ...body, 0xFD]);
+  function catBcd(hz) { const d = catPad(hz, 10), o = []; for (let i = 4; i >= 0; i--) o.push(parseInt(d.substr(i * 2, 2), 16)); return o; }
+  // CW / SSB (USB or LSB by band, 60 m USB) / FM / AM / DATA
+  function catKind(mode, khz) {
+    const m = String(mode || "").toUpperCase().trim();
+    if (/CW/.test(m)) return "CW";
+    if (/^(DATAL|DATA-L|PKTLSB|LSB-D|DIGL)$/.test(m)) return "DATAL";
+    if (/FT8|FT4|JS8|PSK|RTTY|DATA|DIG|OLIVIA|MFSK|VARA|SSTV|WSPR/.test(m)) return khz && khz < 10000 && !(khz >= 5300 && khz <= 5410) ? "DATAL" : "DATA";
+    if (m === "FM" || m === "NFM") return "FM";
+    if (m === "AM") return "AM";
+    if (m === "LSB") return "LSB";
+    if (m === "USB") return "USB";
+    return khz && khz < 10000 && !(khz >= 5300 && khz <= 5410) ? "LSB" : "USB";
+  }
+  function catDataMode() { const r = catRadio(); return !!r && /^(yaesu|yaesu8|icom)$/.test(r.proto) && r.model !== "xiegu"; }
+  function catTuneBytes(khz, mode) {
+    const r = catRadio(); if (!r) return [];
+    const k = catKind(mode, khz), hz = Math.round(khz * 1000), data = catDataMode();
+    if (r.proto === "yaesu" || r.proto === "yaesu8") {
+      const md = { LSB: "1", USB: "2", CW: "3", FM: "4", AM: "5", DATA: data ? "C" : "2", DATAL: data ? "8" : "1" }[k] || "2";
+      return [catAsc("FA" + catPad(hz, r.proto === "yaesu" ? 9 : 8) + ";"), catAsc("MD0" + md + ";")];
+    }
+    if (r.proto === "kenwood") {
+      if (r.id === "ts890" || r.id === "ts990") { const om = { LSB: "1", USB: "2", CW: "3", FM: "4", AM: "5", DATA: "2", DATAL: "1" }[k] || "2"; return [catAsc("FA" + catPad(hz, 11) + ";"), catAsc("OM0" + om + ";")]; }
+      const el = r.model === "elecraft";
+      const md = { LSB: 1, USB: 2, CW: 3, FM: 4, AM: 5, DATA: 2, DATAL: 1 }[k] || 2;
+      return [catAsc("FA" + catPad(hz, 11) + ";"), catAsc("MD" + md + ";")];
+    }
+    if (r.proto === "icom") {
+      const md = { LSB: 0, USB: 1, AM: 2, CW: 3, FM: 5, DATA: 1, DATAL: 0 }[k];
+      const o = [catIcom([0x05, ...catBcd(hz)]), catIcom([0x06, md == null ? 1 : md])];
+      if (r.model !== "xiegu") { const dt = /^DATA/.test(k) && data ? 1 : 0; o.push(catIcom([0x1A, 0x06, dt, dt])); }
+      return o;
+    }
+    if (r.proto === "yaesuold") {
+      const d = catPad(khz * 100, 8), f = [0, 2, 4, 6].map(i => parseInt(d.substr(i, 2), 16));
+      const md = { LSB: 0, USB: 1, CW: 2, FM: 8, AM: 4, DATA: 1, DATAL: 0 }[k];
+      return [new Uint8Array([...f, 0x01]), new Uint8Array([md == null ? 1 : md, 0, 0, 0, 0x07])];
+    }
+    return [];
+  }
+  function catAskBytes() {
+    const r = catRadio(); if (!r) return null;
+    if (r.proto === "yaesu" || r.proto === "yaesu8") return catAsc("FA;MD0;");
+    if (r.proto === "kenwood") return catAsc((r.id === "ts890" || r.id === "ts990") ? "FA;OM0;" : "FA;IF;");
+    if (r.proto === "icom") return new Uint8Array([...catIcom([0x03]), ...catIcom([0x04])]);
+    if (r.proto === "yaesuold") return new Uint8Array([0, 0, 0, 0, 0x03]);
+    return null;
+  }
+  // Safety gate: refuse anything that is not a frequency, mode or read command.
+  function catAllowed(b) {
+    const r = catRadio(); if (!r || !b) return false;
+    const hex = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+    if (r.proto === "yaesuold") return (b.length === 5 && [0x01, 0x07].includes(b[4])) || hex === "0000000003";
+    if (r.proto === "icom") {
+      if (b.length < 6 || b[0] !== 0xFE || b[1] !== 0xFE || b[b.length - 1] !== 0xFD || b[3] !== 0xE0) return false;
+      const c = b[4], n = b.length;
+      return (c === 0x05 && n === 11) || (c === 0x06 && (n === 7 || n === 8)) || ((c === 0x03 || c === 0x04) && n === 6) || (c === 0x1A && b[5] === 0x06 && n === 9);
+    }
+    const t = new TextDecoder().decode(b);
+    if (r.proto === "yaesu") return /^(FA\d{9};|MD0[0-9A-F];|FA;|MD0;)$/.test(t);
+    if (r.proto === "yaesu8") return /^(FA\d{8};|MD0[0-9A-F];|FA;|MD0;)$/.test(t);
+    if (r.proto === "kenwood") return /^(FA\d{11};|MD\d;|OM0[0-9A-F];|FA;|IF;|MD;|OM0;)$/.test(t);
+    return false;
+  }
+  function catParse() {
+    const r = catRadio(); if (!r) return null;
+    const t = CAT.text, raw = CAT.buf;
+    if (r.proto === "icom") {
+      let khz = 0, mode = "";
+      for (let i = 0; i < raw.length - 5; i++) {
+        if (raw[i] === 0xFE && raw[i + 1] === 0xFE && raw[i + 2] === 0xE0) {
+          const c = raw[i + 4];
+          if ((c === 0x03 || c === 0x00) && raw[i + 10] === 0xFD) { let s = ""; for (let j = 4; j >= 0; j--) s += raw[i + 5 + j].toString(16).padStart(2, "0"); if (/^\d{10}$/.test(s)) khz = +s / 1000; }
+          if ((c === 0x04 || c === 0x01) && raw[i + 6] === 0xFD) mode = { 0: "LSB", 1: "USB", 2: "AM", 3: "CW", 4: "RTTY", 5: "FM", 7: "CW-R", 8: "RTTY-R" }[raw[i + 5]] || "";
+        }
+      }
+      return khz ? { khz, mode } : null;
+    }
+    if (r.proto === "yaesuold") {
+      if (raw.length < 5) return null;
+      const b = raw.slice(-5), h = b.slice(0, 4).map(x => x.toString(16).padStart(2, "0")).join("");
+      if (!/^\d{8}$/.test(h)) return null;
+      return { khz: +h / 100, mode: ({ 0: "LSB", 1: "USB", 2: "CW", 3: "CW", 4: "AM", 8: "FM", 0x0A: "DIG", 0x0C: "DIG" }[b[4]] || "") };
+    }
+    const digits = r.proto === "yaesu" ? 9 : r.proto === "yaesu8" ? 8 : 11;
+    const f = new RegExp("FA(\\d{" + digits + "});").exec(t);
+    if (!f) return null;
+    let mode = "";
+    if (r.proto === "kenwood") {
+      const om = /OM0([0-9A-F]);/.exec(t);
+      const md = /IF[\d+\- ]{27}(\d)/.exec(t);
+      if (om) mode = ({ 1: "LSB", 2: "USB", 3: "CW", 4: "FM", 5: "AM", 7: "CW-R", 9: "FSK-R", C: "LSB-D", D: "USB-D", E: "FM-D", F: "AM-D" }[om[1]] || "");
+      else if (md) mode = ({ 1: "LSB", 2: "USB", 3: "CW", 4: "FM", 5: "AM", 6: "DATA", 7: "CW-R", 9: "DATA-R" }[md[1]] || "");
+    } else {
+      const md = /MD0([0-9A-J]);/.exec(t);
+      if (md) mode = ({ 1: "LSB", 2: "USB", 3: "CW", 4: "FM", 5: "AM", 6: "RTTY-L", 7: "CW-R", 8: "DATA-L", 9: "RTTY-U", A: "DATA-FM", B: "FM-N", C: "DATA-U", D: "AM-N", E: "PSK" }[md[1]] || "");
+    }
+    return { khz: +f[1] / 1000, mode };
+  }
+  async function catWrite(bytes) {
+    if (!CAT.on || !CAT.writer) throw new Error("not connected");
+    if (!catAllowed(bytes)) throw new Error("blocked command");
+    await CAT.writer.write(bytes);
+  }
+  function catStartReader() {
+    const port = CAT.port;
+    (async () => {
+      try {
+        while (CAT.port === port && port.readable) {
+          CAT.reader = port.readable.getReader();
+          try {
+            while (true) { const { value, done } = await CAT.reader.read(); if (done) break; if (value) { for (const b of value) CAT.buf.push(b); if (CAT.buf.length > 4000) CAT.buf.splice(0, CAT.buf.length - 2000); CAT.text += new TextDecoder("latin1").decode(value); if (CAT.text.length > 4000) CAT.text = CAT.text.slice(-2000); } }
+          } finally { try { CAT.reader.releaseLock(); } catch (_) {} }
+        }
+      } catch (_) { if (CAT.port === port) catLost(); }
+    })();
+  }
+  function catAskParts() {
+    const r = catRadio(); if (!r) return [];
+    if (r.proto === "yaesu" || r.proto === "yaesu8") return [catAsc("FA;"), catAsc("MD0;")];
+    if (r.proto === "kenwood") return (r.id === "ts890" || r.id === "ts990") ? [catAsc("FA;"), catAsc("OM0;")] : [catAsc("FA;"), catAsc("IF;")];
+    if (r.proto === "icom") return [catIcom([0x03]), catIcom([0x04])];
+    return [catAskBytes()];
+  }
+  function catRun(fn) { const p = CAT.queue.then(fn, fn); CAT.queue = p.catch(() => {}); return p; }
+  function catRead() {
+    return catRun(async () => {
+      if (!CAT.on) return null;
+      CAT.buf = []; CAT.text = "";
+      try { for (const part of catAskParts()) { await catWrite(part); await catSleep(30); } } catch (_) { catLost(); return null; }
+      const r = catRadio();
+      for (let i = 0; i < 12; i++) { await catSleep(50); const p = catParse(); if (p && (r.proto === "yaesuold" || p.mode || i > 6)) return p; }
+      return catParse();
+    });
+  }
+  function catTune(khz, mode) {
+    return catRun(async () => {
+      if (!CAT.on || !khz) return false;
+      try { for (const b of catTuneBytes(khz, mode)) { await catWrite(b); await catSleep(40); } }
+      catch (_) { catLost(); return false; }
+      setTimeout(() => catPoll(), 250);
+      return true;
+    });
+  }
+  async function catPoll() {
+    if (!CAT.on || CAT.reading || document.hidden) return;
+    CAT.reading = true;
+    try { const p = await catRead(); if (p && p.khz) { CAT.dial = p; showDial(); } } finally { CAT.reading = false; }
+  }
+  function showDial() {
+    const el = $("catDial"); if (!el) return;
+    if (!CAT.on) { el.hidden = true; return; }
+    el.hidden = false;
+    const d = CAT.dial;
+    el.textContent = d ? ("📻 " + (Math.round(d.khz * 10) / 10 / 1000).toFixed(3) + (d.mode ? " " + d.mode : "")) : "📻 connected";
+  }
+  function catLost() { if (CAT.on || CAT.port) { catClose(false); catStatus("The radio was disconnected.", false); } }
+  async function catClose(say) {
+    const port = CAT.port;
+    CAT.on = false; CAT.port = null; CAT.dial = null;
+    if (CAT.timer) { clearInterval(CAT.timer); CAT.timer = null; }
+    try { if (CAT.reader) await CAT.reader.cancel(); } catch (_) {}
+    try { if (CAT.writer) CAT.writer.releaseLock(); } catch (_) {}
+    CAT.writer = null;
+    try { if (port) await port.close(); } catch (_) {}
+    scanStop();
+    showDial(); catUi(); render();
+    if (say) catStatus("Disconnected.", true);
+  }
+  async function catConnect() {
+    const r = catRadio();
+    if (!r) { catStatus("Pick your radio first.", false); return; }
+    if (!catSupported()) { catStatus("CAT control works in Chrome or Edge on a computer.", false); return; }
+    catStatus("Pick the radio's port in the browser box…", true);
+    let port;
+    try { port = await navigator.serial.requestPort(); } catch (_) { catStatus("No port picked.", false); return; }
+    try {
+      await port.open({ baudRate: +catCfg.baud || r.baud, dataBits: 8, stopBits: r.proto === "yaesuold" ? 2 : 1, parity: "none", flowControl: "none" });
+    } catch (e) { catStatus("Could not open that port. Close any other program using the radio and try again.", false); return; }
+    CAT.port = port; CAT.on = true; CAT.buf = []; CAT.text = "";
+    CAT.writer = port.writable.getWriter();
+    catStartReader();
+    const p = await catRead();
+    if (!CAT.on) return;
+    if (p && p.khz) { CAT.dial = p; catStatus("Connected. Radio says " + (p.khz / 1000).toFixed(4) + " MHz" + (p.mode ? " " + p.mode : "") + ".", true); }
+    else catStatus("Connected, but the radio did not answer. Check the radio choice, baud rate and cable.", false);
+    CAT.timer = setInterval(catPoll, 2000);
+    showDial(); catUi(); render();
+  }
+  function catStatus(t, ok) { const el = $("catStatus"); if (el) { el.textContent = t; el.style.color = ok ? "" : "#f87171"; } }
+  function catFillRadios() {
+    const sel = $("catRadio"); if (!sel || sel.options.length) return;
+    sel.innerHTML = '<option value="">Pick your radio…</option>' + CAT_RADIOS.map(([g, L]) => '<optgroup label="' + g + '">' + L.map(r => '<option value="' + r[0] + '">' + ((g === "QRP Labs & kits" || g === "Others") ? "" : g.split(" ")[0] + " ") + r[1] + '</option>').join("") + '</optgroup>').join("");
+    $("catBaud").innerHTML = [4800, 9600, 19200, 38400, 57600, 115200].map(b => '<option value="' + b + '">' + b + '</option>').join("");
+  }
+  function catUi() {
+    catFillRadios();
+    const ok = catSupported(), r = catRadio();
+    $("catUnsupported").hidden = ok;
+    $("catControls").hidden = !ok;
+    $("btnCatMenu").disabled = !ok;
+    $("btnCatMenu").textContent = CAT.on ? "📻 CAT control (connected)" : "📻 CAT control";
+    if (!ok) return;
+    $("catRadio").value = catCfg.radio || "";
+    $("catBaud").value = String(catCfg.baud || (r ? r.baud : 38400));
+    const civ = r && r.proto === "icom";
+    $("catCivWrap").hidden = !civ;
+    $("catCiv").value = catCfg.civ || (r && r.civ) || "";
+    $("btnCatConnect").hidden = CAT.on;
+    $("btnCatDisconnect").hidden = !CAT.on;
+    $("catRadio").disabled = CAT.on;
+  }
+  function freqHtml(raw, cardId) {
+    const txt = freqMhzStr(raw);
+    return CAT.on ? '<span class="c-freq tune" data-tune="' + cardId + '" role="button" title="Tune the radio here">' + txt + '</span>' : '<span class="c-freq">' + txt + '</span>';
+  }
+  function tuneBtnHtml(cardId) { return CAT.on ? '<button type="button" class="act-btn tune" data-tune="' + cardId + '" title="Tune the radio to this spot">Tune</button>' : ""; }
+  function tuneToMembers(members) {
+    if (!CAT.on || !members.length) return;
+    const it = members[0], khz = freqKhz(it.spot.frequency);
+    catTune(khz, it.spot.mode);
+  }
+
+  // ---- Scan ----
+  const SCAN = { on: false, paused: false, idx: 0, key: "", timer: null, left: 0, dwell: 10 };
+  function scanStops() {
+    const list = filteredItems();
+    const fr = list.filter(it => isWatchedItem(it)), other = list.filter(it => !isWatchedItem(it));
+    const ordered = (fr.length && prefs.prog !== "FRIENDS") ? fr.concat(other.slice(0, 180)) : list.slice(0, 180);
+    return groupCards(ordered);
+  }
+  const stopKey = members => members.map(itemKey).sort().join("~");
+  function scanBar() {
+    const bar = $("scanBar"); if (!bar) return;
+    bar.hidden = !CAT.on;
+    if (!CAT.on) return;
+    $("scanStart").hidden = SCAN.on;
+    for (const id of ["scanPrev", "scanPause", "scanNext", "scanStop", "scanLog"]) $(id).hidden = !SCAN.on;
+    $("scanPause").textContent = SCAN.paused ? "▶ Resume" : "⏸ Pause";
+    $("scanDwell").value = String(SCAN.dwell);
+  }
+  function scanShow() {
+    const stops = scanStops();
+    document.querySelectorAll(".spot-card.scan-cur").forEach(c => c.classList.remove("scan-cur"));
+    if (!SCAN.on || !stops.length) { $("scanNow").textContent = SCAN.on ? "No spots to scan" : ""; return; }
+    if (SCAN.idx >= stops.length) SCAN.idx = 0;
+    const m = stops[SCAN.idx]; SCAN.key = stopKey(m);
+    const it = m[0];
+    $("scanNow").textContent = (SCAN.idx + 1) + "/" + stops.length + " • " + groupCalls(m) + " • " + freqMhzStr(it.spot.frequency) + " " + (it.spot.mode || "") + (SCAN.paused ? " • paused" : "");
+    const id = m.length > 1 ? "G|" + m.map(itemKey).join("~") : itemKey(it);
+    const logBtn = [...document.querySelectorAll("#feedRoot [data-log]")].find(b => b.dataset.log === id);
+    const card = logBtn && logBtn.closest(".spot-card");
+    if (card) { card.classList.add("scan-cur"); card.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  function scanTuneCurrent() {
+    const stops = scanStops(); if (!stops.length) return;
+    if (SCAN.idx >= stops.length) SCAN.idx = 0;
+    tuneToMembers(stops[SCAN.idx]);
+  }
+  function scanTick() {
+    if (!SCAN.on || SCAN.paused) return;
+    SCAN.left -= 1;
+    if (SCAN.left <= 0) scanStep(1);
+  }
+  function scanStep(dir) {
+    const stops = scanStops(); if (!stops.length) { scanShow(); return; }
+    // stay on the same stop if the list shifted
+    const at = stops.findIndex(m => stopKey(m) === SCAN.key);
+    if (at >= 0) SCAN.idx = at;
+    SCAN.idx = (SCAN.idx + dir + stops.length) % stops.length;
+    SCAN.left = SCAN.dwell;
+    scanTuneCurrent(); scanShow();
+  }
+  function scanStart() {
+    if (!CAT.on) return;
+    SCAN.on = true; SCAN.paused = false; SCAN.idx = 0; SCAN.key = ""; SCAN.left = SCAN.dwell;
+    scanBar(); scanTuneCurrent(); scanShow();
+    if (SCAN.timer) clearInterval(SCAN.timer);
+    SCAN.timer = setInterval(scanTick, 1000);
+  }
+  function scanStop() {
+    if (SCAN.timer) { clearInterval(SCAN.timer); SCAN.timer = null; }
+    SCAN.on = false; SCAN.paused = false;
+    document.querySelectorAll(".spot-card.scan-cur").forEach(c => c.classList.remove("scan-cur"));
+    scanBar();
+  }
+
+  // ---- Log tab and manual log ----
+  let logEditIndex = -1, logFromScan = false;
+  function utcStamp(d) { const p = n => String(n).padStart(2, "0"); d = d || new Date(); return { date: d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()), time: p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) }; }
+  function logCalls() { return [...new Set($("lgCall").value.toUpperCase().split(/[,;]+/).map(s => s.trim()).filter(Boolean))]; }
+  function fillFromRadio() {
+    if (!CAT.on || !CAT.dial) return;
+    const d = CAT.dial;
+    $("lgFreq").value = (Math.round(d.khz * 10) / 10 / 1000).toFixed(4).replace(/0$/, "");
+    $("lgBand").value = bandOf(d.khz) || "";
+    if (d.mode) $("lgMode").value = /^(USB|LSB)$/.test(d.mode) ? "SSB" : d.mode;
+  }
+  function openManualLog(members) {
+    logEditIndex = -1;
+    $("logTitle").textContent = "📒 My Log";
+    $("btnSaveQso").textContent = "Save QSO";
+    const now = utcStamp();
+    $("lgNote").value = "";
+    if (members && members.length) {
+      const it = members[0], s = it.spot, rst = defaultRst(s.mode);
+      currentLogProg = it.prog || "POTA";
+      $("lgCall").value = groupCalls(members);
+      $("lgPark").value = it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
+      $("lgFreq").value = freqMhzStr(s.frequency); $("lgMode").value = normMode(s.mode) || "SSB"; $("lgBand").value = bandOf(s.frequency) || "";
+      $("lgRstS").value = rst; $("lgRstR").value = rst;
+    } else {
+      currentLogProg = "POTA";
+      $("lgCall").value = ""; $("lgPark").value = ""; $("lgFreq").value = ""; $("lgMode").value = "SSB"; $("lgBand").value = "";
+      $("lgRstS").value = "59"; $("lgRstR").value = "59";
+      fillFromRadio();
+    }
+    $("lgProg").value = currentLogProg;
+    $("lgDate").value = now.date; $("lgTime").value = now.time;
+    $("lgMyCall").value = station.myCall || ""; $("lgMyPark").value = station.myPark || ""; $("lgQrzKey").value = station.qrzKey || "";
+    setLogMsg("", ""); renderRecentLog(); openModal("logModal");
+    if (!members) setTimeout(() => $("lgCall").focus(), 50);
+  }
+  function editLogEntry(i) {
+    const q = savedLog[i]; if (!q) return;
+    logEditIndex = i;
+    $("logTitle").textContent = "Fix this contact";
+    $("btnSaveQso").textContent = "Save changes";
+    currentLogProg = q.prog || "POTA"; $("lgProg").value = currentLogProg;
+    $("lgCall").value = q.call || ""; $("lgPark").value = q.park || ""; $("lgFreq").value = q.freq || ""; $("lgMode").value = q.mode || ""; $("lgBand").value = q.band || "";
+    $("lgDate").value = q.date || ""; $("lgTime").value = q.time || ""; $("lgRstS").value = q.rstSent || ""; $("lgRstR").value = q.rstRcvd || ""; $("lgNote").value = q.note || "";
+    $("lgMyCall").value = q.myCall || station.myCall || ""; $("lgMyPark").value = q.myPark || station.myPark || ""; $("lgQrzKey").value = station.qrzKey || "";
+    setLogMsg("", ""); renderRecentLog();
+    $("lgCall").focus();
+  }
+  function renderRecentLog() {
+    const box = $("logRecent"); if (!box) return;
+    const rows = savedLog.map((q, i) => ({ q, i })).slice(-25).reverse();
+    $("logRecentCt").textContent = String(savedLog.length);
+    box.innerHTML = rows.length ? rows.map(({ q, i }) => {
+      const t = String(q.time || "").padStart(4, "0");
+      const d = String(q.date || "");
+      return '<div class="log-row' + (i === logEditIndex ? " editing" : "") + '"><span class="t">' + esc(t.slice(0, 2) + ":" + t.slice(2, 4)) + '</span>' +
+        '<span class="d"><b>' + esc(q.call) + '</b> ' + esc(q.park || "") + '<small>' + esc(d.slice(4, 6) + "/" + d.slice(6, 8)) + " • " + esc(q.freq || "") + " " + esc(q.band || "") + " " + esc(q.mode || "") + " • " + esc([q.rstSent, q.rstRcvd].filter(Boolean).join("/")) + (q.note ? " • " + esc(q.note) : "") + '</small></span>' +
+        '<span class="a"><button type="button" class="btn sm" data-logedit="' + i + '">Edit</button><button type="button" class="btn sm" data-logdel="' + i + '">Delete</button></span></div>';
+    }).join("") : '<div class="cat-note">No contacts logged on this device yet.</div>';
+  }
+  function buildQsos() {
+    currentLogProg = $("lgProg").value || currentLogProg || "POTA";
+    const base = readLogForm();
+    base.note = $("lgNote").value.trim();
+    if (!base.band && base.freq) base.band = bandOf(base.freq) || "";
+    const calls = logCalls();
+    if (logEditIndex >= 0) return [Object.assign({}, base, { call: calls[0] || base.call })];
+    return (calls.length ? calls : [base.call]).map(c => Object.assign({}, base, { call: c, savedAt: new Date().toISOString() }));
+  }
+  function saveLogEntries() {
+    const qs = buildQsos();
+    const latest = lsGet(LS_KEYS.log, null); if (Array.isArray(latest)) savedLog = latest;
+    if (logEditIndex >= 0 && savedLog[logEditIndex]) {
+      const old = savedLog[logEditIndex];
+      savedLog[logEditIndex] = Object.assign({}, old, qs[0]);
+      dropOtherContact(old);
+      logEditIndex = -1; $("btnSaveQso").textContent = "Save QSO"; $("logTitle").textContent = "📒 My Log";
+    } else savedLog.push(...qs);
+    lsSet(LS_KEYS.log, savedLog); contactIndex = null;
+    let ok = true; for (const q of qs) ok = addLoggedHunted(q) && ok;
+    renderRecentLog(); renderMenuLists(); render();
+    return { qs, ok };
+  }
+  function dropOtherContact(q) {
+    const list = lsGet(LS_KEYS.otherContacts, []);
+    if (!Array.isArray(list)) return;
+    lsSet(LS_KEYS.otherContacts, list.filter(x => !(x && x.call === q.call && x.date === q.date && x.time === q.time && String(x.park || "") === String(q.park || ""))));
+    contactIndex = null;
+  }
+  function deleteLogEntry(i) {
+    const q = savedLog[i]; if (!q) return;
+    savedLog.splice(i, 1); lsSet(LS_KEYS.log, savedLog); dropOtherContact(q);
+    if (logEditIndex === i) { logEditIndex = -1; $("btnSaveQso").textContent = "Save QSO"; }
+    renderRecentLog(); renderMenuLists(); render();
+  }
+
+  // ---- wiring ----
+  (function v11Init() {
+    // header dial
+    const tr = document.querySelector(".title-row");
+    if (tr && !$("catDial")) tr.insertAdjacentHTML("beforeend", '<span class="cat-dial" id="catDial" hidden title="Radio frequency (CAT)"></span>');
+    // Log tab
+    $("progRow").insertAdjacentHTML("afterend", '<button type="button" class="pchip logtab" id="btnLogTab" aria-haspopup="dialog">📒 Log</button>');
+    // Scan bar
+    $("feedRoot").insertAdjacentHTML("beforebegin", '<div class="scan-bar" id="scanBar" hidden role="group" aria-label="Scan spots with the radio">' +
+      '<button type="button" class="btn gold" id="scanStart">▶ Scan</button>' +
+      '<button type="button" class="btn" id="scanPrev" hidden aria-label="Previous spot">⏮</button>' +
+      '<button type="button" class="btn" id="scanPause" hidden>⏸ Pause</button>' +
+      '<button type="button" class="btn" id="scanNext" hidden aria-label="Next spot">⏭</button>' +
+      '<button type="button" class="btn" id="scanStop" hidden>■ Stop</button>' +
+      '<span class="scan-now" id="scanNow"></span>' +
+      '<button type="button" class="btn primary" id="scanLog" hidden>Log</button>' +
+      '<label>Seconds <input id="scanDwell" type="number" min="3" max="120" step="1" value="10" inputmode="numeric" aria-label="Seconds on each spot"></label></div>');
+    // menu CAT entry
+    $("menuModal").querySelector(".sheet").insertAdjacentHTML("beforeend", '<div class="grp"><span class="grp-label">📻 Radio</span><button type="button" class="btn sm" id="btnCatMenu" aria-haspopup="dialog">📻 CAT control</button><p class="cat-note" id="catMenuNote" hidden>CAT control works in Chrome or Edge on a computer.</p></div>');
+    // CAT sheet
+    document.body.insertAdjacentHTML("beforeend", '<div class="backdrop" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catTitle"><div class="sheet">' +
+      '<div class="sheet-head"><h2 id="catTitle">📻 CAT control</h2><button type="button" class="x-btn" data-close="catModal" aria-label="Close">✕</button></div>' +
+      '<p class="cat-note" id="catUnsupported" hidden>CAT control works in Chrome or Edge on a computer.</p>' +
+      '<div id="catControls"><div class="field"><label for="catRadio">MY RADIO</label><select id="catRadio"></select></div>' +
+      '<div class="btn-row"><button type="button" class="btn gold" id="btnCatConnect">📻 CONNECT RADIO</button><button type="button" class="btn" id="btnCatDisconnect" hidden>DISCONNECT</button></div>' +
+      '<div class="cat-status" id="catStatus">Not connected.</div>' +
+      '<p class="cat-note">Once connected, tap a spot\'s frequency or Tune to set the radio. Scan shows on the main page. It only changes frequency and mode and never transmits.</p>' +
+      '<details class="cat-more"><summary>More settings</summary><div class="field-grid" style="margin-top:8px"><div class="field"><label for="catBaud">SPEED (BAUD)</label><select id="catBaud"></select></div>' +
+      '<div class="field" id="catCivWrap" hidden><label for="catCiv">CI-V ADDRESS (ICOM)</label><input id="catCiv" maxlength="2" placeholder="94"></div></div></details></div>' +
+      '</div></div>');
+    // log form additions
+    const grid = $("logForm").querySelector(".field-grid");
+    grid.insertAdjacentHTML("afterbegin", '<div class="field"><label for="lgProg">Program</label><select id="lgProg"><option>POTA</option><option>SOTA</option><option>WWFF</option><option>DX</option><option>SES</option><option>OTHER</option></select></div>');
+    grid.insertAdjacentHTML("beforeend", '<div class="field full"><label for="lgNote">NOTE</label><input id="lgNote" maxlength="200"></div>');
+    $("lgCall").placeholder = "K4ABC, KZ4CP";
+    $("lgPark").placeholder = "US-1234, US-5678";
+    $("logForm").insertAdjacentHTML("afterend", '<div class="log-recent"><h3>Recent contacts (<span id="logRecentCt">0</span>)</h3><div id="logRecentList"></div></div>');
+    $("logRecentList").id = "logRecent";
+    // labels like the hunter log
+    const lab = (id, t) => { const l = document.querySelector('label[for="' + id + '"]'); if (l) l.textContent = t; };
+    lab("lgCall", "CALL"); lab("lgPark", "PARK / REF"); lab("lgFreq", "FREQ (MHz)"); lab("lgMode", "MODE"); lab("lgBand", "BAND");
+    lab("lgDate", "DATE (UTC)"); lab("lgTime", "TIME (UTC)"); lab("lgRstS", "RST SENT"); lab("lgRstR", "RST RCVD");
+    $("lgDate").placeholder = "YYYYMMDD"; $("lgTime").placeholder = "HHMM";
+    $("lgBand").readOnly = true;
+
+    try { const d = +lsGet("kpcSpotsScanDwell", 10); if (d >= 3 && d <= 120) SCAN.dwell = d; } catch (_) {}
+
+    $("btnLogTab").addEventListener("click", () => openManualLog(null));
+    $("lgFreq").addEventListener("input", () => { const b = bandOf($("lgFreq").value); if (b) $("lgBand").value = b; });
+    $("lgProg").addEventListener("change", () => { currentLogProg = $("lgProg").value; });
+    $("logRecent").addEventListener("click", e => {
+      const ed = e.target.closest("[data-logedit]"), del = e.target.closest("[data-logdel]");
+      if (ed) editLogEntry(+ed.dataset.logedit);
+      if (del) deleteLogEntry(+del.dataset.logdel);
+    });
+    $("btnCatMenu").addEventListener("click", () => { closeModal("menuModal"); catUi(); openModal("catModal"); });
+    $("catRadio").addEventListener("change", () => { const id = $("catRadio").value; const r = CAT_RADIO[id]; catCfg = { radio: id, baud: r ? r.baud : 38400, civ: r ? r.civ : "" }; lsSet(LS_CAT, catCfg); catUi(); });
+    $("catBaud").addEventListener("change", () => { catCfg.baud = +$("catBaud").value; lsSet(LS_CAT, catCfg); });
+    $("catCiv").addEventListener("change", () => { catCfg.civ = $("catCiv").value.trim().toUpperCase(); lsSet(LS_CAT, catCfg); });
+    $("btnCatConnect").addEventListener("click", () => catConnect());
+    $("btnCatDisconnect").addEventListener("click", () => catClose(true));
+    if (navigator.serial && navigator.serial.addEventListener) navigator.serial.addEventListener("disconnect", e => { if (CAT.port && e.target === CAT.port) catLost(); });
+    if (!catSupported()) { $("btnCatMenu").disabled = true; $("catMenuNote").hidden = false; }
+
+    $("scanStart").addEventListener("click", scanStart);
+    $("scanStop").addEventListener("click", scanStop);
+    $("scanNext").addEventListener("click", () => scanStep(1));
+    $("scanPrev").addEventListener("click", () => scanStep(-1));
+    $("scanPause").addEventListener("click", () => { SCAN.paused = !SCAN.paused; if (!SCAN.paused) SCAN.left = SCAN.dwell; scanBar(); scanShow(); });
+    $("scanDwell").addEventListener("change", () => { const d = Math.round(+$("scanDwell").value); if (d >= 3 && d <= 120) { SCAN.dwell = d; SCAN.left = d; lsSet("kpcSpotsScanDwell", d); } $("scanDwell").value = String(SCAN.dwell); });
+    $("scanLog").addEventListener("click", () => { const stops = scanStops(); const m = stops[SCAN.idx]; if (!m) return; SCAN.paused = true; scanBar(); openManualLog(m); });
+
+    $("feedRoot").addEventListener("click", e => {
+      const t = e.target.closest("[data-tune]");
+      if (t) { tuneToMembers(membersForLogKey(t.dataset.tune)); }
+    });
+    scanBar();
+  })();
+
+  window.KPCSpots.v11 = { groupCards, catTuneBytes, catAskBytes, catAllowed, catKind, CAT, SCAN, catConnect, catClose, buildQsos };
+
+
+  // ---- My station (menu) ----
+  function fillStationFields() {
+    $("stMyCall").value = station.myCall || ""; $("stMyPark").value = station.myPark || ""; $("stQrzKey").value = station.qrzKey || "";
+    $("lgMyCall").value = station.myCall || ""; $("lgMyPark").value = station.myPark || "";
+    $("stStationMsg").textContent = "";
+  }
+  $("btnMenu").addEventListener("click", fillStationFields);
+  $("btnSaveStation").addEventListener("click", () => {
+    station = { myCall: $("stMyCall").value.trim().toUpperCase(), myPark: $("stMyPark").value.trim().toUpperCase(), qrzKey: $("stQrzKey").value.trim() };
+    lsSet(LS_KEYS.station, station); fillStationFields(); $("stStationMsg").textContent = "Saved.";
+  });
+  $("btnChangeStation").addEventListener("click", () => {
+    // keep what was typed in the log form's own call / park boxes
+    const c = $("lgMyCall").value, k = $("lgMyPark").value;
+    closeModal("logModal"); fillStationFields();
+    if (c.trim()) $("stMyCall").value = c; if (k.trim()) $("stMyPark").value = k;
+    openModal("menuModal"); $("myStationGrp").scrollIntoView({ block: "center" });
+  });
+
 })();
 
 };
