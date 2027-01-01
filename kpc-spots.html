@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-7">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-9">
 <script>
 (function () {
   var root=document.documentElement, key='kpcTheme';
@@ -347,7 +347,7 @@ html[data-spots-theme=light] .hide-note{color:#475569}
   </div>
   <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-7</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-9</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -486,7 +486,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-8';
+  const VERSION = 'v2027.01.01-spots-pwa-9';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -664,10 +664,28 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const phone = roveData.day === day && roveData.parks ? (roveData.parks[call] || []) : [];
     if (!pcRoveFresh(nowMs)) return { parks: phone, planTotal: 0, source: "phone" };
     const pc = pcRove.calls[call];
-    const pcParks = pc && Array.isArray(pc.parks) ? pc.parks.map(canonicalRef).filter(Boolean) : [];
-    const merged = [];
-    for (const r of pcParks.concat(phone.map(canonicalRef))) if (r && !merged.includes(r)) merged.push(r);
-    return { parks: merged, planTotal: pc && Number(pc.plan_total) > 0 ? Number(pc.plan_total) : 0, source: "pc" };
+    const pcParks = [];
+    for (const raw of (pc && Array.isArray(pc.parks) ? pc.parks : [])) {
+      const r = canonicalRef(raw);
+      if (r && !pcParks.includes(r)) pcParks.push(r);
+    }
+    return { parks: pcParks, planTotal: pc && Number(pc.plan_total) > 0 ? Number(pc.plan_total) : 0, source: "pc" };
+  }
+  // Same numbering and wording as the Signal and Discord rove alerts: each park keeps its first number of the UTC day.
+  function roveLabelFor(it, roveInfo) {
+    const s = it.spot || {};
+    const ms = spotTimeMs(s);
+    if (s.invalid || (ms && utcDay(ms) !== utcDay())) return "";
+    const wanted = new Set(extractParks(s).map(canonicalRef));
+    const parks = [];
+    for (const raw of roveInfo.parks || []) { const r = canonicalRef(raw); if (r && !parks.includes(r)) parks.push(r); }
+    const nums = [];
+    parks.forEach((r, i) => { if (wanted.has(r)) nums.push(i + 1); });
+    if (!nums.length) return "";
+    const planned = roveInfo.planTotal >= ROVE_THRESHOLD;
+    const labels = nums.map(n => planned ? String(n) : "#" + n);
+    const list = labels.length === 1 ? labels[0] : labels.slice(0, -1).join(labels.length === 2 ? "" : ", ") + " and " + labels[labels.length - 1];
+    return (nums.length === 1 ? "Park " : "Parks ") + list + (planned ? (" of " + roveInfo.planTotal) : " today");
   }
   function roverLevelFor(count) { let hit = null; for (const row of ROVER_LEVELS) if (count >= row[0]) hit = row; return hit; }
   function matchesQrtRadio(q, s) {
@@ -1166,10 +1184,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       const cardDay = utcDay(typeof nowMs === "number" ? nowMs : Date.now());
       const roveInfo = cardDay === utcDay() ? roveListFor(it.call, Date.now()) : { parks: [], planTotal: 0 };
       const roveList = roveInfo.parks;
-      if (roveList.length >= ROVE_THRESHOLD) {
+      const roveLabel = roveList.length >= ROVE_THRESHOLD ? roveLabelFor(it, roveInfo) : "";
+      if (roveLabel) {
         const lvl = roverLevelFor(roveList.length);
-        const ofPlan = roveInfo.planTotal >= ROVE_THRESHOLD ? (" of " + roveInfo.planTotal) : "";
-        tags.push({ kind: "rove", text: "🚗 Rove • Park #" + roveList.length + ofPlan + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
+        tags.push({ kind: "rove", text: "🚗 Rove • " + roveLabel + (lvl ? (" • " + lvl[1] + " " + lvl[2]) : "") });
       }
       if (it.parks.length >= 2) tags.push({ kind: "twofer", text: it.parks.length + "-fer • " + it.parks.slice(1).join(", ") });
       const hist = getCachedParkHistory(it.ref);
