@@ -1,4 +1,5 @@
 ref,name,pin_lat,pin_lon,type,change,date,run_id,source
+US-13709,Bald Knob State Nature Preserve,36.9979,-79.8717,POTA,new,2027-01-01,53195246107,kpc_new_refs
 US-0952,Ocmulgee Mounds National Park,32.8396,-83.6034,POTA,renamed,2026-12-31,52980230737,kpc_new_refs
 US-13708,Samish River State Wildlife Area,48.5534,-122.465,POTA,new,2026-12-30,52766264091,kpc_new_refs
 US-13707,Big Springs National Natural Landmark National Landscape,44.5,-111.256,POTA,new,2026-12-30,52766264091,kpc_new_refs

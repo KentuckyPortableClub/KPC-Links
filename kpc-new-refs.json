@@ -1,8 +1,19 @@
 {
- "updated": "2026-12-30T14:06:59+00:00",
+ "updated": "2027-01-01T20:29:48+00:00",
  "start": "2026-10-21T22:00:00+00:00",
  "days": 7,
  "items": [
+  {
+   "ref": "US-13709",
+   "prog": "pota",
+   "name": "Bald Knob State Nature Preserve",
+   "st": [
+    "VA"
+   ],
+   "la": 36.9979,
+   "lo": -79.8717,
+   "found": "2027-01-01"
+  },
   {
    "ref": "US-13708",
    "prog": "pota",
