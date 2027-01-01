@@ -50,6 +50,28 @@ function recountStart(text) {
   return lines.join('\n');
 }
 
+const ROVE_MIN_PARKS = 5;
+
+function plannedParks(text) {
+  const lines = text.split('\n');
+  const heading = lines.indexOf('Parks in the plan:');
+  if (heading < 0) return [];
+  const refs = [];
+  for (const line of lines.slice(heading + 1)) {
+    const m = line.match(/^\d+\.\s+([A-Z0-9]{1,4}-[0-9]{4,5})(?:\s+.*)?$/i);
+    if (!m) break;
+    refs.push(m[1].toUpperCase());
+  }
+  return [...new Set(refs)];
+}
+
+function rememberShort(state, rove) {
+  const skipped = state.shortRovePlans && typeof state.shortRovePlans === 'object' ? state.shortRovePlans : {};
+  skipped[rove] = new Date().toISOString();
+  state.shortRovePlans = Object.fromEntries(Object.entries(skipped).slice(-500));
+  saveState(state);
+}
+
 async function postDiscord(text) {
   const m = HOOK_RE.exec(DISCORD);
   if (!m) throw new Error('No Discord webhook');
@@ -143,6 +165,16 @@ async function removeRove(state, rove) {
   }
   const cleaned = clean(item && item.text);
   const text = kind === 'start' ? recountStart(cleaned) : cleaned;
+  const planned = kind === 'start' ? plannedParks(cleaned) : [];
+  if (planned.length > 0 && planned.length < ROVE_MIN_PARKS) {
+    if (!DRY && key && rove) rememberShort(state, rove);
+    notice('A rove needs at least 5 different parks; this plan was not posted and its parks were not numbered.');
+    return;
+  }
+  if (kind === 'qrt' && state.shortRovePlans && state.shortRovePlans[rove] && !state.rovePosts[rove]) {
+    notice('This plan had fewer than 5 different parks; no rove update posted.');
+    return;
+  }
   if (!key || !text || text.length > 1900) { notice('The rove post was empty, too long or had no key; nothing posted.'); return; }
   const where = kind === 'qrt' ? 'Discord only' : 'Discord and Facebook';
   console.log('----- rove ' + kind + ' post (' + where + ') -----\n' + text + '\n-----------------------------------');
@@ -163,6 +195,7 @@ async function removeRove(state, rove) {
   }
   if (posted) {
     state.rovePosts[rove] = entry;
+    if (kind === 'start' && state.shortRovePlans) delete state.shortRovePlans[rove];
     state.roves.push(key);
     state.roves = state.roves.slice(-500);
     saveState(state);
