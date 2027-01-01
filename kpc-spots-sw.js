@@ -1,6 +1,6 @@
 /* KPC Spots PWA Service Worker — v2027.01.01-spots-pwa
    Caches ONLY the page shell. NEVER caches live spot data, kpc-spots.json, or external API calls. */
-const CACHE_NAME = 'kpc-spots-shell-v20270101b';
+const CACHE_NAME = 'kpc-spots-shell-v20270101c';
 const SHELL_FILES = [
   './kpc-spots.html',
   './kpc-spots.webmanifest',
@@ -67,5 +67,39 @@ self.addEventListener('fetch', (event) => {
       }
       return res;
     }))
+  );
+});
+
+self.addEventListener('push', (event) => {
+  let data = { title: 'KPC POTA Spot', body: 'A starred friend is on the air.', url: './kpc-spots.html', tag: 'kpc-spot', alertStyle: 'both' };
+  try {
+    if (event.data) Object.assign(data, event.data.json());
+  } catch (_) {}
+  const style = data.alertStyle || 'both';
+  const opts = {
+    body: data.body || '',
+    icon: './kpc-icon-192.png',
+    badge: './kpc-icon-192.png',
+    tag: data.tag || 'kpc-spot',
+    renotify: true,
+    silent: style === 'silent' || style === 'vibrate',
+    data: { url: data.url || './kpc-spots.html' },
+  };
+  if (style === 'both' || style === 'vibrate') {
+    opts.vibrate = [180, 80, 180];
+  }
+  event.waitUntil(self.registration.showNotification(data.title || 'KPC Spots', opts));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './kpc-spots.html';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (c.url.includes('kpc-spots.html') && 'focus' in c) return c.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    })
   );
 });
