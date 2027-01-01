@@ -546,15 +546,6 @@
   "kpc-whats-new.yml|2027-01-01T16:07:00+00:00": "2027-01-01T16:37+00:00 skipped (not restarted)",
   "pages-deploy.yml|2027-01-01T14:41:00+00:00": "2027-01-01T16:37+00:00 started"
  },
- "last": "2027-01-01T16:37+00:00",
- "last_restarted": [
-  "kpc-band-alerts.yml (missed Jan 01 15:48 UTC)",
-  "kpc-boards.yml (missed Jan 01 15:44 UTC)",
-  "kpc-community.yml (missed Jan 01 14:17 UTC)",
-  "kpc-discord-watch.yml (missed Jan 01 15:47 UTC)",
-  "kpc-hunters.yml (missed Jan 01 16:07 UTC)",
-  "kpc-reports.yml (missed Jan 01 15:29 UTC)",
-  "kpc-whats-new.yml (missed Jan 01 16:07 UTC, NOT restarted: its next scheduled run catches up)",
-  "pages-deploy.yml (missed Jan 01 14:41 UTC)"
- ]
+ "last": "2027-01-01T16:51+00:00",
+ "last_restarted": []
 }
