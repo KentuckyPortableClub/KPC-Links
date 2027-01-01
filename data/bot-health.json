@@ -7,7 +7,10 @@
   "guard:pubnoindex:kpc-log-checker.html",
   "guard:pubnoindex:kpc-maintenance.html",
   "guard:pubnoindex:kpc-overlap-finder.html",
+  "kpc-boards.yml",
   "kpc-bot-queue.yml",
+  "kpc-discord-relay.yml",
+  "kpc-discord-watch.yml",
   "kpc-hunters.json",
   "kpc-hunters.yml",
   "kpc-ky-usace.yml",
@@ -61,7 +64,7 @@
   "site:memberlink:404.html:M-caf5 (members page) (\"📻Antenna & Power Room\"),M-72f4 (members page) (\"🎓Learning Room\"),M-49ba (members page) (\"🧒Kids Room\"),M-bf06 (members page) (\"📚Library\"),M-04b8 (members page) (\"🏡Club Room (members)\")",
   "site:wide:kpc-live.html:desktop"
  ],
- "checked": "2027-01-01T11:37+00:00",
+ "checked": "2027-01-01T17:44+00:00",
  "weekly": {
   "site": {
    "part": "site",
@@ -518,7 +521,7 @@
    "b": 38569625
   },
   "L:data/pota": {
-   "b": 10503325
+   "b": 10503518
   },
   "L:data/canada.json": {
    "b": 2558911
@@ -596,7 +599,7 @@
    "b": 93698
   },
   "D:data/closures": {
-   "b": 156130
+   "b": 157142
   },
   "D:data/intake": {
    "b": 39695215,
