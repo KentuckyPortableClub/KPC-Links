@@ -25,6 +25,31 @@ function clean(text) {
   return String(text || '').replace(/\*\*|__|``|[`]/g, '').replace(/\r/g, '').trim();
 }
 
+// Count each POTA park reference once, even when a rove returns to it.
+function distinctParks(parks) {
+  return [...new Set(parks.map(p => String(p || '').trim().toUpperCase()).filter(p => /^[A-Z]{2}-[0-9]{4,5}$/.test(p)))];
+}
+
+function recountStart(text) {
+  const lines = text.split('\n');
+  const heading = lines.indexOf('Parks in the plan:');
+  if (heading < 0) return text;
+  const entries = [];
+  for (let i = heading + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^\d+\.\s+([A-Z]{2}-[0-9]{4,5})(?:\s+(.*))?$/i);
+    if (!m) break;
+    entries.push({ i, ref: m[1].toUpperCase(), rest: m[2] || '' });
+  }
+  if (!entries.length) return text;
+  const parks = distinctParks(entries.map(e => e.ref));
+  for (const e of entries) {
+    lines[e.i] = (parks.indexOf(e.ref) + 1) + '. ' + e.ref + (e.rest ? ' ' + e.rest : '');
+  }
+  lines[0] = lines[0].replace(/ is on a rove today with \d+ parks? planned,/,
+    ' is on a rove today with ' + parks.length + ' park' + (parks.length === 1 ? '' : 's') + ' planned,');
+  return lines.join('\n');
+}
+
 async function postDiscord(text) {
   const m = HOOK_RE.exec(DISCORD);
   if (!m) throw new Error('No Discord webhook');
@@ -116,7 +141,8 @@ async function removeRove(state, rove) {
     await removeRove(state, rove);
     return;
   }
-  const text = clean(item && item.text);
+  const cleaned = clean(item && item.text);
+  const text = kind === 'start' ? recountStart(cleaned) : cleaned;
   if (!key || !text || text.length > 1900) { notice('The rove post was empty, too long or had no key; nothing posted.'); return; }
   const where = kind === 'qrt' ? 'Discord only' : 'Discord and Facebook';
   console.log('----- rove ' + kind + ' post (' + where + ') -----\n' + text + '\n-----------------------------------');
