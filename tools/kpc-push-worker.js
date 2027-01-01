@@ -34,6 +34,7 @@ const MAX_SUBS = 500;
 const MAX_FRIENDS = 50;
 const TTL_SECONDS = 90 * 24 * 60 * 60;
 const CALL_RE = /^[A-Z0-9]{3,12}$/;
+const PARK_RE = /^[A-Z0-9]{1,4}-\d{4,5}$/;
 const STYLES = new Set(['both', 'sound', 'vibrate', 'silent']);
 
 export default {
@@ -144,7 +145,14 @@ async function handleSubscribe(request, env, origin) {
     const clean = String(c || '').toUpperCase().trim();
     if (CALL_RE.test(clean) && !friends.includes(clean)) friends.push(clean);
   }
+  const rawParks = Array.isArray(body.watchedParks) ? body.watchedParks : [];
+  const watchedParks = [];
+  for (const p of rawParks.slice(0, MAX_FRIENDS)) {
+    const clean = String(p || '').toUpperCase().trim();
+    if (PARK_RE.test(clean) && !watchedParks.includes(clean)) watchedParks.push(clean);
+  }
   const newParks = Boolean(body.newParks);
+  const alertOnQsy = Boolean(body.alertOnQsy);
   const alertStyle = STYLES.has(body.alertStyle) ? body.alertStyle : 'both';
 
   const key = await endpointKey(sub.endpoint);
@@ -159,7 +167,9 @@ async function handleSubscribe(request, env, origin) {
   const record = {
     subscription: { endpoint: sub.endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } },
     friends,
+    watchedParks,
     newParks,
+    alertOnQsy,
     alertStyle,
     updatedAt: new Date().toISOString(),
   };

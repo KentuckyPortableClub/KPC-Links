@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-4">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-5">
 <script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
@@ -247,7 +247,7 @@ button{cursor:pointer}
     <div class="chips" id="activeChips"></div>
   </div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-4</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-5</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -271,6 +271,7 @@ button{cursor:pointer}
         <input type="checkbox" id="alNewParks" style="width:20px;height:20px;accent-color:#e0b247">
       </div>
     </div>
+    <div class="list-row" style="margin-bottom:14px"><div><strong>Alert on QSY</strong><div style="font-size:12px;color:#94a3b8">Alert again if they change frequency or mode</div></div><input type="checkbox" id="alQsy" style="width:20px;height:20px;accent-color:#e0b247"></div>
     <div class="grp">
       <span class="grp-label">Alert style (this device)</span>
       <div class="pills" id="alertStylePills">
@@ -295,6 +296,7 @@ button{cursor:pointer}
   <div class="sheet">
     <div class="sheet-head"><h2 id="menuTitle">Spots Menu</h2><button type="button" class="x-btn" data-close="menuModal" aria-label="Close">✕</button></div>
     <div class="grp"><span class="grp-label">Friends</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addFriendInput" type="text" placeholder="Add callsign (e.g. KZ4CP)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddFriend">Add</button></div><div id="friendsList"></div></div>
+    <div class="grp"><span class="grp-label">Watched Parks</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addParkInput" type="text" placeholder="Add park ref (e.g. US-3782)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddPark">Add</button></div><div id="watchedParksList"></div></div>
     <div class="grp"><span class="grp-label">Muted calls</span><div id="mutedList"></div></div>
     <div class="grp"><span class="grp-label">My Saved Log (<span id="savedLogCt">0</span> QSOs)</span><div class="btn-row" style="margin-top:0"><button type="button" class="btn sm" id="btnDownloadAllAdif">Download All ADIF</button><button type="button" class="btn sm" id="btnClearLog">Clear Log</button></div></div>
     <div class="grp"><span class="grp-label">Install as an App</span><div class="tip-box"><button type="button" class="btn gold sm" id="btnInstallPwa" hidden style="margin-bottom:8px">Install KPC Spots</button><div>Add this page to your home screen so it opens full screen like an app:</div><ul><li><strong>Android Chrome:</strong> menu then Install app</li><li><strong>iPhone Safari:</strong> Share then Add to Home Screen</li><li><strong>Windows / Mac Edge or Chrome:</strong> the install icon in the address bar</li></ul></div></div>
@@ -353,14 +355,14 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-4';
+  const VERSION = 'v2027.01.01-spots-pwa-5';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
   const ROVE_THRESHOLD = 5;
   const ROVER_LEVELS = [[5,"🐗","Warthog"],[10,"🦏","Rhino"],[15,"🐈","Cheetah"],[20,"🐦","Ostrich"],[25,"🐆","Leopard"],[30,"🦁","Lion"]];
   const BANDS = [[1800,2000,"160m"],[3500,4000,"80m"],[5330,5410,"60m"],[7000,7300,"40m"],[10100,10150,"30m"],[14000,14350,"20m"],[18068,18168,"17m"],[21000,21450,"15m"],[24890,24990,"12m"],[28000,29700,"10m"],[50000,54000,"6m"],[144000,148000,"2m"],[222000,225000,"1.25m"],[420000,450000,"70cm"],[902000,928000,"33cm"],[1240000,1300000,"23cm"],[2300000,2450000,"SAT"],[10000000,10500000,"SAT"]];
-  const LS_KEYS = { prefs:"kpcSpotsPrefsV3", friends:"kpcSpotsFriendsV2", muted:"kpcSpotsMutedV2", rove:"kpcSpotsRoveV2", qrt:"kpcSpotsQrtV2", track:"kpcSpotsTrackV2", newPark:"kpcSpotsNewParkV2", parkStats:"kpcSpotsParkStatsV2", log:"kpcSpotsLogV2", station:"kpcSpotsStationV2" };
+  const LS_KEYS = { prefs:"kpcSpotsPrefsV3", friends:"kpcSpotsFriendsV2", watchedParks:"kpcSpotsWatchedParksV1", muted:"kpcSpotsMutedV2", rove:"kpcSpotsRoveV2", qrt:"kpcSpotsQrtV2", track:"kpcSpotsTrackV2", newPark:"kpcSpotsNewParkV2", parkStats:"kpcSpotsParkStatsV2", log:"kpcSpotsLogV2", station:"kpcSpotsStationV2" };
   const $ = id => document.getElementById(id);
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
   const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (_) { return def; } };
@@ -410,7 +412,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function isQrtSpot(spot) { return /\bQRT\b/i.test(String(spot && spot.comments || "")); }
   function isSelfSpot(spot) { const act = baseCall(spot && spot.activator); return !!act && baseCall(spot && spot.spotter) === act; }
   function isHuntingSelfSpot(spot) { return isSelfSpot(spot) && /\bhunting\b/i.test(String(spot && spot.comments || "")); }
-  function isRbnSpot(spot) { return /-#$/.test(String(spot && spot.spotter || "").trim()) || /\bRBN\b/i.test(String(spot && spot.source || "")); }
+  function isRbnSpot(spot) { const sp = String(spot && spot.spotter || "").trim(), src = String(spot && spot.source || ""), cm = String(spot && spot.comments || ""); return /-#$/.test(sp) || /\b(RBN|SKIM)\b/i.test(src) || /\b\d+\s*dB\b.*\b\d+\s*WPM\b|\bCW\s+skimmer\b/i.test(cm); }
   function hasQsyComment(spot) { return /\bQSY\b/i.test(String(spot && spot.comments || "")); }
   function isNewParkMonitor(spot) { return /new park alert/i.test(String(spot && spot.source || "")); }
   function spotParkLabel(ref, name, locationDesc) {
@@ -483,6 +485,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   let prefs = Object.assign({ prog: "ALL", mode: "ALL", band: "ALL", q: "" }, lsGet(LS_KEYS.prefs, {}));
   let friends = new Set((lsGet(LS_KEYS.friends, []) || []).map(baseCall).filter(Boolean));
+  let watchedParks = new Set((lsGet(LS_KEYS.watchedParks, []) || []).map(p => String(p || "").toUpperCase().trim()).filter(p => /^[A-Z0-9]{1,4}-\d{4,5}$/.test(p)));
   let muted = new Set((lsGet(LS_KEYS.muted, []) || []).map(baseCall).filter(Boolean));
   let savedLog = Array.isArray(lsGet(LS_KEYS.log, [])) ? lsGet(LS_KEYS.log, []) : [];
   let station = Object.assign({ myCall: "", myPark: "", qrzKey: "" }, lsGet(LS_KEYS.station, {}));
@@ -733,6 +736,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   let holeLast = 0, holeBusy = false;
   function savePrefs() { lsSet(LS_KEYS.prefs, prefs); }
   function saveFriends() { lsSet(LS_KEYS.friends, [...friends]); if (typeof syncPushToWorker === "function") syncPushToWorker(true); }
+  function saveWatchedParks() { lsSet(LS_KEYS.watchedParks, [...watchedParks]); if (typeof syncPushToWorker === "function") syncPushToWorker(true); }
+  function isWatchedItem(it) { return friends.has(it.call) || (it.prog === "POTA" && it.parks.some(r => watchedParks.has(r))); }
+  function isAlertEligible(it) { return isWatchedItem(it) && !isRbnSpot(it.spot); }
   function saveMuted() { lsSet(LS_KEYS.muted, [...muted]); }
   function rebuildAll() { allItems = potaProcessed.concat(sotaItems, holeItems); }
   function processFeed(potaFeed, nowMs) {
@@ -745,7 +751,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const q = (prefs.q || "").trim().toUpperCase();
     return allItems.filter(it => {
       if (muted.has(it.call)) return false;
-      if (prefs.prog === "FRIENDS" && !friends.has(it.call)) return false;
+      if (prefs.prog === "FRIENDS" && !isWatchedItem(it)) return false;
       else if (prefs.prog === "SES" && !(it.prog === "SES" || it.ses)) return false;
       else if (prefs.prog !== "ALL" && prefs.prog !== "FRIENDS" && prefs.prog !== "SES" && it.prog !== prefs.prog) return false;
       if (prefs.mode !== "ALL" && modeGroup(it.spot.mode) !== prefs.mode) return false;
@@ -756,7 +762,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       }
       return true;
     }).sort((a, b) => {
-      const af = friends.has(a.call) ? 1 : 0, bf = friends.has(b.call) ? 1 : 0;
+      const af = isWatchedItem(a) ? 1 : 0, bf = isWatchedItem(b) ? 1 : 0;
       if (af !== bf) return bf - af;
       return b.sortMs - a.sortMs;
     });
@@ -768,7 +774,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     return "https://www.qrz.com/db/" + encodeURIComponent(it.call);
   }
   function renderCard(it, nowMs) {
-    const s = it.spot, isFr = friends.has(it.call), isKpc = MEMBERS.includes(it.call), self = isSelfSpot(s);
+    const s = it.spot, isFr = friends.has(it.call), isWp = it.prog === "POTA" && it.parks.some(r => watchedParks.has(r)), isHi = isFr || isWp, isKpc = MEMBERS.includes(it.call), self = isSelfSpot(s);
     const cardKey = it.prog + "|" + it.call + "|" + it.ref + "|" + Math.round(freqKhz(s.frequency) || 0);
     const cardId = esc(cardKey);
     let refPart = it.ref, restPart = "";
@@ -794,9 +800,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const popOpen = openPopId === cardKey;
     const popHtml = popOpen ? ('<div class="pop" role="menu"><button type="button" class="danger" data-mute="' + esc(it.call) + '">Mute ' + esc(it.call) + '</button><a href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">Open QRZ ↗</a><a href="' + parkLinkFor(it) + '" target="_blank" rel="noopener">Open ' + esc(it.prog) + ' ↗</a></div>') : "";
     const progPill = it.prog !== "POTA" ? ('<span class="pill ' + (it.prog === "SES" ? "ses" : "prog") + '">' + esc(it.prog) + '</span>') : (it.ses ? '<span class="pill ses">SES</span>' : "");
-    return '<article class="spot-card' + (isFr ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(it.call) + '" data-ref="' + esc(it.ref) + '">' +
+    return '<article class="spot-card' + (isHi ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(it.call) + '" data-ref="' + esc(it.ref) + '">' +
       '<div class="c-top"><div class="c-who"><a class="c-call" href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">' + esc(it.displayCall) + '</a>' +
-      progPill + (self ? '<span class="pill self">Self</span>' : "") + (isKpc ? '<span class="pill kpc">KPC</span>' : "") + (it.isQsy ? '<span class="pill qsy">QSY</span>' : "") +
+      progPill + (self ? '<span class="pill self">Self</span>' : "") + (isWp ? '<span class="pill kpc">★ Park</span>' : "") + (isKpc ? '<span class="pill kpc">KPC</span>' : "") + (it.isQsy ? '<span class="pill qsy">QSY</span>' : "") +
       '</div><div class="c-radio"><span class="c-freq">' + freqMhzStr(s.frequency) + '</span><span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
       (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
       tagsHtml +
@@ -807,7 +813,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   function updateControlsUI() {
     for (const b of $("progRow").querySelectorAll("button[data-prog]")) b.setAttribute("aria-pressed", b.dataset.prog === prefs.prog);
-    const frOnAir = allItems.filter(it => !muted.has(it.call) && friends.has(it.call)).length;
+    const frOnAir = allItems.filter(it => !muted.has(it.call) && isWatchedItem(it)).length;
     $("friendsCt").textContent = frOnAir ? "(" + frOnAir + ")" : "";
     let activeCount = 0; const chips = [];
     if (prefs.mode !== "ALL") { activeCount++; chips.push({ label: prefs.mode, key: "mode" }); }
@@ -829,10 +835,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       root.innerHTML = '<div class="empty"><b>Nothing on air here</b>' + esc(msg) + '</div>';
       return;
     }
-    const frItems = list.filter(it => friends.has(it.call)), otherItems = list.filter(it => !friends.has(it.call));
+    const frItems = list.filter(it => isWatchedItem(it)), otherItems = list.filter(it => !isWatchedItem(it));
     let html = "";
     if (frItems.length && prefs.prog !== "FRIENDS") {
-      html += '<div class="section-label">Friends On Air (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
+      html += '<div class="section-label">Friends & Watched (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
       if (otherItems.length) html += '<div class="section-label">Spots (' + otherItems.length + ')</div><div class="feed">' + otherItems.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
     } else {
       html += '<div class="feed">' + list.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
@@ -843,6 +849,8 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const frArr = [...friends].sort();
     $("friendsList").innerHTML = frArr.length ? frArr.map(c => '<div class="list-row"><strong>' + esc(c) + '</strong><button type="button" class="btn sm" data-unfriend="' + esc(c) + '">Remove</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No friends yet. Tap ☆ on any spot to add one.</div>';
     const muArr = [...muted].sort();
+    const wpArr = [...watchedParks].sort();
+    $("watchedParksList").innerHTML = wpArr.length ? wpArr.map(p => '<div class="list-row"><strong>' + esc(p) + '</strong><button type="button" class="btn sm" data-unpark="' + esc(p) + '">Remove</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No watched parks yet. Type a park ref above (e.g. US-3782).</div>';
     $("mutedList").innerHTML = muArr.length ? muArr.map(c => '<div class="list-row"><strong>' + esc(c) + '</strong><button type="button" class="btn sm" data-unmute="' + esc(c) + '">Unmute</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No muted calls.</div>';
     $("savedLogCt").textContent = String(savedLog.length);
   }
@@ -947,8 +955,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   $("bandPills").addEventListener("click", e => { const b = e.target.closest("button[data-band]"); if (!b) return; prefs.band = b.dataset.band; savePrefs(); render(); });
   $("searchInput").addEventListener("input", e => { prefs.q = e.target.value.trim(); savePrefs(); render(); });
   $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; savePrefs(); render(); });
+  $("btnAddPark").addEventListener("click", () => { const p = $("addParkInput").value.trim().toUpperCase(); if (!/^[A-Z0-9]{1,4}-\d{4,5}$/.test(p)) return; watchedParks.add(p); saveWatchedParks(); $("addParkInput").value = ""; renderMenuLists(); render(); });
   $("btnAddFriend").addEventListener("click", () => { const c = baseCall($("addFriendInput").value); if (!c) return; friends.add(c); muted.delete(c); saveFriends(); saveMuted(); $("addFriendInput").value = ""; renderMenuLists(); render(); });
-  $("menuModal").addEventListener("click", e => { const uf = e.target.closest("[data-unfriend]"); if (uf) { friends.delete(uf.dataset.unfriend); saveFriends(); renderMenuLists(); render(); return; } const um = e.target.closest("[data-unmute]"); if (um) { muted.delete(um.dataset.unmute); saveMuted(); renderMenuLists(); render(); return; } });
+  $("menuModal").addEventListener("click", e => { const uf = e.target.closest("[data-unfriend]"); if (uf) { friends.delete(uf.dataset.unfriend); saveFriends(); renderMenuLists(); render(); return; } const up = e.target.closest("[data-unpark]"); if (up) { watchedParks.delete(up.dataset.unpark); saveWatchedParks(); renderMenuLists(); render(); return; } const um = e.target.closest("[data-unmute]"); if (um) { muted.delete(um.dataset.unmute); saveMuted(); renderMenuLists(); render(); return; } });
   $("btnDownloadAllAdif").addEventListener("click", () => { if (!savedLog.length) return; triggerAdifDownload(savedLog, "kpc-spots-log-" + utcDay() + ".adi"); });
   $("btnClearLog").addEventListener("click", () => { savedLog = []; lsSet(LS_KEYS.log, savedLog); renderMenuLists(); });
   $("feedRoot").addEventListener("click", e => {
@@ -974,11 +983,11 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("btnInstallPwa").hidden = false; });
   $("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (_) {} deferredInstall = null; $("btnInstallPwa").hidden = true; });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("./kpc-spots-sw.js").catch(() => null); }
-  window.KPCSpots = { version: VERSION, baseCall, bandOf, modeGroup, spotParkLabel, extractParks, processFeed, setSota(rows){ sotaItems = normalizeSota(rows); rebuildAll(); }, setSpothole(j){ holeItems = normalizeSpothole(j); rebuildAll(); }, render, buildAdifFile, setParkHistory(ref, rows) { parkHistoryMem.set(ref, summarizeActivations(rows)); }, getProcessed: () => allItems, getFiltered: () => filteredItems(), getSavedLog: () => savedLog };
+  window.KPCSpots = { version: VERSION, baseCall, bandOf, modeGroup, spotParkLabel, extractParks, processFeed, setSota(rows){ sotaItems = normalizeSota(rows); rebuildAll(); }, setSpothole(j){ holeItems = normalizeSpothole(j); rebuildAll(); }, render, buildAdifFile, setParkHistory(ref, rows) { parkHistoryMem.set(ref, summarizeActivations(rows)); }, getProcessed: () => allItems, getFiltered: () => filteredItems(), getSavedLog: () => savedLog, isWatchedItem, isAlertEligible };
 
   // Web Push Alerts (opt-in per device; syncs friends/newParks/alertStyle to Cloudflare KV Worker)
   const LS_PUSH = "kpcSpotsPushV1";
-  let pushPrefs = Object.assign({ enabled: false, friends: true, newParks: false, style: "both" }, lsGet(LS_PUSH, {}));
+  let pushPrefs = Object.assign({ enabled: false, friends: true, newParks: false, alertOnQsy: false, style: "both" }, lsGet(LS_PUSH, {}));
   let pushCfg = null;
   function savePushPrefs() { lsSet(LS_PUSH, pushPrefs); }
   function setAlertMsg(kind, text) { const el = $("alertMsg"); el.className = "msg" + (kind ? (" show " + kind) : ""); el.textContent = text; }
@@ -997,6 +1006,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function syncAlertsUI() {
     $("alFriends").checked = !!pushPrefs.friends;
     $("alNewParks").checked = !!pushPrefs.newParks;
+    $("alQsy").checked = !!pushPrefs.alertOnQsy;
     for (const b of $("alertStylePills").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.astyle === pushPrefs.style);
     $("btnAlerts").classList.toggle("active", !!pushPrefs.enabled);
     $("btnEnablePush").textContent = pushPrefs.enabled ? "Save Alert Settings" : "Turn On Alerts";
@@ -1021,7 +1031,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
         body: JSON.stringify({
           subscription: sub.toJSON(),
           friends: pushPrefs.friends ? [...friends] : [],
+          watchedParks: [...watchedParks],
           newParks: !!pushPrefs.newParks,
+          alertOnQsy: !!pushPrefs.alertOnQsy,
           alertStyle: pushPrefs.style || "both"
         })
       });
@@ -1034,6 +1046,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   $("btnAlerts").addEventListener("click", () => { syncAlertsUI(); setAlertMsg("", ""); openModal("alertsModal"); });
   $("alFriends").addEventListener("change", () => { pushPrefs.friends = $("alFriends").checked; savePushPrefs(); if (pushPrefs.enabled) syncPushToWorker(true); });
   $("alNewParks").addEventListener("change", () => { pushPrefs.newParks = $("alNewParks").checked; savePushPrefs(); if (pushPrefs.enabled) syncPushToWorker(true); });
+  $("alQsy").addEventListener("change", () => { pushPrefs.alertOnQsy = $("alQsy").checked; savePushPrefs(); if (pushPrefs.enabled) syncPushToWorker(true); });
   $("alertStylePills").addEventListener("click", e => { const b = e.target.closest("button[data-astyle]"); if (!b) return; pushPrefs.style = b.dataset.astyle; savePushPrefs(); syncAlertsUI(); if (pushPrefs.enabled) syncPushToWorker(true); });
   $("btnEnablePush").addEventListener("click", async () => {
     if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
