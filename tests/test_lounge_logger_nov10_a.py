@@ -14,7 +14,7 @@ m = re.search(r"  const refFix = v => .*\n", js)
 check(bool(m), 'refFix helper present')
 check('window.KPCHuntRefFix = refFix' in js, 'exposed as window.KPCHuntRefFix')
 check('refFix(v).toUpperCase().split(' in js, 'refList uses refFix')
-nr = re.search(r"  const nref = r => \{.*?\n  \};\n", js, re.S)
+nr = re.search(r"  const nref = r => \{.*?\n  \};\n", (ROOT / 'kpc-hunted-parser.js').read_text(encoding='utf-8'), re.S)
 harness = nr.group(0) + m.group(0) + """
 const t = (a, b) => { if (refFix(a) !== b) { console.log('BAD', JSON.stringify(a), '->', JSON.stringify(refFix(a))); process.exit(1); } };
 t('US-1234, 5678', 'US-1234, US-5678'); t('us-1234 5678 99999', 'US-1234 US-5678 US-99999');

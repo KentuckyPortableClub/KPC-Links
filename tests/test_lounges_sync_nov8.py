@@ -8,6 +8,9 @@ ok = True
 def check(c, m):
     global ok
     print(('PASS ' if c else 'FAIL ') + m); ok = ok and bool(c)
+parser = (ROOT / 'kpc-hunted-parser.js').read_text(encoding='utf-8')
+nref_src = re.search(r"  const nref = r => \{.*?\n  \};\n", parser, re.S).group(0)
+src = src.replace("  const { nref, scan } = window.KPCHuntedParser;\n", nref_src, 1)
 m = re.search(r"  const nref = r => \{.*?\n  \};\n  const progOf = .*?\n.*?  window\.KPCRefs = .*?\n", src, re.S)
 check(bool(m), 'nref / progOf / refList found')
 js = "const toast = () => {}, window = {};\n" + m.group(0) + """

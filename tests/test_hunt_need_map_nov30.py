@@ -32,7 +32,7 @@ ok(ak == 1, 'Alaska keeps its one existing fitBounds special case (found %s)' % 
 
 for page in ('kpc-hunters-need.html', 'kpc-hunt-need.html'):
     t = (HERE / page).read_text(encoding='utf-8')
-    ok('kpc-hunt.js?v=20261218b' in t, f'{page} loads the bumped hunt.js')
+    ok('kpc-hunt.js?v=20270101a' in t, f'{page} loads the bumped hunt.js')
     ok('id="nMap"' in t and 'id="nLmap"' in (HERE / 'kpc-hunt.css').read_text(encoding='utf-8') or 'nLmap' in (HERE / 'kpc-hunt.css').read_text(encoding='utf-8'),
        f'{page} still has the state map container and CSS height')
 
@@ -58,14 +58,15 @@ const onlyLive = needParks(liveNoCoord.filter(p => p.r === 'US-0014'), []);
 const onlyCopy = needParks([], copy);
 const empty = needParks([], []);
 
-const ni = src.indexOf('  const nref = r =>');
-const nj = src.indexOf('  const progOf = r =>');
-const si = src.indexOf('  function scan(text)');
-const sj = src.indexOf('  /* ---------------- saved state ---------------- */');
+const parser = fs.readFileSync(require('path').join(require('path').dirname(process.argv[1]), 'kpc-hunted-parser.js'), 'utf8');
+const ni = parser.indexOf('  const nref = r =>');
+const nj = parser.indexOf('  function scan(text)');
+const si = parser.indexOf('  function scan(text)');
+const sj = parser.indexOf('  window.KPCHuntedParser =');
 const hunterCsv = 'Reference,Name,Location,QSOs,First hunted date\nUS-1267,My Old Kentucky Home,US-KY,4,2024-01-01\nUS-4537,Admiralty Island,US-AK,1,2025-06-02\nUS-0014,Channel Islands,US-CA,2,2023-11-11\n';
 const hunterAdif = '<EOH>\n<CALL:4>N0AX <QSO_DATE:8>20261101 <POTA_REF:7>US-3791 <EOR>\n<CALL:4>K4SWL <QSO_DATE:8>20261101 <SIG:4>POTA <SIG_INFO:7>US-1265 <EOR>\n';
 let fromCsv, fromAdif;
-eval(src.slice(ni, nj) + src.slice(si, sj) + '; fromCsv = [...scan(hunterCsv)].sort(); fromAdif = [...scan(hunterAdif)].sort();');
+eval(parser.slice(ni, nj) + parser.slice(si, sj) + '; fromCsv = [...scan(hunterCsv)].sort(); fromAdif = [...scan(hunterAdif)].sort();');
 console.log(JSON.stringify({ by, n: merged.length, onlyLive, onlyCopy, empty, fromCsv, fromAdif }));
 '''
 r = subprocess.run(['node', '-e', node, str(HERE / 'kpc-hunt.js')], capture_output=True, text=True, timeout=30)

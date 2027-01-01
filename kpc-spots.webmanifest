@@ -1,12 +1,12 @@
 {
-  "name": "KPC POTA Spots",
+  "name": "KPC Spots",
   "short_name": "KPC Spots",
   "description": "Live POTA spots with friends, roves, filters, and quick logging by Kentucky Portable Club.",
   "start_url": "./kpc-spots.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f4ef",
-  "theme_color": "#0f1115",
+  "theme_color": "#f6f4ef",
   "icons": [
     {
       "src": "kpc-icon-192.png",

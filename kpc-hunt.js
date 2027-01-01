@@ -36,6 +36,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
      by kpc-state-leaders.yml), My numbers (api.pota.app/stats/user/<call>).
    Settings: kpcHuntF (filters), kpcHuntHome, kpcHuntRange, kpcHuntFar, kpcHuntBell, kpcHuntNote; call = kpcMyCall (shared). */
 (function () {
+  function start() {
   'use strict';
   /* Storage plan Step B (Oct 27): bot-rewritten data moved to KPC-Data; KPC.dataUrl (chat 1, every page's head) tries it first, then this site's copy */
   const MOVED = /^(data\/(wwff|world-bounds|pota|names|sota|canada-bounds|parkinfo|world-key|us-key|trails|access|ca-key|sota-land|leaders|campfed|campstate-manual|campstate|nwr|alerts)\/|data\/(northam|canada|parkinfo-web|boundary-score|boundary-report|state-gis-found|access-layers|state-gis)\.json$)/;
@@ -66,12 +67,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   const WHERE = [['all', 'EVERYWHERE'], ['us', 'USA'], ['usca', 'USA + CANADA']];
 
   /* ---------------- references ---------------- */
-  const nref = r => {
-    r = String(r || '').toUpperCase().trim();
-    let m = r.match(/^K-(\d{4,5})$/); if (m) return 'US-' + m[1];
-    m = r.match(/^VE-(\d{4,5})$/); if (m) return 'CA-' + m[1];
-    return r;
-  };
+  const { nref, scan } = window.KPCHuntedParser;
   const progOf = r => /\//.test(r) ? 'SOTA' : /FF-\d{4}$/.test(r) ? 'WWFF' : 'POTA';
   /* Nov 8 (two-fers / three-fers): the PARK / REF box takes a comma list ("US-1234, US-5678"). Each ref is cleaned (K-/VE- to
      US-/CA-), repeats dropped, and checked: POTA AA-1234 / AA-12345, WWFF AAFF-1234, SOTA W4K/EC-001. refList gives both. */
@@ -82,13 +78,6 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   const refList = v => { const ok = [], bad = []; refFix(v).toUpperCase().split(/[ ,;]+/).filter(Boolean).map(nref).forEach(r => { if (!REF_OK(r)) { if (!bad.includes(r)) bad.push(r); } else if (!ok.includes(r)) ok.push(r); }); return { ok, bad, s: ok.join(', ') }; };
   const refBad = (L, el) => { if (!L.bad.length) return false; toast(`⚠ Not a park or summit ref: ${L.bad.join(', ')}. Use a comma list like US-1234, US-5678.`); if (el) el.focus(); return true; };
   window.KPCRefs = { list: refList, ok: REF_OK };
-  function scan(text) {
-    const out = new Set(), T = String(text || '').toUpperCase();
-    (T.match(/\b[A-Z0-9]{1,4}\/[A-Z]{2}-\d{3}\b/g) || []).forEach(x => out.add(x));
-    (T.match(/\b(?=[A-Z0-9]*[A-Z])[A-Z0-9]{1,4}-\d{4,5}\b/g) || []).forEach(x => { const r = nref(x); if (/FF-\d{4}$/.test(r) || /^[A-Z0-9]{1,3}-\d{4,5}$/.test(r)) out.add(r); });
-    return out;
-  }
-
   /* ---------------- saved state ---------------- */
   let LOG = get('kpcHuntLog', null); if (!LOG || !Array.isArray(LOG.r)) LOG = { t: 0, file: '', r: [], m: [] };
   let WK = new Set(LOG.r), MAN = new Set(LOG.m || []);
@@ -929,6 +918,14 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (!WK.size) { m.className = 'hl-msg'; m.textContent = 'No log loaded on this device yet.'; }
     else { m.className = 'hl-msg ' + (old ? 'bad' : 'ok'); m.innerHTML = `✓ ${WK.size} worked on this device${LOG.file ? ' from <b>' + esc(LOG.file) + '</b>' : ''}${when ? ', loaded ' + when : ''}${MAN.size ? ` (${MAN.size} added by hand)` : ''}.${old ? ' That was over 2 weeks ago: upload a fresh copy so new contacts count.' : ''}`; }
   }
+  window.addEventListener('storage', e => {
+    if (e.key !== 'kpcHuntLog' && e.key !== null) return;
+    const next = get('kpcHuntLog', null);
+    LOG = next && Array.isArray(next.r) ? next : { t: 0, file: '', r: [], m: [] };
+    WK = new Set(LOG.r); MAN = new Set(LOG.m || []);
+    for (const f of [logInfo, () => ticker(false), draw, needDraw]) { try { f(); } catch (_) {} }
+  });
+
   async function takeFiles(files) {
     let all = new Set(), names = [];
     let act = '';
@@ -2046,4 +2043,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   };
   (window.KPCVIP ? window.KPCVIP.ready : Promise.resolve()).then(startApp);
   window.KPCHunt = { scan, nref, adif, parseAdif, splitCalls, splitRec, rstFor, sameSpot, groupCalls, fill: s => dkFill(s), draw: () => draw(), qzOne, keyOf, needParks, needCopy, newFromFile };
+}
+  if (window.KPCHuntedParser) { start(); return; }
+  // An older cached page may not include the shared parser yet.
+  const src = document.currentScript && document.currentScript.src;
+  const script = document.createElement('script');
+  script.src = new URL('kpc-hunted-parser.js?v=20270101', src || location.href).href;
+  script.onload = start;
+  document.head.appendChild(script);
 })();

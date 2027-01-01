@@ -1,6 +1,6 @@
 /* KPC Spots PWA Service Worker — v2027.01.01-spots-pwa
    Caches ONLY the page shell. NEVER caches live spot data, kpc-spots.json, or external API calls. */
-const CACHE_NAME = 'kpc-spots-shell-v20270101c';
+const CACHE_NAME = 'kpc-spots-shell-v20270101e';
 const SHELL_FILES = [
   './kpc-spots.html',
   './kpc-spots.webmanifest',
@@ -9,7 +9,7 @@ const SHELL_FILES = [
   './kpc-icon-32.png',
   './kpc-spots-bg.webp',
   './kpc-nav.css',
-  './kpc-theme.js',
+  './kpc-hunted-parser.js',
   './kpc-gate.js',
   './kpc-tools.js'
 ];
