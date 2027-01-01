@@ -401,11 +401,52 @@ function render() {
   const nDone = trip.filter(s => dset.has(keyOf(s))).length;
   h += `<div class="kg-foot"><button type="button" class="kg-btn alt small" id="kgUndo" ${undoStack.length || nDone ? '' : 'disabled'}>UNDO LAST DONE</button><span>${nDone} of ${trip.length} done</span>
 <label class="kg-pref"><input type="checkbox" id="kgApp" ${appPref() === 'waze' ? 'checked' : ''}> Use Waze for the big GO button</label></div>`;
+  h += '<div class="kg-row"><button type="button" class="kg-btn alt small" id="kgCopyList">' + (canShareList() ? 'Share' : 'Copy list') + '</button><div id="kgCopyOut" role="status" style="width:100%;font-size:14px"></div></div>';
   body.innerHTML = h;
+}
+
+/* ---------------- copy or share the whole trip ---------------- */
+function canShareList() {
+  return typeof navigator.share === 'function' &&
+    (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || !!(navigator.userAgentData && navigator.userAgentData.mobile));
+}
+function listText() {
+  const trip = readTrip(), done = new Set(readDone(trip));
+  const clean = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  return ['My trip stops'].concat(trip.map((s, i) => {
+    const name = clean(s.n);
+    const label = s.p === 'PIN' ? (name || 'Your pin') : [s.c, name === s.c ? '' : name].filter(Boolean).join(' ');
+    return (i + 1) + '. ' + label + (done.has(keyOf(s)) ? ' (done)' : '') + ' ' + googleGoUrl(s.la, s.lo);
+  })).join('\n');
+}
+async function shareList() {
+  if (!readTrip().length) return;
+  const text = listText();
+  const old = $('kgCopyOut'); if (old) old.replaceChildren();
+  if (canShareList()) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+  const out = $('kgCopyOut'); if (!out) return;
+  out.replaceChildren();
+  if (copied) { out.textContent = 'Copied'; return; }
+  const note = document.createElement('p');
+  note.className = 'kg-note'; note.style.marginTop = '6px';
+  note.textContent = 'Copy the list below.';
+  const area = document.createElement('textarea');
+  area.readOnly = true; area.value = text; area.rows = Math.min(readTrip().length + 1, 12);
+  area.setAttribute('aria-label', 'Trip stops to copy');
+  area.style.cssText = 'display:block;width:100%;box-sizing:border-box;font:16px Arial,sans-serif;padding:8px';
+  area.addEventListener('click', () => area.select());
+  out.append(note, area);
+  area.focus(); area.select();
 }
 
 function onClick(e) {
   const b = e.target.closest('button'); if (!b || b.id === 'kgAdd' || b.id === 'kgReplace') return;
+  if (b.id === 'kgCopyList') { shareList(); return; }
   const trip = readTrip(); let done = readDone(trip);
   if (b.dataset.done != null) {
     const s = trip[+b.dataset.done]; if (!s) return;
