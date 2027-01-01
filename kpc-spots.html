@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-5">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-6">
 <script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
@@ -247,7 +247,7 @@ button{cursor:pointer}
     <div class="chips" id="activeChips"></div>
   </div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-5</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-6</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -347,15 +347,18 @@ async function spots(){if(sp&&Date.now()-spAt<6e4){badge();return sp}const c=awa
   if(d&&(!relay||d.t>rs)){a=d.spots;saved=d.t}else if(relay){a=relay;saved=rs}else if(sp){a=sp;saved=spSaved}else a=[]}
  sp=a;spAt=Date.now();spSaved=saved;badge();return sp}
 function spotsResponse(){return spots().then(a=>({ok:true,status:200,json:async()=>a}),()=>({ok:false,status:0,json:async()=>[]}))}
+let listErrors={};
 async function parkList(loc,ms){const k='kpcPotaList:'+loc;let c=null;try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(_){}if(c&&Array.isArray(c.rows)&&Date.now()-c.t<DAY)return c.rows;
+ const bk='kpcPotaListError:'+loc;let be=listErrors[k]||lsGet(bk);if(be&&typeof be!=='object')be=null;
+ if(be&&be.until>Date.now()&&be.until-Date.now()<=36e5){if(c&&Array.isArray(c.rows))return c.rows;throw new Error('POTA park list unavailable; retry later')}
  const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl&&setTimeout(()=>ctl.abort(),ms||30000);
- try{const r=await fetch('https://api.pota.app/location/parks/'+encodeURIComponent(loc),ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error('POTA '+r.status);const rows=await r.json();try{localStorage.setItem(k,JSON.stringify({t:Date.now(),rows}))}catch(_){}return rows}
- catch(e){if(c&&Array.isArray(c.rows))return c.rows;throw e}finally{if(tm)clearTimeout(tm)}}
+ try{const r=await fetch('https://api.pota.app/location/parks/'+encodeURIComponent(loc),ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error('POTA '+r.status);const rows=await r.json();try{localStorage.setItem(k,JSON.stringify({t:Date.now(),rows}))}catch(_){}delete listErrors[k];try{localStorage.removeItem(bk)}catch(_){}return rows}
+ catch(e){const n=Math.min(7,((be&&Number(be.n))||0)+1);be={n,until:Date.now()+Math.min(36e5,6e4*2**(n-1))};listErrors[k]=be;lsSet(bk,be);if(c&&Array.isArray(c.rows))return c.rows;throw e}finally{if(tm)clearTimeout(tm)}}
 function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.hidden)return;last=Date.now();fn()},ms);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>ms){last=Date.now();fn()}});return id}
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-5';
+  const VERSION = 'v2027.01.01-spots-pwa-6';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -518,14 +521,18 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     return normMode(q.mode) === normMode(s.mode);
   }
   function filterLateAfterQrt(potaFeed, nowMs) {
-    const now = nowMs || Date.now(), savedQrt = lsGet(LS_KEYS.qrt, {}), events = [];
+    const now = nowMs || Date.now(), stored = lsGet(LS_KEYS.qrt, {}), events = [];
+    const savedQrt = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
     for (const k of Object.keys(savedQrt)) {
       const q = savedQrt[k];
       if (!q || !q.spotTimeMs || now - q.spotTimeMs > 15 * 60 * 1000) { delete savedQrt[k]; continue; }
-      events.push({ ms: q.spotTimeMs, sid: q.spotId || 0, spot: q });
+      events.push({ ms: q.spotTimeMs, sid: q.spotId || 0, spot: q, saved: "qrt" });
+      if (q.returned) events.push({ ms: q.returned.ms, sid: q.returned.sid || 0, spot: { activator: q.activator, spotter: q.activator, reference: q.reference, comments: "" }, saved: "return" });
     }
     for (const s of potaFeed) {
-      if (!s || s.invalid || isHuntingSelfSpot(s)) continue;
+      if (!s || s.invalid) continue;
+      // Remember the activator's own QRT even when this spot will not be displayed.
+      if (isHuntingSelfSpot(s) && !isQrtSpot(s)) continue;
       const ms = spotTimeMs(s); if (!ms) continue;
       events.push({ ms, sid: Number(s.spotId || 0), spot: s });
     }
@@ -537,16 +544,23 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       const k = call + "|" + ref;
       if (isQrtSpot(s)) {
         if (isSelfSpot(s)) {
+          const previous = savedQrt[k];
           const rec = { activator: s.activator, spotter: s.spotter, reference: ref, frequency: s.frequency, mode: s.mode, comments: "QRT", spotTime: s.spotTime, spotTimeMs: ev.ms, spotId: ev.sid };
+          if (previous && previous.spotTimeMs === ev.ms && Number(previous.spotId || 0) === Number(ev.sid) && previous.returned) rec.returned = previous.returned;
           closed.set(k, rec); savedQrt[k] = rec;
         }
         continue;
       }
       const q = closed.get(k); if (!q) continue;
       const elapsed = ev.ms - q.spotTimeMs; if (elapsed < 0) continue;
-      if (elapsed >= QRT_IGNORE_MS) { closed.delete(k); delete savedQrt[k]; }
-      else if (isSelfSpot(s) || !matchesQrtRadio(q, s)) { closed.delete(k); delete savedQrt[k]; }
-      else { ignored.add(s); }
+      if (elapsed >= QRT_IGNORE_MS) { closed.delete(k); }
+      else if (ev.saved === "return" || isSelfSpot(s)) {
+        closed.delete(k);
+        if (!q.returned) q.returned = { ms: ev.ms, sid: ev.sid };
+      }
+      else if (matchesQrtRadio(q, s)) { ignored.add(s); }
+      // Another person's spot on a different frequency or mode may show,
+      // but only the activator or the end of the window ends the QRT period.
     }
     lsSet(LS_KEYS.qrt, savedQrt);
     return potaFeed.filter(s => {
@@ -854,9 +868,11 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     $("mutedList").innerHTML = muArr.length ? muArr.map(c => '<div class="list-row"><strong>' + esc(c) + '</strong><button type="button" class="btn sm" data-unmute="' + esc(c) + '">Unmute</button></div>').join("") : '<div style="font-size:13px;color:var(--muted)">No muted calls.</div>';
     $("savedLogCt").textContent = String(savedLog.length);
   }
-  function adifField(name, val) { const s = String(val == null ? "" : val).trim(); return s ? ("<" + name + ":" + s.length + ">" + s + " ") : ""; }
+  function adifField(name, val) { const s = String(val == null ? "" : val).trim(); return s ? ("<" + name + ":" + new TextEncoder().encode(s).length + ">" + s + " ") : ""; }
+  function adifTime(val) { const d = String(val == null ? "" : val).replace(/\D/g, ""); return !d ? "" : d.padStart(d.length <= 4 ? 4 : 6, "0"); }
   function qsoToAdifRecord(q) {
-    let rec = adifField("CALL", q.call) + adifField("QSO_DATE", q.date) + adifField("TIME_ON", q.time) + adifField("FREQ", q.freq) + adifField("BAND", q.band) + adifField("MODE", q.mode) + adifField("RST_SENT", q.rstSent) + adifField("RST_RCVD", q.rstRcvd);
+    const rawMode = String(q.mode == null ? "" : q.mode).trim().toUpperCase(), sideband = rawMode === "USB" || rawMode === "LSB";
+    let rec = adifField("CALL", q.call) + adifField("QSO_DATE", q.date) + adifField("TIME_ON", adifTime(q.time)) + adifField("FREQ", q.freq) + adifField("BAND", q.band) + adifField("MODE", sideband ? "SSB" : q.mode) + adifField("SUBMODE", sideband ? rawMode : q.submode) + adifField("RST_SENT", q.rstSent) + adifField("RST_RCVD", q.rstRcvd);
     if (q.myCall) rec += adifField("STATION_CALLSIGN", q.myCall);
     if (q.park) {
       if (q.prog === "SOTA") rec += adifField("SOTA_REF", q.park);
@@ -892,7 +908,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function readLogForm() {
     const myCall = $("lgMyCall").value.trim().toUpperCase(), myPark = $("lgMyPark").value.trim().toUpperCase(), qrzKey = $("lgQrzKey").value.trim();
     station = { myCall, myPark, qrzKey }; lsSet(LS_KEYS.station, station);
-    return { prog: currentLogProg, call: $("lgCall").value.trim().toUpperCase(), park: $("lgPark").value.trim().toUpperCase(), freq: $("lgFreq").value.trim(), band: $("lgBand").value.trim().toLowerCase(), mode: $("lgMode").value.trim().toUpperCase(), date: $("lgDate").value.replace(/\D/g, "").slice(0, 8), time: $("lgTime").value.replace(/\D/g, "").slice(0, 6).padEnd(6, "0"), rstSent: $("lgRstS").value.trim(), rstRcvd: $("lgRstR").value.trim(), myCall, myPark, savedAt: new Date().toISOString() };
+    return { prog: currentLogProg, call: $("lgCall").value.trim().toUpperCase(), park: $("lgPark").value.trim().toUpperCase(), freq: $("lgFreq").value.trim(), band: $("lgBand").value.trim().toLowerCase(), mode: $("lgMode").value.trim().toUpperCase(), date: $("lgDate").value.replace(/\D/g, "").slice(0, 8), time: adifTime($("lgTime").value.replace(/\D/g, "").slice(0, 6)), rstSent: $("lgRstS").value.trim(), rstRcvd: $("lgRstR").value.trim(), myCall, myPark, savedAt: new Date().toISOString() };
   }
   function setLogMsg(kind, text) { const el = $("logMsg"); el.className = "msg" + (kind ? (" show " + kind) : ""); el.textContent = text; }
   async function sendToQrz(q) {

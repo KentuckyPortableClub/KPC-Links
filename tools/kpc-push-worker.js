@@ -6,10 +6,11 @@
  *
  * Locked down:
  *   - POST /subscribe      accepts ONLY a valid Web Push subscription + friends list (<=50 calls) + newParks + alertStyle
- *   - POST /unsubscribe    accepts ONLY { endpoint } and deletes that subscription
+ *   - POST /unsubscribe    accepts ONLY { endpoint } and deletes the subscription with that exact endpoint
  *   - GET  /subscriptions  protected by Bearer KPC_PUSH_SECRET (used by DesktopMain push sender)
  *   - POST /prune          protected by Bearer KPC_PUSH_SECRET (deletes expired 404/410 endpoints)
- *   - Caps: 4 KB max request body, 500 subscriptions max, 90-day KV TTL.
+ *   - Caps: 4 KB max request body, 500 subscriptions max, 60 subscription requests per IP per hour, 90-day KV TTL.
+ *   - Only browser push services listed below are accepted as subscription endpoints.
  *
  * Cloudflare setup (one-time, by owner):
  *   1. Workers & Pages -> KV -> Create namespace: KPC_PUSH_KV
@@ -33,6 +34,7 @@ const MAX_BODY_BYTES = 4096;
 const MAX_SUBS = 500;
 const MAX_FRIENDS = 50;
 const TTL_SECONDS = 90 * 24 * 60 * 60;
+const MAX_SUBSCRIBE_PER_HOUR = 60;
 const CALL_RE = /^[A-Z0-9]{3,12}$/;
 const PARK_RE = /^[A-Z0-9]{1,4}-\d{4,5}$/;
 const STYLES = new Set(['both', 'sound', 'vibrate', 'silent']);
@@ -42,12 +44,14 @@ export default {
     const origin = request.headers.get('origin') || '';
     const corsOrigin = isAllowedOrigin(origin) ? origin : 'https://kentuckyportableclub.github.io';
 
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders(corsOrigin) });
-    }
-
     const url = new URL(request.url);
     const path = url.pathname;
+    const pcOnly = path === '/subscriptions' || path === '/prune';
+
+    if (request.method === 'OPTIONS') {
+      if (pcOnly) return new Response(null, { status: 204, headers: baseHeaders() });
+      return new Response(null, { status: 204, headers: corsHeaders(corsOrigin) });
+    }
 
     if (request.method === 'POST' && path === '/subscribe') {
       return handleSubscribe(request, env, corsOrigin);
@@ -56,12 +60,12 @@ export default {
       return handleUnsubscribe(request, env, corsOrigin);
     }
     if (request.method === 'GET' && path === '/subscriptions') {
-      if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, corsOrigin);
-      return handleList(env, corsOrigin);
+      if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, null);
+      return handleList(env, null);
     }
     if (request.method === 'POST' && path === '/prune') {
-      if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, corsOrigin);
-      return handlePrune(request, env, corsOrigin);
+      if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, null);
+      return handlePrune(request, env, null);
     }
 
     return json({ error: 'Not found' }, 404, corsOrigin);
@@ -71,16 +75,23 @@ export default {
 function isAllowedOrigin(origin) {
   if (!origin) return false;
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  return /^http://(localhost|127.0.0.1)(:d+)?$/.test(origin);
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+function baseHeaders() {
+  return {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  };
 }
 
 function corsHeaders(origin) {
+  if (!origin) return baseHeaders();
   return {
-    'content-type': 'application/json; charset=utf-8',
+    ...baseHeaders(),
     'access-control-allow-origin': origin,
     'access-control-allow-methods': 'GET, POST, OPTIONS',
     'access-control-allow-headers': 'Content-Type, Authorization',
-    'cache-control': 'no-store',
   };
 }
 
@@ -100,33 +111,86 @@ function isAuthed(request, env) {
 }
 
 async function readJsonBody(request) {
-  const raw = await request.text();
-  if (!raw || raw.length > MAX_BODY_BYTES) return null;
   try {
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : null;
+    const declared = Number(request.headers.get('content-length') || 0);
+    if (declared > MAX_BODY_BYTES || !request.body) return null;
+    const reader = request.body.getReader();
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+    if (!total) return null;
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
   } catch (_) {
     return null;
   }
 }
 
-async function endpointKey(endpoint) {
+async function hashText(endpoint) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
   const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  return 'sub:' + hex;
+  return hex;
 }
 
-function validEndpoint(ep) {
-  if (typeof ep !== 'string' || ep.length < 16 || ep.length > 512) return false;
+async function endpointKey(endpoint) {
+  return 'sub:' + await hashText(endpoint);
+}
+
+function httpsEndpoint(ep) {
+  if (typeof ep !== 'string' || ep.length < 16 || ep.length > 512) return null;
   try {
     const u = new URL(ep);
-    return u.protocol === 'https:';
+    return u.protocol === 'https:' ? u : null;
   } catch (_) {
-    return false;
+    return null;
   }
 }
 
+function validEndpoint(ep) {
+  const u = httpsEndpoint(ep);
+  if (!u || u.username || u.password || u.port || u.hash) return false;
+  const host = u.hostname.toLowerCase();
+  return host === 'fcm.googleapis.com'
+    || host === 'updates.push.services.mozilla.com'
+    || host.endsWith('.push.apple.com')
+    || host.endsWith('.notify.windows.com')
+    || host.endsWith('.push.services.mozilla.com');
+}
+
+async function subscribeRateLimit(request, env, origin) {
+  const now = Date.now();
+  const hour = Math.floor(now / 3600000);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const key = 'rate:subscribe:' + hour + ':' + await hashText(ip);
+  const count = Number(await env.KPC_PUSH_KV.get(key)) || 0;
+  if (count >= MAX_SUBSCRIBE_PER_HOUR) {
+    const response = json({ error: 'Too many subscription requests. Try again later.' }, 429, origin);
+    const retry = Math.max(1, Math.ceil(((hour + 1) * 3600000 - now) / 1000));
+    response.headers.set('retry-after', String(retry));
+    return response;
+  }
+  await env.KPC_PUSH_KV.put(key, String(count + 1), { expirationTtl: 3600 });
+  return null;
+}
+
 async function handleSubscribe(request, env, origin) {
+  const limited = await subscribeRateLimit(request, env, origin);
+  if (limited) return limited;
   const body = await readJsonBody(request);
   if (!body) return json({ error: 'Invalid or oversized JSON' }, 400, origin);
 
@@ -179,8 +243,18 @@ async function handleSubscribe(request, env, origin) {
 
 async function handleUnsubscribe(request, env, origin) {
   const body = await readJsonBody(request);
-  if (!body || !validEndpoint(body.endpoint)) return json({ error: 'Invalid endpoint' }, 400, origin);
-  await env.KPC_PUSH_KV.delete(await endpointKey(body.endpoint));
+  const ep = body && body.endpoint;
+  if (!httpsEndpoint(ep)) return json({ error: 'Invalid endpoint' }, 400, origin);
+  const key = await endpointKey(ep);
+  const existing = await env.KPC_PUSH_KV.get(key);
+  if (existing) {
+    let record = null;
+    try { record = JSON.parse(existing); } catch (_) {}
+    if (!record || !record.subscription || record.subscription.endpoint !== ep) {
+      return json({ error: 'Invalid endpoint' }, 400, origin);
+    }
+    await env.KPC_PUSH_KV.delete(key);
+  }
   return json({ ok: true }, 200, origin);
 }
 
@@ -200,7 +274,7 @@ async function handlePrune(request, env, origin) {
   const eps = body && Array.isArray(body.endpoints) ? body.endpoints.slice(0, 50) : [];
   let removed = 0;
   for (const ep of eps) {
-    if (!validEndpoint(ep)) continue;
+    if (!httpsEndpoint(ep)) continue;
     await env.KPC_PUSH_KV.delete(await endpointKey(ep));
     removed++;
   }
