@@ -49,6 +49,7 @@ export default {
     const pcOnly = path === '/subscriptions' || path === '/prune';
 
     if (request.method === 'OPTIONS') {
+      if (path === '/rove') return new Response(null, { status: 204, headers: roveCors(origin) });
       if (pcOnly) return new Response(null, { status: 204, headers: baseHeaders() });
       return new Response(null, { status: 204, headers: corsHeaders(corsOrigin) });
     }
@@ -63,6 +64,14 @@ export default {
       if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, null);
       return handleList(env, null);
     }
+    if (path === '/rove' && request.method === 'GET') {
+      return handleRoveGet(env);
+    }
+    if (path === '/rove' && request.method === 'POST') {
+      if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, null);
+      return handleRovePost(request, env);
+    }
+
     if (request.method === 'POST' && path === '/prune') {
       if (!isAuthed(request, env)) return json({ error: 'Unauthorized' }, 401, null);
       return handlePrune(request, env, null);
@@ -279,4 +288,53 @@ async function handlePrune(request, env, origin) {
     removed++;
   }
   return json({ ok: true, removed }, 200, origin);
+}
+
+// ------------------------------------------------------------------ rove counts from the club PC
+// POST /rove (Bearer KPC_PUSH_SECRET): the PC saves today's UTC rove counts. Writes only when the PC sends them.
+// GET /rove: public, read by kpc-spots.html. Short cache so phones do not hammer KV.
+const ROVE_KEY = 'rove:today';
+const ROVE_MAX_BYTES = 65536;
+
+function roveCors(origin) {
+  const h = {
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'Content-Type, Authorization',
+  };
+  if (origin) h['access-control-allow-origin'] = origin;
+  else h['access-control-allow-origin'] = '*';
+  return h;
+}
+
+async function handleRoveGet(env) {
+  const saved = await env.KPC_PUSH_KV.get(ROVE_KEY);
+  const headers = {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'public, max-age=60',
+    'access-control-allow-origin': '*',
+  };
+  if (!saved) return new Response(JSON.stringify({ error: 'No rove counts yet' }), { status: 404, headers });
+  return new Response(saved, { status: 200, headers });
+}
+
+async function handleRovePost(request, env) {
+  const text = await request.text();
+  if (!text || text.length > ROVE_MAX_BYTES) return json({ error: 'Invalid or oversized JSON' }, 400, null);
+  let body;
+  try { body = JSON.parse(text); } catch (_) { return json({ error: 'Invalid JSON' }, 400, null); }
+  if (!body || typeof body !== 'object' || Array.isArray(body) || typeof body.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.day)
+      || !body.calls || typeof body.calls !== 'object' || Array.isArray(body.calls)) {
+    return json({ error: 'Invalid rove data' }, 400, null);
+  }
+  const calls = {};
+  for (const [call, entry] of Object.entries(body.calls)) {
+    if (!/^[A-Z0-9]{3,12}$/.test(call) || !entry || typeof entry !== 'object' || !Array.isArray(entry.parks)) continue;
+    const parks = entry.parks.filter((r) => typeof r === 'string' && /^[A-Z0-9]{1,4}-\d{4,5}$/.test(r)).slice(0, 60);
+    const clean = { parks, count: parks.length, level: Number(entry.level) || 0, level_name: String(entry.level_name || '').slice(0, 20) };
+    if (Number(entry.plan_total) > 0) clean.plan_total = Number(entry.plan_total);
+    calls[call] = clean;
+  }
+  const saved = { day: body.day, updated: typeof body.updated === 'string' ? body.updated : new Date().toISOString(), calls };
+  await env.KPC_PUSH_KV.put(ROVE_KEY, JSON.stringify(saved), { expirationTtl: 2 * 24 * 60 * 60 });
+  return json({ ok: true, calls: Object.keys(calls).length }, 200, null);
 }
