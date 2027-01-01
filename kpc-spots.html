@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-11">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-12">
 <script>
 (function () {
   var root=document.documentElement, key='kpcTheme';
@@ -398,7 +398,7 @@ html[data-spots-theme=light] .station-link{color:#174ea6}
   </div>
   <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-11</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-12</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -538,7 +538,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-11';
+  const VERSION = 'v2027.01.01-spots-pwa-12';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -1357,7 +1357,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   function defaultRst(mode) { const g = modeGroup(mode); return g === "CW" ? "599" : (g === "SSB" || g === "AM" || g === "FM") ? "59" : "-10"; }
   let currentLogProg = "POTA";
+  let logGroup = null, logFormSaved = [];
+  const logMode = m => String(m || "").toUpperCase().trim();
   function openLogModal(it) {
+    logGroup = null; logFormSaved = [];
     logEditIndex = -1; $("logTitle").textContent = "Log QSO"; $("btnSaveQso").textContent = "Save QSO";
     currentLogProg = it.prog || "POTA";
     if ($("lgProg")) $("lgProg").value = ["POTA","SOTA","WWFF","DX","SES","OTHER"].includes(currentLogProg) ? currentLogProg : "OTHER";
@@ -1366,7 +1369,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     $("lgCall").value = it.displayCall || String(s.activator || "").toUpperCase();
     $("lgPark").value = it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
     $("lgFreq").value = freqMhzStr(s.frequency);
-    $("lgMode").value = normMode(s.mode) || "SSB";
+    $("lgMode").value = logMode(s.mode) || "SSB";
     $("lgBand").value = bandOf(s.frequency) || "20m";
     $("lgDate").value = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate());
     $("lgTime").value = pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds());
@@ -1383,7 +1386,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   async function sendToQrz(q) {
     if (!station.qrzKey) { setLogMsg("warn", "Add your QRZ Logbook API key in the ⋯ menu under My station first (QRZ.com → Logbook → Settings → API key)."); return; }
     setLogMsg("ok", "Sending to QRZ…");
-    const body = new URLSearchParams({ KEY: station.qrzKey, ACTION: "INSERT", OPTION: "REPLACE", ADIF: qsoToAdifRecord(q) });
+    const body = new URLSearchParams({ KEY: station.qrzKey, ACTION: "INSERT", ADIF: qsoToAdifRecord(q) });
     try {
       let text = "";
       if (window.kpcNet && typeof window.kpcNet.fetch === "function") {
@@ -1392,11 +1395,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       } else {
         // A simple urlencoded POST reaches QRZ, but QRZ sends no CORS headers, so the reply cannot be read.
         await fetch("https://logbook.qrz.com/api", { method: "POST", mode: "no-cors", body });
-        rememberOtherContact(q); addLoggedHunted(q);
         setLogMsg("ok", "Sent to QRZ. QRZ doesn't let web pages confirm, so check your QRZ logbook if you're unsure.");
         return;
       }
-      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { rememberOtherContact(q); addLoggedHunted(q); setLogMsg("ok", "Sent to your QRZ logbook."); return; }
+      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { setLogMsg("ok", "Sent to your QRZ logbook."); return; }
       const m = /REASON=([^&]*)/.exec(text), why = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : "";
       setLogMsg("err", /AUTH/.test(text) ? ("QRZ refused the API key" + (why ? ": " + why : "") + ".") : (why || "QRZ did not confirm the upload."));
     } catch (_) {
@@ -1644,8 +1646,13 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     let ok = true; for (const q of qs) ok = addLoggedHunted(q) && ok;
     setLogMsg(ok ? "ok" : "warn", "ADIF downloaded" + (qs.length > 1 ? " (" + qs.length + " contacts)" : "") + "." + (ok ? "" : " Could not update your hunted parks."));
   });
+  const sameLogContact = (stored, q) => !!stored && !!q && Object.keys(q).every(k => k === "savedAt" || JSON.stringify(stored[k]) === JSON.stringify(q[k]));
   $("btnSendQrz").addEventListener("click", async () => {
-    const qs = buildQsos();
+    const current = buildQsos();
+    const latest = lsGet(LS_KEYS.log, null); if (Array.isArray(latest)) savedLog = latest;
+    const alreadySaved = logEditIndex < 0 && logFormSaved.length === current.length && current.every((q, i) =>
+      sameLogContact(logFormSaved[i], q) && savedLog.some(x => sameLogContact(x, logFormSaved[i]) && x.savedAt === logFormSaved[i].savedAt));
+    const qs = alreadySaved ? current : saveLogEntries().qs;
     for (const q of qs) { await sendToQrz(q); if (/blocks|refused|Enter your/.test($("logMsg").textContent)) break; }
   });
   let deferredInstall = null;
@@ -1816,7 +1823,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       let g = null;
       if (khz && refs && it.prog !== "DX" && !latestActivatorQrt(it)) {
         const mk = it.prog + "|" + refs + "|" + groupModeKey(it.spot.mode);
-        g = open.find(x => x.mk === mk && x.members.every(m => Math.abs(freqKhz(m.spot.frequency) - khz) <= 1) && !x.members.some(m => m.call === it.call));
+        const mode = logMode(it.spot.mode);
+        g = open.find(x => x.mk === mk && x.members.every(m => Math.abs(freqKhz(m.spot.frequency) - khz) <= 1) && !x.members.some(m => m.call === it.call) &&
+          !x.members.some(m => { const other = logMode(m.spot.mode); return (mode === "USB" && other === "LSB") || (mode === "LSB" && other === "USB"); }));
         if (!g) { g = { mk, members: [] }; open.push(g); groups.push(g); }
       } else { g = { mk: "", members: [] }; groups.push(g); }
       g.members.push(it);
@@ -1936,9 +1945,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       return [catAsc("FA" + catPad(hz, r.proto === "yaesu" ? 9 : 8) + ";"), catAsc("MD0" + md + ";")];
     }
     if (r.proto === "kenwood") {
-      if (r.id === "ts890" || r.id === "ts990") { const om = { LSB: "1", USB: "2", CW: "3", FM: "4", AM: "5", DATA: "2", DATAL: "1" }[k] || "2"; return [catAsc("FA" + catPad(hz, 11) + ";"), catAsc("OM0" + om + ";")]; }
+      if (r.id === "ts890" || r.id === "ts990") { const om = { LSB: "1", USB: "2", CW: "3", FM: "4", AM: "5", DATA: "D", DATAL: "C" }[k] || "2"; return [catAsc("FA" + catPad(hz, 11) + ";"), catAsc("OM0" + om + ";")]; }
       const el = r.model === "elecraft";
-      const md = { LSB: 1, USB: 2, CW: 3, FM: 4, AM: 5, DATA: 2, DATAL: 1 }[k] || 2;
+      const md = { LSB: 1, USB: 2, CW: 3, FM: 4, AM: 5, DATA: el ? 6 : 2, DATAL: el ? 9 : 1 }[k] || 2;
       return [catAsc("FA" + catPad(hz, 11) + ";"), catAsc("MD" + md + ";")];
     }
     if (r.proto === "icom") {
@@ -1949,7 +1958,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     }
     if (r.proto === "yaesuold") {
       const d = catPad(khz * 100, 8), f = [0, 2, 4, 6].map(i => parseInt(d.substr(i, 2), 16));
-      const md = { LSB: 0, USB: 1, CW: 2, FM: 8, AM: 4, DATA: 1, DATAL: 0 }[k];
+      const md = { LSB: 0, USB: 1, CW: 2, FM: 8, AM: 4, DATA: 0x0A, DATAL: 0x0A }[k];
       return [new Uint8Array([...f, 0x01]), new Uint8Array([md == null ? 1 : md, 0, 0, 0, 0x07])];
     }
     return [];
@@ -1966,7 +1975,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   function catAllowed(b) {
     const r = catRadio(); if (!r || !b) return false;
     const hex = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
-    if (r.proto === "yaesuold") return (b.length === 5 && [0x01, 0x07].includes(b[4])) || hex === "0000000003";
+    if (r.proto === "yaesuold") {
+      if (b.length === 5 && b[4] === 0x07 && b[0] === 0x0A) return hex === "0a00000007";
+      return (b.length === 5 && [0x01, 0x07].includes(b[4])) || hex === "0000000003";
+    }
     if (r.proto === "icom") {
       if (b.length < 6 || b[0] !== 0xFE || b[1] !== 0xFE || b[b.length - 1] !== 0xFD || b[3] !== 0xE0) return false;
       const c = b[4], n = b.length;
@@ -1975,7 +1987,11 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const t = new TextDecoder().decode(b);
     if (r.proto === "yaesu") return /^(FA\d{9};|MD0[0-9A-F];|FA;|MD0;)$/.test(t);
     if (r.proto === "yaesu8") return /^(FA\d{8};|MD0[0-9A-F];|FA;|MD0;)$/.test(t);
-    if (r.proto === "kenwood") return /^(FA\d{11};|MD\d;|OM0[0-9A-F];|FA;|IF;|MD;|OM0;)$/.test(t);
+    if (r.proto === "kenwood") {
+      if (/^MD[69];$/.test(t)) return r.model === "elecraft";
+      if (/^OM0[CD];$/.test(t)) return r.id === "ts890" || r.id === "ts990";
+      return /^(FA\d{11};|MD[0-9];|OM0[0-9A-F];|FA;|IF;|MD;|OM0;)$/.test(t);
+    }
     return false;
   }
   function catParse() {
@@ -2049,10 +2065,20 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       return catParse();
     });
   }
-  function catTune(khz, mode) {
+  let scanHiddenGen = 0;
+  function catTune(khz, mode, fromScan) {
+    const hiddenGen = scanHiddenGen;
     return catRun(async () => {
       if (!CAT.on || !khz) return false;
-      try { for (const b of catTuneBytes(khz, mode)) { await catWrite(b); await catSleep(40); } }
+      try {
+        for (const b of catTuneBytes(khz, mode)) {
+          if (fromScan) {
+            if (document.hidden) scanPauseHidden();
+            if (document.hidden || hiddenGen !== scanHiddenGen) return false;
+          }
+          await catWrite(b); await catSleep(40);
+        }
+      }
       catch (_) { catLost(); return false; }
       setTimeout(() => catPoll(), 250);
       return true;
@@ -2131,10 +2157,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     return CAT.on ? '<span class="c-freq tune" data-tune="' + cardId + '" role="button" title="Tune the radio here">' + txt + '</span>' : '<span class="c-freq">' + txt + '</span>';
   }
   function tuneBtnHtml(cardId) { return CAT.on ? '<button type="button" class="act-btn tune" data-tune="' + cardId + '" title="Tune the radio to this spot">Tune</button>' : ""; }
-  function tuneToMembers(members) {
+  function tuneToMembers(members, fromScan) {
     if (!CAT.on || !members.length) return;
     const it = members[0], khz = freqKhz(it.spot.frequency);
-    catTune(khz, it.spot.mode);
+    catTune(khz, it.spot.mode, fromScan === true);
   }
 
   // ---- Scan ----
@@ -2168,17 +2194,27 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const card = logBtn && logBtn.closest(".spot-card");
     if (card) { card.classList.add("scan-cur"); card.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
+  function scanPauseHidden() {
+    if (!document.hidden || !SCAN.on) return;
+    scanHiddenGen++;
+    SCAN.paused = true;
+    scanBar(); scanShow();
+  }
   function scanTuneCurrent() {
+    if (document.hidden) { scanPauseHidden(); return; }
     const stops = scanStops(); if (!stops.length) return;
     if (SCAN.idx >= stops.length) SCAN.idx = 0;
-    tuneToMembers(stops[SCAN.idx]);
+    tuneToMembers(stops[SCAN.idx], true);
   }
   function scanTick() {
-    if (!SCAN.on || SCAN.paused) return;
+    if (!SCAN.on) return;
+    if (document.hidden) { scanPauseHidden(); return; }
+    if (SCAN.paused) return;
     SCAN.left -= 1;
     if (SCAN.left <= 0) scanStep(1);
   }
   function scanStep(dir) {
+    if (document.hidden) { scanPauseHidden(); return; }
     const stops = scanStops(); if (!stops.length) { scanShow(); return; }
     // stay on the same stop if the list shifted
     const at = stops.findIndex(m => stopKey(m) === SCAN.key);
@@ -2189,10 +2225,10 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   function scanStart() {
     if (!CAT.on) return;
-    SCAN.on = true; SCAN.paused = false; SCAN.idx = 0; SCAN.key = ""; SCAN.left = SCAN.dwell;
-    scanBar(); scanTuneCurrent(); scanShow();
+    SCAN.on = true; SCAN.paused = !!document.hidden; SCAN.idx = 0; SCAN.key = ""; SCAN.left = SCAN.dwell;
+    scanBar(); if (!SCAN.paused) scanTuneCurrent(); scanShow();
     if (SCAN.timer) clearInterval(SCAN.timer);
-    SCAN.timer = setInterval(scanTick, 1000);
+    SCAN.timer = setInterval(() => { if (document.hidden) { scanPauseHidden(); return; } scanTick(); }, 1000);
   }
   function scanStop() {
     if (SCAN.timer) { clearInterval(SCAN.timer); SCAN.timer = null; }
@@ -2210,9 +2246,11 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const d = CAT.dial;
     $("lgFreq").value = (Math.round(d.khz * 10) / 10 / 1000).toFixed(4).replace(/0$/, "");
     $("lgBand").value = bandOf(d.khz) || "";
-    if (d.mode) $("lgMode").value = /^(USB|LSB)$/.test(d.mode) ? "SSB" : d.mode;
+    if (d.mode) $("lgMode").value = d.mode;
   }
+  const logParkFor = it => it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
   function openManualLog(members) {
+    logGroup = null; logFormSaved = [];
     logEditIndex = -1;
     $("logTitle").textContent = "📒 My Log";
     $("btnSaveQso").textContent = "Save QSO";
@@ -2222,9 +2260,15 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       const it = members[0], s = it.spot, rst = defaultRst(s.mode);
       currentLogProg = it.prog || "POTA";
       $("lgCall").value = groupCalls(members);
-      $("lgPark").value = it.prog === "DX" ? "" : (it.prog === "WWFF" ? [...new Set(it.parks.concat(huntedRefs(it)))].join(",") : it.parks.join(","));
-      $("lgFreq").value = freqMhzStr(s.frequency); $("lgMode").value = normMode(s.mode) || "SSB"; $("lgBand").value = bandOf(s.frequency) || "";
+      $("lgPark").value = logParkFor(it);
+      $("lgFreq").value = freqMhzStr(s.frequency); $("lgMode").value = logMode(s.mode) || "SSB"; $("lgBand").value = bandOf(s.frequency) || "";
       $("lgRstS").value = rst; $("lgRstR").value = rst;
+      if (members.length > 1) {
+        logGroup = {
+          prog: currentLogProg, freq: $("lgFreq").value.trim(), park: $("lgPark").value.trim().toUpperCase(), mode: $("lgMode").value.trim().toUpperCase(),
+          members: members.map(m => ({ call: String(m.displayCall || m.call || "").toUpperCase().trim(), freq: freqMhzStr(m.spot.frequency), band: bandOf(m.spot.frequency) || "", park: logParkFor(m).trim().toUpperCase(), mode: logMode(m.spot.mode) || "SSB" }))
+        };
+      }
     } else {
       currentLogProg = "POTA";
       $("lgCall").value = ""; $("lgPark").value = ""; $("lgFreq").value = ""; $("lgMode").value = "SSB"; $("lgBand").value = "";
@@ -2239,6 +2283,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   function editLogEntry(i) {
     const q = savedLog[i]; if (!q) return;
+    logGroup = null; logFormSaved = [];
     logEditIndex = i;
     $("logTitle").textContent = "Fix this contact";
     $("btnSaveQso").textContent = "Save changes";
@@ -2267,8 +2312,17 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     base.note = $("lgNote").value.trim();
     if (!base.band && base.freq) base.band = bandOf(base.freq) || "";
     const calls = logCalls();
-    if (logEditIndex >= 0) return [Object.assign({}, base, { call: calls[0] || base.call })];
-    return (calls.length ? calls : [base.call]).map(c => Object.assign({}, base, { call: c, savedAt: new Date().toISOString() }));
+    if (logEditIndex >= 0) return (calls.length ? calls : [base.call]).map(c => Object.assign({}, base, { call: c }));
+    return (calls.length ? calls : [base.call]).map(c => {
+      const q = Object.assign({}, base, { call: c, savedAt: new Date().toISOString() });
+      const m = logGroup && logGroup.members.find(x => x.call === c);
+      if (m) {
+        if (q.freq === logGroup.freq) { q.freq = m.freq; q.band = m.band; }
+        if (q.prog === logGroup.prog && q.park === logGroup.park) q.park = m.park;
+        if (q.mode === logGroup.mode) q.mode = m.mode;
+      }
+      return q;
+    });
   }
   function saveLogEntries() {
     const qs = buildQsos();
@@ -2276,9 +2330,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (logEditIndex >= 0 && savedLog[logEditIndex]) {
       const old = savedLog[logEditIndex];
       savedLog[logEditIndex] = Object.assign({}, old, qs[0]);
+      const extra = qs.slice(1).map(q => Object.assign({}, old, q));
+      savedLog.push(...extra);
+      logFormSaved = [savedLog[logEditIndex], ...extra].map(q => Object.assign({}, q));
       dropOtherContact(old);
       logEditIndex = -1; $("btnSaveQso").textContent = "Save QSO"; $("logTitle").textContent = "📒 My Log";
-    } else savedLog.push(...qs);
+    } else { savedLog.push(...qs); logFormSaved = qs.map(q => Object.assign({}, q)); }
     lsSet(LS_KEYS.log, savedLog); contactIndex = null;
     let ok = true; for (const q of qs) ok = addLoggedHunted(q) && ok;
     renderRecentLog(); renderMenuLists(); render();
@@ -2361,11 +2418,12 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (navigator.serial && navigator.serial.addEventListener) navigator.serial.addEventListener("disconnect", e => { if (CAT.port && e.target === CAT.port) catLost(); });
     if (!catSupported()) { $("btnCatMenu").disabled = true; $("catMenuNote").hidden = false; }
 
+    document.addEventListener("visibilitychange", () => { if (document.hidden) scanPauseHidden(); else if (SCAN.on) { scanBar(); scanShow(); } });
     $("scanStart").addEventListener("click", scanStart);
     $("scanStop").addEventListener("click", scanStop);
     $("scanNext").addEventListener("click", () => scanStep(1));
     $("scanPrev").addEventListener("click", () => scanStep(-1));
-    $("scanPause").addEventListener("click", () => { SCAN.paused = !SCAN.paused; if (!SCAN.paused) SCAN.left = SCAN.dwell; scanBar(); scanShow(); });
+    $("scanPause").addEventListener("click", () => { if (document.hidden) { scanPauseHidden(); return; } SCAN.paused = !SCAN.paused; if (!SCAN.paused) SCAN.left = SCAN.dwell; scanBar(); scanShow(); });
     $("scanDwell").addEventListener("change", () => { const d = Math.round(+$("scanDwell").value); if (d >= 3 && d <= 120) { SCAN.dwell = d; SCAN.left = d; lsSet("kpcSpotsScanDwell", d); } $("scanDwell").value = String(SCAN.dwell); });
     $("scanLog").addEventListener("click", () => { const stops = scanStops(); const m = stops[SCAN.idx]; if (!m) return; SCAN.paused = true; scanBar(); openManualLog(m); });
 
