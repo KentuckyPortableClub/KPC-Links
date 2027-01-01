@@ -1,8 +1,8 @@
 /**
  * KPC spot relay  (Kentucky Portable Club)
  *
- * Reads the POTA spot list at most once every 2 minutes and serves that saved
- * copy to everyone else. POTA gets asked about 720 times a day no matter how
+ * Reads the POTA spot list at most once every minute and serves that saved
+ * copy to everyone else. POTA gets asked about 1440 times a day no matter how
  * many members have the map open.
  *
  * It does this one job only. The address it reads is fixed in this file and
@@ -19,11 +19,11 @@
  *
  * Tested 2026-11-16: four requests in a row returned identical bytes with the
  * age counter ticking (POTA asked once); after 2 minutes the age reset with
- * fresh content; /nonsense and /secret-proxy?url=... both answered 404.
+ * fresh content (changed to 1 minute on 2027-01-01); /nonsense and /secret-proxy?url=... both answered 404.
  */
 
 const POTA_SPOTS = 'https://api.pota.app/spot/activator';
-const SECONDS = 120;   // how long a saved copy is served before POTA is asked again
+const SECONDS = 60;    // how long a saved copy is served before POTA is asked again
 
 export default {
   async fetch(request) {
