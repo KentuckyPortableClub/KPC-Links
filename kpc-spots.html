@@ -2,21 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-6">
-<script src="kpc-theme.js?v=20261017p"></script><script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-7">
+<script>
+(function () {
+  var root=document.documentElement, key='kpcTheme';
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function get() {
+    try { var v=localStorage.getItem(key); return v==='light'||v==='dark'?v:'auto'; }
+    catch (_) { return window.__kpcSpotsTheme || 'auto'; }
+  }
+  function apply() {
+    var p=get(), dark=p==='dark'||(p==='auto'&&mq.matches);
+    root.setAttribute('data-spots-theme',dark?'dark':'light');
+    root.style.colorScheme=dark?'dark':'light';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
+      var light=m.getAttribute('media')==='(prefers-color-scheme: light)';
+      m.setAttribute('content',p==='auto'?(light?'#f6f4ef':'#0f172a'):(dark?'#0f172a':'#f6f4ef'));
+    });
+    document.querySelectorAll('[data-theme-choice]').forEach(function(b) {
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-choice')===p));
+    });
+  }
+  function set(v) {
+    if (v!=='auto'&&v!=='light'&&v!=='dark') v='auto';
+    window.__kpcSpotsTheme=v;
+    try { if(v==='auto') localStorage.removeItem(key); else localStorage.setItem(key,v); } catch (_) {}
+    apply();
+  }
+  if(mq.addEventListener) mq.addEventListener('change',apply); else if(mq.addListener) mq.addListener(apply);
+  window.addEventListener('storage',function(e){if(e.key===key||e.key===null)apply();});
+  window.addEventListener('pageshow',apply);
+  window.KPCTheme={get:get,set:set,refresh:apply};
+  apply();
+})();
+</script>
+<script src="kpc-gate.js?v=20261209a"></script><script id="kpc-data-url">window.KPC=window.KPC||{};KPC.dataUrl=KPC.dataUrl||function(p,o){return fetch('https://kentuckyportableclub.github.io/KPC-Data/'+p,o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return /^data\/(us|ca|world)-key\//.test(p)?Promise.resolve(new Response('',{status:404})):fetch(p,o)})};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script>KPCTheme.refresh()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KPC Spots">
+<meta name="application-name" content="KPC Spots">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="kpc-spots.webmanifest">
-<title>Live Spots | KPC</title>
+<title>KPC Spots</title>
 <!-- KPC icons & share preview -->
 <link rel="icon" type="image/png" sizes="32x32" href="kpc-icon-32.png">
 <link rel="apple-touch-icon" href="kpc-icon-180.png">
 <meta property="og:site_name" content="Kentucky Portable Club">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Live Spots | KPC">
+<meta property="og:title" content="KPC Spots">
 <meta property="og:description" content="Live POTA, SOTA, WWFF, DX cluster and special event spots with friends, roves, filters, and quick logging by Kentucky Portable Club.">
 <meta property="og:url" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-spots.html">
 <meta property="og:image" content="https://kentuckyportableclub.github.io/KPC-Links/kpc-share.jpg">
@@ -26,7 +63,15 @@
 <!-- /KPC icons -->
 <meta name="description" content="Live POTA, SOTA, WWFF, DX cluster and special event spots with friends, roves, filters, and quick logging by Kentucky Portable Club.">
 <link rel="stylesheet" href="kpc-nav.css?v=20261030a">
-<script src="kpc-tools.js?v=20261027a"></script>
+<script>
+let kpcViewInBrowser = false;
+try { kpcViewInBrowser = localStorage.getItem('kpcSpotsViewInBrowser') === '1'; } catch (_) {}
+window.KPC_SPOTS_APP = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || kpcViewInBrowser;
+document.documentElement.classList.toggle('kpc-spots-app', window.KPC_SPOTS_APP);
+</script>
+<script>
+if (window.KPC_SPOTS_APP) document.write('<scr' + 'ipt src="kpc-tools.js?v=20261027a"></scr' + 'ipt>');
+</script>
 <style>
 :root{
   --bg:#060c18;--surface:rgba(10,16,28,.82);--surface-solid:#0f172a;--surface-friend:rgba(24,20,10,.86);
@@ -162,72 +207,122 @@ button{cursor:pointer}
 .tip-box{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:13px;color:#cbd5e1;line-height:1.55}
 .tip-box ul{margin:6px 0 0;padding-left:18px}.tip-box li{margin-bottom:3px}
 .ver-foot{text-align:center;font-size:11.5px;color:#cbd5e1;margin-top:28px;text-shadow:0 1px 6px rgba(0,0,0,.7)}.ver-foot a{color:var(--gold-light);font-weight:600}
-@media (max-width:520px){.shell{padding:16px 12px 48px}.title-row h1{font-size:21px}.spot-card{padding:14px}.c-call{font-size:16px}.c-freq{font-size:15px}}</style>
+@media (max-width:520px){.shell{padding:16px 12px 48px}.title-row h1{font-size:21px}.spot-card{padding:14px}.c-call{font-size:16px}.c-freq{font-size:15px}}.file-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+label.btn[for="huntedFile"]:active{outline:2px solid var(--gold)}
+#btnInstallPwa[hidden],#huntedMsg:empty{display:none}
+.kss-float{display:none!important}
+#filtersModal .sheet-head,#installModal .sheet-head{position:sticky;top:-20px;background:#0f172a;padding:8px 0;margin-top:-8px;z-index:2}
+@media (max-width:520px){.shell{padding-top:calc(14px + env(safe-area-inset-top,0px))}.topbar{gap:8px}.top-actions{gap:5px}.title-row h1{white-space:nowrap}.icon-btn:not(.icon-only){padding:0 9px}}
+
+html:not(.kpc-spots-app) body > :not(#installScreen):not(.bg-layer):not(script){display:none!important}
+#installScreen{display:none}
+html:not(.kpc-spots-app) body > #installScreen{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
+.install-card{width:min(400px,100%);padding:30px 22px;text-align:center;background:rgba(10,16,28,.88);border:1px solid var(--line-strong);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#f8fafc}
+.install-card img{display:block;width:100px;height:100px;object-fit:contain;border-radius:50%;margin:0 auto 16px}
+.install-card h1{font-size:32px;line-height:1.15;margin:0 0 10px;color:#fff}
+.install-card p{margin:0;color:#e2e8f0;line-height:1.5}
+#btnInstallScreen{width:100%;height:56px;margin-top:24px;font-size:19px;border-radius:14px}
+#btnInstallScreen[hidden],#installScreenHelp[hidden],#installDone[hidden],#copyInstallLink[hidden]{display:none}
+#installScreenHelp{margin-top:16px;text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#e2e8f0;font-size:15px}
+#installScreenHelp ol{margin:0;padding-left:22px}#installScreenHelp li{margin:6px 0}
+#copyInstallLink{width:100%;margin-top:12px}
+#installCopyMsg{font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+#installDone{font-size:18px;margin-top:24px!important;color:#f0c96b!important}
+#viewInBrowser{display:block;margin:12px auto 0;padding:4px 6px;background:none;border:0;color:#cbd5e1;font-size:13px;text-decoration:underline}
+
+html[data-spots-theme=dark]{color-scheme:dark}
+html[data-spots-theme=light]{
+ color-scheme:light;
+ --bg:#f6f4ef;--surface:rgba(255,255,255,.95);--surface-solid:#fff;--surface-friend:#fffaf0;
+ --ink:#172033;--ink-2:#334155;--muted:#475569;
+ --line:rgba(51,65,85,.22);--line-strong:rgba(51,65,85,.4);
+ --gold:#e0b247;--gold-light:#795000;--gold-soft:#ffefc2;--gold-border:#c99b2e;
+ --green:#166534;--green-soft:#dcfce7;--live:#15803d;
+ --blue:#1e40af;--blue-soft:#dbeafe;--amber:#92400e;--amber-soft:#fef3c7;
+ --purple:#6b21a8;--purple-soft:#f3e8ff;
+}
+html[data-spots-theme=light] body{background:#f6f4ef;color:#172033}
+#spotsTheme{display:flex;flex-wrap:wrap;gap:7px}
+#spotsTheme button{flex:1 1 auto}
+html[data-spots-theme=light] .title-row h1,html[data-spots-theme=light] .c-call,html[data-spots-theme=light] .c-freq,html[data-spots-theme=light] .c-park .p-ref,html[data-spots-theme=light] .empty b,html[data-spots-theme=light] .sheet-head h2,html[data-spots-theme=light] .install-card h1{color:#172033;text-shadow:none}
+html[data-spots-theme=light] .subline,html[data-spots-theme=light] .section-label,html[data-spots-theme=light] .ver-foot{color:#1f2937;text-shadow:0 1px 2px rgba(255,255,255,.8)}
+html[data-spots-theme=light] .bg-layer{background:#f6f4ef}
+html[data-spots-theme=light] .bg-layer::after{background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.88) 55%,rgba(255,255,255,.9) 100%)}
+html[data-spots-theme=light] .icon-btn,html[data-spots-theme=light] .search-box,html[data-spots-theme=light] .pchip{background:rgba(255,255,255,.94);color:#172033;border-color:#a8b0bd}
+html[data-spots-theme=light] .icon-btn:hover,html[data-spots-theme=light] .pchip:hover{background:#eef2f6;border-color:#64748b}
+html[data-spots-theme=light] .search-box::placeholder{color:#526071}
+html[data-spots-theme=light] .pchip[aria-pressed=true],html[data-spots-theme=light] .btn.primary{background:#1d3557;color:#fff;border-color:#1d3557}
+html[data-spots-theme=light] .btn.primary:hover{background:#162945}
+html[data-spots-theme=light] .pchip.fr[aria-pressed=true],html[data-spots-theme=light] .pills button[aria-pressed=true]{background:#f3d27a;color:#211800;border-color:#a77c12}
+html[data-spots-theme=light] .btn.gold{background:#f0c96b;color:#211800;border-color:#a77c12}
+html[data-spots-theme=light] .btn.gold:hover{background:#e6b94e}
+html[data-spots-theme=light] .badge-ct{background:#f3d27a;color:#211800}
+html[data-spots-theme=light] .icon-btn.active{background:#fff0c2;border-color:#a77c12;color:#704800}
+html[data-spots-theme=light] .chip,html[data-spots-theme=light] .chip button{color:#704800}
+html[data-spots-theme=light] .chip{background:#fff8df;border-color:#c59b35}
+html[data-spots-theme=light] .spot-card,html[data-spots-theme=light] .empty{background:rgba(255,255,255,.95)!important;color:#172033;border-color:#c5ccd5;box-shadow:0 4px 14px rgba(30,41,59,.12)}
+html[data-spots-theme=light] .spot-card:hover{background:#fff!important;border-color:#8793a5}
+html[data-spots-theme=light] .spot-card.friend{background:#fffaf0!important;border-color:#c99b2e;box-shadow:inset 3px 0 0 #b58108,0 4px 14px rgba(30,41,59,.12)}
+html[data-spots-theme=light] .c-park,html[data-spots-theme=light] .c-meta,html[data-spots-theme=light] .c-meta .cm,html[data-spots-theme=light] .empty,html[data-spots-theme=light] .tip-box,html[data-spots-theme=light] .install-card p,html[data-spots-theme=light] .install-card{color:#334155}
+html[data-spots-theme=light] .c-call:hover,html[data-spots-theme=light] .c-park:hover{color:#805500}
+html[data-spots-theme=light] .c-mode,html[data-spots-theme=light] .pill.prog{background:#e8edf3;color:#273449}
+html[data-spots-theme=light] .tag,html[data-spots-theme=light] .pill{font-weight:700}
+html[data-spots-theme=light] .act-btn{color:#334155}
+html[data-spots-theme=light] .act-btn:hover{background:#e8edf3;color:#111827}
+html[data-spots-theme=light] .act-btn.star.on{color:#8a5a00}
+html[data-spots-theme=light] .sheet,html[data-spots-theme=light] .pop{background:#fff;color:#172033;border-color:#cbd5e1;box-shadow:0 12px 35px rgba(15,23,42,.22)}
+html[data-spots-theme=light] #filtersModal .sheet-head,html[data-spots-theme=light] #installModal .sheet-head{background:#fff}
+html[data-spots-theme=light] .x-btn,html[data-spots-theme=light] .pills button,html[data-spots-theme=light] .btn:not(.gold):not(.primary){background:#f1f5f9;color:#1e293b;border-color:#b6c0ce}
+html[data-spots-theme=light] .x-btn:hover,html[data-spots-theme=light] .btn:not(.gold):not(.primary):hover{background:#e2e8f0}
+html[data-spots-theme=light] .pills button[aria-pressed=true]{background:#f3d27a;color:#211800;border-color:#a77c12}
+html[data-spots-theme=light] .grp-label,html[data-spots-theme=light] .field label{color:#475569}
+html[data-spots-theme=light] .sheet [style*="color:#94a3b8"],html[data-spots-theme=light] .sheet [style*="color:var(--muted)"]{color:#475569!important}
+html[data-spots-theme=light] .field input,html[data-spots-theme=light] .field select{background:#fff;color:#172033;border-color:#9aa6b6}
+html[data-spots-theme=light] .field input::placeholder{color:#5b6878}
+html[data-spots-theme=light] .tip-box,html[data-spots-theme=light] #installScreenHelp{background:#f8fafc;color:#334155;border-color:#cbd5e1}
+html[data-spots-theme=light] .pop button,html[data-spots-theme=light] .pop a{color:#172033}
+html[data-spots-theme=light] .pop button:hover,html[data-spots-theme=light] .pop a:hover{background:#eef2f6}
+html[data-spots-theme=light] .pop button.danger{color:#b91c1c}
+html[data-spots-theme=light] .msg.err{background:#fee2e2;color:#991b1b}
+html[data-spots-theme=light] .install-card{background:rgba(255,255,255,.95)}
+html[data-spots-theme=light] #installDone{color:#166534!important}
+html[data-spots-theme=light] #viewInBrowser,html[data-spots-theme=light] .ver-foot a,html[data-spots-theme=light] .tip-box a{color:#174ea6}
+html[data-spots-theme=light] .list-row,html[data-spots-theme=light] .c-foot{border-color:#d8dee6}
+html[data-spots-theme=light] #kpcSpotAge{background:rgba(255,255,255,.95)!important;color:#172033!important;box-shadow:0 1px 4px rgba(15,23,42,.2)}
+html[data-spots-theme=light] .dot.off{background:#64748b}
+html[data-spots-theme=light] .bg-layer img{filter:brightness(1.35) saturate(.85)}
+html[data-spots-theme=light] .backdrop{background:rgba(71,85,105,.35)}
+</style>
 </head>
 <body>
 <div class="bg-layer" aria-hidden="true"><img src="kpc-spots-bg.webp" alt=""></div>
-<header class="site-nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="KPC Home">
-      <img src="KPC-logo.png" alt="KPC — Kentucky Portable Club" width="58" height="58">
-      <span class="brand-text">Kentucky Portable Club<small class="n4w"><img src="n4kpc-call.webp" alt="N4KPC" width="80" height="26" style="width:auto;height:26px;max-width:none;border-radius:0;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))"></small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="kpc-main-nav">&#9776;</button>
-    <nav class="nav-links" id="kpc-main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="campout.html">Campout</a>
-      <a href="parks.html">KY Parks</a>
-      <a href="events.html">Events</a>
-      <a href="https://photos.google.com/share/AF1QipN_67gAbiviP12miCyaNfycMYrocCz2kSVt3TDT4DO5ujNEQTHfvXvJ_K3wjgJihg?key=TzM2S2hWSGFmRzhHMnRBcm5yMnF4NjFwUkpvdmF3" target="_blank" rel="noopener" title="KPC photo album (opens Google Photos)">Photos</a>
-      <a href="find.html" class="nav-search-icon">&#128269;</a><a href="#" class="nav-translate" aria-label="Translate this page" title="Translate (opens Google Translate)">🌐</a>
-      <a href="kpc-live.html" class="nav-live"><i></i>Live</a>
-      <div class="nav-more" id="kpcNavMore">
-        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">See More <span class="nav-chevron">&#9662;</span></button>
-        <div class="nav-dropdown" role="menu">
-          <div class="nav-drop-section">
-            <div class="nav-drop-label">Operating</div>
-            <a href="kpc-activators-lounge.html" role="menuitem"><span class="ni">&#127890;</span>Activators Lounge</a>
-            <a href="kpc-hunters.html" role="menuitem"><span class="ni">&#127919;</span>Hunters Lounge</a>
-            <a href="kpc-campgrounds.html" role="menuitem"><span class="ni">&#127957;</span>Campgrounds &amp; Cabins</a>
-          </div>
-          <div class="nav-drop-section">
-            <div class="nav-drop-label">Learning</div>
-            <a href="antennas.html" role="menuitem"><span class="ni">&#128251;</span>Antenna &amp; Power Room</a>
-            <div class="nav-multi"><span class="ni">&#127794;</span><a href="kpc-pota-room.html" role="menuitem">POTA</a><a href="kpc-wwff-room.html" role="menuitem">WWFF</a><a href="kpc-sota-room.html" role="menuitem">SOTA</a><span class="nm-tail">Rooms</span></div>
-            <a href="kpc-learning.html" role="menuitem"><span class="ni">&#127891;</span>Learning Room</a>
-            <a href="kpc-kids.html" role="menuitem"><span class="ni">&#129490;</span>Kids Room</a>
-            <a href="resources.html" role="menuitem"><span class="ni">&#128218;</span>Library</a>
-          </div>
-          <div class="nav-drop-section">
-            <div class="nav-drop-label">Club</div>
-            <a href="news.html" role="menuitem"><span class="ni">&#128240;</span>News</a>
-            <a href="kpc-community.html" role="menuitem"><span class="ni">&#129309;</span>Community</a>
-            <a href="videos.html" role="menuitem"><span class="ni">&#127909;</span>Videos</a>
-            <a href="kpc-guestbook.html" role="menuitem"><span class="ni">&#9997;&#65039;</span>Guestbook</a>
-            <a href="kpc-club.html" role="menuitem"><span class="ni">&#127969;</span>Club Room (members)</a>
-            <a href="about.html" role="menuitem"><span class="ni">&#128075;</span>About KPC</a>
-            <a href="join.html" role="menuitem"><span class="ni">&#9993;</span>Join KPC</a>
-            <a href="contact.html" role="menuitem"><span class="ni">&#128172;</span>Contact</a>
-          </div>
-          <div class="nav-drop-section">
-            <div class="nav-multi"><a href="toolbox.html" role="menuitem">Tool Box</a><a href="find.html" role="menuitem">Find It</a><a href="kpc-about-info.html" role="menuitem">About our information</a></div>
-          </div>
-        </div>
-      </div>
-    </nav>
+<main id="installScreen">
+  <div class="install-card">
+    <img src="kpc-icon-192.png" alt="KPC logo" width="100" height="100">
+    <h1>KPC Spots</h1>
+    <p>See live ham radio spots from POTA, SOTA, WWFF and more.</p>
+    <button type="button" class="btn gold" id="btnInstallScreen">Install</button>
+    <button type="button" id="viewInBrowser">View in browser instead</button>
+    <div id="installScreenHelp" hidden aria-live="polite">
+      <div id="installSteps"></div>
+      <button type="button" class="btn" id="copyInstallLink" hidden>Copy link</button>
+      <div id="installCopyMsg" role="status"></div>
+    </div>
+    <p id="installDone" hidden role="status">KPC Spots is installed. Open it from your home screen.</p>
   </div>
-</header>
+</main>
+<noscript><p style="text-align:center">Turn on JavaScript to install and use KPC Spots.</p></noscript>
 <main class="shell">
   <div class="topbar">
     <div class="title-wrap">
-      <div class="title-row"><span class="dot" id="dot"></span><h1>Live Spots</h1></div>
+      <div class="title-row"><span class="dot" id="dot"></span><h1>KPC Spots</h1></div>
       <div class="subline" id="status">Loading spots…</div>
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn icon-only" id="btnRefresh" title="Refresh spots" aria-label="Refresh spots">↻</button>
       <button type="button" class="icon-btn icon-only" id="btnAlerts" title="Push alerts" aria-label="Push alerts" aria-haspopup="dialog">🔔</button>
       <button type="button" class="icon-btn" id="btnFilters" aria-haspopup="dialog">Filters<span class="badge-ct" id="filterCt" hidden>0</span></button>
-      <button type="button" class="icon-btn icon-only" id="btnMenu" title="Friends, muted, log &amp; install" aria-label="Menu" aria-haspopup="dialog">⋯</button>
+      <button type="button" class="icon-btn icon-only" id="btnMenu" title="Favorites, muted, log &amp; install" aria-label="Menu" aria-haspopup="dialog">⋯</button>
     </div>
   </div>
   <div class="search-row">
@@ -236,22 +331,35 @@ button{cursor:pointer}
   <div class="bar">
     <div class="prog-row" id="progRow" role="group" aria-label="Program filter">
       <button type="button" class="pchip" data-prog="ALL" aria-pressed="true">All</button>
-      <button type="button" class="pchip fr" data-prog="FRIENDS" aria-pressed="false">★ Friends <span id="friendsCt"></span></button>
+      <button type="button" class="pchip fr" data-prog="FRIENDS" aria-pressed="false">⭐ Favorites <span id="friendsCt"></span></button>
       <button type="button" class="pchip" data-prog="POTA" aria-pressed="false">POTA</button>
       <button type="button" class="pchip" data-prog="SOTA" aria-pressed="false">SOTA</button>
       <button type="button" class="pchip" data-prog="WWFF" aria-pressed="false">WWFF</button>
-      <button type="button" class="pchip" data-prog="DX" aria-pressed="false">DX</button>
+      <button type="button" class="pchip" data-prog="DX" aria-pressed="false">DX Cluster</button>
       <button type="button" class="pchip" data-prog="SES" aria-pressed="false">SES</button>
       <button type="button" class="pchip" data-prog="OTHER" aria-pressed="false">Other</button>
     </div>
     <div class="chips" id="activeChips"></div>
   </div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-6</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-7</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
     <div class="sheet-head"><h2 id="filtersTitle">Filters</h2><button type="button" class="x-btn" data-close="filtersModal" aria-label="Close">✕</button></div>
+    <div class="grp"><span class="grp-label">Show spots</span><div class="pills" id="progPills"><button type="button" data-prog="ALL" aria-pressed="true">All</button><button type="button" data-prog="POTA" aria-pressed="false">POTA</button><button type="button" data-prog="SOTA" aria-pressed="false">SOTA</button><button type="button" data-prog="WWFF" aria-pressed="false">WWFF</button><button type="button" data-prog="DX" aria-pressed="false">DX Cluster</button><button type="button" data-prog="SES" aria-pressed="false">SES</button><button type="button" data-prog="OTHER" aria-pressed="false">Other</button><button type="button" data-prog="FRIENDS" aria-pressed="false">⭐ Favorites</button><button type="button" id="btnNewToMe" aria-pressed="false">New to me</button></div></div>
+    <div class="grp"><span class="grp-label">My hunted parks</span>
+      <div class="tip-box">
+        <div id="huntedInfo">No log loaded on this device yet.</div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:8px">
+          <label class="btn gold sm" for="huntedFile" style="cursor:pointer">Load CSV or ADIF</label>
+          <input class="file-hidden" type="file" id="huntedFile" accept=".csv,.txt,.adi,.adif,text/csv,text/plain,application/octet-stream" multiple>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" id="huntedAdd"> Add to my list</label>
+        </div>
+        <div id="huntedMsg" role="status" style="margin-top:6px;overflow-wrap:anywhere"></div>
+        <div style="font-size:12px;margin-top:6px">Get <b>hunter_parks.csv</b> from <a href="https://pota.app" target="_blank" rel="noopener" style="text-decoration:underline">pota.app</a> → <b>My Stats</b> → your <b>hunted parks</b> list → <b>EXPORT CSV</b>, or use an ADIF log. Do it again every couple of weeks; the page reminds you. Saved on this device and shared with Hunters Lounge.</div>
+      </div>
+    </div>
     <div class="grp"><span class="grp-label">Mode</span><div class="pills" id="modePills"><button type="button" data-mode="ALL" aria-pressed="true">All</button><button type="button" data-mode="CW" aria-pressed="false">CW</button><button type="button" data-mode="SSB" aria-pressed="false">SSB</button><button type="button" data-mode="AM" aria-pressed="false">AM</button><button type="button" data-mode="FM" aria-pressed="false">FM</button><button type="button" data-mode="DATA" aria-pressed="false">Data / FT8</button></div></div>
     <div class="grp"><span class="grp-label">Band</span><div class="pills" id="bandPills"><button type="button" data-band="ALL" aria-pressed="true">All</button><button type="button" data-band="160m" aria-pressed="false">160m</button><button type="button" data-band="80m" aria-pressed="false">80m</button><button type="button" data-band="60m" aria-pressed="false">60m</button><button type="button" data-band="40m" aria-pressed="false">40m</button><button type="button" data-band="30m" aria-pressed="false">30m</button><button type="button" data-band="20m" aria-pressed="false">20m</button><button type="button" data-band="17m" aria-pressed="false">17m</button><button type="button" data-band="15m" aria-pressed="false">15m</button><button type="button" data-band="12m" aria-pressed="false">12m</button><button type="button" data-band="10m" aria-pressed="false">10m</button><button type="button" data-band="6m" aria-pressed="false">6m</button><button type="button" data-band="2m" aria-pressed="false">2m</button><button type="button" data-band="70cm" aria-pressed="false">70cm</button><button type="button" data-band="SAT" aria-pressed="false">SAT</button></div></div>
     <div class="btn-row"><button type="button" class="btn primary" data-close="filtersModal">Done</button><button type="button" class="btn" id="btnResetFilters">Reset</button></div>
@@ -295,11 +403,25 @@ button{cursor:pointer}
 <div class="backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="sheet">
     <div class="sheet-head"><h2 id="menuTitle">Spots Menu</h2><button type="button" class="x-btn" data-close="menuModal" aria-label="Close">✕</button></div>
-    <div class="grp"><span class="grp-label">Friends</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addFriendInput" type="text" placeholder="Add callsign (e.g. KZ4CP)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddFriend">Add</button></div><div id="friendsList"></div></div>
-    <div class="grp"><span class="grp-label">Watched Parks</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addParkInput" type="text" placeholder="Add park ref (e.g. US-3782)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddPark">Add</button></div><div id="watchedParksList"></div></div>
+    <div class="grp"><span class="grp-label">⭐ Favorites: friend calls</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addFriendInput" type="text" placeholder="Add callsign (e.g. KZ4CP)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddFriend">Add</button></div><div id="friendsList"></div></div>
+    <div class="grp"><span class="grp-label">⭐ Favorites: watched parks</span><div style="display:flex;gap:8px;margin-bottom:8px"><div class="field" style="flex:1"><input id="addParkInput" type="text" placeholder="Add park ref (e.g. US-3782)" autocomplete="off"></div><button type="button" class="btn primary" id="btnAddPark">Add</button></div><div id="watchedParksList"></div></div>
     <div class="grp"><span class="grp-label">Muted calls</span><div id="mutedList"></div></div>
     <div class="grp"><span class="grp-label">My Saved Log (<span id="savedLogCt">0</span> QSOs)</span><div class="btn-row" style="margin-top:0"><button type="button" class="btn sm" id="btnDownloadAllAdif">Download All ADIF</button><button type="button" class="btn sm" id="btnClearLog">Clear Log</button></div></div>
-    <div class="grp"><span class="grp-label">Install as an App</span><div class="tip-box"><button type="button" class="btn gold sm" id="btnInstallPwa" hidden style="margin-bottom:8px">Install KPC Spots</button><div>Add this page to your home screen so it opens full screen like an app:</div><ul><li><strong>Android Chrome:</strong> menu then Install app</li><li><strong>iPhone Safari:</strong> Share then Add to Home Screen</li><li><strong>Windows / Mac Edge or Chrome:</strong> the install icon in the address bar</li></ul></div></div>
+    <div class="grp" id="installMenuGroup" hidden><button type="button" class="btn sm" id="btnInstallPwa" hidden>Install app</button></div>
+    <div class="grp"><span class="grp-label" id="spotsThemeLabel">Colors</span><div class="pills" id="spotsTheme" role="group" aria-labelledby="spotsThemeLabel"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto (match device)</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
+  </div>
+</div>
+<div class="backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="installTitle">Install KPC Spots</h2><button type="button" class="x-btn" data-close="installModal" aria-label="Close">✕</button></div>
+    <div class="tip-box"><ul style="margin:0">
+      <li data-install="duck"><strong>DuckDuckGo on Android:</strong> open this page in Chrome, then tap the Chrome menu (⋮), then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+      <li data-install="android"><strong>Android Chrome:</strong> tap the menu (⋮), then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+      <li data-install="ios"><strong>iPhone:</strong> open this page in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+      <li data-install="firefox"><strong>Firefox:</strong> on Android, tap the menu, then <strong>Install</strong> or <strong>Add to Home screen</strong>. On a computer, open this page in Chrome or Edge and use its install option.</li>
+      <li data-install="desktop"><strong>Computer:</strong> in Chrome or Edge, use the install icon in the address bar or the browser menu.</li>
+    </ul></div>
+    <div class="btn-row"><button type="button" class="btn primary" data-close="installModal">Done</button></div>
   </div>
 </div>
 <div class="backdrop" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
@@ -325,10 +447,10 @@ button{cursor:pointer}
     </form>
   </div>
 </div>
-<aside class="kpc-disclaim kpc-info" role="note" style="max-width:760px;margin:12px auto;padding:0 16px;box-sizing:border-box"><div style="background:#fff8e6;border:1px solid #d5a63a;border-left:5px solid #d5a63a;border-radius:8px;padding:10px 14px;color:#1c1c1c;font:13px/1.5 Arial,Helvetica,sans-serif">Maps and park info are a planning aid, not a guarantee. Always check the official agency map and rules before you go. <a href="kpc-about-info.html" style="color:#1d5a3a;font-weight:700">About our information</a></div></aside>
-<footer class="kpc-about-footer"><div><div class="kpc-footer-brand">KENTUCKY PORTABLE CLUB</div><div class="kpc-footer-tag">Get Outside. Get On The Air.</div></div><div class="footer-actions"><a href="kentucky-parks.html">KENTUCKY PARKS →</a><a href="events.html">VIEW EVENTS →</a><a href="join.html">JOIN KPC →</a><a href="about.html">ABOUT KPC →</a><a href="kpc-privacy.html">PRIVACY</a></div></footer>
-<div class="kpc-disc" style="background:#070707;color:#bcb8ae;text-align:center;font:12px/1.5 Arial,Helvetica,sans-serif;padding:0 24px 22px">KPC tools and guides are planning aids, not official sources. KPC is an independent ham radio club, not part of Parks on the Air&reg;, SOTA or WWFF.</div>
+<script src="kpc-hunted-parser.js?v=20270101"></script>
 <script>
+window.KPCStartSpots = function () {
+
 /* KPC POTA door for the browser (KPC owner, 2026-11-16, handoff item 7, spot relay): spots come from the club spot relay, whose address is in kpc-spots.json at the top of the site (the ONE setting; read once per page); the relay asks POTA at most every 2 minutes and its x-kpc-spot-age header gives the age shown (kpcSpotAge). A page reads POTA's spot list directly only when the relay does not answer or its copy is more than 30 minutes old, at most once per 5 minutes per browser and never while the tab is hidden; a state's park list is kept in the browser for 24 hours; polls pause while the tab is hidden. The same copy is in every page script that needs it (tests/test_pota_door_nov16.py). */
 window.KPCPota=window.KPCPota||(function(){const STALE=18e5,GAP=3e5,DAY=864e5,DK='kpcPotaDirect';let sp=null,spAt=0,spSaved=0,tick=0,cfg=null;
 function root(){const p=location.pathname,i=p.indexOf('/KPC-Links/');return location.origin+(i>=0?p.slice(0,i+11):'/')}
@@ -358,7 +480,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-6';
+  const VERSION = 'v2027.01.01-spots-pwa-7';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -643,7 +765,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       else { prog = "DX"; ref = x.dx_state ? (x.dx_state + (country ? " • " + country : "")) : country; }
       const key = prog + "|" + call + "|" + Math.round(khz / 2);
       if (seen.has(key)) continue; seen.add(key);
-      out.push({ prog, spot: { activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name, locationDesc: "", spotTime: String(x.time), spotter: x.de_call || "", comments: com }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: prog === "SES" || isSesSpot(callRaw, com) });
+      out.push({ prog, spot: { sig_refs: prog === "WWFF" ? rr : [], activator: callRaw, frequency: String(khz), mode: String(x.mode || "").toUpperCase(), reference: ref, name, locationDesc: "", spotTime: String(x.time), spotter: x.de_call || "", comments: com }, call, displayCall: callRaw, ref, parks: ref ? [ref] : [], spotMs: ms, sortMs: ms, isQsy: false, rbnCount: 0, ses: prog === "SES" || isSesSpot(callRaw, com) });
     }
     return out;
   }
@@ -748,6 +870,85 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   }
   let potaProcessed = [], sotaItems = [], holeItems = [], allItems = [], roveData = loadRove(), openPopId = null;
   let holeLast = 0, holeBusy = false;
+  // The same saved list and parser used by Hunters Lounge.
+  const HP = window.KPCHuntedParser;
+  let huntedLog = { t: 0, file: "", r: [], m: [] }, hunted = new Set(), huntedRaw;
+  const huntedItemRefs = new WeakMap();
+  function refreshHunted() {
+    if (!HP) return;
+    let raw = null;
+    try { raw = localStorage.getItem(HP.key); } catch (_) {}
+    if (raw === huntedRaw) return;
+    huntedRaw = raw;
+    let v = null;
+    try { v = JSON.parse(raw || "null"); } catch (_) {}
+    huntedLog = v && Array.isArray(v.r) ? v : { t: 0, file: "", r: [], m: [] };
+    hunted = new Set(huntedLog.r.map(HP.nref));
+  }
+  function writeHunted(log) {
+    try {
+      localStorage.setItem(HP.key, JSON.stringify(log));
+      refreshHunted();
+      return true;
+    } catch (_) { return false; }
+  }
+  function huntedRefs(it) {
+    if (!HP) return [];
+    if (!huntedItemRefs.has(it)) {
+      const refs = new Set();
+      for (const r of (it.parks || [])) for (const x of HP.scan(r)) refs.add(x);
+      if (it.prog === "WWFF") {
+        const extra = it.spot.sig_refs || [];
+        for (const r of (Array.isArray(extra) ? extra : [extra])) {
+          const id = typeof r === "string" ? r : r && (r.id || r.ref);
+          for (const x of HP.scan(id)) refs.add(x);
+        }
+      }
+      huntedItemRefs.set(it, [...refs]);
+    }
+    return huntedItemRefs.get(it);
+  }
+  function isNewToMe(it) {
+    return hunted.size > 0 && huntedRefs(it).some(r => !hunted.has(r));
+  }
+  function renderHuntedInfo() {
+    refreshHunted();
+    const el = $("huntedInfo");
+    const when = huntedLog.t ? new Date(huntedLog.t).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) : "";
+    const old = huntedLog.t && Date.now() - huntedLog.t > 14 * 864e5;
+    if (!hunted.size) el.textContent = "No log loaded on this device yet.";
+    else el.textContent = "✓ " + hunted.size + " worked on this device" + (huntedLog.file ? " from " + huntedLog.file : "") + (when ? ", loaded " + when : "") + "." + (old ? " That was over 2 weeks ago: upload a fresh copy so new contacts count." : "");
+    el.style.color = old ? "var(--amber)" : "";
+  }
+  function addLoggedHunted(q) {
+    if (!HP || !q) return true;
+    refreshHunted();
+    const text = String(q.park || "").toUpperCase();
+    let refs = [...HP.scan(text)];
+    // The Hunters Lounge also accepts "US-1234, 5678".
+    const parts = text.split(/[ ,;]+/).filter(Boolean);
+    if (parts.length && HP.scan(parts[0]).size) {
+      const first = [...HP.scan(parts[0])][0];
+      const prefix = first.split("-")[0];
+      for (const part of parts.slice(1)) {
+        if (/^[0-9]{4,5}$/.test(part)) refs.push(...HP.scan(prefix + "-" + part));
+      }
+    }
+    refs = [...new Set(refs)];
+    if (!refs.length) return true;
+    const log = Object.assign({}, huntedLog);
+    const worked = new Set(log.r || []), manual = new Set(log.m || []);
+    for (const r of refs) {
+      if (!worked.has(r)) { worked.add(r); manual.add(r); }
+    }
+    log.r = [...worked]; log.m = [...manual];
+    if (!log.t) log.t = Date.now();
+    const saved = writeHunted(log);
+    render();
+    return saved;
+  }
+  refreshHunted();
+
   function savePrefs() { lsSet(LS_KEYS.prefs, prefs); }
   function saveFriends() { lsSet(LS_KEYS.friends, [...friends]); if (typeof syncPushToWorker === "function") syncPushToWorker(true); }
   function saveWatchedParks() { lsSet(LS_KEYS.watchedParks, [...watchedParks]); if (typeof syncPushToWorker === "function") syncPushToWorker(true); }
@@ -768,6 +969,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       if (prefs.prog === "FRIENDS" && !isWatchedItem(it)) return false;
       else if (prefs.prog === "SES" && !(it.prog === "SES" || it.ses)) return false;
       else if (prefs.prog !== "ALL" && prefs.prog !== "FRIENDS" && prefs.prog !== "SES" && it.prog !== prefs.prog) return false;
+      if (prefs.newToMe && !isNewToMe(it)) return false;
       if (prefs.mode !== "ALL" && modeGroup(it.spot.mode) !== prefs.mode) return false;
       if (prefs.band !== "ALL" && bandOf(it.spot.frequency) !== prefs.band) return false;
       if (q) {
@@ -800,6 +1002,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     }
     const cm = it.prog === "POTA" ? cleanSelfComment(s) : cleanComment(s.comments);
     const tags = [];
+    if (isNewToMe(it)) tags.push({ kind: "newp", text: "New to you" });
     if (it.prog === "POTA") {
       const roveList = (roveData.parks && roveData.parks[it.call]) || [];
       if (roveList.length >= ROVE_THRESHOLD) {
@@ -821,17 +1024,20 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
       tagsHtml +
       '<div class="c-foot"><div class="c-meta"><span>' + esc(timeAgo(it.spotMs, nowMs)) + '</span>' + (it.rbnCount > 1 ? '<span class="cm">RBN ×' + it.rbnCount + '</span>' : "") + (cm ? '<span class="cm">“' + esc(cm) + '”</span>' : "") + '</div>' +
-      '<div class="c-acts"><button type="button" class="act-btn star' + (isFr ? " on" : "") + '" data-star="' + esc(it.call) + '" aria-label="' + (isFr ? "Remove friend" : "Add friend") + '" title="' + (isFr ? "Remove from Friends" : "Add to Friends") + '">' + (isFr ? "★" : "☆") + '</button>' +
+      '<div class="c-acts"><button type="button" class="act-btn star' + (isFr ? " on" : "") + '" data-star="' + esc(it.call) + '" aria-label="' + (isFr ? "Remove friend" : "Add friend") + '" title="' + (isFr ? "Remove from Favorites" : "Add to Favorites") + '">' + (isFr ? "★" : "☆") + '</button>' +
       '<button type="button" class="act-btn" data-log="' + cardId + '">Log</button>' +
       '<button type="button" class="act-btn more" data-more="' + cardId + '" aria-label="More options" aria-expanded="' + popOpen + '">⋯</button>' + popHtml + '</div></div></article>';
   }
   function updateControlsUI() {
-    for (const b of $("progRow").querySelectorAll("button[data-prog]")) b.setAttribute("aria-pressed", b.dataset.prog === prefs.prog);
+    for (const b of document.querySelectorAll("#progRow button[data-prog], #progPills button[data-prog]")) b.setAttribute("aria-pressed", b.dataset.prog === prefs.prog);
+    $("btnNewToMe").setAttribute("aria-pressed", !!prefs.newToMe);
+    renderHuntedInfo();
     const frOnAir = allItems.filter(it => !muted.has(it.call) && isWatchedItem(it)).length;
     $("friendsCt").textContent = frOnAir ? "(" + frOnAir + ")" : "";
     let activeCount = 0; const chips = [];
     if (prefs.mode !== "ALL") { activeCount++; chips.push({ label: prefs.mode, key: "mode" }); }
     if (prefs.band !== "ALL") { activeCount++; chips.push({ label: prefs.band, key: "band" }); }
+    if (prefs.newToMe) { activeCount++; chips.push({ label: "New to me", key: "newToMe" }); }
     const ctEl = $("filterCt"); ctEl.textContent = String(activeCount); ctEl.hidden = activeCount === 0;
     $("btnFilters").classList.toggle("active", activeCount > 0);
     $("activeChips").innerHTML = chips.map(c => '<span class="chip">' + esc(c.label) + ' <button type="button" data-clear-chip="' + c.key + '" aria-label="Clear ' + esc(c.label) + '">×</button></span>').join("");
@@ -844,15 +1050,16 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const list = filteredItems(), root = $("feedRoot");
     if (!list.length) {
       let msg = "No spots match your current filters.";
-      if (prefs.prog === "FRIENDS" && !friends.size) msg = "Tap ☆ on any spot (or add a call in Menu) to pin friends here.";
-      else if (prefs.prog === "FRIENDS") msg = "None of your starred friends are spotted right now.";
+      if (prefs.prog === "FRIENDS" && !friends.size && !watchedParks.size) msg = "Tap ☆ on any spot, or add a friend or park in the ⋯ menu.";
+      else if (prefs.newToMe && !hunted.size) msg = "Open Filters and load your hunted parks CSV or ADIF log to see parks that are new to you.";
+      else if (prefs.prog === "FRIENDS") msg = "None of your favorite calls or watched parks are spotted right now.";
       root.innerHTML = '<div class="empty"><b>Nothing on air here</b>' + esc(msg) + '</div>';
       return;
     }
     const frItems = list.filter(it => isWatchedItem(it)), otherItems = list.filter(it => !isWatchedItem(it));
     let html = "";
     if (frItems.length && prefs.prog !== "FRIENDS") {
-      html += '<div class="section-label">Friends & Watched (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
+      html += '<div class="section-label">⭐ Favorites (' + frItems.length + ')</div><div class="feed">' + frItems.map(it => renderCard(it, nowMs)).join("") + '</div>';
       if (otherItems.length) html += '<div class="section-label">Spots (' + otherItems.length + ')</div><div class="feed">' + otherItems.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
     } else {
       html += '<div class="feed">' + list.slice(0, 180).map(it => renderCard(it, nowMs)).join("") + '</div>';
@@ -924,7 +1131,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
         const r = await fetch("https://logbook.qrz.com/api", { method: "POST", body });
         text = await r.text();
       }
-      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { setLogMsg("ok", "Sent to your QRZ logbook."); return; }
+      if (/RESULT=(OK|REPLACE)/.test(text) || /duplicate/i.test(text)) { addLoggedHunted(q); setLogMsg("ok", "Sent to your QRZ logbook."); return; }
       const m = /REASON=([^&]*)/.exec(text), why = m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : "";
       setLogMsg("err", /AUTH/.test(text) ? ("QRZ refused the API key" + (why ? ": " + why : "") + ".") : (why || "QRZ did not confirm the upload."));
     } catch (_) {
@@ -963,14 +1170,70 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     }
   }
   $("btnRefresh").addEventListener("click", () => load());
-  $("btnFilters").addEventListener("click", () => openModal("filtersModal"));
+  $("btnFilters").addEventListener("click", () => { render(); $("filtersModal").querySelector(".sheet").scrollTop = 0; openModal("filtersModal"); });
   $("btnMenu").addEventListener("click", () => { renderMenuLists(); openModal("menuModal"); });
-  $("progRow").addEventListener("click", e => { const b = e.target.closest("button[data-prog]"); if (!b) return; prefs.prog = b.dataset.prog; savePrefs(); if (["WWFF","DX","SES","OTHER","ALL"].includes(prefs.prog)) fetchSpothole(); render(); });
-  $("activeChips").addEventListener("click", e => { const btn = e.target.closest("[data-clear-chip]"); if (!btn) return; prefs[btn.dataset.clearChip] = "ALL"; savePrefs(); render(); });
+  function chooseProgram(e) {
+    const b = e.target.closest("button[data-prog]"); if (!b) return;
+    prefs.prog = b.dataset.prog; savePrefs();
+    if (["WWFF","DX","SES","OTHER","ALL"].includes(prefs.prog)) fetchSpothole();
+    render();
+    const tab = [...$("progRow").querySelectorAll("button[data-prog]")].find(x => x.dataset.prog === prefs.prog);
+    if (tab && e.currentTarget === $("progPills")) {
+      const row = $("progRow"), left = tab.offsetLeft - row.offsetLeft;
+      if (left < row.scrollLeft) row.scrollLeft = left;
+      else if (left + tab.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = left + tab.offsetWidth - row.clientWidth;
+    }
+  }
+  $("progRow").addEventListener("click", chooseProgram);
+  $("progPills").addEventListener("click", chooseProgram);
+  $("btnNewToMe").addEventListener("click", () => {
+    refreshHunted();
+    prefs.newToMe = !prefs.newToMe;
+    savePrefs(); render();
+    if (prefs.newToMe && !hunted.size) $("huntedMsg").textContent = "Load your hunted parks CSV or ADIF log below to use New to me.";
+    else if ($("huntedMsg").textContent.startsWith("Load your hunted")) $("huntedMsg").textContent = "";
+  });
+  $("huntedFile").addEventListener("change", async e => {
+    const files = [...e.target.files];
+    e.target.value = "";
+    if (!files.length) return;
+    const msg = $("huntedMsg");
+    if (!HP) { msg.textContent = "Could not open the file reader. Reload the page and try again."; return; }
+    const all = new Set(), names = [];
+    let act = "";
+    for (const f of files) {
+      try {
+        const t = await f.text();
+        if (/"Attempts"\s*,\s*"Activations"/i.test(t.slice(0, 300))) { act = f.name; continue; }
+        HP.scan(t).forEach(r => all.add(r)); names.push(f.name);
+      } catch (_) {}
+    }
+    if (act && !all.size) { msg.textContent = act + " is your ACTIVATOR file (parks you activated). Here you need the HUNTER one: hunter_parks.csv from My Stats → hunted parks → EXPORT CSV."; return; }
+    if (!all.size) { msg.textContent = "No POTA, WWFF or SOTA numbers found in " + (names.join(", ") || "that file") + ". Is it the hunted parks / chaser log file?"; return; }
+    refreshHunted();
+    const log = Object.assign({}, huntedLog);
+    const worked = new Set($("huntedAdd").checked ? (log.r || []) : (log.m || []));
+    all.forEach(r => worked.add(r));
+    log.r = [...worked]; log.m = [...(log.m || [])];
+    log.t = Date.now(); log.file = names.join(", ");
+    if (!writeHunted(log)) { msg.textContent = "Could not save your list on this device. Check that this browser allows storage and try again."; return; }
+    msg.textContent = "Found " + all.size + " in the file.";
+    render();
+  });
+  window.addEventListener("storage", e => {
+    if (HP && (e.key === HP.key || e.key === null)) render();
+  });
+  window.addEventListener("pageshow", () => renderHuntedInfo());
+  $("activeChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-clear-chip]"); if (!btn) return;
+    const key = btn.dataset.clearChip;
+    prefs[key] = key === "newToMe" ? false : "ALL";
+    savePrefs(); render();
+  });
   $("modePills").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (!b) return; prefs.mode = b.dataset.mode; savePrefs(); render(); });
   $("bandPills").addEventListener("click", e => { const b = e.target.closest("button[data-band]"); if (!b) return; prefs.band = b.dataset.band; savePrefs(); render(); });
   $("searchInput").addEventListener("input", e => { prefs.q = e.target.value.trim(); savePrefs(); render(); });
-  $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; savePrefs(); render(); });
+  $("btnResetFilters").addEventListener("click", () => { prefs.mode = "ALL"; prefs.band = "ALL"; prefs.prog = "ALL"; prefs.newToMe = false; savePrefs(); render(); });
   $("btnAddPark").addEventListener("click", () => { const p = $("addParkInput").value.trim().toUpperCase(); if (!/^[A-Z0-9]{1,4}-\d{4,5}$/.test(p)) return; watchedParks.add(p); saveWatchedParks(); $("addParkInput").value = ""; renderMenuLists(); render(); });
   $("btnAddFriend").addEventListener("click", () => { const c = baseCall($("addFriendInput").value); if (!c) return; friends.add(c); muted.delete(c); saveFriends(); saveMuted(); $("addFriendInput").value = ""; renderMenuLists(); render(); });
   $("menuModal").addEventListener("click", e => { const uf = e.target.closest("[data-unfriend]"); if (uf) { friends.delete(uf.dataset.unfriend); saveFriends(); renderMenuLists(); render(); return; } const up = e.target.closest("[data-unpark]"); if (up) { watchedParks.delete(up.dataset.unpark); saveWatchedParks(); renderMenuLists(); render(); return; } const um = e.target.closest("[data-unmute]"); if (um) { muted.delete(um.dataset.unmute); saveMuted(); renderMenuLists(); render(); return; } });
@@ -992,12 +1255,45 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     if (e.target.classList && e.target.classList.contains("backdrop")) e.target.classList.remove("open");
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".backdrop.open").forEach(m => m.classList.remove("open")); if (openPopId) { openPopId = null; render(); } } });
-  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); savedLog.push(q); lsSet(LS_KEYS.log, savedLog); setLogMsg("ok", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)."); });
+  $("logForm").addEventListener("submit", e => { e.preventDefault(); const q = readLogForm(); savedLog.push(q); lsSet(LS_KEYS.log, savedLog); const huntedSaved = addLoggedHunted(q); setLogMsg(huntedSaved ? "ok" : "warn", "Saved to this device (" + savedLog.length + " QSO" + (savedLog.length === 1 ? "" : "s") + " in log)." + (huntedSaved ? "" : " Could not update your hunted parks.")); });
   $("btnDownloadAdif").addEventListener("click", () => { const q = readLogForm(); triggerAdifDownload([q], "kpc-" + (q.call || "qso").replace(/[^A-Z0-9]/g, "") + "-" + q.date + ".adi"); setLogMsg("ok", "ADIF downloaded."); });
   $("btnSendQrz").addEventListener("click", () => { sendToQrz(readLogForm()); });
   let deferredInstall = null;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("btnInstallPwa").hidden = false; });
-  $("btnInstallPwa").addEventListener("click", async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (_) {} deferredInstall = null; $("btnInstallPwa").hidden = true; });
+  const installedApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  function showInstallHelp() {
+    const ua = navigator.userAgent || "";
+    const list = $("installModal").querySelector("ul");
+    let first = "";
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) first = "ios";
+    else if (/DuckDuckGo|Ddg/i.test(ua)) first = "duck";
+    else if (/Android/i.test(ua)) first = "duck";
+    else if (/Firefox/i.test(ua)) first = "firefox";
+    const order = [...list.children];
+    order.sort((x, y) => Number(y.dataset.install === first) - Number(x.dataset.install === first));
+    order.forEach(x => list.appendChild(x));
+    closeModal("menuModal");
+    openModal("installModal");
+  }
+  $("btnInstallPwa").hidden = installedApp();
+  $("installMenuGroup").hidden = installedApp();
+  deferredInstall = window.KPCInstallPrompt || null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("btnInstallPwa").hidden = installedApp(); });
+  window.addEventListener("appinstalled", () => { deferredInstall = null; $("btnInstallPwa").hidden = true; $("installMenuGroup").hidden = true; closeModal("installModal"); });
+  $("btnInstallPwa").addEventListener("click", async () => {
+    if (!deferredInstall) { showInstallHelp(); return; }
+    const prompt = deferredInstall;
+    deferredInstall = null;
+    try {
+      await prompt.prompt();
+      await prompt.userChoice;
+    } catch (_) { showInstallHelp(); }
+  });
+  $("spotsTheme").addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-choice]");
+    if (b) KPCTheme.set(b.dataset.themeChoice);
+  });
+  $("btnMenu").addEventListener("click", () => KPCTheme.refresh());
+  KPCTheme.refresh();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("./kpc-spots-sw.js").catch(() => null); }
   window.KPCSpots = { version: VERSION, baseCall, bandOf, modeGroup, spotParkLabel, extractParks, processFeed, setSota(rows){ sotaItems = normalizeSota(rows); rebuildAll(); }, setSpothole(j){ holeItems = normalizeSpothole(j); rebuildAll(); }, render, buildAdifFile, setParkHistory(ref, rows) { parkHistoryMem.set(ref, summarizeActivations(rows)); }, getProcessed: () => allItems, getFiltered: () => filteredItems(), getSavedLog: () => savedLog, isWatchedItem, isAlertEligible };
 
@@ -1095,18 +1391,127 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
   });
   syncAlertsUI();
 
+  updateControlsUI();
   load();
   KPCPota.poll(load, 60000);
   setInterval(() => allItems.length && render(), 30000);
 })();
+
+};
+if (window.KPC_SPOTS_APP) window.KPCStartSpots();
 </script>
-<script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script>
+<template id="spotsAppScripts"><script src="kpc-translate.js?v=20261028a" defer></script><script src="kpc-search.js?v=20261209a" defer></script><script src="kpc-count.js?v=20261111f3" defer></script><script src="kpc-wrap.js?v=20261017c" defer></script><script src="kpc-motion.js?v=20261023a" defer></script><script src="kpc-warn.js?v=20261025s" defer></script><script src="kpc-season.js?v=20261017b" defer></script></template>
 <script>
-(function(){
-  var t=document.querySelector('.menu-toggle'),n=document.getElementById('kpc-main-nav');
-  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
-  var more=document.getElementById('kpcNavMore');
-  if(more){var mb=more.querySelector('.nav-more-btn');mb.addEventListener('click',function(e){e.stopPropagation();var o=more.classList.toggle('open');mb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!more.contains(e.target)){more.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+window.KPCStartSiteScripts = function () {
+  for (const old of document.getElementById('spotsAppScripts').content.querySelectorAll('script')) {
+    const next = document.createElement('script');
+    next.src = old.getAttribute('src');
+    next.async = false;
+    document.body.appendChild(next);
+  }
+};
+if (window.KPC_SPOTS_APP) window.KPCStartSiteScripts();
+</script>
+
+<script>
+if (!window.KPC_SPOTS_APP) (function () {
+  const get = id => document.getElementById(id);
+  const button = get('btnInstallScreen'), help = get('installScreenHelp'), steps = get('installSteps');
+  const copy = get('copyInstallLink'), copyMsg = get('installCopyMsg');
+  const ua = navigator.userAgent || '';
+  let promptEvent = null, installed = false;
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./kpc-spots-sw.js').catch(() => null);
+  }
+
+  function showHelp() {
+    let lines, needsCopy = false, duck = /DuckDuckGo|\bDdg\//i.test(ua);
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      lines = ['Open this page in Safari.', 'Tap Share.', 'Tap Add to Home Screen, then Add.'];
+      needsCopy = !/Safari/i.test(ua) || /CriOS|FxiOS|EdgiOS/i.test(ua) || duck;
+    } else if (duck || (/Android/i.test(ua) && /Firefox|FxiOS/i.test(ua))) {
+      lines = ['Tap Copy link below.', 'Open the link in Chrome.', 'Tap the Chrome menu (⋮), then Install app or Add to Home screen.'];
+      needsCopy = true;
+    } else if (/Android/i.test(ua)) {
+      lines = ['Open this page in Chrome if you are not already using it.', 'Tap the Chrome menu (⋮).', 'Tap Install app or Add to Home screen.'];
+      needsCopy = !/Chrome/i.test(ua) || /EdgA|SamsungBrowser|OPR/i.test(ua);
+    } else if (/Firefox/i.test(ua)) {
+      lines = ['Tap Copy link below.', 'Open the link in Chrome or Edge.', 'Click the install icon in the address bar.'];
+      needsCopy = true;
+    } else {
+      lines = ['In Chrome or Edge, click the install icon in the address bar.', 'Click Install.'];
+    }
+    const ol = document.createElement('ol');
+    for (const line of lines) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); }
+    steps.replaceChildren(ol);
+    copy.hidden = !needsCopy;
+    help.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    if (installed) return;
+    promptEvent = e;
+    help.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => {
+    installed = true;
+    promptEvent = null;
+    button.hidden = true;
+    help.hidden = true;
+    get('installDone').hidden = false;
+  });
+  button.addEventListener('click', async () => {
+    if (!promptEvent) { showHelp(); return; }
+    const e = promptEvent;
+    promptEvent = null;
+    try {
+      await e.prompt();
+      await e.userChoice;
+    } catch (_) {
+      if (!installed) showHelp();
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const link = new URL('./kpc-spots.html', location.href).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      copyMsg.textContent = 'Link copied.';
+    } catch (_) {
+      const area = document.createElement('textarea');
+      area.value = link;
+      help.appendChild(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      area.remove();
+      copyMsg.textContent = copied ? 'Link copied.' : link;
+    }
+  });
+
+  get('viewInBrowser').addEventListener('click', () => {
+    const link = get('viewInBrowser');
+    if (link.disabled) return;
+    link.disabled = true;
+    try { localStorage.setItem('kpcSpotsViewInBrowser', '1'); } catch (_) {}
+    window.KPCInstallPrompt = promptEvent;
+    const tools = document.createElement('script');
+    tools.src = 'kpc-tools.js?v=20261027a';
+    const open = () => {
+      window.KPC_SPOTS_APP = true;
+      document.documentElement.classList.add('kpc-spots-app');
+      promptEvent = null;
+      window.KPCStartSpots();
+      window.KPCStartSiteScripts();
+    };
+    tools.onload = open;
+    tools.onerror = open;
+    document.head.appendChild(tools);
+  });
+
+  // Show browser-specific instructions immediately when this browser cannot install.
+  showHelp();
 })();
 </script>
 </body>
