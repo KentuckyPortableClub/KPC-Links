@@ -1,0 +1,70 @@
+/* KPC Spots PWA Service Worker — v2027.01.01-spots-pwa
+   Caches ONLY the page shell. NEVER caches live spot data, kpc-spots.json, or external API calls. */
+const CACHE_NAME = 'kpc-spots-shell-v20270101';
+const SHELL_FILES = [
+  './kpc-spots.html',
+  './kpc-spots.webmanifest',
+  './kpc-icon-192.png',
+  './kpc-icon-512.png',
+  './kpc-icon-32.png',
+  './kpc-nav.css',
+  './kpc-theme.js',
+  './kpc-gate.js',
+  './kpc-tools.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL_FILES).catch(() => null))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('kpc-spots-shell-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Never cache spot feeds, relay config, POTA API, QRZ, or cross-origin data
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('kpc-spots.json') || url.pathname.includes('/data/')) return;
+
+  // Network-first for the HTML page so updates go live immediately; cache fallback offline
+  if (req.mode === 'navigate' || url.pathname.endsWith('/kpc-spots.html')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => null);
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((m) => m || caches.match('./kpc-spots.html')))
+    );
+    return;
+  }
+
+  // Cache-first for static shell assets only
+  const isShell = SHELL_FILES.some((f) => url.pathname.endsWith(f.slice(1)));
+  if (!isShell) return;
+
+  event.respondWith(
+    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => null);
+      }
+      return res;
+    }))
+  );
+});
