@@ -1,0 +1,38 @@
+{
+"US-13709":{
+"data":{
+"accessMethods":"Automobile,Foot",
+"accessibility":null,
+"activationMethods":"Automobile,Pedestrian",
+"active":1,
+"agencies":null,
+"agencyURLs":null,
+"createdByAdmin":"Sean Pyne",
+"entityDeleted":0,
+"entityId":291,
+"entityName":"United States of America",
+"firstActivationDate":"2026-12-31",
+"firstActivator":"AA4SS",
+"firstHuntDate":"2026-12-31",
+"firstHunter":"NS4TT",
+"grid4":"FM06",
+"grid6":"FM06bx",
+"latitude":36.9979,
+"locationDesc":"US-VA",
+"locationName":"Virginia",
+"longitude":-79.8717,
+"name":"Bald Knob",
+"parkComments":"",
+"parkId":151009,
+"parkURLs":null,
+"parktypeDesc":"State Nature Preserve",
+"parktypeId":99,
+"reference":"US-13709",
+"referencePrefix":"US",
+"sensitivity":null,
+"uniqueHunters":81,
+"website":"https://www.dcr.virginia.gov/natural-heritage/natural-area-preserves/baldknob"
+},
+"saved":1798826196
+}
+}

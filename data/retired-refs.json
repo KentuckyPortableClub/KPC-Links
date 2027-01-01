@@ -11135,6 +11135,36 @@
    "d": "2026-12-30",
    "src": "world"
   },
+  "SI-0062": {
+   "n": "MATAJUR-KOBARID K-C5 SI -WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
+  "SI-0063": {
+   "n": "KOBARID-MOUNT HUT KUHINJA 3 SI - WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
+  "SI-0064": {
+   "n": "KUHNIJA- KRN  K-B1 WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
+  "SI-0065": {
+   "n": "KRNSKA JEZERA-UKANC K-B2 SI - WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
+  "SI-0066": {
+   "n": "BOVEC-KOBARID 2 SI - WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
+  "SI-0067": {
+   "n": "LOG POD MANGARTOM-BOVEC 1 SI -WALK OF PEACE National Historic Trail",
+   "d": "2027-01-01",
+   "src": "world"
+  },
   "SI-0088": {
    "n": "AAT e36 Lipica - Krvavi potok(meja) National Recreation Trail",
    "d": "2026-11-19",
@@ -11158,6 +11188,11 @@
   "SI-0099": {
    "n": "T.I.G.R Tigrovska pot - Ocizla Beka National Historic Trail",
    "d": "2026-11-21",
+   "src": "world"
+  },
+  "SI-0100": {
+   "n": "Pot miru Šempeter–Vrtojba National Historic Trail",
+   "d": "2027-01-01",
    "src": "world"
   },
   "SI-0103": {
@@ -13212,5 +13247,5 @@
   }
  },
  "note": "Parks POTA has taken off its list, noticed by the nightly pin bots. The tools show 'Retired by POTA' on these cards; the monthly outline rebuild drops them for good. See .github/scripts/kpc_retired_refs.py.",
- "updated": "2026-12-30"
+ "updated": "2027-01-01"
 }
