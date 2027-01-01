@@ -1,80 +1,6 @@
 {
- "updated": "2026-12-31T11:58:29Z",
+ "updated": "2027-01-01T11:38:14Z",
  "week": [
-  {
-   "name": "Bogor Old and New Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003io74w",
-   "when": "0900Z-2359Z, Dec 31",
-   "segs": [
-    [
-     "2026-12-31T09:00Z",
-     "2026-12-31T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "AGB New Year Snowball Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxm8i",
-   "when": "0000Z-0100Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T00:00Z",
-     "2027-01-01T01:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC FT4 Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003iiuc5",
-   "when": "0100Z-0130Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T01:00Z",
-     "2027-01-01T01:30Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "Weekly RTTY Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ijwxd",
-   "when": "0145Z-0215Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T01:45Z",
-     "2027-01-01T02:15Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "NCCC Sprint",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ihr7w",
-   "when": "0230Z-0300Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T02:30Z",
-     "2027-01-01T03:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "SARTG New Year RTTY Contest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i1gxf",
@@ -212,20 +138,6 @@
    "src": "WA7BNM"
   },
   {
-   "name": "ARRL Kids Day",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
-   "when": "1800Z-2359Z, Jan 2",
-   "segs": [
-    [
-     "2027-01-02T18:00Z",
-     "2027-01-02T23:59Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
    "name": "ARRL RTTY Roundup",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hyomh",
    "when": "1800Z, Jan 2 to 2400Z, Jan 3",
@@ -238,6 +150,20 @@
    "modes": [
     "DIGITAL"
    ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "ARRL Kids Day",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
+   "when": "1800Z-2359Z, Jan 2",
+   "segs": [
+    [
+     "2027-01-02T18:00Z",
+     "2027-01-02T23:59Z"
+    ]
+   ],
+   "modes": [],
    "kinds": [],
    "src": "WA7BNM"
   },
@@ -508,47 +434,95 @@
    "modes": [],
    "kinds": [],
    "src": "WA7BNM"
+  },
+  {
+   "name": "VHF-UHF FT8 Activity Contest-NA",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hvwr4",
+   "when": "0000Z-0500Z, Jan 7",
+   "segs": [
+    [
+     "2027-01-07T00:00Z",
+     "2027-01-07T05:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Walk for the Bacon QRP Contest",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hwju3",
+   "when": "0000Z-0100Z, Jan 7 and 0200Z-0300Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-07T00:00Z",
+     "2027-01-07T01:00Z"
+    ],
+    [
+     "2027-01-08T02:00Z",
+     "2027-01-08T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i6ema",
+   "when": "0300Z-0400Z, Jan 7",
+   "segs": [
+    [
+     "2027-01-07T03:00Z",
+     "2027-01-07T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "CWops Test (CWT)",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i79he",
+   "when": "0700Z-0800Z, Jan 7",
+   "segs": [
+    [
+     "2027-01-07T07:00Z",
+     "2027-01-07T08:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "SKCC Sprint Europe",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003huu1x",
+   "when": "2000Z-2200Z, Jan 7",
+   "segs": [
+    [
+     "2027-01-07T20:00Z",
+     "2027-01-07T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
   }
  ],
  "month": [
-  {
-   "name": "AGB New Year Snowball Contest",
-   "url": "https://www.qsl.net/eu1eu/agb_nysb.htm",
-   "when": "",
-   "segs": [
-    [
-     "2027-01-01T00:00Z",
-     "2027-01-01T01:01Z"
-    ]
-   ],
-   "modes": [
-    "CW",
-    "PHONE",
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5",
-   "exch": "RST, serial, mbr (if any)"
-  },
-  {
-   "name": "SARTG New Year RTTY Contest",
-   "url": "https://www.sartg.com",
-   "when": "",
-   "segs": [
-    [
-     "2027-01-01T08:00Z",
-     "2027-01-01T11:01Z"
-    ]
-   ],
-   "modes": [
-    "DIGITAL"
-   ],
-   "kinds": [],
-   "src": "CORRAL",
-   "bands": "3.5,7",
-   "exch": "RST, serial, name, happy new year (native language)"
-  },
   {
    "name": "AGCW Happy New Year Contest",
    "url": "https://www.agcw.de",
@@ -2129,10 +2103,136 @@
    "src": "RULE",
    "by": "ARRL",
    "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "url": "https://www.arrl.org/rtty-roundup",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2028-01-01T18:00Z",
+     "2028-01-03T00:00Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "RS(T) + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (CW)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2028-01-08T18:00Z",
+     "2028-01-09T06:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "North American QSO Party (SSB)",
+   "url": "https://ncjweb.com/naqp/",
+   "when": "Usual dates (NCJ); check the rules",
+   "segs": [
+    [
+     "2028-01-15T18:00Z",
+     "2028-01-16T06:00Z"
+    ]
+   ],
+   "modes": [
+    "PHONE"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "NCJ",
+   "exch": "your name + state (KY)"
+  },
+  {
+   "name": "ARRL January VHF Contest",
+   "url": "https://www.arrl.org/january-vhf",
+   "when": "Usual dates (ARRL); check the rules",
+   "segs": [
+    [
+     "2028-01-15T19:00Z",
+     "2028-01-17T04:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "VHF",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "ARRL",
+   "exch": "your 4-character grid square"
+  },
+  {
+   "name": "Winter Field Day",
+   "url": "https://www.winterfieldday.org/",
+   "when": "Usual dates (Winter Field Day Association); check the rules",
+   "segs": [
+    [
+     "2028-01-22T16:00Z",
+     "2028-01-23T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW",
+    "PHONE",
+    "DIGITAL"
+   ],
+   "kinds": [
+    "FIELD",
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "Winter Field Day Association",
+   "exch": "your class + ARRL section (KY)"
+  },
+  {
+   "name": "CQ 160-Meter Contest (CW)",
+   "url": "https://cq160.com/rules/",
+   "when": "Usual dates (CQ); check the rules",
+   "segs": [
+    [
+     "2028-01-28T22:00Z",
+     "2028-01-30T22:00Z"
+    ]
+   ],
+   "modes": [
+    "CW"
+   ],
+   "kinds": [
+    "BIG"
+   ],
+   "src": "RULE",
+   "by": "CQ",
+   "exch": "RS(T) + state (KY)"
   }
  ],
  "status": {
   "WA7BNM": "ok (34)",
-  "CORRAL": "ok (49)"
+  "CORRAL": "ok (47)"
  }
 }
