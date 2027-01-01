@@ -1,0 +1,45 @@
+name: KPC New Year 2027 picture post
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'KPC New Year 2027 picture post (dry run)' || 'KPC New Year 2027 picture post' }}
+# One time only: January 1, 2027 UTC. The script refuses to post on every other date.
+on:
+  schedule:
+    - cron: '17 23 31 12 *'
+    - cron: '0,5,15,30 0 1 1 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Practice run: validate the picture and uploads without posting'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: kpc-newyear-2027
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/kpc_newyear_social.py
+            .github/scripts/kpc_club_posts.py
+            .github/scripts/kpc_net_guard.py
+            .github/scripts/kpc_scrub.py
+            data/outlines/layers.json
+            img/holidays/new-year-2027-post.jpg
+          sparse-checkout-cone-mode: false
+      - name: Picture tools
+        run: python3 -c 'import PIL' 2>/dev/null || pip install --quiet pillow
+      - name: Post the New Year picture
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KPC_GENERAL_WEBHOOK: ${{ secrets.KPC_GENERAL_WEBHOOK }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false && '0' || '1') }}
+        run: python3 .github/scripts/kpc_newyear_social.py

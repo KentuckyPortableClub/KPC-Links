@@ -9,7 +9,7 @@ const P = require('./kpc_events_posted.js');
 
 const DAYS_AHEAD = Number(process.env.DAYS_AHEAD || 14);
 const DRY = /^(true|1|yes)$/i.test(String(process.env.KPC_EVENTS_DRY || '').trim());
-const webhook = ((process.env.GENERAL_WEBHOOK_URL || '').trim() || (process.env.DISCORD_WEBHOOK_URL || '').trim()).split(/\s+/)[0];
+const webhook = ((process.env.EVENTS_WEBHOOK_URL || '').trim() || (process.env.GENERAL_WEBHOOK_URL || '').trim() || (process.env.DISCORD_WEBHOOK_URL || '').trim()).split(/\s+/)[0];
 
 let auto = null;
 try { auto = JSON.parse(fs.readFileSync('kpc-events-auto.json', 'utf8')); } catch (e) { /* hand-made list only */ }

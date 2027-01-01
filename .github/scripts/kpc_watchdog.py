@@ -13,7 +13,7 @@ REPO = os.environ.get('GITHUB_REPOSITORY') or 'KentuckyPortableClub/KPC-Data'
 STATE = pathlib.Path('data/status/watchdog.json')
 NOW = dt.datetime.now(dt.timezone.utc)
 SELF = 'kpc-watchdog.yml'
-WATCHDOG_INPUTS = {'kpc-new-refs.yml': {'dry_run': 'false'}}   # its dispatch default is a dry run; the scheduled run is not
+WATCHDOG_INPUTS = {'kpc-new-refs.yml': {'dry_run': 'false'}, 'kpc-newyear-2027.yml': {'dry_run': 'false'}}   # its dispatch default is a dry run; the scheduled run is not
 # Nov 2 review: a restart must do what the SCHEDULED run does. These dispatch defaults would change it:
 WATCHDOG_INPUTS.update({
     'kpc-waiting-room.yml': {'mode': 'release-approved'},             # default 'replay' = no release, no key doctor

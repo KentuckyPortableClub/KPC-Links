@@ -12,7 +12,9 @@ const { noticeText } = require('./kpc_scrub.js');
 
 const DRY = !/^(false|0|no)$/i.test(String(process.env.DRY_RUN || 'true').trim());
 const STATE_FILE = 'kpc-social-state.json';
-const DISCORD = (process.env.GENERAL_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL || '').trim();
+const ROVE_DISCORD = (process.env.ROVE_WEBHOOK_URL || '').trim();
+const DISCORD = ROVE_DISCORD || (process.env.DISCORD_WEBHOOK_URL || '').trim()
+  || (process.env.GENERAL_WEBHOOK_URL || '').trim();
 const FB_ID = (process.env.FB_PAGE_ID || '').trim();
 const FB_TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const LINK = 'https://kentuckyportableclub.github.io/KPC-Links/kpc-spots.html';
@@ -21,6 +23,53 @@ const HOOK_RE = /^(https:\/\/(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\
 
 function clean(text) {
   return String(text || '').replace(/\*\*|__|``|[`]/g, '').replace(/\r/g, '').trim();
+}
+
+// Count each POTA park reference once, even when a rove returns to it.
+function distinctParks(parks) {
+  return [...new Set(parks.map(p => String(p || '').trim().toUpperCase()).filter(p => /^[A-Z]{2}-[0-9]{4,5}$/.test(p)))];
+}
+
+function recountStart(text) {
+  const lines = text.split('\n');
+  const heading = lines.indexOf('Parks in the plan:');
+  if (heading < 0) return text;
+  const entries = [];
+  for (let i = heading + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^\d+\.\s+([A-Z]{2}-[0-9]{4,5})(?:\s+(.*))?$/i);
+    if (!m) break;
+    entries.push({ i, ref: m[1].toUpperCase(), rest: m[2] || '' });
+  }
+  if (!entries.length) return text;
+  const parks = distinctParks(entries.map(e => e.ref));
+  for (const e of entries) {
+    lines[e.i] = (parks.indexOf(e.ref) + 1) + '. ' + e.ref + (e.rest ? ' ' + e.rest : '');
+  }
+  lines[0] = lines[0].replace(/ is on a rove today with \d+ parks? planned,/,
+    ' is on a rove today with ' + parks.length + ' park' + (parks.length === 1 ? '' : 's') + ' planned,');
+  return lines.join('\n');
+}
+
+const ROVE_MIN_PARKS = 5;
+
+function plannedParks(text) {
+  const lines = text.split('\n');
+  const heading = lines.indexOf('Parks in the plan:');
+  if (heading < 0) return [];
+  const refs = [];
+  for (const line of lines.slice(heading + 1)) {
+    const m = line.match(/^\d+\.\s+([A-Z0-9]{1,4}-[0-9]{4,5})(?:\s+.*)?$/i);
+    if (!m) break;
+    refs.push(m[1].toUpperCase());
+  }
+  return [...new Set(refs)];
+}
+
+function rememberShort(state, rove) {
+  const skipped = state.shortRovePlans && typeof state.shortRovePlans === 'object' ? state.shortRovePlans : {};
+  skipped[rove] = new Date().toISOString();
+  state.shortRovePlans = Object.fromEntries(Object.entries(skipped).slice(-500));
+  saveState(state);
 }
 
 async function postDiscord(text) {
@@ -45,8 +94,18 @@ async function postFacebook(text) {
 async function deleteDiscord(id) {
   const m = HOOK_RE.exec(DISCORD);
   if (!m) throw new Error('No Discord webhook');
-  const r = await fetch(m[1] + '/messages/' + encodeURIComponent(id), { method: 'DELETE' });
-  if (!r.ok && r.status !== 404) throw new Error('Discord delete HTTP ' + r.status);
+  // A webhook can delete only its own messages. Also try the previous webhooks so roves posted
+  // before the move (or partly before it) are still cleaned up.
+  const hooks = [m[1]];
+  for (const old of [process.env.GENERAL_WEBHOOK_URL, process.env.DISCORD_WEBHOOK_URL]) {
+    const previous = HOOK_RE.exec((old || '').trim());
+    if (previous && !hooks.includes(previous[1])) hooks.push(previous[1]);
+  }
+  for (const hook of hooks) {
+    const r = await fetch(hook + '/messages/' + encodeURIComponent(id), { method: 'DELETE' });
+    if (r.ok) return;
+    if (r.status !== 404) throw new Error('Discord delete HTTP ' + r.status);
+  }
 }
 
 async function deleteFacebook(id) {
@@ -104,7 +163,18 @@ async function removeRove(state, rove) {
     await removeRove(state, rove);
     return;
   }
-  const text = clean(item && item.text);
+  const cleaned = clean(item && item.text);
+  const text = kind === 'start' ? recountStart(cleaned) : cleaned;
+  const planned = kind === 'start' ? plannedParks(cleaned) : [];
+  if (planned.length > 0 && planned.length < ROVE_MIN_PARKS) {
+    if (!DRY && key && rove) rememberShort(state, rove);
+    notice('A rove needs at least 5 different parks; this plan was not posted and its parks were not numbered.');
+    return;
+  }
+  if (kind === 'qrt' && state.shortRovePlans && state.shortRovePlans[rove] && !state.rovePosts[rove]) {
+    notice('This plan had fewer than 5 different parks; no rove update posted.');
+    return;
+  }
   if (!key || !text || text.length > 1900) { notice('The rove post was empty, too long or had no key; nothing posted.'); return; }
   const where = kind === 'qrt' ? 'Discord only' : 'Discord and Facebook';
   console.log('----- rove ' + kind + ' post (' + where + ') -----\n' + text + '\n-----------------------------------');
@@ -125,6 +195,7 @@ async function removeRove(state, rove) {
   }
   if (posted) {
     state.rovePosts[rove] = entry;
+    if (kind === 'start' && state.shortRovePlans) delete state.shortRovePlans[rove];
     state.roves.push(key);
     state.roves = state.roves.slice(-500);
     saveState(state);

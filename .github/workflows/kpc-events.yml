@@ -59,6 +59,7 @@ jobs:
           KPC_EVENTS_DRY: ${{ inputs.dry_run || 'false' }}
           DISCORD_WEBHOOK_URL: ${{ secrets.KPC_DISCORD_WEBHOOK }}
           GENERAL_WEBHOOK_URL: ${{ secrets.KPC_GENERAL_WEBHOOK }}
+          EVENTS_WEBHOOK_URL: ${{ secrets.KPC_ANNOUNCE_WEBHOOK }}
         run: |
           # G7: post from the newest main; if it cannot be fetched, do not post (a stale state file could post twice)
           git fetch -q origin main && git reset -q --hard origin/main || { echo '::error title=Posting::could not fetch the newest main, so nothing was posted this time'; exit 0; }

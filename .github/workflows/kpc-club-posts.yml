@@ -41,6 +41,7 @@ jobs:
         env:
           KPC_PARKS_WEBHOOK: ${{ secrets.KPC_PARKS_WEBHOOK }}
           KPC_GENERAL_WEBHOOK: ${{ secrets.KPC_GENERAL_WEBHOOK }}
+          KPC_BUSY_BANDS_WEBHOOK: ${{ secrets.KPC_BANDS_WEBHOOK }}
           KPC_CAMPOUT_WEBHOOK: ${{ secrets.KPC_CAMPOUT_WEBHOOK }}
           KPC_DISCORD_WEBHOOK: ${{ secrets.KPC_DISCORD_WEBHOOK }}
           KPC_ADMIN_WEBHOOK: ${{ secrets.KPC_ADMIN_WEBHOOK }}
