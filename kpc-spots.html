@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-9">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-10">
 <script>
 (function () {
   var root=document.documentElement, key='kpcTheme';
@@ -347,7 +347,7 @@ html[data-spots-theme=light] .hide-note{color:#475569}
   </div>
   <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-9</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-10</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -486,7 +486,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-9';
+  const VERSION = 'v2027.01.01-spots-pwa-10';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -669,7 +669,13 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
       const r = canonicalRef(raw);
       if (r && !pcParks.includes(r)) pcParks.push(r);
     }
-    return { parks: pcParks, planTotal: pc && Number(pc.plan_total) > 0 ? Number(pc.plan_total) : 0, source: "pc" };
+    const planRefs = [];
+    for (const raw of (pc && Array.isArray(pc.plan_refs) ? pc.plan_refs : [])) {
+      if (typeof raw !== "string") continue;
+      const r = raw.trim().toUpperCase();
+      if (r && !planRefs.includes(r)) planRefs.push(r);
+    }
+    return { parks: pcParks, planTotal: planRefs.length, planRefs, source: "pc" };
   }
   // Same numbering and wording as the Signal and Discord rove alerts: each park keeps its first number of the UTC day.
   function roveLabelFor(it, roveInfo) {
@@ -682,7 +688,9 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     const nums = [];
     parks.forEach((r, i) => { if (wanted.has(r)) nums.push(i + 1); });
     if (!nums.length) return "";
-    const planned = roveInfo.planTotal >= ROVE_THRESHOLD;
+    // As in Signal: add "of N" only when the spot names at least one park from the chosen plan.
+    const planRefs = new Set(roveInfo.planRefs || []);
+    const planned = roveInfo.planTotal >= ROVE_THRESHOLD && extractParks(s).some(r => planRefs.has(String(r).trim().toUpperCase()));
     const labels = nums.map(n => planned ? String(n) : "#" + n);
     const list = labels.length === 1 ? labels[0] : labels.slice(0, -1).join(labels.length === 2 ? "" : ", ") + " and " + labels[labels.length - 1];
     return (nums.length === 1 ? "Park " : "Parks ") + list + (planned ? (" of " + roveInfo.planTotal) : " today");

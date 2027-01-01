@@ -332,6 +332,9 @@ async function handleRovePost(request, env) {
     const parks = entry.parks.filter((r) => typeof r === 'string' && /^[A-Z0-9]{1,4}-\d{4,5}$/.test(r)).slice(0, 60);
     const clean = { parks, count: parks.length, level: Number(entry.level) || 0, level_name: String(entry.level_name || '').slice(0, 20) };
     if (Number(entry.plan_total) > 0) clean.plan_total = Number(entry.plan_total);
+    if (Array.isArray(entry.plan_refs)) {
+      clean.plan_refs = [...new Set(entry.plan_refs.filter((r) => typeof r === 'string' && /^[A-Z0-9]{1,4}-\d{4,5}$/.test(r)))];
+    }
     calls[call] = clean;
   }
   const saved = { day: body.day, updated: typeof body.updated === 'string' ? body.updated : new Date().toISOString(), calls };
