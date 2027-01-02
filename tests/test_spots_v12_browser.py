@@ -113,9 +113,9 @@ with sync_playwright() as p:
         return pg.evaluate("() => KPCSpots.buildAdifFile(KPCSpots.getSavedLog())")
 
     reset()
-    ok(pg.evaluate("KPCSpots.version") == "v2027.01.01-spots-pwa-12", "page version is pwa-12")
-    ok(pg.locator('meta[name="kpc-version"]').get_attribute("content") == "v2027.01.01-spots-pwa-12", "version metadata is pwa-12")
-    ok("kpc-spots-shell-v20270101j" in (REPO/"kpc-spots-sw.js").read_text(), "service worker cache changed")
+    ok(pg.evaluate("KPCSpots.version") == "v2027.01.01-spots-pwa-13", "page version is pwa-13")
+    ok(pg.locator('meta[name="kpc-version"]').get_attribute("content") == "v2027.01.01-spots-pwa-13", "version metadata is pwa-13")
+    ok("kpc-spots-shell-v20270101k" in (REPO/"kpc-spots-sw.js").read_text(), "service worker cache changed")
 
     # Sidebands
     f = [

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="kpc-version" content="v2027.01.01-spots-pwa-12">
+<meta name="kpc-version" content="v2027.01.01-spots-pwa-13">
 <script>
 (function () {
   var root=document.documentElement, key='kpcTheme';
@@ -146,7 +146,7 @@ button{cursor:pointer}
 .c-radio{display:flex;align-items:baseline;gap:7px;flex:0 0 auto;font-variant-numeric:tabular-nums}
 .c-freq{font-size:16px;font-weight:800;color:#ffffff}
 .c-mode{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.12);color:#e2e8f0}
-.c-park{display:block;margin-top:6px;font-size:14.5px;color:#cbd5e1;font-weight:500;line-height:1.4;word-break:break-word}
+.c-park{display:block;margin-top:6px;font-size:14.5px;color:#cbd5e1;font-weight:500;line-height:1.4;word-break:normal;overflow-wrap:normal}
 .c-park:hover{color:var(--gold-light)}
 .c-park .p-ref{font-weight:700;color:#f8fafc}
 .c-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -347,6 +347,19 @@ html[data-spots-theme=light] .station-link{color:#174ea6}
 .field{min-width:0}
 .field input,.field select{min-width:0;max-width:100%;box-sizing:border-box}
 #logModal .sheet,#menuModal .sheet,#catModal .sheet{overflow-x:hidden}
+/* Spot cards: stacked at every width, with whole-word wrapping */
+.spot-card{min-width:0}
+.spot-card .c-top{flex-wrap:wrap;gap:4px 12px}
+.spot-card .c-who{flex:1 1 150px;min-width:0}
+.spot-card .c-call{white-space:nowrap}
+.spot-card .c-radio{margin-left:auto;max-width:100%}
+.spot-card .pill{max-width:100%}
+.spot-card .c-tags{min-width:0}
+.spot-card .tag{display:inline-block;max-width:100%;min-width:0;border-radius:12px;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.spot-card .c-foot{flex-wrap:wrap}
+.spot-card .c-meta{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:break-word}
+.spot-card .c-acts{flex:0 1 auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.spot-card .act-btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -398,7 +411,7 @@ html[data-spots-theme=light] .station-link{color:#174ea6}
   </div>
   <div class="quick-hides" role="group" aria-label="Hide spots"><button type="button" class="pchip" data-hide="hideQrt" aria-pressed="false">Hide QRT</button><button type="button" class="pchip" data-hide="hideWorked" aria-pressed="false">Hide worked today</button></div>
   <div id="feedRoot" aria-live="polite"></div>
-  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-12</span></div>
+  <div class="ver-foot">Spots from <a href="https://pota.app/#/" target="_blank" rel="noopener">POTA</a>, <a href="https://sotawatch.sota.org.uk/" target="_blank" rel="noopener">SOTA</a> &amp; <a href="https://spothole.app/" target="_blank" rel="noopener">Spothole</a> • Saved on this device • <span>v2027.01.01-spots-pwa-13</span></div>
 </main>
 <div class="backdrop" id="filtersModal" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
   <div class="sheet">
@@ -538,7 +551,7 @@ function poll(fn,ms){let last=Date.now();const id=setInterval(()=>{if(document.h
 return{spots,spotsResponse,parkList,poll,age,setting}})();
 (function () {
   'use strict';
-  const VERSION = 'v2027.01.01-spots-pwa-12';
+  const VERSION = 'v2027.01.01-spots-pwa-13';
   const MEMBERS = (typeof KPC !== 'undefined' && Array.isArray(KPC.MEMBERS)) ? KPC.MEMBERS.map(c => c.toUpperCase()) : [];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const QRT_IGNORE_MS = 7 * 60 * 1000;
@@ -1263,7 +1276,7 @@ return{spots,spotsResponse,parkList,poll,age,setting}})();
     return '<article class="spot-card' + (isHi ? " friend" : "") + '" data-prog="' + esc(it.prog) + '" data-call="' + esc(it.call) + '" data-ref="' + esc(it.ref) + '">' +
       '<div class="c-top"><div class="c-who"><a class="c-call" href="https://www.qrz.com/db/' + encodeURIComponent(it.call) + '" target="_blank" rel="noopener">' + esc(it.displayCall) + '</a>' +
       progPill + (self ? '<span class="pill self">Self</span>' : "") + (isWp ? '<span class="pill kpc">★ Park</span>' : "") + (isKpc ? '<span class="pill kpc">KPC</span>' : "") + (it.isQsy ? '<span class="pill qsy">QSY</span>' : "") +
-      '<div class="c-radio">' + freqHtml(s.frequency, cardId) + '<span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
+      '</div><div class="c-radio">' + freqHtml(s.frequency, cardId) + '<span class="c-mode">' + esc(s.mode || "—") + '</span></div></div>' +
       (refPart || restPart ? ('<a class="c-park" href="' + parkLinkFor(it) + '" target="_blank" rel="noopener"><span class="p-ref">' + esc(refPart) + '</span>' + esc(restPart) + '</a>') : "") +
       tagsHtml +
       '<div class="c-foot"><div class="c-meta"><span>' + esc(timeAgo(it.spotMs, nowMs)) + '</span>' + (it.rbnCount > 1 ? '<span class="cm">RBN ×' + it.rbnCount + '</span>' : "") + (cm ? '<span class="cm">“' + esc(cm) + '”</span>' : "") + '</div>' +
