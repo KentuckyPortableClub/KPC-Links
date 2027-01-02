@@ -247,6 +247,7 @@ async function handleSubscribe(request, env, origin) {
     updatedAt: new Date().toISOString(),
   };
   await env.KPC_PUSH_KV.put(key, JSON.stringify(record), { expirationTtl: TTL_SECONDS });
+  await clearListCache();
   return json({ ok: true }, 200, origin);
 }
 
@@ -263,17 +264,38 @@ async function handleUnsubscribe(request, env, origin) {
       return json({ error: 'Invalid endpoint' }, 400, origin);
     }
     await env.KPC_PUSH_KV.delete(key);
+    await clearListCache();
   }
   return json({ ok: true }, 200, origin);
 }
 
+// The PC asks for the list every minute. KV "list" calls count against the free 1000-a-day cap,
+// so the list is kept in this data center's cache for a few minutes and cleared whenever a
+// subscription is added, removed or pruned here.
+const LIST_CACHE_KEY = 'https://kpc-push.cache/subscriptions-list';
+const LIST_CACHE_SECONDS = 240;
+async function clearListCache() {
+  try { await caches.default.delete(LIST_CACHE_KEY); } catch (_) {}
+}
 async function handleList(env, origin) {
-  const listed = await env.KPC_PUSH_KV.list({ prefix: 'sub:', limit: MAX_SUBS });
-  const subscriptions = [];
-  for (const k of listed.keys) {
-    const val = await env.KPC_PUSH_KV.get(k.name);
-    if (!val) continue;
-    try { subscriptions.push(JSON.parse(val)); } catch (_) {}
+  let subscriptions = null;
+  try {
+    const hit = await caches.default.match(LIST_CACHE_KEY);
+    if (hit) subscriptions = JSON.parse(await hit.text());
+  } catch (_) { subscriptions = null; }
+  if (!Array.isArray(subscriptions)) {
+    const listed = await env.KPC_PUSH_KV.list({ prefix: 'sub:', limit: MAX_SUBS });
+    subscriptions = [];
+    for (const k of listed.keys) {
+      const val = await env.KPC_PUSH_KV.get(k.name);
+      if (!val) continue;
+      try { subscriptions.push(JSON.parse(val)); } catch (_) {}
+    }
+    try {
+      await caches.default.put(LIST_CACHE_KEY, new Response(JSON.stringify(subscriptions), {
+        headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + LIST_CACHE_SECONDS },
+      }));
+    } catch (_) {}
   }
   return json({ subscriptions }, 200, origin);
 }
@@ -287,6 +309,7 @@ async function handlePrune(request, env, origin) {
     await env.KPC_PUSH_KV.delete(await endpointKey(ep));
     removed++;
   }
+  if (removed) await clearListCache();
   return json({ ok: true, removed }, 200, origin);
 }
 
