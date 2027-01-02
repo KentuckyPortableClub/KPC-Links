@@ -551,17 +551,11 @@
   "kpc-fb-comments.yml|2027-01-02T10:32:00+00:00": "2027-01-02T10:57+00:00 started",
   "kpc-hunters.yml|2027-01-02T10:07:00+00:00": "2027-01-02T10:57+00:00 started",
   "kpc-world-pota.yml|2027-01-02T10:00:00+00:00": "2027-01-02T10:57+00:00 started",
-  "pages-deploy.yml|2027-01-02T08:41:00+00:00": "2027-01-02T10:57+00:00 started"
+  "pages-deploy.yml|2027-01-02T08:41:00+00:00": "2027-01-02T10:57+00:00 started",
+  "kpc-ses.yml|2027-01-02T10:41:00+00:00": "2027-01-02T11:18+00:00 started"
  },
- "last": "2027-01-02T10:57+00:00",
+ "last": "2027-01-02T11:18+00:00",
  "last_restarted": [
-  "kpc-boards.yml (missed Jan 02 10:14 UTC)",
-  "kpc-bot-health.yml (missed Jan 02 09:44 UTC)",
-  "kpc-canada.yml (missed Jan 02 08:53 UTC)",
-  "kpc-discord-watch.yml (missed Jan 02 09:47 UTC)",
-  "kpc-fb-comments.yml (missed Jan 02 10:32 UTC)",
-  "kpc-hunters.yml (missed Jan 02 10:07 UTC)",
-  "kpc-world-pota.yml (missed Jan 02 10:00 UTC)",
-  "pages-deploy.yml (missed Jan 02 08:41 UTC)"
+  "kpc-ses.yml (missed Jan 02 10:41 UTC)"
  ]
 }
