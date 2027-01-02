@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:38:05Z",
+ "updated": "2027-01-02T11:19:27Z",
  "stations": [
   {
    "title": "21st Annual Straight Key Month. K3Y/0 thru 9 plus KH6, KL7, KP4 and DX member stations in six WAC areas operating straight key, bug and cootie keys. QSL card confirms one QSO per area, up to 19 for all-area sweep. See URL for op sched/map, stats, etc.",
@@ -324,15 +324,6 @@
   }
  ],
  "yearly": [
-  {
-   "title": "Straight Key Night",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "times": "0000Z-2359Z",
-   "about": "Every January 1. CW with a straight key or bug; everyone is welcome, no score.",
-   "calls": "W1AW and stations everywhere",
-   "url": "https://www.arrl.org/straight-key-night"
-  },
   {
    "title": "Museum Ships Weekend",
    "start": "2027-06-05",

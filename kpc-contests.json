@@ -1,34 +1,6 @@
 {
- "updated": "2027-01-01T18:31:36Z",
+ "updated": "2027-01-02T11:19:35Z",
  "week": [
-  {
-   "name": "IRTS 80m Counties Contest",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i3mic",
-   "when": "1700Z-1800Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T17:00Z",
-     "2027-01-01T18:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
-  {
-   "name": "K1USN Slow Speed Test",
-   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i8zcp",
-   "when": "2000Z-2100Z, Jan 1",
-   "segs": [
-    [
-     "2027-01-01T20:00Z",
-     "2027-01-01T21:00Z"
-    ]
-   ],
-   "modes": [],
-   "kinds": [],
-   "src": "WA7BNM"
-  },
   {
    "name": "PODXS 070 Club PSKFest",
    "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i0ttn",
@@ -488,6 +460,82 @@
    "modes": [
     "CW"
    ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC FT4 Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ij21x",
+   "when": "0100Z-0130Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-08T01:00Z",
+     "2027-01-08T01:30Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "Weekly RTTY Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ik4n5",
+   "when": "0145Z-0215Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-08T01:45Z",
+     "2027-01-08T02:15Z"
+    ]
+   ],
+   "modes": [
+    "DIGITAL"
+   ],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "QRP Fox Hunt",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003in4hi",
+   "when": "0200Z-0330Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-08T02:00Z",
+     "2027-01-08T03:30Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [
+    "QRP"
+   ],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "NCCC Sprint",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ihyxo",
+   "when": "0230Z-0300Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-08T02:30Z",
+     "2027-01-08T03:00Z"
+    ]
+   ],
+   "modes": [],
+   "kinds": [],
+   "src": "WA7BNM"
+  },
+  {
+   "name": "K1USN Slow Speed Test",
+   "url": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i972h",
+   "when": "2000Z-2100Z, Jan 8",
+   "segs": [
+    [
+     "2027-01-08T20:00Z",
+     "2027-01-08T21:00Z"
+    ]
+   ],
+   "modes": [],
    "kinds": [],
    "src": "WA7BNM"
   }
@@ -2145,7 +2193,7 @@
   }
  ],
  "status": {
-  "WA7BNM": "ok (32)",
+  "WA7BNM": "ok (35)",
   "CORRAL": "ok (44)"
  }
 }
